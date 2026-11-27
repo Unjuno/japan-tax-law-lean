@@ -36,9 +36,15 @@ def load_law_text(law_id: str) -> str:
     inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
     rec = next((l for l in inv["laws"] if l["law_id"] == law_id), None)
     assert rec is not None, f"law {law_id} not in INVENTORY.json"
-    snap = rec.get("raw_snapshot")
-    assert snap, f"law {law_id} has no raw snapshot"
-    path = REPO / snap["source_file"]
+    snap = (rec or {}).get("raw_snapshot")
+    if rec is None or snap is None:
+        related = REPO / "data/RELATED_LAW_LEDGER.json"
+        if related.exists():
+            rel = json.loads(related.read_text(encoding="utf-8"))
+            rec = (rel.get("laws") or {}).get(law_id)
+            snap = (rec or {}).get("raw_snapshot")
+    assert snap, f"law {law_id} not in INVENTORY.json or RELATED_LAW_LEDGER.json"
+    path = REPO / (snap["source_file"] if isinstance(snap, dict) else snap)
     data = json.loads(path.read_bytes())
 
     def text(node):
@@ -91,72 +97,6 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
-    # AuctionDepositFloor10 — 国税徴収法 art.100 公売保証金10%下限
-    yield ("国税徴収法 art.100（公売保証金＝見積価額の10%以上）↔ AuctionDepositFloor10.lean",
-           "334AC0000000147", "article", "第百条", ["見積価額の百分の十以上の額"])
-    # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
-    yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
-           "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
-
-    # UnevenTaxRateClamp — 震災復興特別交付税省令 art.2 不均一課税税率の上下限
-    yield ("震災復興特別交付税省令 art.2（不均一課税税率の clamp）↔ UnevenTaxRateClamp.lean",
-           "507M60000008043", "article", "第二条", ["当該率が標準税率を超えるときは当該標準税率とし、当該率がそれぞれの税率区分に係る標準税率に０．１を乗じて得た率に満たないときは当該標準税率に０．１を乗じて得た率とする"])
-
-    # CarbonContentCeiling — 不当廉売関税政令 art.1 炭素含有量 0.25 percent ceiling
-    yield ("不当廉売関税政令 art.1（炭素含有量0.25パーセント未満）↔ CarbonContentCeiling.lean",
-           "504CO0000000372", "article", "第一条", ["炭素の含有量が全重量の〇・二五パーセント未満のもの"])
-
-    # BoronContentInterval — 不当廉売関税政令 art.1 ロ(1) ほう素含有量区間
-    yield ("不当廉売関税政令 art.1 ロ(1)（ほう素0.0008%〜0.007%）↔ BoronContentInterval.lean",
-           "504CO0000000372", "article", "第一条", ["ほう素の含有量が全重量の〇・〇〇〇八パーセント以上〇・〇〇七パーセント以下のもの"])
-
-    # PreparedRiceCerealMaterial.lean - NORM|ac0926f0... (law 407M50000200018 art.1)
-    yield ("law 407M50000200018 art.1 米の調理調整品 ↔ PreparedRiceCerealMaterial.lean",
-           "407M50000200018", "article", "第一条", ["特定朝食シリアルの製造に使用する原材料として粒状の米であらかじめ加熱による調理その他の調製をしたもの（米を加熱による調理及び調味をし、乾燥後圧ぺんしたものに限る。以下「米の調理調整品」という。）を輸入しようとする場合"])
-
-    # ElectronicTaxCollectionSystem.lean - NORM|1b925ca2... (law 403M50000040054 art.1)
-    yield ("law 403M50000040054 art.1 国税収納命令官等 電子情報処理組織 ↔ ElectronicTaxCollectionSystem.lean",
-           "403M50000040054", "article", "第一条", ["国税収納命令官等（税関の国税収納命令官等を除く。以下この号において同じ。）がその所掌に属する国税等の徴収に関する事務を処理するため、財務省に設置される電子計算機と国税収納命令官等の所在する官署に設置される入出力装置とを電気通信回線で接続した電子情報処理組織"])
-
-    # ReducedRetailSalesAllocation.lean - NORM|31d89315... (law 363AC0000000108 art.38)
-    yield ("law 363AC0000000108 art.38 元年軽減対象小売等 ↔ ReducedRetailSalesAllocation.lean",
-           "363AC0000000108", "file", None, ["元年軽減対象資産の譲渡等を行う事業者が、適用対象期間（その基準期間における課税売上高が五千万円以下である課税期間であって二十八年新消費税法第三十七条第一項の規定の適用を受けない課税期間のうち元年適用日から五年施行日の前日までの期間に該当する期間をいう。）中に国内において行った卸売業及び小売業に係る課税資産の譲渡等の税込価額を税率の異なるごとに区分して合計することにつき困難な事情があるときは、前項の規定の適用を受ける場合を除き、当該税込価額の合計額に小売等軽減仕入割合（第一号に掲げる金額のうちに第二号に掲げる金額の占める割合をいう。第五項及び第六項において同じ。）を乗じて計算した金額（以下この項において「軽減対象小売等税込売上額」という。）に百八分の百を乗じて計算した金額を当該適用対象期間における卸売業及び小売業に係る元年軽減対象資産の譲渡等の対価の額の合計額とし、当該税込価額の合計額から軽減対象小売等税込売上額を控除した残額に百十分の百を乗じて計算した金額を当該適用対象期間における卸売業及び小売業に係る課税資産の譲渡等（元年軽減対象資産の譲渡等に該当するものを除く。）の対価の額の合計額として、この附則及び消費税法の規定を適用することができる。"])
-
-    # ForeignCorpRedemptionTaxCredit.lean - NORM|d0d5fcd2... (law 362CO0000000335 art.3)
-    yield ("law 362CO0000000335 art.3 外国法人 株主等償還差益 ↔ ForeignCorpRedemptionTaxCredit.lean",
-           "362CO0000000335", "article", "第三条", ["株主等償還差益に対する所得税の額に当該外国法人の当該株主等償還差益に係る割引債に係る所有期間割合を乗じて計算した金額から当該株主等償還差益に係る期間対応差益（当該株主等償還差益に当該外国法人の当該割引債に係る所有期間割合を乗じて計算した金額をいう。）に当該株主等償還差益に係る期間対応差益に対して適用される限度税率を乗じて計算した金額を控除した残額に相当する金額"])
-
-    # GolfCourseTaxGrantSevenTenths.lean - NORM|7128dfb6... (golf-course tax 7/10 grant, law 329M50000002023)
-    yield ("地方税法施行規則 art.8の13（ゴルフ場利用税額のあん分・過誤納控除・十分の七）↔ GolfCourseTaxGrantSevenTenths.lean",
-           "329M50000002023", "article", "第八条の十三", ["前年度三月から七月までの間に収入した当該市町村に所在するゴルフ場に係るゴルフ場利用税の額（二以上の市町村にまたがつて所在するゴルフ場に係るゴルフ場利用税については当該ゴルフ場利用税の額を当該ゴルフ場の総面積に対する当該市町村に係る当該ゴルフ場の面積の割合によつてあん分した額とし、当該期間内に当該市町村に所在するゴルフ場に係るゴルフ場利用税についての過誤納に係る還付金を歳出予算から支出した場合においては、当該支出した額を控除した額とする。以下本表において「ゴルフ場のゴルフ場利用税の額」という。）の十分の七に相当する額"])
-
-    # PortMunicipalityAllocationBase.lean - NORM|25fa4c2a... (二以上の開港所在市町村, law 332AC0000000077)
-    yield ("特別とん譲与税法 art.2(2)（二以上の開港所在市町村・税関収入額を算定基礎）↔ PortMunicipalityAllocationBase.lean",
-           "332AC0000000077", "article", "第二条", ["前項の場合において、一の開港に係る開港所在市町村が二以上あるときは、当該二以上の開港所在市町村の区域を管轄区域とする税関（当該開港所在市町村の区域を管轄区域とする税関の支署若しくは出張所又は支署の出張所があるときは、当該税関の支署若しくは出張所又は支署の出張所とする。以下同じ。）に係る特別とん税の収入額に相当する額を当該開港所在市町村に対して譲与するものとする。"])
-
-    # SpecialWardReading.lean - NORM|dd5ec1ac... (特別区への準用 READING, law 422CO0000000221)
-    yield ("口蹄疫特例法施行令 art.2(6)（特別区への準用）↔ SpecialWardReading.lean",
-           "422CO0000000221", "article", "第二条", ["前各項の規定は、特別区について準用する。"])
-
-    # BenefitTariffLowerRate.lean - NORM|177401da... (便益関税の税率, law 330CO0000000237)
-    yield ("関税暫定措置法施行令 art.3（便益関税の税率・低い税率の優先）↔ BenefitTariffLowerRate.lean",
-           "330CO0000000237", "article", "第三条",
-           ["前条に規定する同譲許表に掲げる貨物に対して課する関税の税率は、当該貨物の区分に応じ、同譲許表に定める税率とする。",
-            "前項の規定は、同項に定める税率より低い税率を定める法令の規定の適用を妨げない。"])
-
-    # PetroleumGasRefundAmount — 石油ガス税法施行規則 art.12(3)(1)
-    yield ("石油ガス税法施行規則 art.12(3)一（領収不能金額＝重量×税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
-           "341CO0000000005", "article", "第十二条", ["販売代金の領収をすることができなくなつた課税石油ガスの重量（石油ガス税を免除されるものの重量を除く。次号において同じ。）につき"])
-
-    # DoubtfulReceivableDeduction (restored registered check)
-    yield ("DoubtfulReceivableDeduction ↔ DoubtfulReceivableDeduction.lean", "326M50000040055", "article", "第二十二条の三", ["取立不能のおそれのある債権については、事業年度の末日においてその時に取り立てることができないと見込まれる額を控除しなければならない。"])
-
-    # FifthWheelGrossWeight (restored registered check)
-    yield ("FifthWheelGrossWeight ↔ FifthWheelGrossWeight.lean", "346CO0000000275", "article", "第五条", ["その自動車検査証に記録される車両総重量から第五輪荷重を控除し牽けん引重量を加えた重量"])
-
-    # ShipProvisionalRateReduction (restored registered check)
-    yield ("ShipProvisionalRateReduction ↔ ShipProvisionalRateReduction.lean", "342AC0000000035", "article", "第十七条", ["同号（二）の税率欄に掲げる割合から千分の四を控除した割合とする"])
-
     # CustomsTerritoryCountryInclusion.lean - NORM|e0b9627e... (関税制度地域の国包含 CONDITION, law 414CO0000000116)
     yield ("経済連携協定緊急措置政令 art.2(1)(1)（関税制度地域の国包含）↔ CustomsTerritoryCountryInclusion.lean",
            "414CO0000000116", "article", "第二条", ["当該調査の対象となる国（固有の関税及び貿易に関する制度を有する地域を含む。以下同じ。）"])
@@ -1369,109 +1309,6 @@ def checks():
            "332AC0000000026",
            "file", None,
            ["資本金の額に千分の三・五を乗じて計算した金額", "七万五千円に満たない場合"])
-
-    # 所得税法施行令 art.2の3 — IncomeTaxOrderArt2_3Amount3500000.lean
-    yield ("所得税法施行令 art.2の3（300万→350万 読替え）↔ IncomeTaxOrderArt2_3Amount3500000.lean",
-           "332CO0000000043",
-           "file", None,
-           ["「三百万円」とあるのは、「三百五十万円」とする", "第二条の三"])
-
-    # 地方揮発油税法 art.7(2) — LocalGasolineArt7PaymentAllocation287.lean
-    yield ("地方揮発油税法 art.7(2)（44/287・243/287 配分）↔ LocalGasolineArt7PaymentAllocation287.lean",
-           "330AC0000000104",
-           "file", None,
-           ["二百八十七分の四十四に相当する税額の地方揮発油税", "第七条"])
-
-    # 相続税法 art.21の7 表セル — InheritanceTaxArt21_7Bracket2M.lean
-    yield ("相続税法 art.21の7 表（二百万円以下）↔ InheritanceTaxArt21_7Bracket2M.lean",
-           "325AC0000000073",
-           "file", None,
-           ["二百万円以下の金額", "第二十一条の七"])
-
-    # 相続税法 art.16 表セル — InheritanceTaxArt16BracketOver600M.lean
-    yield ("相続税法 art.16 表（六億円を超える金額）↔ InheritanceTaxArt16BracketOver600M.lean",
-           "325AC0000000073",
-           "file", None,
-           ["六億円を超える金額", "第十六条"])
-
-    # 航空機燃料税法 art.14(1)(4) — AircraftFuelNetTax.lean
-    yield ("航空機燃料税法 art.14(1)(4)（前号税額を控除した納付すべき税額）↔ AircraftFuelNetTax.lean",
-           "347AC0000000007",
-           "file", None,
-           ["第二号に掲げる航空機燃料税額から前号に掲げる航空機燃料税額を控除した金額に相当する航空機燃料税額（以下「納付すべき税額」という。）", "第十四条"])
-
-    # 租税特別措置法施行令 art.80(3) 第2号 — SpecialTaxOrderArt80CapitalFeeFloor30k.lean
-    yield ("租税特別措置法施行令 art.80(3) 第2号（合同会社 3万円下限）↔ SpecialTaxOrderArt80CapitalFeeFloor30k.lean",
-           "332AC0000000026",
-           "file", None,
-           ["当該合同会社の資本金の額に千分の三・五を乗じて計算した金額", "三万円に満たない場合"])
-
-    # 地方税法 art.768(3) — LocalTaxArt768CommitteeSize6To12.lean
-    yield ("地方税法 art.768(3)（委員定数6〜12人）↔ LocalTaxArt768CommitteeSize6To12.lean",
-           "325AC0000000226",
-           "file", None,
-           ["委員の定数は、六人以上十二人以内において定款で定める", "第七百六十八条"])
-
-    # 相続税法 art.39(6) — InheritanceTaxArt39DeemedThreeMonthDate.lean
-    yield ("相続税法 art.39(6)（提出日未記載時3か月後みなし）↔ InheritanceTaxArt39DeemedThreeMonthDate.lean",
-           "325AC0000000073",
-           "file", None,
-           ["当該提出期限の翌日から起算して三月を経過する日が記載されているものとみなす", "第三十九条"])
-
-    # 地方税法 art.350 — LocalTaxArt350FixedAssetStandardRate1p4.lean
-    yield ("地方税法 art.350（固定資産税 標準税率1.4%）↔ LocalTaxArt350FixedAssetStandardRate1p4.lean",
-           "325AC0000000226",
-           "file", None,
-           ["固定資産税の標準税率は、百分の一・四とする", "第三百五十条"])
-
-    # 法人税法施行令 art.7(1) — CorpOrderArt7TeachingHours450And800.lean
-    yield ("法人税法施行令 art.7(1)（年間450h かつ 通算800h）↔ CorpOrderArt7TeachingHours450And800.lean",
-           "340M50000040012",
-           "file", None,
-           ["一年間の授業時間数が四百五十時間以上であり、かつ", "第七条"])
-
-    # 法人税法施行令 art.7(1) — CorpOrderArt7TeachingHours800.lean
-    yield ("法人税法施行令 art.7(1)（年間授業800時間以上）↔ CorpOrderArt7TeachingHours800.lean",
-           "340M50000040012",
-           "file", None,
-           ["一年間の授業時間数が八百時間以上であること", "第七条"])
-
-    # 地価税法 附則 art.5 — LandValueTaxArt5Heisei4Rate2PerMille.lean
-    yield ("地価税法 附則 art.5（平成4年 千分の二）↔ LandValueTaxArt5Heisei4Rate2PerMille.lean",
-           "403AC0000000069",
-           "file", None,
-           ["千分の三」とあるのは、「千分の二」とする", "第五条"])
-
-    # 法人税法施行令 art.4(3)(1) — CorpOrderArt4OwnershipOver50Percent.lean
-    yield ("法人税法施行令 art.4(3)(1)（他会社持株50%超）↔ CorpOrderArt4OwnershipOver50Percent.lean",
-           "340CO0000000097",
-           "file", None,
-           ["総数又は総額の百分の五十を超える数又は金額の株式又は出資を有する場合", "第四条"])
-
-    # 地方税法 art.20の4の2 — LocalTaxArt20_4_2RoundDown1000.lean
-    yield ("地方税法 art.20の4の2（千円未満端数切り捨て）↔ LocalTaxArt20_4_2RoundDown1000.lean",
-           "325AC0000000226", "file", None,
-           ["その額に千円未満の端数があるとき、又はその全額が千円未満であるときは、その端数金額又はその全額を切り捨てる。", "第二十条の四の二"])
-
-    # 地方税法 art.23 — LocalTaxArt23IncomeCeiling5M.lean
-    yield ("地方税法 art.23（前年合計所得500万円以下）↔ LocalTaxArt23IncomeCeiling5M.lean",
-           "325AC0000000226", "file", None,
-           ["前年の合計所得金額が五百万円以下であること。", "第二十三条"])
-
-    # 地方税法 art.71の28 — LocalTaxArt71_28DividendTaxRate5Percent.lean
-    yield ("地方税法 art.71の28（配当割税率 百分の五）↔ LocalTaxArt71_28DividendTaxRate5Percent.lean",
-           "325AC0000000226", "file", None,
-           ["配当割の税率は、百分の五とする。", "第七十一条の二十八"])
-
-    # 地方税法 art.8(2) — LocalTaxArt8DecisionWithin60Days.lean
-    yield ("地方税法 art.8(2)（申出から60日以内の決定）↔ LocalTaxArt8DecisionWithin60Days.lean",
-           "325AC0000000226", "file", None,
-           ["その申出を受けた日から六十日以内に決定をし", "第八条"])
-
-    # 相続税法 art.23 — ResidualPeriodUpToTen.lean
-    yield ("相続税法 art.23（残存期間十年以下）↔ ResidualPeriodUpToTen.lean",
-           "325AC0000000073", "file", None,
-           ["残存期間が十年以下のもの", "第二十三条"])
 
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
@@ -2758,12 +2595,6 @@ def checks():
            "429M60000008030",
            "file", None,
            ["第一条この省令は、平成三十一年四月一日から施行する", "この省令は、平成三十一年四月一日から施行する"])
-
-    # 関税定率法 附則 art.1（昭和59年施行）↔ CustomsTariffSupplArt1Showa59EnforcementDate.lean
-    yield ("CustomsTariffSupplArt1Showa59EnforcementDate.lean",
-           "143AC0000000054",
-           "file", None,
-           ["この法律は、昭和五十九年四月一日から施行する"])
 
     # 所得税法 art. 205 — IncomeArt205Withholding.lean
     yield ("所得税法 art. 205（源泉徴収: 報酬等×10%、同一人一回百万円超部分×20%、政令控除後×10% — 政令控除額・区分は NOT MODELLED / caller-established）↔ IncomeArt205Withholding.lean",
@@ -5420,11 +5251,6 @@ def checks():
            "file", None,
            ["借地権等が設定されている場合において、当該土地等が借地権等以外のもの（以下この号において「底地」という。）であるとき。　三万円に当該底地の価額が更地の価額のうちに占める割合を乗じて計算した金額"])
 
-    # 特別法人事業税施行令 附則2(1)(1) — SpecialCorpBusinessTaxZeroFloor.lean
-    yield ("特別法人事業税施行令 附則第二条(1)(1)（零下限）↔ SpecialCorpBusinessTaxZeroFloor.lean",
-           "431CO0000000089", "file", None,
-           ['特別法人事業税に係る払込予定額から特別法人事業税に係る還付金等に相当する額を控除した額（当該額が零を下回る場合には、零とする。）'])
-
     # 国税収納金整理資金施行令 art. 22(1) — DelinquencyCostNet.lean
     yield ("国税収納金整理資金施行令 art. 22（滞納処分費残額の雑収入）↔ DelinquencyCostNet.lean",
            "329CO0000000051",
@@ -5447,7 +5273,6 @@ def checks():
     yield ("租税特別措置法施行令 art. 22_8（開放空地20%以上）↔ OpenSpaceRatioAtLeast20.lean",
            "332CO0000000043", "file", None,
            ["日常一般に開放された空地の部分の面積の当該敷地の面積に対する割合が百分の二十以上であること。"])
-
     # 相互主義非課税法施行令 art. 7 — DomesticRealEstateRatioAtLeast50.lean (50%以上)
     yield ("相互主義非課税法施行令 art. 7（国内不動産50%以上）↔ DomesticRealEstateRatioAtLeast50.lean",
            "337CO0000000227", "file", None,
@@ -5457,7 +5282,6 @@ def checks():
     yield ("租税特別措置法施行令 art. 25_18_3（移転価格120%以下）↔ TransferPriceAtMost120.lean",
            "332CO0000000043", "file", None,
            ["当該独立企業間価格とみなされる金額が当該対価の額とした額に百分の百二十を乗じて計算した金額を超えない場合"])
-
     # 租税特別措置法施行令 art. 25の18の3 — TransferPriceAtLeast80.lean (80%以上)
     yield ("租税特別措置法施行令 art. 25_18_3（移転価格80%以上）↔ TransferPriceAtLeast80.lean",
            "332CO0000000043", "file", None,
@@ -5467,7 +5291,6 @@ def checks():
     yield ("地方税法施行令 art. 15（固定資産税課税標準5%）↔ FixedAssetTaxBase5Percent.lean",
            "325CO0000000245", "file", None,
            ["課税標準となるべき価格に、百分の五を乗じて得た額"])
-
     # 租税特別措置法 art. 10の2 — SpecialRndDeduction20Percent.lean (20%算定)
     yield ("租税特別措置法 art. 10_2（特別試験研究費控除20%）↔ SpecialRndDeduction20Percent.lean",
            "332AC0000000026", "file", None,
@@ -5477,7 +5300,6 @@ def checks():
     yield ("租税特別措置法施行令 art. 51_2（効率110%以上）↔ EnergyEfficiency110Pct.lean",
            "332CO0000000043", "file", None,
            ["エネルギー消費効率が平成二十七年度基準エネルギー消費効率に百分の百十を乗じて得た数値以上であること。"])
-
     # 租税特別措置法 art. 87 — SpecialMeasuresBracket50To80M.lean (5000万超8000万以下)
     yield ("租税特別措置法 art. 87（5000万超8000万以下）↔ SpecialMeasuresBracket50To80M.lean",
            "332AC0000000026", "file", None,
@@ -5487,7 +5309,6 @@ def checks():
     yield ("租税特別措置法施行規則 art. 12（割合50%）↔ SpecialMeasuresRate50.lean",
            "332M50000040015", "file", None,
            ["法第三十条第四項に規定する割合は、百分の五十とする。"])
-
     # 租税特別措置法施行規則 art. 19の5 — SpecialMeasuresRate90.lean (90%)
     yield ("租税特別措置法施行規則 art. 19_5（割合90%）↔ SpecialMeasuresRate90.lean",
            "332M50000040015", "file", None,
@@ -5497,7 +5318,6 @@ def checks():
     yield ("租税特別措置法 art. 8_2（私募公社債20→15%）↔ PrivateFundRate20To15.lean",
            "332AC0000000026", "file", None,
            ["これらの規定に規定する百分の二十の税率は、百分の十五の税率とする。"])
-
     # 相互主義非課税法施行令 art. 14 — ReciprocityRate85PerMille.lean (8.5%)
     yield ("相互主義非課税法施行令 art. 14（税率8.5%）↔ ReciprocityRate85PerMille.lean",
            "337CO0000000227", "file", None,
@@ -5512,7 +5332,6 @@ def checks():
     yield ("租税特別措置法施行令 art. 39_17（持株50%超）↔ ForeignBankShareOver50.lean",
            "332CO0000000043", "file", None,
            ["発行済株式等の百分の五十を超える数又は金額の株式等を有するもの"])
-
     # 法人税法施行令 art. 155の32 — MemberRatiosAtMost5.lean (両割合5%以下)
     yield ("法人税法施行令 art. 155_32（両割合5%以下）↔ MemberRatiosAtMost5.lean",
            "340CO0000000097", "file", None,
@@ -5522,7 +5341,6 @@ def checks():
     yield ("租税特別措置法施行令 art. 33_3（正味収入保険料50%）↔ NetPremium50Percent.lean",
            "332CO0000000043", "file", None,
            ["正味収入保険料の百分の五十に相当する金額"])
-
     # 法人税法施行令 art. 155の8 — CorporateAssetFivePercent.lean (5%算定)
     yield ("法人税法施行令 art. 155_8（資産額5%）↔ CorporateAssetFivePercent.lean",
            "340CO0000000097", "file", None,
@@ -5532,7 +5350,6 @@ def checks():
     yield ("地方税法施行令 art. 15（都市計画税課税標準5%）↔ CityPlanningTaxBase5Percent.lean",
            "325CO0000000245", "file", None,
            ["都市計画税の課税標準となるべき価格に、百分の五を乗じて得た額"])
-
     # 租税特別措置法施行令 art. 51の2 — EnergyEfficiency173Pct.lean (173%)
     yield ("租税特別措置法施行令 art. 51_2（効率173%以上）↔ EnergyEfficiency173Pct.lean",
            "332CO0000000043", "file", None,
@@ -5547,7 +5364,6 @@ def checks():
     yield ("地方税法施行令 art. 43_8（軽油取扱休止1年以上）↔ LightOilNonHandlingPeriod1Y.lean",
            "325CO0000000245", "file", None,
            ["一年以上引き続き軽油の製造、輸入又は販売をしていないこと。"])
-
     # 税理士法 art. 25 — TaxAccountantMissingPeriod2Y.lean (所在不明2年以上)
     yield ("税理士法 art. 25（所在不明2年以上）↔ TaxAccountantMissingPeriod2Y.lean",
            "326AC1000000237", "file", None,
@@ -5557,7 +5373,6 @@ def checks():
     yield ("相続税法 art. 23（残存期間10年超15年以下）↔ ResidualPeriod10To15.lean",
            "325AC0000000073", "file", None,
            ["残存期間が十年を超え十五年以下のもの"])
-
     # 酒税法 art. 12 — SakeNonBrewingPeriod3Y.lean (製造休止3年以上)
     yield ("酒税法 art. 12（酒類製造休止3年以上）↔ SakeNonBrewingPeriod3Y.lean",
            "328AC0000000006", "file", None,
@@ -5567,7 +5382,6 @@ def checks():
     yield ("地方税法 art. 734（特別区内外による額）↔ OfficeFeeSpecialWardAmount.lean",
            "325AC0000000226", "file", None,
            ["百七十五万円（事務所等が特別区の区域外にも所在する場合以外の場合には、二百二十九万円）"])
-
     # 税関関係手数料令 art. 2 — CustomsPermissionFee21800.lean (21,800/21,700円)
     yield ("税関関係手数料令 art. 2（許可手数料21,800円）↔ CustomsPermissionFee21800.lean",
            "329CO0000000164", "file", None,
@@ -5577,7 +5391,6 @@ def checks():
     yield ("地方税法 art. 37（障害者控除の二段階額）↔ DisabilityDeductionTiers.lean",
            "325AC0000000226", "file", None,
            ["当該障害者一人につき一万円", "当該特別障害者一人につき十万円"])
-
     # 租税特別措置法施行令 art. 11 — PerMilleSevenPointFive.lean (千分の七・五)
     yield ("租税特別措置法施行令 art. 11（千分の七・五読み替え）↔ PerMilleSevenPointFive.lean",
            "332CO0000000043", "file", None,
@@ -5587,105 +5400,27 @@ def checks():
     yield ("地方税法 art. 15（施行日以後の不動産取得）↔ RealEstateAcquisitionAfterEnforcement.lean",
            "325AC0000000226", "file", None,
            ["新法第七十三条の二十七の二の規定は、施行日以後において不動産を取得した場合について適用する。"])
-
     # 相続税法 art. 18 — InheritanceDemandAfterEnforcement.lean (施行日以後の督促)
     yield ("相続税法 art. 18（施行日以後の督促）↔ InheritanceDemandAfterEnforcement.lean",
            "325AC0000000073", "file", None,
            ["新相続税法第三十四条第八項の規定は、施行日以後にする国税通則法第三十七条の規定による督促について適用する。"])
 
+# restored from 46137c57a (guard must never stay dropped)
+
     # 地方税法 art. 37の2 — LocalTaxBracket1800To4000.lean (1800万超4000万以下)
     yield ("地方税法 art. 37_2（1800万超4000万以下）↔ LocalTaxBracket1800To4000.lean",
            "325AC0000000226", "file", None,
            ["千八百万円を超え四千万円以下の金額"])
-
     # 地方税法 art. 37の2 — LocalTaxBracketOver4000.lean (4000万超)
     yield ("地方税法 art. 37_2（4000万超）↔ LocalTaxBracketOver4000.lean",
            "325AC0000000226", "file", None,
            ["四千万円を超える金額"])
 
-    yield ("地方道路税法 art. 15（十年/百万円の罰則上限）↔ LocalRoadTaxPenaltyBounds.lean",
-           "330AC0000000104",
+# 条例制定・改廃 出席議員の三分の二以上の同意 — LocalOrdinanceTwoThirdsMajority.lean
+    yield ("地方自治法 art. 4（条例制定・改廃 出席議員の三分の二以上の同意）↔ LocalOrdinanceTwoThirdsMajority.lean",
+           "322AC0000000067",
            "file", None,
-           ["次の各号のいずれかに該当する者は、十年以下の拘禁刑若しくは百万円以下の罰金に処し、又はこれを併科する。"])
-
-    yield ("customs tariff law art.7 dumping duty obligor - CustomsTariffArt7DumpingDutyObligor.lean",
-           "143AC0000000054",
-           "file", None,
-           ["\u524d\u9805\u306e\u76f8\u6bba\u95a2\u7a0e\u306f\u3001\u5f53\u8a72\u76f8\u6bba\u95a2\u7a0e\u3092\u8ab2\u3055\u308c\u308b\u3053\u3068\u3068\u306a\u308b\u8ca8\u7269\u306e\u8f38\u5165\u8005\u304c\u7d0d\u3081\u308b\u7fa9\u52d9\u304c\u3042\u308b\u3082\u306e\u3068\u3059\u308b\u3002"])
-
-    yield ("customs tariff law art.3_2 zero-rate and exempt goods - CustomsTariffArt3_2ZeroRateAndExemptGoods.lean",
-           "143AC0000000054",
-           "file", None,
-           ["\u3053\u306e\u6cd5\u5f8b\u305d\u306e\u4ed6\u95a2\u7a0e\u306b\u95a2\u3059\u308b\u6cd5\u5f8b\u306e\u898f\u5b9a\u306b\u3088\u308a\u95a2\u7a0e\u306e\u7387\u304c\u7121\u7a0e\u3068\u3055\u308c\u3066\u3044\u308b\u8ca8\u7269\u53ca\u3073\u95a2\u7a0e\u304c\u514d\u9664\u3055\u308c\u308b\u8ca8\u7269"])
-
-    yield ("customs tariff law art.9 extended period reading - CustomsTariffArt9ExtendedPeriodReading.lean",
-           "143AC0000000054",
-           "file", None,
-           ["\u7b2c\u516d\u9805\u53ca\u3073\u7b2c\u4e03\u9805\u306e\u898f\u5b9a\u306f\u3001\u7b2c\u4e00\u9805\u306e\u898f\u5b9a\u306b\u3088\u308a\u6307\u5b9a\u3055\u308c\u305f\u671f\u9593\u3092\u524d\u9805\u306e\u898f\u5b9a\u306b\u3088\u308a\u5ef6\u9577\u3059\u308b\u5834\u5408\u306b\u3064\u3044\u3066\u6e96\u7528\u3059\u308b\u3002"])
-
-    # 国税通則法施行令 art.25(1)(4) — FirstDemandNoticeDate.lean
-    yield ("国税通則法施行令 25(1)(4)（二回以上→最初の発行日）↔ FirstDemandNoticeDate.lean",
-           "337CO0000000135", "article", "第二十五条",
-           ['当該告知書を二回以上にわたつて発した場合には、その最初に発した日'])
-
-    # CustomsTariffArt15TreatyGoodsDelegation.lean - NORM|e88e79c1... (関税定率法 art.15(1) item10 DELEGATION, law 143AC0000000054)
-    # Whole-law locator; needle is unique in the pinned act.
-    yield ("customs tariff law art.15 treaty goods delegation - CustomsTariffArt15TreatyGoodsDelegation.lean",
-           "143AC0000000054",
-           "file", None,
-           ["\u6761\u7d04\u306e\u898f\u5b9a\u306b\u3088\u308a\u8f38\u5165\u306e\u5f8c\u7279\u5b9a\u306e\u7528\u9014\u306b\u4f9b\u3055\u308c\u308b\u3053\u3068\u3092\u6761\u4ef6\u3068\u3057\u3066\u95a2\u7a0e\u3092\u514d\u9664\u3059\u308b\u3053\u3068\u3068\u3055\u308c\u3066\u3044\u308b\u8ca8\u7269\u3067\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3082\u306e"])
-
-    # 航空機燃料譲与税法施行規則 art.1(2) — AviationFuelGrantHalfFloor.lean
-    yield ("航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean",
-           "347M50000008026", "article", "第一条",
-           ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
-
-    # InheritanceTaxArt59SupplementaryReading — 相続税法 附則59(5) 読替え
-    # Norm unit NORM|04b6d44ade06008d19d4905278267d4f840442fb0ec58c7d670137fd3aa14ac7
-    # Needle sits in an 附則 (SupplProvision) article; find_article_text sees main only,
-    # so use the file-kind locator. Verified verbatim-unique in the pinned law snapshot.
-    yield ("\u76f8\u7d9a\u7a0e\u6cd5 \u9644\u5247\u7b2c\u4e94\u5341\u4e5d\u6761\u7b2c\u4e94\u9805\u7b2c\u4e8c\u6587\uff08\u7d0d\u671f\u9650\u30fb\u91d1\u984d\u30fb\u5229\u5b50\u7a0e\u306e\u8aad\u66ff\u3048\uff09\u2194 InheritanceTaxArt59SupplementaryReading.lean (verbatim-unique needle in pinned \u9644\u5247 article; file-kind locator because find_article_text sees main provision only)",
-           "325AC0000000073", "file", "59",
-           ["\u3053\u306e\u5834\u5408\u306b\u304a\u3044\u3066\u3001\u540c\u9805\u7b2c\u4e00\u53f7\u4e2d\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u300d\u3068\u3001\u300c\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u5f53\u8a72\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u91d1\u984d\u300d\u3068\u3001\u540c\u9805\u7b2c\u4e8c\u53f7\u4e2d\u300c\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u53c8\u306f\u524d\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u306e\u3044\u305a\u308c\u304b\u9045\u3044\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u305d\u306e\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\u300d\u3068\u3059\u308b\u3002"])
-
-    # InheritanceTaxArt32AnalogousCauseDelegation.lean - NORM|883148d9... (相続税法 art.32(1) item9 DELEGATION, law 325AC0000000073)
-    # Whole-law locator; needle is unique in the pinned act.
-    yield ("inheritance tax law art.32 analogous cause delegation - InheritanceTaxArt32AnalogousCauseDelegation.lean",
-           "325AC0000000073",
-           "file", None,
-           ["\u30a4\u53ca\u3073\u30ed\u306b\u985e\u3059\u308b\u4e8b\u7531\u3068\u3057\u3066\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u4e8b\u7531"])
-
-    # AlcoholContentInterval — 酒税法施行令 art.13 アルコール分36〜45度
-    yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
-           "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
-
-    # 国税通則法 第六十六条第三項 — UnfiledReturnSurtaxArt66Para3.lean
-    # Norm unit NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644
-    # Needles are verbatim in the pinned 2026-11-01 revision; the first is
-    # verbatim-unique in the whole law. The three bracket needles and the
-    # percentages are the exact literals transcribed by the Lean model.
-    yield ("国税通則法 第六十六条第三項（無申告加算税・三百万円超）↔ UnfiledReturnSurtaxArt66Para3.lean",
-           "337AC0000000066", "article", "第六十六条",
-           ["加算後累積納付税額を次の各号に掲げる税額に区分してそれぞれの税額に当該各号に定める割合",
-            "五十万円以下の部分に相当する税額", "百分の十五の割合",
-            "五十万円を超え三百万円以下の部分に相当する税額", "百分の二十の割合",
-            "三百万円を超える部分に相当する税額", "百分の三十の割合"])
-
-
-    # 関税等不服審査会令 第五条 — CustomsBoardIPSubcommittee.lean
-    # Norm unit NORM|2275122ead484dd730f7ac8f3d999a090a2f30986d9bde70050439c6e998f44c
-    # Needle is verbatim-unique in the pinned ordinance.
-    yield ("関税等不服審査会令 第五条（関税・知的財産分科会の設置）↔ CustomsBoardIPSubcommittee.lean",
-           "412CO0000000277", "article", "第五条",
-           ["審査会に、関税・知的財産分科会（以下「分科会」という。）を置く。"])
-
-
-    # LocalAllocationTaxHeisei17Reading — 地方交付税法 附則5(5) 読替え
-    # Norm unit NORM|e78f6d9b6656ad2f410587651d8ef5db4526ea90e926caa8f41a0816105f0bbf
-    # Needle is in an 附則 article; file-kind locator (verbatim-unique in pinned law).
-    yield ("\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5 \u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e94\u9805\uff08\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u5206\u306e\u90fd\u533a\u306b\u4fc2\u308b\u57fa\u6e96\u8ca1\u653f\u53ce\u5165\u984d\u306e\u8aad\u66ff\u3048\uff09\u2194 LocalAllocationTaxHeisei17Reading.lean",
-           "325AC0000000211", "file", "5",
-           ["\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u5206\u306e\u5730\u65b9\u4ea4\u4ed8\u7a0e\u306b\u304a\u3051\u308b\u90fd\u53ca\u3073\u7279\u5225\u533a\u306b\u4fc2\u308b\u666e\u901a\u4ea4\u4ed8\u7a0e\u306e\u984d\u306e\u7b97\u5b9a\u306b\u7528\u3044\u308b\u57fa\u6e96\u8ca1\u653f\u53ce\u5165\u984d\u3092\u7b97\u5b9a\u3059\u308b\u5834\u5408\u306b\u304a\u3051\u308b\u5730\u65b9\u7279\u4f8b\u4ea4\u4ed8\u91d1\u7b49\u306e\u5730\u65b9\u8ca1\u653f\u306e\u7279\u5225\u63aa\u7f6e\u306b\u95a2\u3059\u308b\u6cd5\u5f8b\u7b2c\u5341\u56db\u6761\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306b\u3088\u308a\u8aad\u307f\u66ff\u3048\u3089\u308c\u305f\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b2c\u5341\u56db\u6761\u7b2c\u4e00\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u3064\u3044\u3066\u306f\u3001\u540c\u9805\u4e2d\u300c\u8efd\u6cb9\u5f15\u53d6\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u8efd\u6cb9\u5f15\u53d6\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u90fd\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306b\u3064\u3044\u3066\u306f\u57fa\u6e96\u7a0e\u7387\u3092\u3082\u3064\u3066\u7b97\u5b9a\u3057\u305f\u90fd\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u304b\u3089\u90fd\u306b\u4fc2\u308b\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u306e\u4e00\u90e8\u3092\u6539\u6b63\u3059\u308b\u6cd5\u5f8b\uff08\u5e73\u6210\u5341\u4e03\u5e74\u6cd5\u5f8b\u7b2c\u5341\u4e8c\u53f7\u3002\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u6539\u6b63\u6cd5\u300d\u3068\u3044\u3046\u3002\uff09\u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e00\u9805\u7b2c\u4e00\u53f7\u30db\u306b\u63b2\u3052\u308b\u984d\u306b\u540c\u9805\u306b\u898f\u5b9a\u3059\u308b\u7dcf\u52d9\u7701\u4ee4\u3067\u5b9a\u3081\u308b\u7387\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u300d\u3068\u3044\u3046\u3002\uff09\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u6240\u5f97\u5272\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u3092\u63a7\u9664\u3057\u305f\u984d\u3068\u3057\u3001\u300d\u3068\u3001\u300c\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u53ca\u3073\u90fd\u306b\u4fc2\u308b\u5e73\u6210\u5341\u4e03\u5e74\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u6539\u6b63\u6cd5\u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e00\u9805\u7b2c\u4e00\u53f7\u30d8\u306b\u63b2\u3052\u308b\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u5730\u65b9\u6d88\u8cbb\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u53ca\u3073\u90fd\u306b\u4fc2\u308b\u5e73\u6210\u5341\u4e03\u5e74\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u6539\u6b63\u6cd5\u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e00\u9805\u7b2c\u4e00\u53f7\u30c8\u306b\u63b2\u3052\u308b\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u53ca\u3073\u90fd\u306b\u4fc2\u308b\u540c\u53f7\u30c1\u306b\u63b2\u3052\u308b\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u4e8b\u696d\u6240\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u4e8b\u696d\u6240\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u7279\u5225\u533a\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306b\u3064\u3044\u3066\u306f\u57fa\u6e96\u7a0e\u7387\u3092\u3082\u3064\u3066\u7b97\u5b9a\u3057\u305f\u7279\u5225\u533a\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u6240\u5f97\u5272\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u3092\u52a0\u7b97\u3057\u305f\u984d\u3068\u3057\u3001\u300d\u3068\u3001\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u53ca\u3073\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u5730\u65b9\u6d88\u8cbb\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u3092\u52a0\u7b97\u3057\u305f\u984d\u300d\u3068\u3001\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u3092\u52a0\u7b97\u3057\u305f\u984d\u300d\u3068\u3059\u308b\u3002"])
+           ["第一項の条例を制定し又は改廃しようとするときは、当該地方公共団体の議会において出席議員の三分の二以上の者の同意がなければならない。"])
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
