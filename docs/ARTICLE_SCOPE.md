@@ -862,5 +862,6 @@ never a completion gate or a semantic/legal claim.
 | `143AC0000000054` | (file-level) | 2 | 2 | PASS |
 | `143AC0000000054` | (file-level) | 3 | 3 | PASS |
 | `143AC0000000054` | (file-level) | 2 | 2 | PASS |
+| `337CO0000000135` | 第二十五条 | 3 | 3 | PASS |
 | `143AC0000000054` | (file-level) | 3 | 3 | PASS |
 | `347M50000008026` | 第一条 | 2 | 2 | PASS |
