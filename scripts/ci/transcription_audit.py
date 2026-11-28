@@ -5798,6 +5798,32 @@ def checks():
            "article", "第七百一条の十九",
            ["以下の拘禁刑若しくは百五十万円以下の罰金に処し"])
 
+    # Batch 357 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 461(1) 三以下 ↔ LocalTax461ThreeYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第四百六十一条",
+           ["、その者は、三年以下の拘禁刑若し"])
+
+    yield ("地方税法 art. 542(1) 二百五十万以下 ↔ LocalTax542TwoMillionFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第五百四十二条",
+           ["以下の拘禁刑若しくは二百五十万円以下"])
+
+    yield ("地方税法 art. 483(4) 三百万を超える ↔ LocalTax483ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第四百八十三条",
+           ["、決定又は更正前の税額（還付金の額に相当する税額を含む。）の計算の基礎とされていなかつたことについて当該申告納税者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超えるときは、同項に規定する不申告加算金額は、"])
+
+    yield ("地方税法 art. 721(4) 三百万を超える ↔ LocalTax721ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七百二十一条",
+           ["三百万円を超えるときは、同項に規定す"])
+
+    yield ("相続税法 art. 52(1) 五以上 ↔ InheritanceTax52FiveTenthsInclusive.lean",
+           "325AC0000000073",
+           "article", "第五十二条",
+           ["五以上である場合における延納相続税額"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
