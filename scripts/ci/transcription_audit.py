@@ -5642,6 +5642,32 @@ def checks():
            "article", "第七百二十四条",
            ["水利地益税等の全部又は一部を免れたときは、その違反行為をした者は、三年以下の拘禁刑若し"])
 
+    # Batch 345 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 71_20(3) 二年以下 ↔ LocalTax71_20_3TwoYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十一条の二十",
+           ["相手方としてその違反行為をした者は、二年以下の拘禁刑若し"])
+
+    yield ("地方税法 art. 72_46(4) 三百万円を超える ↔ LocalTax72_46_4AccumulatedTaxOver3MStrict.lean",
+           "325AC0000000226",
+           "article", "第七十二条の四十六",
+           ["税額）が三百万円を超えるときは、同項に規定する不申告加算金額は"])
+
+    yield ("地方税法 art. 314_2(1) 四万円以下 ↔ LocalTax314_2OldAnnuityPremiumAtMost40KInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の二",
+           ["を超え四万円以下である場合"])
+
+    yield ("地方税法 art. 358(1) 五年以下 ↔ LocalTax358FixedAssetEvasionFiveYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百五十八条",
+           ["不正の行為により固定資産税の全部又は一部を免れたときは、その違反行為をした者は、五年以下"])
+
+    yield ("地方税法 art. 691(1) 五年以下 ↔ LocalTax691OrdinanceTaxEvasionFiveYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第六百九十一条",
+           ["為により市町村法定外普通税の全部又は一部を免れたときは、その違反行為をした者は、五年以下"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
