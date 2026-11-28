@@ -24,27 +24,9 @@ layer is never folded into the statutory ledger.
 ## Obligation counts (separate denominators)
 
 - normative_units_total: 396854
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-- fully_verified_units: 1281
+- fully_verified_units: 1284
 - proved_scope_units: 0
-- not_started_units: 395571
-=======
-- fully_verified_units: 1256
-- proved_scope_units: 0
-- not_started_units: 395596
->>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
-=======
-- fully_verified_units: 1256
-- proved_scope_units: 0
-- not_started_units: 395596
->>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
-=======
-- fully_verified_units: 1282
-- proved_scope_units: 0
-- not_started_units: 395570
->>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
+- not_started_units: 395568
 - blocked_units: 2
 - human_legal_reviews: 0
 

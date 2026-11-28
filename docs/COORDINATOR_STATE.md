@@ -5,19 +5,7 @@ Do not hand-edit. Regenerate with `python scripts/ci/coordinator.py`.
 Loop: INSPECT -> SELECT -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> COMMIT -> REPEAT
 
 - queue units: 396854
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-- statuses: BLOCKED=2, FULLY_VERIFIED=1281, NOT_STARTED=395571
-=======
-- statuses: BLOCKED=2, FULLY_VERIFIED=1256, NOT_STARTED=395596
->>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
-=======
-- statuses: BLOCKED=2, FULLY_VERIFIED=1256, NOT_STARTED=395596
->>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
-=======
-- statuses: BLOCKED=2, FULLY_VERIFIED=1282, NOT_STARTED=395570
->>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
+- statuses: BLOCKED=2, FULLY_VERIFIED=1284, NOT_STARTED=395568
 - selected this iteration: 12
 - blocked by dependency/blocker: 134 (reported, not stopping the queue)
 - human legal review: LEGAL_REVIEW_PENDING, separate axis; never a filter or a formalization gate
