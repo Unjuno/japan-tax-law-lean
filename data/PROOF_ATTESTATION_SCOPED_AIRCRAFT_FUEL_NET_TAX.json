@@ -1,0 +1,37 @@
+{
+  "commit": "6a42fcd2bdb4",
+  "jobs": {
+    "Build Lean project and check axioms": {
+      "conclusion": "success",
+      "job_url": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46159857183",
+      "required_steps": [
+        "Set up job",
+        "Run actions/checkout@v4",
+        "Install Lean toolchain",
+        "Build explicitly",
+        "No sorry/admit in adopted proofs",
+        "Axioms of key theorems",
+        "Reproducibility check 1 (clean build)",
+        "Reproducibility check 2 (clean build)",
+        "Post Run actions/checkout@v4",
+        "Complete job"
+      ]
+    }
+  },
+  "modules": {
+    "AircraftFuelNetTax.lean": {
+      "sha256": "43625c40a9383b06e249712c8e9cda8c2a9446d46a4356ff4ab97b34fbdf6967"
+    },
+    "AircraftFuelNetTaxSpec.lean": {
+      "sha256": "039bdccdf3b785eff00e098470b5074cd3e4daea255b9fa8f82af1367b4a4c75"
+    },
+    "AircraftFuelNetTaxTests.lean": {
+      "sha256": "714874d76d65b97c7a67fa0f5441474f7ab2646096f7d2a5649f3e05c8535f6f"
+    }
+  },
+  "note": "Scoped attestation: this module was kernel-built at a different commit than the main attestation. scope=lean_job_only covers ONLY the Lean job.",
+  "run_conclusion": "lean_job_only",
+  "schema": 1,
+  "scope": "lean_job_only",
+  "workflow_run": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46159857183"
+}
