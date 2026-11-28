@@ -675,7 +675,12 @@
     "LocalTax349_4PopulationOver35000Inclusive",
     "LocalTax72_95EvadedAmountOver10MStrict",
     "LocalTax312Capital10MEmployeesUpTo50Inclusive",
-    "LocalTax37ElderSpouseIncomeUpTo9500000Inclusive"
+    "LocalTax37ElderSpouseIncomeUpTo9500000Inclusive",
+    "LocalTax37TaxpayerIncomeUpTo10MInclusive",
+    "LocalTax72_49FalseReturnFineUpTo500KInclusive",
+    "LocalTax312CapitalOver1BStrict",
+    "LocalTax317_7FalseStatementFineUpTo500KInclusive",
+    "LocalTax739_6EvasionFineUpTo2_5MInclusive"
   ],
   "note": "Modules that MUST retain a transcription audit check. A reconciliation that rewrites transcription_audit.py from a stale base and drops any of these fails the REQUIRED queue-invariant gate. Update this registry only when deliberately removing a module.",
   "schema": 1
