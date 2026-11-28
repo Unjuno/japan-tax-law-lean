@@ -52,7 +52,7 @@ as covered scope.
 | related statutes resolved to official law ids, NOT in ledger | 380 |
 | reference names aliased to laws already in ledger | 0 |
 | unresolved reference names (uncertainty retained) | 7053 |
-| related statutes ACQUIRED in separate layer (not in ledger) | 3 |
+| related statutes ACQUIRED in separate layer (not in ledger) | 4 |
 
 Discovered law ids are NOT added to INVENTORY, NOT acquired, NOT parsed,
 NOT formalised and NOT reviewed. They are a separate discovery denominator
@@ -62,21 +62,21 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 841 | n/a | n/a |
+| pinned literal checks | 853 | n/a | n/a |
 | distinct article pins | 244 | 42584 | 0.57% |
-| pinned Lean modules (cross-law) | 1351 | n/a | n/a |
+| pinned Lean modules (cross-law) | 1364 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1491 |
+| unpinned Lean modules (not counted as verified) | 1517 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
 | external references NOT bound to the ledger | 175186 |
 | related statutes discovered but not acquired (Objective §2) | 380 |
-| related statutes acquired but not parsed/modelled/reviewed | 3 |
+| related statutes acquired but not parsed/modelled/reviewed | 4 |
 
 An unpinned module, an unreviewed candidate, an unbound reference and an
 unenforced law are NOT counted as verified or completed. verified-anomaly = 0
