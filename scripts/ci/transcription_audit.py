@@ -5824,6 +5824,32 @@ def checks():
            "article", "第五十二条",
            ["五以上である場合における延納相続税額"])
 
+    # Batch 359 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("相続税法 art. 38(2) 五以上 ↔ InheritanceTax38FiveTenthsInclusive.lean",
+           "325AC0000000073",
+           "article", "第三十八条",
+           ["五以上である場合には、延納税額を不動産等の価額"])
+
+    yield ("地方税法 art. 80(1) 三十万以下 ↔ LocalTax80ThreeHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第八十条",
+           ["その違反行為をした者は、三十万円以下"])
+
+    yield ("地方税法 art. 281(5) 五十万を超える ↔ LocalTax281FiveHundredThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第二百八十一条",
+           ["前項の免れた税額が五十万円を超える"])
+
+    yield ("地方税法 art. 144_41(6) 五百万を超える ↔ LocalTax144_41FiveMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の四十一",
+           ["情状により、同項の罰金の額は、同項の規定にかかわらず、五百万円を超える"])
+
+    yield ("地方税法 art. 324(4) 二百万を超える ↔ LocalTax324TwoMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第三百二十四条",
+           ["前項の納入しなかつた金額が二百万円を超える"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
