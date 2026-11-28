@@ -5564,6 +5564,11 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["\u6761\u7d04\u306e\u898f\u5b9a\u306b\u3088\u308a\u8f38\u5165\u306e\u5f8c\u7279\u5b9a\u306e\u7528\u9014\u306b\u4f9b\u3055\u308c\u308b\u3053\u3068\u3092\u6761\u4ef6\u3068\u3057\u3066\u95a2\u7a0e\u3092\u514d\u9664\u3059\u308b\u3053\u3068\u3068\u3055\u308c\u3066\u3044\u308b\u8ca8\u7269\u3067\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3082\u306e"])
+    # 原子力立地不均一課税省令 art.1(1)(2) — NuclearSiteLandOneYearWindow.lean
+    yield ("原子力立地不均一課税省令 1(1)(2)（取得翌日から一年以内）↔ NuclearSiteLandOneYearWindow.lean",
+           "413M60000008054", "article", "第一条",
+           ['土地の取得については、その取得の日の翌日から起算して一年以内に当該土地を敷地とする当該家屋の建設の着手があった場合における当該土地の取得に限る。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
