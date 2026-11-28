@@ -13,7 +13,7 @@ Sources (pinned):
   「第一条 この法律は、昭和六十一年四月一日から施行する。」
 
 Computation（原文逐語から導出、施行日の算算のみ）:
-  昭和 60 年 = 1925 + 61 = 1986（昭和元年 = 1926、1925+60=1986）
+  昭和 61 年 = 1925 + 61 = 1986（昭和元年 = 1926、1925+61=1986）
   enforcementDate = (1986, 4, 1)
   inForce(d) = dateKey(d) >= 19860401
 
@@ -31,7 +31,7 @@ open JapanTaxLaw.TaxFinance
 def showaToSeireki (showaYear : Nat) : Nat := 1925 + showaYear
 
 /-- 施行日 = 昭和61年4月1日 = 1986-04-01。 -/
-def enforcementDate : Nat × Nat × Nat := (showaToSeireki 60, 4, 1)
+def enforcementDate : Nat × Nat × Nat := (showaToSeireki 61, 4, 1)
 
 def dateKey (d : Nat × Nat × Nat) : Nat := d.1 * 10000 + d.2.1 * 100 + d.2.2
 
@@ -40,7 +40,7 @@ def enforcementKey : Nat := dateKey enforcementDate
 /-- 指定された施行日以後のみ。 -/
 def inForce (d : Nat × Nat × Nat) : Bool := dateKey d >= enforcementKey
 
-example : showaToSeireki 60 = 1986 := by decide
+example : showaToSeireki 61 = 1986 := by decide
 example : enforcementDate = (1986, 4, 1) := by decide
 example : enforcementKey = 19860401 := by decide
 example : inForce (1986, 3, 31) = false := by decide

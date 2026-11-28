@@ -16,7 +16,7 @@ def specInForce : Nat × Nat × Nat → Bool
                  (y == 61 && m == 4 && decide (d >= 1))
 
 example : specInForce (61, 4, 1) = true := by decide
-example : specInForce (60, 3, 31) = false := by decide
+example : specInForce (61, 3, 31) = false := by decide
 
 def agreeCustomsTariffSupplArt1Showa61EnforcementDate : Bool :=
   [(44,1,1),(59,12,31),(61,3,31),(61,4,1),(61,4,2),(62,1,1)].all fun x =>

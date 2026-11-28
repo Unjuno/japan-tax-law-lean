@@ -8,7 +8,7 @@ Decidable smoke tests, pinned to law 143AC0000000054 / revision 143AC0000000054_
 
 namespace JapanTaxLaw.CustomsTariffSupplArt1Showa61EnforcementDate
 
-example : showaToSeireki 60 = 1986 := by decide
+example : showaToSeireki 61 = 1986 := by decide
 example : enforcementDate = (1986, 4, 1) := by decide
 example : enforcementKey = 19860401 := by decide
 example : inForce (1986, 3, 31) = false := by decide
