@@ -7,6 +7,7 @@ unverified units decreases. This ledger records measured deltas, not
 the count of models or theorems. It makes no completion claim.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 head: `236034c7c999`
 verdict: **UNCOUNTED**
 
@@ -35,3 +36,18 @@ verdict: **COUNTED**
 new Lean modules since previous snapshot: 3
 NOT_STARTED reduction: 1
 >>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
+=======
+head: `d05a4509d4e7`
+verdict: **COUNTED**
+
+| status | count | delta |
+|---|---:|---:|
+| NOT_STARTED | 395596 | -1 |
+| PARTIAL | 0 | +0 |
+| PROVED_SCOPE | 0 | +0 |
+| FULLY_VERIFIED | 1256 | +1 |
+| BLOCKED | 2 | +0 |
+
+new Lean modules since previous snapshot: 3
+NOT_STARTED reduction: 1
+>>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))

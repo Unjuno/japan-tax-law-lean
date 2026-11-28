@@ -6,14 +6,19 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 
 - normative units: 396854
 <<<<<<< HEAD
+<<<<<<< HEAD
 - expanded units (with committed evidence): 1281
 =======
 - expanded units (with committed evidence): 1256
 >>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
+=======
+- expanded units (with committed evidence): 1256
+>>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
 - independent human legal review axis: `LEGAL_REVIEW_PENDING` (never auto-satisfied)
 
 | axis | achieved units | remaining units |
 |---|---:|---:|
+<<<<<<< HEAD
 <<<<<<< HEAD
 | SOURCE_ACQUIRED | 1281 | 395573 |
 | VERSION_PINNED | 1281 | 395573 |
@@ -24,6 +29,8 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 | BOUNDARY_CHECKED | 1281 | 395573 |
 | SOURCE_AUDITED | 1281 | 395573 |
 =======
+=======
+>>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
 | SOURCE_ACQUIRED | 1256 | 395598 |
 | VERSION_PINNED | 1256 | 395598 |
 | STRUCTURE_IDENTIFIED | 1250 | 395604 |
@@ -32,7 +39,10 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 | SPEC_IMPL_CORRESPONDENCE | 1256 | 395598 |
 | BOUNDARY_CHECKED | 1256 | 395598 |
 | SOURCE_AUDITED | 1256 | 395598 |
+<<<<<<< HEAD
 >>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
+=======
+>>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
 
 ## Normative detail categories recorded separately
 
@@ -52,7 +62,11 @@ rounding and enforcement dates are recorded in independent fields
 - exceptions: 209 units
 - effects: 405 units
 - delegations: 205 units
+<<<<<<< HEAD
 - periods: 121 units
+=======
+- periods: 120 units
+>>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
 - amounts: 322 units
 >>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
 - rounding: 28 units
