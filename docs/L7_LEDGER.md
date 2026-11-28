@@ -61,6 +61,7 @@
 ```text
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 cross_law: scanned 2839 Lean files; 1350 pinned modules consistent, 0 failed; 1489 unpinned (not counted as verified); unresolved unenforced laws: 508CO0000000106, 508M60000040027
 =======
 cross_law: scanned 2782 Lean files; 1339 pinned modules consistent, 0 failed; 1443 unpinned (not counted as verified); unresolved unenforced laws: 508CO0000000106, 508M60000040027
@@ -68,6 +69,9 @@ cross_law: scanned 2782 Lean files; 1339 pinned modules consistent, 0 failed; 14
 =======
 cross_law: scanned 2785 Lean files; 1339 pinned modules consistent, 0 failed; 1446 unpinned (not counted as verified); unresolved unenforced laws: 508CO0000000106, 508M60000040027
 >>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
+=======
+cross_law: scanned 2839 Lean files; 1352 pinned modules consistent, 0 failed; 1487 unpinned (not counted as verified); unresolved unenforced laws: 508CO0000000106, 508M60000040027
+>>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
 ```
 
 ## 6. 検証境界（誠実な宣言）

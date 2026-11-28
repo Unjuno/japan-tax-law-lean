@@ -5526,6 +5526,13 @@ def checks():
            "file", None,
            ["\u524d\u5404\u53f7\u306b\u898f\u5b9a\u3059\u308b\u4e8b\u7531\u306b\u6e96\u305a\u308b\u3082\u306e\u3068\u3057\u3066\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u4e8b\u7531\u304c\u751f\u3058\u305f\u3053\u3068\u3002"])
 
+    # CustomsTariffArt15ExhibitionGoodsScopeException.lean - NORM|b8c68108... (関税定率法 art.15(1) item5の2 EXCEPTION, law 143AC0000000054)
+    # Whole-law locator; needle is unique in the pinned act.
+    yield ("customs tariff law art.15 exhibition goods scope exception - CustomsTariffArt15ExhibitionGoodsScopeException.lean",
+           "143AC0000000054",
+           "file", None,
+           ["\u305f\u3060\u3057\u3001\u535a\u89a7\u4f1a\u7b49\u306e\u958b\u50ac\u306e\u671f\u9593\u53ca\u3073\u898f\u6a21\u3001\u7269\u54c1\u306e\u7a2e\u985e\u53ca\u3073\u4fa1\u683c\u305d\u306e\u4ed6\u306e\u4e8b\u60c5\u3092\u52d8\u6848\u3057\u3066\u76f8\u5f53\u3068\u8a8d\u3081\u3089\u308c\u308b\u3082\u306e\u306b\u9650\u308b\u3002"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

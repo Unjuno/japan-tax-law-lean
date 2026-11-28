@@ -7,6 +7,7 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 - normative units: 396854
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 - expanded units (with committed evidence): 1281
 =======
 - expanded units (with committed evidence): 1256
@@ -14,10 +15,14 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 =======
 - expanded units (with committed evidence): 1256
 >>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
+=======
+- expanded units (with committed evidence): 1282
+>>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
 - independent human legal review axis: `LEGAL_REVIEW_PENDING` (never auto-satisfied)
 
 | axis | achieved units | remaining units |
 |---|---:|---:|
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 | SOURCE_ACQUIRED | 1281 | 395573 |
@@ -43,6 +48,16 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 >>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
 =======
 >>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
+=======
+| SOURCE_ACQUIRED | 1282 | 395572 |
+| VERSION_PINNED | 1282 | 395572 |
+| STRUCTURE_IDENTIFIED | 1276 | 395578 |
+| NORM_DECOMPOSED | 1281 | 395573 |
+| NORMS_FORMALIZED | 1282 | 395572 |
+| SPEC_IMPL_CORRESPONDENCE | 1282 | 395572 |
+| BOUNDARY_CHECKED | 1282 | 395572 |
+| SOURCE_AUDITED | 1282 | 395572 |
+>>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
 
 ## Normative detail categories recorded separately
 
@@ -52,10 +67,10 @@ rounding and enforcement dates are recorded in independent fields
 
 <<<<<<< HEAD
 - conditions: 1054 units
-- exceptions: 216 units
+- exceptions: 217 units
 - effects: 415 units
 - delegations: 207 units
-- periods: 128 units
+- periods: 129 units
 - amounts: 327 units
 =======
 - conditions: 1033 units

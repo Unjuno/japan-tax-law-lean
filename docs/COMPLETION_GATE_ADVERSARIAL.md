@@ -2,6 +2,7 @@
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 repo: `D:\CodexData\Temp\opencode\jtl-main-boron`
 =======
 repo: `D:\CodexData\Temp\opencode\jtl-next6`
@@ -9,10 +10,14 @@ repo: `D:\CodexData\Temp\opencode\jtl-next6`
 =======
 repo: `D:\CodexData\Temp\opencode\jtl-next6`
 >>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
+=======
+repo: `D:\CodexData\Temp\opencode\jtl-next6`
+>>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 - evidence file: D:\CodexData\Temp\opencode\jtl-main-boron\data\verification_evidence.json
@@ -25,6 +30,10 @@ verdict: **PASS** (0 MUST failures)
 - evidence file: D:\CodexData\Temp\opencode\jtl-next6\data\verification_evidence.json
 - durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1256}
 >>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
+=======
+- evidence file: D:\CodexData\Temp\opencode\jtl-next6\data\verification_evidence.json
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1282}
+>>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|

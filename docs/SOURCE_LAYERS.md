@@ -26,6 +26,7 @@ layer is never folded into the statutory ledger.
 - normative_units_total: 396854
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 - fully_verified_units: 1281
 - proved_scope_units: 0
 - not_started_units: 395571
@@ -39,6 +40,11 @@ layer is never folded into the statutory ledger.
 - proved_scope_units: 0
 - not_started_units: 395596
 >>>>>>> 14e57e31d (Verify inheritance tax art.32 equivalent-cause delegation (DELEGATION NORM|82d24538))
+=======
+- fully_verified_units: 1282
+- proved_scope_units: 0
+- not_started_units: 395570
+>>>>>>> 09e628d20 (Verify customs tariff art.15 exhibition-goods scope exception (EXCEPTION NORM|b8c68108))
 - blocked_units: 2
 - human_legal_reviews: 0
 
