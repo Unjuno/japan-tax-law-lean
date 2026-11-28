@@ -5720,6 +5720,32 @@ def checks():
            "article", "第百四十四条の四十七",
            ["その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超える"])
 
+    # Batch 351 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 34(1) 二万八千を超える ↔ LocalTax34TwentyEightThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第三十四条",
+           ["それぞれ次に定める金額の合計額（当該合計額が二万八千円を超える"])
+
+    yield ("地方税法 art. 314_2(1) 二百万を超える ↔ LocalTax314_2TwoMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の二",
+           ["その超える金額（その金額が二百万円を超える"])
+
+    yield ("地方税法 art. 314_7(6) 三以内 ↔ LocalTax314_7ThreeInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の七",
+           ["前項の規定により指定を取り消すときは、指定の取消しを受ける都道府県等について、三年以内"])
+
+    yield ("地方税法 art. 321_7_13(2) 百万以下 ↔ LocalTax321_7_13OneMillionInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百二十一条の七の十三",
+           ["その猶予に係る税額が百万円以下"])
+
+    yield ("地方税法 art. 321_8(63) 一億を超える ↔ LocalTax321_8OneHundredMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第三百二十一条の八",
+           ["）現在における資本金の額又は出資金の額が一億円を超える"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

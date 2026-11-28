@@ -62,8 +62,8 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 865 | n/a | n/a |
-| distinct article pins | 384 | 42584 | 0.90% |
+| pinned literal checks | 870 | n/a | n/a |
+| distinct article pins | 385 | 42584 | 0.90% |
 | pinned Lean modules (cross-law) | 1087 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
