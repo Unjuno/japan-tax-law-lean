@@ -3,7 +3,7 @@ import JapanTaxLaw.BoronContentInterval
 /-! Independent spec: express the inclusive bounds as strict inequalities one
 below/above (`79 < scaled ∧ scaled < 701`). This is a different surface form
 whose equivalence with `80 <= scaled ∧ scaled <= 700` is proved universally by
-omega. No negations/conditionals, so no Classical.choice is introduced. -/
+case-free Nat lemmas. No Classical.choice is introduced. -/
 namespace JapanTaxLaw.BoronContentInterval
 
 @[reducible] def specInRange (scaled : Nat) : Prop :=
@@ -23,10 +23,10 @@ theorem agreeRange (scaled : Nat) : specInRange scaled ↔ inBoronRange scaled :
 
 theorem specLowerIncluded : specInRange 80 := by
   unfold specInRange
-  omega
+  exact ⟨by decide, by decide⟩
 
 theorem specUpperIncluded : specInRange 700 := by
   unfold specInRange
-  omega
+  exact ⟨by decide, by decide⟩
 
 end JapanTaxLaw.BoronContentInterval
