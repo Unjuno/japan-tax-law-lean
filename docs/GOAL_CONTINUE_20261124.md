@@ -1524,6 +1524,35 @@ progress_ledger: COUNTED; NOT_STARTED delta -13; new modules 0
 All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending.
 
+### Sixty-third and sixty-fourth iterations (batches 353, 355)
+
+Two fifty-third/fifty-fourth delegated agents produced ten units: batch 353
+(`LocalTax278ThreeMillionStrict`, `74_28TwoYearsInclusive`,
+`73_37ThreeYearsInclusive`, `169TwoMillionFiveHundredThousandInclusive`,
+`286OneMillionFiveHundredThousandInclusive`; build 2763, transcription 875)
+and batch 355 (`LocalTax328_11ThreeMillionStrict`, `536ThreeMillionStrict`,
+`374ThreeYearsInclusive`, `201ThreeYearsInclusive`,
+`701_19OneMillionFiveHundredThousandInclusive`; build 2778, transcription 880).
+All ten ids passed mandatory generator-gate pre-validation with verbatim scoped
+article+paragraph needles and near-duplicate ratios below 0.85; rate, decimal,
+multi-numeral and identical-needle candidates were rejected. Batch 353's first
+CI run failed on a stale coverage-ledger gate (Lean green); ledgers were
+regenerated and committed at `439b551b`, and the rerun `46187415864` on
+`439b551b6c` completed `success`. Batch 355's run `46189425536` on
+`0f60075b7e` also completed `success`.
+`data/PROOF_ATTESTATION_SCOPED_T63.json` and `..._T64.json` bind 15 module
+hashes each from committed blobs at those commits to those green runs.
+
+```
+before: FULLY_VERIFIED=1897 NOT_STARTED=394952 evidence=1900
+after:  FULLY_VERIFIED=1925 NOT_STARTED=394924 evidence=1928
+delta:  FULLY_VERIFIED=+28 NOT_STARTED=-28  evidence=+28
+progress_ledger: COUNTED; NOT_STARTED delta -28; new modules 30
+```
+
+All ten target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
