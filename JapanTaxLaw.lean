@@ -2296,6 +2296,9 @@ import JapanTaxLaw.ResidualDistributionOneMonthTests
 import JapanTaxLaw.ResidualPeriod10To15
 import JapanTaxLaw.ResidualPeriod10To15Spec
 import JapanTaxLaw.ResidualPeriod10To15Tests
+import JapanTaxLaw.ResidualPeriodUpToTen
+import JapanTaxLaw.ResidualPeriodUpToTenSpec
+import JapanTaxLaw.ResidualPeriodUpToTenTests
 import JapanTaxLaw.RetainedAmountLocalTax
 import JapanTaxLaw.RetainedAmountLocalTaxSpec
 import JapanTaxLaw.RetainedAmountLocalTaxTests

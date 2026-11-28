@@ -1350,6 +1350,13 @@ def checks():
            "file", None,
            ["資本金の額に千分の三・五を乗じて計算した金額", "七万五千円に満たない場合"])
 
+    # 相続税法 art.23 — ResidualPeriodUpToTen.lean (残存期間十年以下, inclusive ≤10年)
+    # Norm unit NORM|d5a66ff1b06fc056fd9ac865c49e901671853629ac2e087f189151171a59dc39
+    yield ("相続税法 art.23（残存期間が十年以下のもの、inclusive）↔ ResidualPeriodUpToTen.lean (limitYears 10)",
+           "325AC0000000073",
+           "article", "第二十三条",
+           ["残存期間が十年以下のもの", "第二十三条"])
+
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
