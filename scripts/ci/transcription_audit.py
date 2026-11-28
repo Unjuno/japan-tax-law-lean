@@ -5616,6 +5616,32 @@ def checks():
            "article", "第七百六条",
            ["前項の規定にかかわらず、市町村は、当該年度の初日において、当該市町村の国民健康保険税の納税義務者が老齢等年金給付（国民年金法による老齢基礎年金その他の同法又は厚生年金保険法による老齢、障害又は死亡を支給事由とする年金たる給付であつて政令で定めるもの及びこれらの年金たる給付に類する老齢若しくは退職、障害又は死亡を支給事由とする年金たる給付であつて政令で定めるものをいう。以下この節において同じ。）の支払を受けている年齢六十五歳以上の被保険者である世帯主（災害その他の特別の事情があ"])
 
+    # Batch 343 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 321_8_2(1) 二月以内 ↔ LocalTax321_8_2CorrectionRequestTwoMonthsInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百二十一条の八の二",
+           ["国の税務官署が当該更正の通知をした日から二月以内に限り、総務省令の定めるところにより、市町村長に対し、当該法人税額又は法人税割額につき、更正の請求をすることができる。"])
+
+    yield ("相続税法 art. 21_9(4) 六十歳以上 ↔ InheritTax21_9_4DonorAge60Inclusive.lean",
+           "325AC0000000073",
+           "article", "第二十一条の九",
+           ["六十歳以上の者からの贈与により財産を取得した場合にその年の中途においてその者の養子となつたこと"])
+
+    yield ("地方税法 art. 144_41(4) 千万円を超える ↔ LocalTax144_41FineExcess10MStrict.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の四十一",
+           ["当該各項の罰金の額は、当該各項の規定にかかわらず、千万円を超える額でその納入しなかつた金額、免れた税額又は還付を受けた金額に相当する額以下の額とすることができる。"])
+
+    yield ("地方税法 art. 144_22(1) 十年以下 ↔ LocalTax144_22ExciseTenYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の二十二",
+           ["免税証の交付を受け、免税軽油の引取りを行つたときは、その違反行為をした者は、十年以下の拘禁刑若し"])
+
+    yield ("地方税法 art. 724(1) 三年以下 ↔ LocalTax724WaterBenefitThreeYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百二十四条",
+           ["水利地益税等の全部又は一部を免れたときは、その違反行為をした者は、三年以下の拘禁刑若し"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
