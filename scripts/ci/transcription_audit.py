@@ -5850,6 +5850,32 @@ def checks():
            "article", "第三百二十四条",
            ["前項の納入しなかつた金額が二百万円を超える"])
 
+    # Batch 361 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 294_3(3) 二以上 ↔ LocalTax294_3TwoOrMoreBeneficiariesDelegation.lean",
+           "325AC0000000226",
+           "article", "第二百九十四条の三",
+           ["受益者が二以上ある場合における第一項の規定の適用、前項"])
+
+    yield ("地方税法 art. 72_57_2(2) 三以内 ↔ LocalTax72_57_2ThreeMonthsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十二条の五十七の二",
+           ["その猶予の期間が三月以内である場合又は担保を徴することができない"])
+
+    yield ("地方税法 art. 455(4) 五十万を超える ↔ LocalTax455FiveHundredThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第四百五十五条",
+           ["前項の免れた税額が五十万円を超える場合には、情状により、同項の罰金の額"])
+
+    yield ("地方税法 art. 724(3) 百万を超える ↔ LocalTax724OneMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七百二十四条",
+           ["第一項の免れた税額又は前項の納入しなかつた金額が百万円を超える場合には"])
+
+    yield ("地方税法 art. 71_57(2) 二百万を超える ↔ LocalTax71_57TwoMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七十一条の五十七",
+           ["前項の納入しなかつた金額が二百万円を超える場合には、情状により、同項の罰金の額"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
