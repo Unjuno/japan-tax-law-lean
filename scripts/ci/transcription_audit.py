@@ -5694,6 +5694,32 @@ def checks():
            "article", "第九十条",
            ["同項各号に規定する申告、決定又は更正前の税額の計算の基礎とされていなかつたことについて当該特別徴収義務者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超えるときは、同項に規定する不"])
 
+    # Batch 349 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 144_52(1) 三以下 ↔ LocalTax144_52ThreeYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の五十二",
+           ["その財産の価額を減損し、若しくはその滞納処分に係る滞納処分費を増大させる行為をしたときは、その者は、三年以下"])
+
+    yield ("地方税法 art. 701_56(1) 五以下 ↔ LocalTax701_56FiveYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の五十六",
+           ["その違反行為をした者は、五年以下"])
+
+    yield ("地方税法 art. 733_21(1) 百万以下 ↔ LocalTax733_21OneMillionYenInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百三十三条の二十一",
+           ["拘禁刑若しくは百万円以下"])
+
+    yield ("地方税法 art. 71_41(3) 二以下 ↔ LocalTax71_41TwoYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十一条の四十一",
+           ["その相手方としてその違反行為をした者は、二年以下"])
+
+    yield ("地方税法 art. 144_47(4) 三百万を超える ↔ LocalTax144_47ThreeMillionYenStrict.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の四十七",
+           ["その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超える"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
