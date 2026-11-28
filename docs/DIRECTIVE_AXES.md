@@ -32,7 +32,7 @@ rounding and enforcement dates are recorded in independent fields
 - periods: 140 units
 - amounts: 330 units
 - rounding: 28 units
-- enforcement_dates: 23 units
+- enforcement_dates: 24 units
 
 ## Reading this ledger
 
