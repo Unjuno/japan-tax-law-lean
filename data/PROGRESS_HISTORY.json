@@ -5986,8 +5986,27 @@
     {
       "counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1292,
-        "NOT_STARTED": 395560,
+        "FULLY_VERIFIED": 1303,
+        "NOT_STARTED": 395549,
+        "PARTIAL": 0,
+        "PROVED_SCOPE": 0
+      },
+      "delta": {
+        "BLOCKED": 0,
+        "FULLY_VERIFIED": 11,
+        "NOT_STARTED": -11,
+        "PARTIAL": 0,
+        "PROVED_SCOPE": 0
+      },
+      "head": "ff7b66aaa9f3707c91a3333005079f516f5a81ab",
+      "new_modules": [],
+      "verdict": "COUNTED"
+    },
+    {
+      "counts": {
+        "BLOCKED": 2,
+        "FULLY_VERIFIED": 1303,
+        "NOT_STARTED": 395549,
         "PARTIAL": 0,
         "PROVED_SCOPE": 0
       },
@@ -5998,15 +6017,19 @@
         "PARTIAL": 0,
         "PROVED_SCOPE": 0
       },
-      "head": "ff7b66aaa9f3707c91a3333005079f516f5a81ab",
-      "new_modules": [],
-      "verdict": "NO_CHANGE"
+      "head": "1f34589251868f1fc110b76c47300508010eb6d2",
+      "new_modules": [
+        "JapanTaxLaw/InheritanceTaxArt1_3TenYearResidence.lean",
+        "JapanTaxLaw/InheritanceTaxArt1_3TenYearResidenceSpec.lean",
+        "JapanTaxLaw/InheritanceTaxArt1_3TenYearResidenceTests.lean"
+      ],
+      "verdict": "UNCOUNTED"
     },
     {
       "counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1293,
-        "NOT_STARTED": 395559,
+        "FULLY_VERIFIED": 1304,
+        "NOT_STARTED": 395548,
         "PARTIAL": 0,
         "PROVED_SCOPE": 0
       },
@@ -6017,7 +6040,7 @@
         "PARTIAL": 0,
         "PROVED_SCOPE": 0
       },
-      "head": "c66d948f263a25773ca773d3936e87c5ef52ff30",
+      "head": "b9a047826dd88ae64515d01e99503fd5ba50c252",
       "new_modules": [
         "JapanTaxLaw/CustomsTariffSupplArt1Showa60EnforcementDate.lean",
         "JapanTaxLaw/CustomsTariffSupplArt1Showa60EnforcementDateSpec.lean",
