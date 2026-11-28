@@ -23,10 +23,10 @@ theorem agreeRange (scaled : Nat) : specInRange scaled ↔ inBoronRange scaled :
 
 theorem specLowerIncluded : specInRange 80 := by
   unfold specInRange
-  omega
+  decide
 
 theorem specUpperIncluded : specInRange 700 := by
   unfold specInRange
-  omega
+  decide
 
 end JapanTaxLaw.BoronContentInterval
