@@ -1,6 +1,6 @@
 {
   "all_complete_claimable": true,
-  "checks": 6451,
+  "checks": 6456,
   "findings": [
     {
       "C": "a generic/template string may describe a different unit",
@@ -46926,6 +46926,61 @@
       "axis": "adversarial_review",
       "detail": "non-batch reference",
       "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "unit_id": "NORM|a231cdae1ef4365b0e58bd6133555d76ba60f3c36db4895a6c2364c20623014e"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTariffSupplArt1Showa61EnforcementDate.lean",
+      "unit_id": "NORM|a231cdae1ef4365b0e58bd6133555d76ba60f3c36db4895a6c2364c20623014e"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTariffSupplArt1Showa61EnforcementDateSpec.lean",
+      "unit_id": "NORM|a231cdae1ef4365b0e58bd6133555d76ba60f3c36db4895a6c2364c20623014e"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTariffSupplArt1Showa61EnforcementDateTests.lean",
+      "unit_id": "NORM|a231cdae1ef4365b0e58bd6133555d76ba60f3c36db4895a6c2364c20623014e"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "kernel_proof",
+      "detail": "run=46174526555 attested_run=46174526555 conclusion=lean_job_only job=True",
+      "reference": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46174526555: commit 4e97feff2f5b6995bf68b630d087960a98169709, ",
+      "unit_id": "NORM|a231cdae1ef4365b0e58bd6133555d76ba60f3c36db4895a6c2364c20623014e"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "unit_id": "NORM|a236de64ef4669730f6502ee9cdc12fbf8efc359284706c45f8875ae42de5658"
     },
     {
@@ -70964,9 +71019,9 @@
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
     }
   ],
-  "resolved": 6451,
+  "resolved": 6456,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
-  "units_checked": 1306,
+  "units_checked": 1307,
   "unresolved": 0
 }
