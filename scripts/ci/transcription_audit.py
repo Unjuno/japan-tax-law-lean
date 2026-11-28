@@ -5554,6 +5554,11 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["\u6761\u7d04\u306e\u898f\u5b9a\u306b\u3088\u308a\u8f38\u5165\u306e\u5f8c\u7279\u5b9a\u306e\u7528\u9014\u306b\u4f9b\u3055\u308c\u308b\u3053\u3068\u3092\u6761\u4ef6\u3068\u3057\u3066\u95a2\u7a0e\u3092\u514d\u9664\u3059\u308b\u3053\u3068\u3068\u3055\u308c\u3066\u3044\u308b\u8ca8\u7269\u3067\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3082\u306e"])
+    # 航空機燃料譲与税法施行規則 art.1(2) — AviationFuelGrantHalfFloor.lean
+    yield ("航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean",
+           "347M50000008026", "article", "第一条",
+           ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
