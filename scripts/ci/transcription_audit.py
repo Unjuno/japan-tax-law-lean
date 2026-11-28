@@ -5668,6 +5668,32 @@ def checks():
            "article", "第六百九十一条",
            ["為により市町村法定外普通税の全部又は一部を免れたときは、その違反行為をした者は、五年以下"])
 
+    # Batch 347 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 352_3(1) 二回以上 ↔ LocalTax352_3TwoRebuildsInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百五十二条の三",
+           ["二回以上改築された場合には、その最初に改築された日"])
+
+    yield ("地方税法 art. 72_69(1) 三年以下 ↔ LocalTax72_69ThreeYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十二条の六十九",
+           ["事業税の納税者が滞納処分の執行を免れる目的でその財産を隠蔽し、損壊し、若しくは道府県の不利益に処分し、その財産に係る負担を偽つて増加する行為をし、又はその現状を改変して、その財産の価額を減損し、若しくはその滞納処分に係る滞納処分費を増大させる行為をしたときは、その者は、三年以下"])
+
+    yield ("地方税法 art. 530(1) 五年以下 ↔ LocalTax530FiveYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第五百三十条",
+           ["鉱産税の全部又は一部を免れたときは、その違反行為をした者は、五年以下"])
+
+    yield ("地方税法 art. 74_23(4) 三百万円を超える ↔ LocalTax74_23AccumulatedTaxOver3MStrict.lean",
+           "325AC0000000226",
+           "article", "第七十四条の二十三",
+           ["とについて当該申告納税者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超えるときは、同項に規定する不申告加算"])
+
+    yield ("地方税法 art. 90(4) 三百万円を超える ↔ LocalTax90AccumulatedTaxOver3MStrict.lean",
+           "325AC0000000226",
+           "article", "第九十条",
+           ["同項各号に規定する申告、決定又は更正前の税額の計算の基礎とされていなかつたことについて当該特別徴収義務者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超えるときは、同項に規定する不"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
