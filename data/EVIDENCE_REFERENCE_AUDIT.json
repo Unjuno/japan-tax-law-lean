@@ -1,6 +1,6 @@
 {
   "all_complete_claimable": true,
-  "checks": 6451,
+  "checks": 6456,
   "findings": [
     {
       "C": "a generic/template string may describe a different unit",
@@ -15599,6 +15599,61 @@
       "detail": "run=45463588568 attested_run=45463588568 conclusion=success job=True",
       "reference": "https://api.github.com/repos/Unjuno/japan-tax-law-lean/actions/runs/45463588568: commit 8816a8d163a7f4011c5889f76bc062a1",
       "unit_id": "NORM|3107afcad3cdd9e0600b3d69131f6728c1b1e151bce4e35336ff26606ec32589"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "unit_id": "NORM|31853737b54418463cfebedef7cb3e1b726b7dcc8b6a90af037e37aa1372c385"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/AircraftFuelNetTax.lean",
+      "unit_id": "NORM|31853737b54418463cfebedef7cb3e1b726b7dcc8b6a90af037e37aa1372c385"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/AircraftFuelNetTaxSpec.lean",
+      "unit_id": "NORM|31853737b54418463cfebedef7cb3e1b726b7dcc8b6a90af037e37aa1372c385"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/AircraftFuelNetTaxTests.lean",
+      "unit_id": "NORM|31853737b54418463cfebedef7cb3e1b726b7dcc8b6a90af037e37aa1372c385"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "kernel_proof",
+      "detail": "run=46159857183 attested_run=46159857183 conclusion=lean_job_only job=True",
+      "reference": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46159857183: commit 6a42fcd2bdb4, build/axiom job success, 3 m",
+      "unit_id": "NORM|31853737b54418463cfebedef7cb3e1b726b7dcc8b6a90af037e37aa1372c385"
     },
     {
       "C": "a generic/template string may describe a different unit",
@@ -70964,9 +71019,9 @@
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
     }
   ],
-  "resolved": 6451,
+  "resolved": 6456,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
-  "units_checked": 1306,
+  "units_checked": 1307,
   "unresolved": 0
 }
