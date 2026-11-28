@@ -389,6 +389,21 @@ this is a measurement fix, NOT formalization progress.
 $ python -m unittest discover -s scripts/tests -t . → 292 tests, OK
 $ python scripts/ci/run_python_gates.py → 33 PASS / 0 FAIL / 0 SKIP
 
+Objective §1.3 independent decomposition-coverage audit added:
+`scripts/ci/independent_decomposition_audit.py` re-derives each pinned article
+from raw JSON with an iterative traversal independent of normative_core.flat,
+reconstructs queue unit texts separately, and compares with a separate normalizer.
+Measured groups=15725, compared=14362, exact=14362, mismatch=0,
+ambiguous_scope_skipped=1363 (NOT PASS), units_compared=258694,
+unresolved_units_in_compared_groups=117036.
+A first run produced 5427 false mismatches because I sorted by law-wide `ordinal`
+instead of using the generator's document order; confirmed on pinned article 4
+(file order exact, ordinal order not), corrected, and recorded in the report.
+4 tests added; new regeneration gate registered (34 total).
+$ python -m unittest discover -s scripts/tests -t . → 296 tests, OK
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+No normative-unit status changed: audit improvement, NOT formalization progress.
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
