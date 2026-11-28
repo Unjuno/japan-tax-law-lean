@@ -24,9 +24,15 @@ layer is never folded into the statutory ledger.
 ## Obligation counts (separate denominators)
 
 - normative_units_total: 396854
+<<<<<<< HEAD
 - fully_verified_units: 1281
 - proved_scope_units: 0
 - not_started_units: 395571
+=======
+- fully_verified_units: 1256
+- proved_scope_units: 0
+- not_started_units: 395596
+>>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
 - blocked_units: 2
 - human_legal_reviews: 0
 

@@ -62,15 +62,25 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
+<<<<<<< HEAD
 | pinned literal checks | 840 | n/a | n/a |
 | distinct article pins | 243 | 42584 | 0.57% |
 | pinned Lean modules (cross-law) | 1350 | n/a | n/a |
+=======
+| pinned literal checks | 830 | n/a | n/a |
+| distinct article pins | 235 | 42584 | 0.55% |
+| pinned Lean modules (cross-law) | 1339 | n/a | n/a |
+>>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
+<<<<<<< HEAD
 | unpinned Lean modules (not counted as verified) | 1489 |
+=======
+| unpinned Lean modules (not counted as verified) | 1443 |
+>>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |

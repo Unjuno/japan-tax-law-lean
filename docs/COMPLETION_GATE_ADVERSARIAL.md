@@ -1,12 +1,21 @@
 # Adversarial audit of the completion gate
 
+<<<<<<< HEAD
 repo: `D:\CodexData\Temp\opencode\jtl-main-boron`
+=======
+repo: `D:\CodexData\Temp\opencode\jtl-next6`
+>>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
+<<<<<<< HEAD
 - evidence file: D:\CodexData\Temp\opencode\jtl-main-boron\data\verification_evidence.json
 - durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1281}
+=======
+- evidence file: D:\CodexData\Temp\opencode\jtl-next6\data\verification_evidence.json
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1256}
+>>>>>>> d16ea7695 (Verify customs tariff art.17 reexport-goods delegation (DELEGATION NORM|7683650c))
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|
