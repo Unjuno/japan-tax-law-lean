@@ -685,7 +685,12 @@
     "LocalTax72_2CapitalOver200MStrict",
     "LocalTax72_43OfficesAtLeast3Inclusive",
     "LocalTax419InspectionAtLeast20DaysInclusive",
-    "LocalTax603_2_2ExemptionPeriodOver2YearsStrict"
+    "LocalTax603_2_2ExemptionPeriodOver2YearsStrict",
+    "InheritTax21_9HeirAge18Inclusive",
+    "LocalTax154LoadAtMost2TonsInclusive",
+    "LocalTax314_6IncomeAtMost10MInclusive",
+    "LocalTax485_13TobaccoPopulationAge20Inclusive",
+    "LocalTax706ElderlyAge65Inclusive"
   ],
   "note": "Modules that MUST retain a transcription audit check. A reconciliation that rewrites transcription_audit.py from a stale base and drops any of these fails the REQUIRED queue-invariant gate. Update this registry only when deliberately removing a module.",
   "schema": 1
