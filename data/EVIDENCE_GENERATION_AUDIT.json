@@ -46,6 +46,17 @@
         20
       ]
     },
+    "AircraftFuelNetTax": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [],
+      "kernel_attested": true,
+      "kernel_decided_examples": 9,
+      "needles_scoped": true,
+      "scoped_article_chars": 767,
+      "spec_literals": []
+    },
     "AircraftFuelTaxPayable": {
       "adversarial_review": false,
       "boundary_examples_found": 3,
@@ -237,6 +248,21 @@
       "spec_literals": [
         30,
         100
+      ]
+    },
+    "AviationFuelGrantHalfFloor": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [
+        "二"
+      ],
+      "kernel_attested": false,
+      "kernel_decided_examples": 14,
+      "needles_scoped": true,
+      "scoped_article_chars": 1006,
+      "spec_literals": [
+        2
       ]
     },
     "AviationFuelTaxAmountFloor": {
@@ -15205,6 +15231,20 @@
         "spec_kanji_in_原文": [
           "百三十二万"
         ]
+      },
+      "NORM|31853737b54418463cfebedef7cb3e1b726b7dcc8b6a90af037e37aa1372c385": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 9,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "AircraftFuelNetTax",
+        "spec_kanji_in_原文": []
       },
       "NORM|3189ad71e4404ba0f957a4e8e549952ddd839e7b72f28b5173b947c3431c28c8": {
         "checks": {
@@ -34175,6 +34215,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"1320000\": [\"百三十二万\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[1]/Article:41_16_2/Article#41_16_2/Paragraph#1/Item#1/Subitem1#1/Subitem1Sentence/Column#1/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/Income1320kTests.lean sha256=fe63c2ddf9ca7c810b7658ed719d576d3bd5864ded414fd7ea76d2bc52b796c8 (11 kernel-decided examples)"
+    },
+    "NORM|31853737b54418463cfebedef7cb3e1b726b7dcc8b6a90af037e37aa1372c385": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 9 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=347AC0000000007_20250601_504AC0000000068 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AircraftFuelNetTax.lean sha256=43625c40a9383b06e249712c8e9cda8c2a9446d46a4356ff4ab97b34fbdf6967",
+      "independent_spec": "JapanTaxLaw/AircraftFuelNetTaxSpec.lean sha256=039bdccdf3b785eff00e098470b5074cd3e4daea255b9fa8f82af1367b4a4c75 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46159857183: commit 6a42fcd2bdb4, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['第二号に掲げる航空機燃料税額から前号に掲げる航空']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['第二号に掲げる航空機燃料税額から前号に掲げる航空']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/347AC0000000007_20250601_504AC0000000068.law.json#LawBody[2]/MainProvision/MainProvision[3]/Article:14/Article#14/Paragraph#1/Item#4/ItemSentence/Sentence#1 sha256=de83a01b558cca9d07af779b71416c9d15d5e62ecabfefcb00eb9e1cd18dbbde (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AircraftFuelNetTaxTests.lean sha256=714874d76d65b97c7a67fa0f5441474f7ab2646096f7d2a5649f3e05c8535f6f (9 kernel-decided examples)"
     },
     "NORM|3189ad71e4404ba0f957a4e8e549952ddd839e7b72f28b5173b947c3431c28c8": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
