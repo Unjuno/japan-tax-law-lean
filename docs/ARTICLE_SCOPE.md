@@ -6,11 +6,13 @@ A whole-text numeric match is NOT article-level verification. This is a
 source-fidelity diagnostic (D=PASS means needle in stated article only),
 never a completion gate or a semantic/legal claim.
 
-- checks with article/table-cell scoped needles: 849
+- checks with article/table-cell scoped needles: 853
 - checks with no scoped unit: 0
 
 | law_id | stated article | needle hits | scoped positions | D |
 |---|---|---:|---:|---|
+| `504CO0000000372` | 第一条 | 3 | 3 | PASS |
+| `407M50000200018` | 第一条 | 3 | 3 | PASS |
 | `403M50000040054` | 第一条 | 3 | 3 | PASS |
 | `363AC0000000108` | (file-level) | 2 | 2 | PASS |
 | `362CO0000000335` | 第三条 | 3 | 3 | PASS |
@@ -820,6 +822,7 @@ never a completion gate or a semantic/legal claim.
 | `332M50000040015` | (file-level) | 3 | 3 | PASS |
 | `325AC0000000073` | (file-level) | 2 | 2 | PASS |
 | `403AC0000000069` | (file-level) | 3 | 3 | PASS |
+| `431CO0000000089` | (file-level) | 3 | 3 | PASS |
 | `329CO0000000051` | (file-level) | 3 | 3 | PASS |
 | `143AC0000000054` | (file-level) | 2 | 2 | PASS |
 | `417CO0000000289` | 第五条 | 2 | 2 | PASS |
@@ -860,3 +863,4 @@ never a completion gate or a semantic/legal claim.
 | `143AC0000000054` | (file-level) | 3 | 3 | PASS |
 | `143AC0000000054` | (file-level) | 2 | 2 | PASS |
 | `143AC0000000054` | (file-level) | 3 | 3 | PASS |
+| `344AC0000000046` | 第十条の八 | 2 | 2 | PASS |
