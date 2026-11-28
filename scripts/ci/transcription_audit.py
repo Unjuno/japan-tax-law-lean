@@ -5746,6 +5746,32 @@ def checks():
            "article", "第三百二十一条の八",
            ["）現在における資本金の額又は出資金の額が一億円を超える"])
 
+    # Batch 353 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 278(4) 三百万を超える ↔ LocalTax278ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第二百七十八条",
+           ["算した金額を控除した税額）が三百万円を超えるときは"])
+
+    yield ("地方税法 art. 74_28(3) 二以下 ↔ LocalTax74_28TwoYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十四条の二十八",
+           ["をした者は、二年以下の拘禁刑若し"])
+
+    yield ("地方税法 art. 73_37(1) 三以下 ↔ LocalTax73_37ThreeYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十三条の三十七",
+           ["を増大させる行為をしたときは、その者は、三年以下"])
+
+    yield ("地方税法 art. 169(1) 二百五十万以下 ↔ LocalTax169TwoMillionFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第百六十九条",
+           ["禁刑若しくは二百五十万円以下の罰金に処し、又はこ"])
+
+    yield ("地方税法 art. 286(3) 百五十万以下 ↔ LocalTax286OneMillionFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第二百八十六条",
+           ["百五十万円以下の罰金に処し、又はこれを併科する。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
