@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 218 | 327 | 66.67% |
+| laws with >=1 pinned literal check | 217 | 327 | 66.36% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -52,7 +52,7 @@ as covered scope.
 | related statutes resolved to official law ids, NOT in ledger | 380 |
 | reference names aliased to laws already in ledger | 0 |
 | unresolved reference names (uncertainty retained) | 7053 |
-| related statutes ACQUIRED in separate layer (not in ledger) | 3 |
+| related statutes ACQUIRED in separate layer (not in ledger) | 4 |
 
 Discovered law ids are NOT added to INVENTORY, NOT acquired, NOT parsed,
 NOT formalised and NOT reviewed. They are a separate discovery denominator
@@ -62,21 +62,21 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 853 | n/a | n/a |
+| pinned literal checks | 854 | n/a | n/a |
 | distinct article pins | 244 | 42584 | 0.57% |
-| pinned Lean modules (cross-law) | 1363 | n/a | n/a |
+| pinned Lean modules (cross-law) | 1366 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1515 |
+| unpinned Lean modules (not counted as verified) | 1521 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
 | external references NOT bound to the ledger | 175186 |
 | related statutes discovered but not acquired (Objective §2) | 380 |
-| related statutes acquired but not parsed/modelled/reviewed | 3 |
+| related statutes acquired but not parsed/modelled/reviewed | 4 |
 
 An unpinned module, an unreviewed candidate, an unbound reference and an
 unenforced law are NOT counted as verified or completed. verified-anomaly = 0
@@ -200,7 +200,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `342CO0000000108` 印紙税法施行令
 - `342CO0000000146` 登録免許税法施行令
 - `342M50000040037` 登録免許税法施行規則
-- `344AC0000000046` 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律
 - `344CO0000000088` 地方揮発油譲与税法施行令
 - `344M50000040016` 関税定率法施行規則
 - `344M50000040039` 関税暫定措置法施行規則
