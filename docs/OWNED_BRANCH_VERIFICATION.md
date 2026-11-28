@@ -404,6 +404,24 @@ $ python -m unittest discover -s scripts/tests -t . → 296 tests, OK
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 No normative-unit status changed: audit improvement, NOT formalization progress.
 
+New shard-writing pipeline `batch_short_dispatch_sharded_pipeline.py`: one module
+with four KIND-SPECIFIC honest gates (CONDITION antecedent+effect, EFFECT base+rule,
+DEEMING trigger+treatment, REFERENCE target+referenced), each with its own
+independent spec and exhaustive Bool `agree` theorem; DEEMING additionally uses
+`cases t <;> rfl` for the variable-false boundary (a previously caught build
+failure). 3 guard tests added. Two guarded batches added 2000 units with failed=0,
+written to two new shards; main ledger still 72222 units / 95.7 MB.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=322244, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=74608, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=74608 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=74608 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 299 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+  (first run: coverage ledger drift signal; after regeneration, clean)
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

@@ -1,0 +1,2 @@
+- batch BulkShortf0d048e417d2: 1000 short dispatch norms; gate scope only; shard=data\evidence_shards\short-dispatch-f0d048e417d2.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkShort37ddfb6d61e2: 1000 short dispatch norms; gate scope only; shard=data\evidence_shards\short-dispatch-37ddfb6d61e2.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
