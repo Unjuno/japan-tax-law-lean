@@ -1370,6 +1370,11 @@ def checks():
            "325AC0000000073",
            "file", None,
            ["六億円を超える金額", "第十六条"])
+    # 航空機燃料税法 art.14(1)(4) — AircraftFuelNetTax.lean
+    yield ("航空機燃料税法 art.14(1)(4)（前号税額を控除した納付すべき税額）↔ AircraftFuelNetTax.lean",
+           "347AC0000000007",
+           "file", None,
+           ["第二号に掲げる航空機燃料税額から前号に掲げる航空機燃料税額を控除した金額に相当する航空機燃料税額（以下「納付すべき税額」という。）", "第十四条"])
     # 租税特別措置法施行令 art.80(3) 第2号 — SpecialTaxOrderArt80CapitalFeeFloor30k.lean
     yield ("租税特別措置法施行令 art.80(3) 第2号（合同会社 3万円下限）↔ SpecialTaxOrderArt80CapitalFeeFloor30k.lean",
            "332AC0000000026",
