@@ -5772,6 +5772,32 @@ def checks():
            "article", "第二百八十六条",
            ["百五十万円以下の罰金に処し、又はこれを併科する。"])
 
+    # Batch 355 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 328_11(4) 三百万を超える ↔ LocalTax328_11ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第三百二十八条の十一",
+           ["て政令で定めるところにより計算した金額を控除した税額）が三百万円を超えるときは、同項に規定する不申告加算金額は、"])
+
+    yield ("地方税法 art. 536(4) 三百万を超える ↔ LocalTax536ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第五百三十六条",
+           ["累積納付税額（当該加算後累積納付税額の計算の基礎となつた事実のうちに同項各号に規定する申告、決定又は更正前の税額の計算の基礎とされていなかつたことについて当該納税者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超える"])
+
+    yield ("地方税法 art. 374(1) 三以下 ↔ LocalTax374ThreeYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百七十四条",
+           ["若しくは市町村の不利益に処分し、その財産に係る負担を偽つて増加する行為をし、又はその現状を改変して、その財産の価額を減損し、若しくはその滞納処分に係る滞納処分費を増大させる行為をしたときは、その者は、三年以下の拘禁刑若し"])
+
+    yield ("地方税法 art. 201(1) 三以下 ↔ LocalTax201ThreeYearsInclusive.lean",
+           "325AC0000000226",
+           "article", "第二百一条",
+           ["たときは、その者は、三年以下"])
+
+    yield ("地方税法 art. 701_19(3) 百五十万以下 ↔ LocalTax701_19OneMillionFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の十九",
+           ["以下の拘禁刑若しくは百五十万円以下の罰金に処し"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
