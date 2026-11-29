@@ -1046,3 +1046,7 @@ JapanTaxLaw/ReconstructionZoneLocalTaxExemptionEnforcementDateTests.lean # 同�
 JapanTaxLaw/StandardTaxRevenueCalculationEnforcementDate.lean    # 都及び特別区の標準税収入額の算定方法に関する省令 施行日2019-04-01（附則 art.1）L4
 JapanTaxLaw/StandardTaxRevenueCalculationEnforcementDateSpec.lean # 同上 独立定式
 JapanTaxLaw/StandardTaxRevenueCalculationEnforcementDateTests.lean # 同上 退行テスト
+
+JapanTaxLaw/WaterSourceRegionFixedAssetTaxEnforcementDate.lean    # 水源地域対策特別措置法第十三条の固定資産税の不均一課税に伴う措置が適用される場合等を定める省令 施行日2017-04-01（附則 art.1）L4
+JapanTaxLaw/WaterSourceRegionFixedAssetTaxEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/WaterSourceRegionFixedAssetTaxEnforcementDateTests.lean # 同上 退行テスト
