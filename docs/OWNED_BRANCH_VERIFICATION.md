@@ -516,6 +516,23 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New `batch_presumption_sharded_pipeline.py`: presumption (推定) norms use a
+REBUTTABLE gate `evidence && !rebutted` — deliberately different from the
+conjunction gates. Kernel obligations: evidence_required, rebuttal_absorbs,
+rebuttal_blocks (`cases e <;> rfl`), and independent spec agreement. Evidence
+and rebuttal substance NOT resolved; the presumed fact is NOT established.
+3 tests added. One batch verified=40 failed=0 (2 of 42 candidates rejected by
+the verbatim source audit) into one shard.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=317975, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=78877, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=78877 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=78877 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 319 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

@@ -1,0 +1,1 @@
+- batch BulkPresumeShb8f9f65810d2: 40 presumption norms; rebuttable gate only; shard=data\evidence_shards\presumption-b8f9f65810d2.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
