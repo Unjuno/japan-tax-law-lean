@@ -40,7 +40,7 @@
         "task_class": "CASELAW_ACQUISITION"
       },
       {
-        "acquisition_evidence": "JP-SOUZOKU-ACT-REVISION-20240401 sha256=f1c6fd58942df9f33b9a1f15811bc68d7ded70d04457ed73a4d7848541e491de, JP-LOCAL-TAX-ACT-REVISION-20240401 sha256=65bd6bef6a4d109267303c7abc43520245e1650686b7f3dcfd7d737822fef7a2, JP-SOUZOKU-ACT-REVISION-20250601 sha256=56f8216587e8d93aaafd2aadd4dcbecd769ccde6c586e70b85f419d6c9f136e8",
+        "acquisition_evidence": "JP-SOUZOKU-ACT-REVISION-20240401 sha256=f1c6fd58942df9f33b9a1f15811bc68d7ded70d04457ed73a4d7848541e491de, JP-LOCAL-TAX-ACT-REVISION-20240401 sha256=65bd6bef6a4d109267303c7abc43520245e1650686b7f3dcfd7d737822fef7a2, JP-SOUZOKU-ACT-REVISION-20250601 sha256=56f8216587e8d93aaafd2aadd4dcbecd769ccde6c586e70b85f419d6c9f136e8, JP-CONSUMPTION-TAX-ACT-REVISION-20240401 sha256=376f77b6f7cd252e9fdba19417e4539a922f58427fe1767bee8ba60105b6ce7a",
         "formalization_evidence": "",
         "layer_id": "L6_HISTORICAL",
         "legal_review": "LEGAL_REVIEW_PENDING",
@@ -1604,7 +1604,7 @@
       "authority": "e-Gov 歴史情報",
       "auxiliary": false,
       "backlog": {
-        "acquisition_evidence": "JP-SOUZOKU-ACT-REVISION-20240401 sha256=f1c6fd58942df9f33b9a1f15811bc68d7ded70d04457ed73a4d7848541e491de, JP-LOCAL-TAX-ACT-REVISION-20240401 sha256=65bd6bef6a4d109267303c7abc43520245e1650686b7f3dcfd7d737822fef7a2, JP-SOUZOKU-ACT-REVISION-20250601 sha256=56f8216587e8d93aaafd2aadd4dcbecd769ccde6c586e70b85f419d6c9f136e8",
+        "acquisition_evidence": "JP-SOUZOKU-ACT-REVISION-20240401 sha256=f1c6fd58942df9f33b9a1f15811bc68d7ded70d04457ed73a4d7848541e491de, JP-LOCAL-TAX-ACT-REVISION-20240401 sha256=65bd6bef6a4d109267303c7abc43520245e1650686b7f3dcfd7d737822fef7a2, JP-SOUZOKU-ACT-REVISION-20250601 sha256=56f8216587e8d93aaafd2aadd4dcbecd769ccde6c586e70b85f419d6c9f136e8, JP-CONSUMPTION-TAX-ACT-REVISION-20240401 sha256=376f77b6f7cd252e9fdba19417e4539a922f58427fe1767bee8ba60105b6ce7a",
         "formalization_evidence": "",
         "layer_id": "L6_HISTORICAL",
         "legal_review": "LEGAL_REVIEW_PENDING",
@@ -1613,7 +1613,7 @@
         "task_class": "HISTORICAL_REVISION_PINNING"
       },
       "count": 795,
-      "count_acquired": 3,
+      "count_acquired": 4,
       "label_ja": "歴史的施行版",
       "layer_id": "L6_HISTORICAL",
       "legal_nature": "旧法・新法（同一法令の別施行版）",
@@ -1627,10 +1627,10 @@
   "tool": "scripts/ci/source_layers.py",
   "verification_pipeline": {
     "blocked_units": 2,
-    "fully_verified_units": 2059,
+    "fully_verified_units": 2071,
     "human_legal_reviews": 0,
     "normative_units_total": 396854,
-    "not_started_units": 394790,
+    "not_started_units": 394778,
     "note": "Separate denominators; unknown (None) means the input is absent, never zero.",
     "proved_scope_units": 3
   }
