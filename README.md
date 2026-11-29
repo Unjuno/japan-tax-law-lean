@@ -1046,3 +1046,7 @@ JapanTaxLaw/ReconstructionZoneLocalTaxExemptionEnforcementDateTests.lean # 同�
 JapanTaxLaw/StandardTaxRevenueCalculationEnforcementDate.lean    # 都及び特別区の標準税収入額の算定方法に関する省令 施行日2019-04-01（附則 art.1）L4
 JapanTaxLaw/StandardTaxRevenueCalculationEnforcementDateSpec.lean # 同上 独立定式
 JapanTaxLaw/StandardTaxRevenueCalculationEnforcementDateTests.lean # 同上 退行テスト
+
+JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDate.lean    # 経済連携協定に基づく経済産業省の所掌事務に係る物資の関税割当制度に関する省令 施行日2012-02-27（附則 art.1）L4
+JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDateTests.lean # 同上 退行テスト
