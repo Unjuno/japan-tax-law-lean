@@ -5575,6 +5575,11 @@ def checks():
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
+    # とん税法施行規則 art.5 — TonnageTaxFilingDeadlineFiveDays.lean
+    yield ("とん税法施行規則 5（出港時/五日経過日）↔ TonnageTaxFilingDeadlineFiveDays.lean",
+           "332AC0000000037", "article", "第五条",
+           ['当該外国貿易船の出港の時（当該外国貿易船が入港の日から起算して五日以内に出港しない場合には、入港の日から起算して五日を経過する日）までに'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
