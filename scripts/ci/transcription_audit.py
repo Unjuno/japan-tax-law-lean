@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # BoronContentInterval — 不当廉売関税政令 art.1 ロ(1) ほう素含有量区間
+    yield ("不当廉売関税政令 art.1 ロ(1)（ほう素0.0008%〜0.007%）↔ BoronContentInterval.lean",
+           "504CO0000000372", "article", "第一条", ["ほう素の含有量が全重量の〇・〇〇〇八パーセント以上〇・〇〇七パーセント以下のもの"])
     # PreparedRiceCerealMaterial.lean - NORM|ac0926f0... (law 407M50000200018 art.1)
     yield ("law 407M50000200018 art.1 米の調理調整品 ↔ PreparedRiceCerealMaterial.lean",
            "407M50000200018", "article", "第一条", ["特定朝食シリアルの製造に使用する原材料として粒状の米であらかじめ加熱による調理その他の調製をしたもの（米を加熱による調理及び調味をし、乾燥後圧ぺんしたものに限る。以下「米の調理調整品」という。）を輸入しようとする場合"])
@@ -1347,6 +1350,71 @@ def checks():
            "file", None,
            ["資本金の額に千分の三・五を乗じて計算した金額", "七万五千円に満たない場合"])
 
+    # 所得税法施行令 art.2の3 — IncomeTaxOrderArt2_3Amount3500000.lean
+    yield ("所得税法施行令 art.2の3（300万→350万 読替え）↔ IncomeTaxOrderArt2_3Amount3500000.lean",
+           "332CO0000000043",
+           "file", None,
+           ["「三百万円」とあるのは、「三百五十万円」とする", "第二条の三"])
+    # 地方揮発油税法 art.7(2) — LocalGasolineArt7PaymentAllocation287.lean
+    yield ("地方揮発油税法 art.7(2)（44/287・243/287 配分）↔ LocalGasolineArt7PaymentAllocation287.lean",
+           "330AC0000000104",
+           "file", None,
+           ["二百八十七分の四十四に相当する税額の地方揮発油税", "第七条"])
+    # 相続税法 art.21の7 表セル — InheritanceTaxArt21_7Bracket2M.lean
+    yield ("相続税法 art.21の7 表（二百万円以下）↔ InheritanceTaxArt21_7Bracket2M.lean",
+           "325AC0000000073",
+           "file", None,
+           ["二百万円以下の金額", "第二十一条の七"])
+    # 相続税法 art.16 表セル — InheritanceTaxArt16BracketOver600M.lean
+    yield ("相続税法 art.16 表（六億円を超える金額）↔ InheritanceTaxArt16BracketOver600M.lean",
+           "325AC0000000073",
+           "file", None,
+           ["六億円を超える金額", "第十六条"])
+    # 航空機燃料税法 art.14(1)(4) — AircraftFuelNetTax.lean
+    yield ("航空機燃料税法 art.14(1)(4)（前号税額を控除した納付すべき税額）↔ AircraftFuelNetTax.lean",
+           "347AC0000000007",
+           "file", None,
+           ["第二号に掲げる航空機燃料税額から前号に掲げる航空機燃料税額を控除した金額に相当する航空機燃料税額（以下「納付すべき税額」という。）", "第十四条"])
+    # 租税特別措置法施行令 art.80(3) 第2号 — SpecialTaxOrderArt80CapitalFeeFloor30k.lean
+    yield ("租税特別措置法施行令 art.80(3) 第2号（合同会社 3万円下限）↔ SpecialTaxOrderArt80CapitalFeeFloor30k.lean",
+           "332AC0000000026",
+           "file", None,
+           ["当該合同会社の資本金の額に千分の三・五を乗じて計算した金額", "三万円に満たない場合"])
+    # 地方税法 art.768(3) — LocalTaxArt768CommitteeSize6To12.lean
+    yield ("地方税法 art.768(3)（委員定数6〜12人）↔ LocalTaxArt768CommitteeSize6To12.lean",
+           "325AC0000000226",
+           "file", None,
+           ["委員の定数は、六人以上十二人以内において定款で定める", "第七百六十八条"])
+    # 相続税法 art.39(6) — InheritanceTaxArt39DeemedThreeMonthDate.lean
+    yield ("相続税法 art.39(6)（提出日未記載時3か月後みなし）↔ InheritanceTaxArt39DeemedThreeMonthDate.lean",
+           "325AC0000000073",
+           "file", None,
+           ["当該提出期限の翌日から起算して三月を経過する日が記載されているものとみなす", "第三十九条"])
+    # 地方税法 art.350 — LocalTaxArt350FixedAssetStandardRate1p4.lean
+    yield ("地方税法 art.350（固定資産税 標準税率1.4%）↔ LocalTaxArt350FixedAssetStandardRate1p4.lean",
+           "325AC0000000226",
+           "file", None,
+           ["固定資産税の標準税率は、百分の一・四とする", "第三百五十条"])
+    # 法人税法施行令 art.7(1) — CorpOrderArt7TeachingHours450And800.lean
+    yield ("法人税法施行令 art.7(1)（年間450h かつ 通算800h）↔ CorpOrderArt7TeachingHours450And800.lean",
+           "340M50000040012",
+           "file", None,
+           ["一年間の授業時間数が四百五十時間以上であり、かつ", "第七条"])
+    # 法人税法施行令 art.7(1) — CorpOrderArt7TeachingHours800.lean
+    yield ("法人税法施行令 art.7(1)（年間授業800時間以上）↔ CorpOrderArt7TeachingHours800.lean",
+           "340M50000040012",
+           "file", None,
+           ["一年間の授業時間数が八百時間以上であること", "第七条"])
+    # 地価税法 附則 art.5 — LandValueTaxArt5Heisei4Rate2PerMille.lean
+    yield ("地価税法 附則 art.5（平成4年 千分の二）↔ LandValueTaxArt5Heisei4Rate2PerMille.lean",
+           "403AC0000000069",
+           "file", None,
+           ["千分の三」とあるのは、「千分の二」とする", "第五条"])
+    # 法人税法施行令 art.4(3)(1) — CorpOrderArt4OwnershipOver50Percent.lean
+    yield ("法人税法施行令 art.4(3)(1)（他会社持株50%超）↔ CorpOrderArt4OwnershipOver50Percent.lean",
+           "340CO0000000097",
+           "file", None,
+           ["総数又は総額の百分の五十を超える数又は金額の株式又は出資を有する場合", "第四条"])
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
@@ -5492,6 +5560,11 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["\u7b2c\u516d\u9805\u53ca\u3073\u7b2c\u4e03\u9805\u306e\u898f\u5b9a\u306f\u3001\u7b2c\u4e00\u9805\u306e\u898f\u5b9a\u306b\u3088\u308a\u6307\u5b9a\u3055\u308c\u305f\u671f\u9593\u3092\u524d\u9805\u306e\u898f\u5b9a\u306b\u3088\u308a\u5ef6\u9577\u3059\u308b\u5834\u5408\u306b\u3064\u3044\u3066\u6e96\u7528\u3059\u308b\u3002"])
+    # 国税通則法施行令 art.25(1)(4) — FirstDemandNoticeDate.lean
+    yield ("国税通則法施行令 25(1)(4)（二回以上→最初の発行日）↔ FirstDemandNoticeDate.lean",
+           "337CO0000000135", "article", "第二十五条",
+           ['当該告知書を二回以上にわたつて発した場合には、その最初に発した日'])
+
 
     # CustomsTariffArt15TreatyGoodsDelegation.lean - NORM|e88e79c1... (関税定率法 art.15(1) item10 DELEGATION, law 143AC0000000054)
     # Whole-law locator; needle is unique in the pinned act.
@@ -5499,6 +5572,11 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["\u6761\u7d04\u306e\u898f\u5b9a\u306b\u3088\u308a\u8f38\u5165\u306e\u5f8c\u7279\u5b9a\u306e\u7528\u9014\u306b\u4f9b\u3055\u308c\u308b\u3053\u3068\u3092\u6761\u4ef6\u3068\u3057\u3066\u95a2\u7a0e\u3092\u514d\u9664\u3059\u308b\u3053\u3068\u3068\u3055\u308c\u3066\u3044\u308b\u8ca8\u7269\u3067\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3082\u306e"])
+    # 航空機燃料譲与税法施行規則 art.1(2) — AviationFuelGrantHalfFloor.lean
+    yield ("航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean",
+           "347M50000008026", "article", "第一条",
+           ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
