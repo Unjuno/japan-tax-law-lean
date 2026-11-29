@@ -2015,6 +2015,9 @@ import JapanTaxLaw.PaymentCeilingTests
 import JapanTaxLaw.PaymentDeadline
 import JapanTaxLaw.PaymentDeadlineSpec
 import JapanTaxLaw.PaymentDeadlineTests
+import JapanTaxLaw.PaymentDemandFiftyDays
+import JapanTaxLaw.PaymentDemandFiftyDaysSpec
+import JapanTaxLaw.PaymentDemandFiftyDaysTests
 import JapanTaxLaw.PenaltyCap50k
 import JapanTaxLaw.PenaltyCap50kSpec
 import JapanTaxLaw.PenaltyCap50kTests

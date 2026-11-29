@@ -5610,6 +5610,11 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["\u305f\u3060\u3057\u3001\u535a\u89a7\u4f1a\u7b49\u306e\u958b\u50ac\u306e\u671f\u9593\u53ca\u3073\u898f\u6a21\u3001\u7269\u54c1\u306e\u7a2e\u985e\u53ca\u3073\u4fa1\u683c\u305d\u306e\u4ed6\u306e\u4e8b\u60c5\u3092\u52d8\u6848\u3057\u3066\u76f8\u5f53\u3068\u8a8d\u3081\u3089\u308c\u308b\u3082\u306e\u306b\u9650\u308b\u3002"])
+    # law 334AC0000000147 art.32 — PaymentDemandFiftyDays.lean
+    yield ("国税徴収法 32（納付催告五十日以内）↔ PaymentDemandFiftyDays.lean",
+           "334AC0000000147", "article", "第三十二条",
+           ['この場合においては、その納付催告書は、国税に関する法律に別段の定めがあるものを除き、その納付の期限から五十日以内に発するものとする。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
