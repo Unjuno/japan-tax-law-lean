@@ -6318,6 +6318,32 @@ def checks():
            "article", "第七百条の六十八",
            ["した者は、三十万円以下の罰金に処する。一第"])
 
+    # Batch 397 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 74_23(4) 一五十万以下 ↔ LocalTax74_23FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十四条の二十三",
+           ["定める割合を乗じて計算した金額の合計額を控除した金額とする。一五十万円以下の部分に相当する金額"])
+
+    yield ("地方税法 art. 733_18(5) 一五十万以下 ↔ LocalTax733_18FiveHundredThousandInclusiveAlt.lean",
+           "325AC0000000226",
+           "article", "第七百三十三条の十八",
+           ["算した金額の合計額を控除した金額とする。一五十万円以下の部分に相"])
+
+    yield ("地方税法 art. 701_61(4) 一五十万以下 ↔ LocalTax701_61FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の六十一",
+           ["積納付税額を次の各号に掲げる金額に区分してそれぞれの金額に当該各号に定める割合を乗じて計算した金額の合計額から累積納付税額を当該各号に掲げる金額に区分してそれぞれの金額に当該各号に定める割合を乗じて計算した金額の合計額を控除した金額とする。一五十万円以下"])
+
+    yield ("地方税法 art. 73_9(1) 五十万以下 ↔ LocalTax73_9FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十三条の九",
+           ["拘禁刑又は五十万円以下の罰金に処する。一前条の規定による帳簿書類その他の物件の検査を拒み、妨げ、又は忌避したとき"])
+
+    yield ("地方税法 art. 733_5(1) 五十万以下 ↔ LocalTax733_5FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百三十三条の五",
+           ["五十万円以下の罰金に処する。一前条の規定による帳簿書類その他の物件の検査"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
