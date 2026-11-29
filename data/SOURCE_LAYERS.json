@@ -40,12 +40,12 @@
         "task_class": "CASELAW_ACQUISITION"
       },
       {
-        "acquisition_evidence": "",
+        "acquisition_evidence": "JP-SOUZOKU-ACT-REVISION-20240401 sha256=f1c6fd58942df9f33b9a1f15811bc68d7ded70d04457ed73a4d7848541e491de",
         "formalization_evidence": "",
         "layer_id": "L6_HISTORICAL",
         "legal_review": "LEGAL_REVIEW_PENDING",
         "next_action": "歴史的施行版を e-Gov 歴史情報から版付きで pin し、経過措置の参照を解決する",
-        "status": "NOT_PINNED",
+        "status": "PARTIAL",
         "task_class": "HISTORICAL_REVISION_PINNING"
       }
     ]
@@ -1583,27 +1583,27 @@
       "verification_status": "PINNED_BYTES_ONLY"
     },
     {
-      "acquisition_status": "NOT_PINNED",
+      "acquisition_status": "PARTIAL",
       "authority": "e-Gov 歴史情報",
       "auxiliary": false,
       "backlog": {
-        "acquisition_evidence": "",
+        "acquisition_evidence": "JP-SOUZOKU-ACT-REVISION-20240401 sha256=f1c6fd58942df9f33b9a1f15811bc68d7ded70d04457ed73a4d7848541e491de",
         "formalization_evidence": "",
         "layer_id": "L6_HISTORICAL",
         "legal_review": "LEGAL_REVIEW_PENDING",
         "next_action": "歴史的施行版を e-Gov 歴史情報から版付きで pin し、経過措置の参照を解決する",
-        "status": "NOT_PINNED",
+        "status": "PARTIAL",
         "task_class": "HISTORICAL_REVISION_PINNING"
       },
       "count": 795,
-      "count_acquired": 0,
+      "count_acquired": 1,
       "label_ja": "歴史的施行版",
       "layer_id": "L6_HISTORICAL",
       "legal_nature": "旧法・新法（同一法令の別施行版）",
-      "notes": "附則・経過措置の新旧参照。施行版を別途固定するまで未検証。対象に保持し、未固定はバックログ。",
+      "notes": "附則・経過措置の新旧参照。e-Gov 歴史情報から取得した施行版を bytes 固定済み（形式化・レビュー未実施）。",
       "pinned_snapshot": "",
       "scope_status": "HISTORICAL_LAYER",
-      "verification_status": "BACKLOG_NOT_PINNED"
+      "verification_status": "PINNED_BYTES_ONLY"
     }
   ],
   "schema": 1,

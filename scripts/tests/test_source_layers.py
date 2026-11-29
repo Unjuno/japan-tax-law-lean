@@ -74,12 +74,10 @@ class LayerTests(unittest.TestCase):
             self.assertEqual(layer["backlog"]["layer_id"], lid)
             self.assertTrue(layer["backlog"]["next_action"])
             self.assertEqual(layer["backlog"]["legal_review"], "LEGAL_REVIEW_PENDING")
-            if lid in ("L2_ORDINANCE", "L3_TREATY", "L4_CIRCULAR",
-                       "L5_CASELAW"):
-                # Pinned bytes are recorded, but this is not proof or review.
-                self.assertIn("sha256=", layer["backlog"]["acquisition_evidence"])
-            else:
-                self.assertEqual(layer["backlog"]["acquisition_evidence"], "")
+            # Every layer keeps a durable backlog placeholder even after its
+            # first bytes are pinned. Pinned bytes are recorded, but this is
+            # never proof, formalization or human legal review.
+            self.assertIn("sha256=", layer["backlog"]["acquisition_evidence"])
         self.assertEqual(self.reg["backlog"]["task_count"], 5)
         self.assertNotIn("DECLARED_UNSUPPORTED",
                          [l["scope_status"] for l in self.reg["layers"]])

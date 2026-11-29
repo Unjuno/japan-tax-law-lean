@@ -148,6 +148,7 @@ def build() -> dict:
     treaty_pins = verified_acquisitions("L3_TREATY")
     circular_pins = verified_acquisitions("L4_CIRCULAR")
     caselaw_pins = verified_acquisitions("L5_CASELAW")
+    historical_pins = verified_acquisitions("L6_HISTORICAL")
     layers = [
         {
             "layer_id": "L0_STATUTE",
@@ -267,20 +268,22 @@ def build() -> dict:
             "label_ja": "歴史的施行版",
             "legal_nature": "旧法・新法（同一法令の別施行版）",
             "authority": "e-Gov 歴史情報",
-            "acquisition_status": "NOT_PINNED",
+            "acquisition_status": "PARTIAL" if historical_pins else "NOT_PINNED",
             "scope_status": "HISTORICAL_LAYER",
             "count": hist_names,
-            "count_acquired": 0,
+            "count_acquired": len(historical_pins),
             "pinned_snapshot": "",
-            "verification_status": "BACKLOG_NOT_PINNED",
+            "verification_status": "PINNED_BYTES_ONLY" if historical_pins else "BACKLOG_NOT_PINNED",
             "auxiliary": False,
-            "notes": "附則・経過措置の新旧参照。施行版を別途固定するまで未検証。対象に保持し、未固定はバックログ。",
+            "notes": ("附則・経過措置の新旧参照。e-Gov 歴史情報から取得した施行版を bytes 固定済み（形式化・レビュー未実施）。"
+                      if historical_pins else
+                      "附則・経過措置の新旧参照。施行版を別途固定するまで未検証。対象に保持し、未固定はバックログ。"),
             "backlog": backlog_record(
                 "L6_HISTORICAL", "HISTORICAL_REVISION_PINNING",
                 "歴史的施行版を e-Gov 歴史情報から版付きで pin し、経過措置の参照を解決する"),
         },
     ]
-    for pins in (ordinance_pins, treaty_pins, circular_pins, caselaw_pins):
+    for pins in (ordinance_pins, treaty_pins, circular_pins, caselaw_pins, historical_pins):
         if not pins:
             continue
         layer = next(l for l in layers if l["layer_id"] == pins[0]["layer_id"])
