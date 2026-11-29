@@ -626,6 +626,23 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Fifth content-bearing family: `batch_fraction_sharded_pipeline.py` covers 48
+dependency-ready units with one 「den分のnum」 plus co-occurring numerals.
+The actual fraction is typed as Nat constants; the threshold uses
+cross-multiplication (no division) and the independent complementary-comparison
+spec agrees universally over all caller (n,d) pairs. Comparison words are
+mapped explicitly (gt/ge/le). Other constants recorded by the audit parser but
+NOT resolved. 2 tests added. Four batches verified=8/8/8/8, failed=0.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=316948, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79904, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79904 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79904 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 336 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
