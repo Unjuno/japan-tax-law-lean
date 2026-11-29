@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # CarbonContentCeiling — 不当廉売関税政令 art.1 炭素含有量 0.25 percent ceiling
+    yield ("不当廉売関税政令 art.1（炭素含有量0.25パーセント未満）↔ CarbonContentCeiling.lean",
+           "504CO0000000372", "article", "第一条", ["炭素の含有量が全重量の〇・二五パーセント未満のもの"])
     # BoronContentInterval — 不当廉売関税政令 art.1 ロ(1) ほう素含有量区間
     yield ("不当廉売関税政令 art.1 ロ(1)（ほう素0.0008%〜0.007%）↔ BoronContentInterval.lean",
            "504CO0000000372", "article", "第一条", ["ほう素の含有量が全重量の〇・〇〇〇八パーセント以上〇・〇〇七パーセント以下のもの"])
@@ -1420,27 +1423,6 @@ def checks():
            "340CO0000000097",
            "file", None,
            ["総数又は総額の百分の五十を超える数又は金額の株式又は出資を有する場合", "第四条"])
-    # 地方税法 art.20の4の2 — LocalTaxArt20_4_2RoundDown1000.lean
-    # 地方税法 art.20の4の2 — LocalTaxArt20_4_2RoundDown1000.lean
-    yield ("地方税法 art.20の4の2（千円未満端数切り捨て）↔ LocalTaxArt20_4_2RoundDown1000.lean",
-           "325AC0000000226", "file", None,
-           ["その額に千円未満の端数があるとき、又はその全額が千円未満であるときは、その端数金額又はその全額を切り捨てる。", "第二十条の四の二"])
-    # 地方税法 art.23 — LocalTaxArt23IncomeCeiling5M.lean
-    yield ("地方税法 art.23（前年合計所得500万円以下）↔ LocalTaxArt23IncomeCeiling5M.lean",
-           "325AC0000000226", "file", None,
-           ["前年の合計所得金額が五百万円以下であること。", "第二十三条"])
-    # 地方税法 art.71の28 — LocalTaxArt71_28DividendTaxRate5Percent.lean
-    yield ("地方税法 art.71の28（配当割税率 百分の五）↔ LocalTaxArt71_28DividendTaxRate5Percent.lean",
-           "325AC0000000226", "file", None,
-           ["配当割の税率は、百分の五とする。", "第七十一条の二十八"])
-    # 地方税法 art.8(2) — LocalTaxArt8DecisionWithin60Days.lean
-    yield ("地方税法 art.8(2)（申出から60日以内の決定）↔ LocalTaxArt8DecisionWithin60Days.lean",
-           "325AC0000000226", "file", None,
-           ["その申出を受けた日から六十日以内に決定をし", "第八条"])
-    # 相続税法 art.23 — ResidualPeriodUpToTen.lean (残存期間十年以下, inclusive)
-    yield ("相続税法 art.23（残存期間が十年以下のもの、inclusive）↔ ResidualPeriodUpToTen.lean",
-           "325AC0000000073", "file", None,
-           ["残存期間が十年以下のもの", "第二十三条"])
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
