@@ -574,6 +574,23 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Second content-bearing family: `batch_rate_sharded_pipeline.py` handles the 59
+dependency-ready units with ONE integer 百分のX rate PLUS other statutory literals
+(the narrow rate pipeline excludes them). The actual rate is typed as TaxRate
+⟨X,100,pos⟩ and the independent plain-fraction spec agrees universally over all
+Nat bases; other constants are recorded by the audit's parser and NOT resolved.
+Decimal rates (百分の一・四) and non-100 denominators remain excluded by the guard.
+3 tests added. Four batches verified=8/8/8/8, failed=0, into four shards.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=317018, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79834, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79834 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79834 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 328 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
