@@ -6266,6 +6266,32 @@ def checks():
            "article", "第三百五十六条",
            ["は、三十万円以下の罰"])
 
+    # Batch 393 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 314_7(11) 百九十五万以下 ↔ LocalTax314_7OneMillionNineHundredFiftyThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の七",
+           ["いて「人的控除差調整額」という。）を控除した金額が零以上であるとき当該控除後の金額について、次の表の上欄に掲げる金額の区分に応じ、それぞれ同表の下欄に掲げる割合百九十五万円以下"])
+
+    yield ("地方税法 art. 150(1) 五十万以下 ↔ LocalTax150FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第百五十条",
+           ["五十万円以下の罰金に処する。一前条第一項の規定による徴税吏員の帳簿書類その他の物件の検査を拒み、妨げ、"])
+
+    yield ("地方税法 art. 71_35(5) 一五十万以下 ↔ LocalTax71_35FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十一条の三十五",
+           ["乗じて計算した金額の合計額から累積納入税額を当該各号に掲げる金額に区分してそれぞれの金額に当該各号に定める割合を乗じて計算した金額の合計額を控除した金額とする。一五十万円以下の部分に相"])
+
+    yield ("地方税法 art. 74_8(1) 五十万以下 ↔ LocalTax74_8FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十四条の八",
+           ["五十万円以下の罰金に処する。一前条第一項の規定による徴税吏員の質問に対して答弁をせず、又は偽りの陳述を"])
+
+    yield ("地方税法 art. 85(1) 五十万以下 ↔ LocalTax85FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第八十五条",
+           ["五十万円以下の罰金に処する。一前条第一項の規定による登録の申請をしなかつ"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
