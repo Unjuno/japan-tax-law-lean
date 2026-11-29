@@ -20,10 +20,10 @@ obligations being complete. SKIP is never counted as PASS.
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395487
+- NOT_STARTED: 395485
 - PARTIAL: 0
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1365
+- FULLY_VERIFIED: 1367
 - BLOCKED: 2
 - units with an open blocker: 2
 - units with unhandled conditions: 180617
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1365 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1365 | 396854 |
-| source-audited (原文 correspondence evidence) | 1365 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1367 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1367 | 396854 |
+| source-audited (原文 correspondence evidence) | 1367 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1365 |
-| boundary_proof | 1365 |
-| cross_law_proof | 1365 |
-| decomposition_audit | 1365 |
-| implementation | 1365 |
-| independent_spec | 1365 |
-| kernel_proof | 1365 |
-| proof_scope | 1365 |
-| source_correspondence_audit | 1365 |
-| source_location | 1365 |
-| tests | 1365 |
+| adversarial_review | 1367 |
+| boundary_proof | 1367 |
+| cross_law_proof | 1367 |
+| decomposition_audit | 1367 |
+| implementation | 1367 |
+| independent_spec | 1367 |
+| kernel_proof | 1367 |
+| proof_scope | 1367 |
+| source_correspondence_audit | 1367 |
+| source_location | 1367 |
+| tests | 1367 |
 
 ## Verdict
 
