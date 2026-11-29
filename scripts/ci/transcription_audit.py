@@ -5595,6 +5595,14 @@ def checks():
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
+    # 地方税法施行令 art. 16の2の8 — FacilityCostAtLeast100M.lean (1億円以上)
+    yield ("地方税法施行令 art. 16_2_8（施設取得価額1億円以上）↔ FacilityCostAtLeast100M.lean",
+           "325CO0000000245", "file", None,
+           ["当該施設に係る建物及びその附属設備の取得価額の合計額が一億円以上であること。"])
+    # 租税特別措置法 art. 5 — SpecialMeasuresBracket95To130.lean (95万以上130万未満)
+    yield ("租税特別措置法 art. 5（95万円以上130万円未満）↔ SpecialMeasuresBracket95To130.lean",
+           "332AC0000000026", "file", None,
+           ["九十五万円以上百三十万円未満の金額"])
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
