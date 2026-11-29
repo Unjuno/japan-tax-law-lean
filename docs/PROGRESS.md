@@ -207,3 +207,5 @@ lake clean && lake build                                                # 再現
 関税定率法 附則 art.1 CustomsTariffSupplArt1Showa56EnforcementDate.lean（施行日 昭和56年4月1日=1981-04-01、ただし書各号 NOT MODELLED）
 
 関税定率法 附則 art.1 CustomsTariffSupplArt1Showa58EnforcementDate.lean（施行日 昭和58年4月1日=1983-04-01、ただし書各号 NOT MODELLED）
+
+関税定率法 附則 art.1 CustomsTariffSupplArt1Showa55EnforcementDate.lean（施行日 昭和55年4月1日=1980-04-01、ただし書各号 NOT MODELLED）
