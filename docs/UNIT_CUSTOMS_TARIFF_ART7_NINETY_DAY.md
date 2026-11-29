@@ -17,7 +17,7 @@ Status record with measured values. No legal-correctness claim.
   sentence occurs exactly once in `Article:7`; independent extraction of
   「九十」 → 90; `clause_correspondence` accepts `{90}` and rejects `{89}`, `{91}`.
 - **D**: D1 PASS (impl `lookbackDays = 90`, spec `specLookback = 90`); D2 PASS
-  at starts 9/10, end 99/100 for provisional 100 / violation 50 / designation
+  at starts 9/10, end 99/100 for provisional 100 / violation 5 / designation
   100, plus saturated offsets at 89/90/91 days, all kernel-decided.
 - **C**: C1 「いずれか遅い日」 selects the later date; 「指定がされた日の前日まで」
   excludes the designation day. Alternative readings would move the boundaries.

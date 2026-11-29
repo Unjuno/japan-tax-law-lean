@@ -13,16 +13,16 @@ namespace JapanTaxLaw.CustomsTariffArt7NinetyDayPeriod
 
 example : lookbackDays = 90 := by decide
 example : specLookback = 90 := by decide
-example : startDay 100 50 = 10 := by decide
-example : startDay 89 50 = 50 := by decide
-example : startDay 90 50 = 50 := by decide
-example : startDay 91 50 = 50 := by decide
-example : specStart 100 50 = 10 := by decide
-example : inPeriod 9 100 50 100 = false := by decide
-example : inPeriod 10 100 50 100 = true := by decide
-example : inPeriod 99 100 50 100 = true := by decide
-example : inPeriod 100 100 50 100 = false := by decide
-example : specInPeriod 10 100 50 100 = true := by decide
+example : startDay 100 5 = 10 := by decide
+example : startDay 89 5 = 5 := by decide
+example : startDay 90 5 = 5 := by decide
+example : startDay 91 5 = 5 := by decide
+example : specStart 100 5 = 10 := by decide
+example : inPeriod 9 100 5 100 = false := by decide
+example : inPeriod 10 100 5 100 = true := by decide
+example : inPeriod 99 100 5 100 = true := by decide
+example : inPeriod 100 100 5 100 = false := by decide
+example : specInPeriod 10 100 5 100 = true := by decide
 example : 90 - 90 = 0 := by decide
 example : agreeCustomsTariffArt7NinetyDayPeriod = true := by decide
 

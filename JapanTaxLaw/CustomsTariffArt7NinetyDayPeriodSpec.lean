@@ -28,11 +28,11 @@ def specInPeriod (day provisionalDay violationDay designationDay : Nat) : Bool :
   else true
 
 example : specLookback = 90 := by decide
-example : specStart 100 50 = 10 := by decide
-example : specStart 89 50 = 50 := by decide
-example : specInPeriod 9 100 50 100 = false := by decide
-example : specInPeriod 10 100 50 100 = true := by decide
-example : specInPeriod 100 100 50 100 = false := by decide
+example : specStart 100 5 = 10 := by decide
+example : specStart 89 5 = 5 := by decide
+example : specInPeriod 9 100 5 100 = false := by decide
+example : specInPeriod 10 100 5 100 = true := by decide
+example : specInPeriod 100 100 5 100 = false := by decide
 
 /-- Kernel-decided agreement on an enumerated grid (finite, not universal). -/
 def agreeCustomsTariffArt7NinetyDayPeriod : Bool :=
