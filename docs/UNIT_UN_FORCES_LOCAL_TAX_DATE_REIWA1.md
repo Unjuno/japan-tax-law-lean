@@ -35,3 +35,6 @@ REFERENCE norm in the 附則 layer.
 
 See `docs/adversarial/reviews-un-forces-local-tax-date-reiwa1.md` (H/T/D/C/U).
 No legal correctness claimed; human legal review pending.
+
+## Integration verification
+- Final gate verification: all regeneration gates pass locally (sweep_gate -> l7 --write -> coverage --write order). Human legal review pending.
