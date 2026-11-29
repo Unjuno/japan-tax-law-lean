@@ -5569,6 +5569,11 @@ def checks():
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
+    # 経過措置政令 art.15(1) — PetrochemicalApprovalDeemedFilingOneMonth.lean
+    yield ("経過措置政令 15(1)（一月以内申請→承認みなし）↔ PetrochemicalApprovalDeemedFilingOneMonth.lean",
+           "420CO0000000164", "article", "第十五条",
+           ['同日の翌日から起算して一月以内に当該製造に係る租税特別措置法施行令（昭和三十二年政令第四十三号）第四十九条第二項各号に掲げる事項を記載した申請書を同項の税務署長に提出し'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
