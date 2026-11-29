@@ -6344,6 +6344,32 @@ def checks():
            "article", "第七百三十三条の五",
            ["五十万円以下の罰金に処する。一前条の規定による帳簿書類その他の物件の検査"])
 
+    # Batch 399 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 448(1) 三以上 ↔ LocalTax448ThreeInclusive.lean",
+           "325AC0000000226",
+           "article", "第四百四十八条",
+           ["円ホ三輪以上のもの（総務省令で定"])
+
+    yield ("地方税法 art. 90(4) 一五十万以下 ↔ LocalTax90FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第九十条",
+           ["とする。一五十万円以下の部"])
+
+    yield ("地方税法 art. 144_47(4) 一五十万以下 ↔ LocalTax144_47FiveHundredThousandInclusiveAlt.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の四十七",
+           ["分してそれぞれの金額に当該各号に定める割合を乗じて計算した金額の合計額を控除した金額とする。一五十万円以下"])
+
+    yield ("地方税法 art. 739_6(4) 五十万以下 ↔ LocalTax739_6FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百三十九条の六",
+           ["五十万円以下の罰金に処する。一前条第一項又は"])
+
+    yield ("地方税法 art. 278(4) 一五十万以下 ↔ LocalTax278FiveHundredThousandInclusiveAlt4.lean",
+           "325AC0000000226",
+           "article", "第二百七十八条",
+           ["した金額とする。一五十万円以下の部分に相当する"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

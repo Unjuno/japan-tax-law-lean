@@ -1,0 +1,24 @@
+import JapanTaxLaw.TaxFinance
+
+/-
+# LocalTax739_6FiveHundredThousandInclusive — pinned clause 「五十万円以下の罰金に処する。一前条第一項又は」
+
+Pinned: law 325AC0000000226 (地方税法), revision 325AC0000000226_20261101_508AC0000000002,
+article Num 739_6, paragraph 4.
+Raw: data/raw/325AC0000000226_20261101_508AC0000000002.law.json (SHA-256 3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53). Normative unit: NORM|f3048c06efe4f3ebf2c11fa37a8af649f5e034c88623f985d6d99e1e7d356271.
+原文逐語: 「五十万円以下の罰金に処する。一前条第一項又は」
+Scope: ONLY the 五十万以下 INCLUSIVE ceiling on the statutory amount (at most 500,000) in 地方税法 art. 739_6(4). The other literals (incl. any 一年以下の拘禁刑 in the same clause), the 構成要件 and 他項他条項 are NOT MODELLED.
+No sorry/admit/Classical.choice.
+-/
+
+namespace JapanTaxLaw.LocalTax739_6FiveHundredThousandInclusive
+
+open JapanTaxLaw.TaxFinance
+
+/-- 「五十万以下」 — statutory threshold literal 500_000; INCLUSIVE boundary. -/
+def inScope (amount : Nat) : Prop := amount <= 500_000
+
+/-- Decidable Bool mirror for kernel boundary checks. -/
+def inScopeBool (amount : Nat) : Bool := decide (amount <= 500_000)
+
+end JapanTaxLaw.LocalTax739_6FiveHundredThousandInclusive
