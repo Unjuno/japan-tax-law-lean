@@ -699,6 +699,9 @@ import JapanTaxLaw.ComputedCapTests
 import JapanTaxLaw.Presumption
 import JapanTaxLaw.PresumptionSpec
 import JapanTaxLaw.PresumptionTests
+import JapanTaxLaw.SurchargeAddition
+import JapanTaxLaw.SurchargeAdditionSpec
+import JapanTaxLaw.SurchargeAdditionTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
