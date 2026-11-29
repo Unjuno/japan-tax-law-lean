@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
+    yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
+           "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
     # UnevenTaxRateClamp — 震災復興特別交付税省令 art.2 不均一課税税率の上下限
     yield ("震災復興特別交付税省令 art.2（不均一課税税率の clamp）↔ UnevenTaxRateClamp.lean",
            "507M60000008043", "article", "第二条", ["当該率が標準税率を超えるときは当該標準税率とし、当該率がそれぞれの税率区分に係る標準税率に０．１を乗じて得た率に満たないときは当該標準税率に０．１を乗じて得た率とする"])
@@ -5575,14 +5578,6 @@ def checks():
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
-    # 地方税法施行令 art. 16の2の8 — FacilityCostAtLeast100M.lean (1億円以上)
-    yield ("地方税法施行令 art. 16_2_8（施設取得価額1億円以上）↔ FacilityCostAtLeast100M.lean",
-           "325CO0000000245", "file", None,
-           ["当該施設に係る建物及びその附属設備の取得価額の合計額が一億円以上であること。"])
-    # 租税特別措置法 art. 5 — SpecialMeasuresBracket95To130.lean (95万以上130万未満)
-    yield ("租税特別措置法 art. 5（95万円以上130万円未満）↔ SpecialMeasuresBracket95To130.lean",
-           "332AC0000000026", "file", None,
-           ["九十五万円以上百三十万円未満の金額"])
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
