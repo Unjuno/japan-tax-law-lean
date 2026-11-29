@@ -1365,6 +1365,11 @@ def checks():
            "325AC0000000073",
            "file", None,
            ["二百万円以下の金額", "第二十一条の七"])
+    # 国際連合の軍隊の構成員等の利用に供される施設内諸機関 — UNForcesFacilityDefinition.lean
+    yield ("国際連合の軍隊の構成員等の利用に供される施設内諸機関の定義 ↔ UNForcesFacilityDefinition.lean",
+           "329AC0000000188",
+           "file", "2",
+           ["派遣国の歳出外資金により国際連合の軍隊の使用する施設内に設置された諸機関のうち国際連合の軍隊が公認し、且つ、規制するもので、国際連合の軍隊の構成員及び軍属並びにこれらの者の家族（以下「国際連合の軍隊の構成員等」という。）の利用に供されるものをいう。"])
     # 相続税法 art.16 表セル — InheritanceTaxArt16BracketOver600M.lean
     yield ("相続税法 art.16 表（六億円を超える金額）↔ InheritanceTaxArt16BracketOver600M.lean",
            "325AC0000000073",
