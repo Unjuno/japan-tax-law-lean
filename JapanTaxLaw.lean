@@ -681,6 +681,9 @@ import JapanTaxLaw.RateApplicationTests
 import JapanTaxLaw.MinimumPeriod
 import JapanTaxLaw.MinimumPeriodSpec
 import JapanTaxLaw.MinimumPeriodTests
+import JapanTaxLaw.DecimalPlaceRounding
+import JapanTaxLaw.DecimalPlaceRoundingSpec
+import JapanTaxLaw.DecimalPlaceRoundingTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
