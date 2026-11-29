@@ -161,9 +161,35 @@ def parse_statutory_rate(text: str) -> Fraction | None:
     return val / 100
 
 
+def _in_decimal_run(text: str, pos: int) -> bool:
+    """True when text[pos] belongs to a kanji decimal token (preceded by ・).
+
+    A fragment such as 「五」 inside 「〇・〇五リットル」 denotes 0.05, not 5.
+    Raw substring matching would wrongly certify a spec literal of 5 from that
+    clause; fractional digits are never an integer statutory literal.
+    """
+    i = pos - 1
+    while i >= 0 and text[i] in _KANJI_VALUE:
+        i -= 1
+    return i >= 0 and text[i] == "・"
+
+
+def standalone_occurrence(text: str, spelling: str) -> bool:
+    """The spelling occurs as an integer token, not as fractional digits."""
+    start = 0
+    while True:
+        i = text.find(spelling, start)
+        if i < 0:
+            return False
+        if not _in_decimal_run(text, i):
+            return True
+        start = i + 1
+
+
 def matched_spellings(lits: set[int], text: str) -> dict[str, list[str]]:
-    """Record the spelling actually found for each literal (never claim more)."""
-    return {str(v): sorted(x for x in kanji_variants(v) if x in text) for v in sorted(lits)}
+    """Record standalone (non-fractional) spellings found for each literal."""
+    return {str(v): sorted(x for x in kanji_variants(v)
+                           if standalone_occurrence(text, x)) for v in sorted(lits)}
 
 
 def source_literals_verified(lits: set[int], text: str) -> bool:
@@ -182,11 +208,13 @@ def source_literals_verified(lits: set[int], text: str) -> bool:
             # ができない」). Accept only that exact N/100 rate with the verbatim
             # kanji spelling in this clause; a wrong rate or numeral still fails.
             single = [v for v in lits if v and Fraction(v, 100) == rate
-                      and any(x in text for x in kanji_variants(v))]
+                      and any(standalone_occurrence(text, x) for x in kanji_variants(v))]
             return bool(single)
         used = {v for pair in pairs for v in pair}
-        return all(any(x in text for x in kanji_variants(v)) for v in (lits - used))
-    found = {v for v in lits if any(x in text for x in kanji_variants(v))}
+        return all(any(standalone_occurrence(text, x) for x in kanji_variants(v))
+                   for v in (lits - used))
+    found = {v for v in lits
+             if any(standalone_occurrence(text, x) for x in kanji_variants(v))}
     substantive = {v for v in lits if v not in (10, 100, 1000, 10000, 100000)}
     if not substantive <= found:
         return False
