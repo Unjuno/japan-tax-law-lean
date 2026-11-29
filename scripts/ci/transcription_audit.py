@@ -5980,6 +5980,32 @@ def checks():
            "article", "第七十二条の六十",
            ["の規定にかかわらず、五百万円を超える"])
 
+    # Batch 371 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 614(3) 二以下 ↔ LocalTax614TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第六百十四条",
+           ["となつたときは、その相手方としてその違反行為をした者は、二年以下の拘禁"])
+
+    yield ("地方税法 art. 724(5) 五十万を超える ↔ LocalTax724FiveHundredThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第七百二十四条",
+           ["万円を超える場合には、情状により、同項の罰金の額は、同項の規定にかかわらず、五十万円を超える額でその免れた税額に"])
+
+    yield ("地方税法 art. 701_56(2) 百万を超える ↔ LocalTax701_56OneMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七百一条の五十六",
+           ["前項の免れた税額が百万円を超える場合には、情状により、同項の罰金の額は、同項の規定にかかわらず、百万円を超える"])
+
+    yield ("地方税法 art. 701_12(4) 三百万を超える ↔ LocalTax701_12ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七百一条の十二",
+           ["るものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超えるときは、同項に規定する不申告"])
+
+    yield ("地方税法 art. 72_95(5) 五百万を超える ↔ LocalTax72_95FiveMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七十二条の九十五",
+           ["項の罰金の額は、同項の規定にかかわらず、五百万円を超える額でその免れた税額に"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
