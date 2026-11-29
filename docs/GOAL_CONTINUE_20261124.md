@@ -2061,6 +2061,38 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. All ledgers are committed here: batch 399 had not yet written
 Lean files when this evidence update was computed.
 
+### Eighty-fifth iteration (batch 399)
+
+A seventy-sixth delegated agent produced five units (`LocalTax448ThreeInclusive`,
+`90FiveHundredThousandInclusive`, `144_47FiveHundredThousandInclusiveAlt`,
+`739_6FiveHundredThousandInclusive`, `278FiveHundredThousandInclusiveAlt4`)
+with independent specs, kernel tests, scoped needles and batch-399 review;
+build 3108 jobs, transcription 990/990 with zero FAIL, invariants 17/17.
+Near-duplicate scores via the shared exact helper maxed at 0.7500 (pairwise
+0.7222, threshold 0.85 unchanged).
+
+The art. 448 unit was independently re-checked: its registered needle
+「円ホ三輪以上のもの（総務省令で定」 contains a full-width space which the
+audit normalizes; the text is genuinely present in the pinned article and the
+hardened gate returns `clause_correspondence=True` with 三 standalone. The
+adjacent 「〇・〇二リットル」 and 「〇・二五キロワット」 values remain
+unmodelled. Decimal fragments and 「一年以下」 candidates were rejected.
+
+CI run `46311245668` on `7764999eef` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T85.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2101 NOT_STARTED=394748 evidence=2104
+after:  FULLY_VERIFIED=2107 NOT_STARTED=394742 evidence=2110
+delta:  FULLY_VERIFIED=+6 NOT_STARTED=-6  evidence=+6
+progress_ledger: COUNTED; NOT_STARTED delta -6; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. All ledgers are committed here: batch 401 had not yet written
+Lean files when this evidence update was computed.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
