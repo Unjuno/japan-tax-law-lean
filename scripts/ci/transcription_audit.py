@@ -1370,6 +1370,11 @@ def checks():
            "325AC0000000073",
            "file", None,
            ["六億円を超える金額", "第十六条"])
+    # 航空機燃料税法 art.14(1)(4) — AircraftFuelNetTax.lean
+    yield ("航空機燃料税法 art.14(1)(4)（前号税額を控除した納付すべき税額）↔ AircraftFuelNetTax.lean",
+           "347AC0000000007",
+           "file", None,
+           ["第二号に掲げる航空機燃料税額から前号に掲げる航空機燃料税額を控除した金額に相当する航空機燃料税額（以下「納付すべき税額」という。）", "第十四条"])
     # 租税特別措置法施行令 art.80(3) 第2号 — SpecialTaxOrderArt80CapitalFeeFloor30k.lean
     yield ("租税特別措置法施行令 art.80(3) 第2号（合同会社 3万円下限）↔ SpecialTaxOrderArt80CapitalFeeFloor30k.lean",
            "332AC0000000026",
@@ -5559,10 +5564,10 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["\u6761\u7d04\u306e\u898f\u5b9a\u306b\u3088\u308a\u8f38\u5165\u306e\u5f8c\u7279\u5b9a\u306e\u7528\u9014\u306b\u4f9b\u3055\u308c\u308b\u3053\u3068\u3092\u6761\u4ef6\u3068\u3057\u3066\u95a2\u7a0e\u3092\u514d\u9664\u3059\u308b\u3053\u3068\u3068\u3055\u308c\u3066\u3044\u308b\u8ca8\u7269\u3067\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3082\u306e"])
-    # 令和八年度地方交付税特例省令 art.1(1) — Reiwa8LocalGrantCoefficientScale.lean
-    yield ("令和八年度地方交付税特例省令 1(1)（〇・二四八九七八七六三四係数）↔ Reiwa8LocalGrantCoefficientScale.lean",
-           "508M60000008056", "article", "第一条",
-           ['令和八年四月において各地方団体に対して交付すべき地方交付税の額は、地方交付税法第十六条第一項の規定にかかわらず、当該地方団体の令和七年度分の普通交付税の額に〇・二四八九七八七六三四を乗じて得た額とする。'])
+    # 航空機燃料譲与税法施行規則 art.1(2) — AviationFuelGrantHalfFloor.lean
+    yield ("航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean",
+           "347M50000008026", "article", "第一条",
+           ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
 
 def main() -> int:
