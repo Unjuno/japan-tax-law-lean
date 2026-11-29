@@ -1,12 +1,21 @@
 # Adversarial audit of the completion gate
 
+<<<<<<< HEAD
 repo: `C:\Users\junny\Desktop\japan-tax-law-lean-iter18`
+=======
+repo: `C:\Users\junny\Desktop\japan-tax-law-lean-iter17`
+>>>>>>> origin/main
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
+<<<<<<< HEAD
 - evidence file: C:\Users\junny\Desktop\japan-tax-law-lean-iter18\data\verification_evidence.json
 - durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1306, "NOT_STARTED": 1}
+=======
+- evidence file: C:\Users\junny\Desktop\japan-tax-law-lean-iter17\data\verification_evidence.json
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1309, "NOT_STARTED": 1}
+>>>>>>> origin/main
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|
