@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # CarbonContentCeiling — 不当廉売関税政令 art.1 炭素含有量 0.25 percent ceiling
+    yield ("不当廉売関税政令 art.1（炭素含有量0.25パーセント未満）↔ CarbonContentCeiling.lean",
+           "504CO0000000372", "article", "第一条", ["炭素の含有量が全重量の〇・二五パーセント未満のもの"])
     # BoronContentInterval — 不当廉売関税政令 art.1 ロ(1) ほう素含有量区間
     yield ("不当廉売関税政令 art.1 ロ(1)（ほう素0.0008%〜0.007%）↔ BoronContentInterval.lean",
            "504CO0000000372", "article", "第一条", ["ほう素の含有量が全重量の〇・〇〇〇八パーセント以上〇・〇〇七パーセント以下のもの"])

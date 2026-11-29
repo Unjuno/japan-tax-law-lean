@@ -160,6 +160,9 @@ import JapanTaxLaw.CapitalTieredAmountTests
 import JapanTaxLaw.CarCountReferenceDate
 import JapanTaxLaw.CarCountReferenceDateSpec
 import JapanTaxLaw.CarCountReferenceDateTests
+import JapanTaxLaw.CarbonContentCeiling
+import JapanTaxLaw.CarbonContentCeilingSpec
+import JapanTaxLaw.CarbonContentCeilingTests
 import JapanTaxLaw.CareMedicalPremium80k
 import JapanTaxLaw.CareMedicalPremium80kSpec
 import JapanTaxLaw.CareMedicalPremium80kTests
