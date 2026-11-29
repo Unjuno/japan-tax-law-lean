@@ -6162,6 +6162,58 @@ def checks():
            "article", "第七十二条の八十",
            ["二以上ある場合における第一項の規定の適用、前項に規定する信託財産の給付を受けることとされている者に該当するかどうかの判定その他前二項の規"])
 
+    # Batch 383 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 71_55(5) 三百万を超える ↔ LocalTax71_55ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七十一条の五十五",
+           ["ないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超える"])
+
+    yield ("地方税法 art. 169(3) 二以下 ↔ LocalTax169TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第百六十九条",
+           ["行為をした者は、二年以下"])
+
+    yield ("地方税法 art. 314_2(1) 二万五千を超える ↔ LocalTax314_2TwentyFiveThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の二",
+           ["額が二万五千円を超える場合には、二万五千円）"])
+
+    yield ("地方税法 art. 72_49_3(4) 五百万を超える ↔ LocalTax72_49_3FiveMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七十二条の四十九の三",
+           ["額が五百万円を超える場合には、情状により、同項の罰金の額は、同項の規定にかかわらず、"])
+
+    yield ("地方税法 art. 295(1) 百三十五万を超える ↔ LocalTax295OneMillionThreeHundredFiftyThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第二百九十五条",
+           ["額が百三十五万円を超える場合を除く。）"])
+
+    # Batch 387 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 72_39_2(2) 百万以下 ↔ LocalTax72_39_2OneMillionInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十二条の三十九の二",
+           ["百万円以下である場合、その猶予の期"])
+
+    yield ("地方税法 art. 701_7(2) 百万を超える ↔ LocalTax701_7OneMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七百一条の七",
+           ["百万円を超える額でその納入しなかつた金"])
+
+    yield ("地方税法 art. 72_49_3(2) 千万を超える ↔ LocalTax72_49_3TenMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七十二条の四十九の三",
+           ["千万円を超える額でその免れた税額に相当する額以下の額とすることができる。"])
+
+    yield ("地方税法 art. 700_57(1) 三十万以下 ↔ LocalTax700_57ThreeHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百条の五十七",
+           ["について虚偽の申告又は報告をしたときは、その違反行為をした者は、三十万円以下"])
+
+    yield ("地方税法 art. 314_2(2) 二千四百万以下 ↔ LocalTax314_2TwentyFourMillionInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の二",
+           ["の合計所得金額が二千四百万円以下"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
