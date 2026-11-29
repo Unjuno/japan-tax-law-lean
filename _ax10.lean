@@ -1,0 +1,4 @@
+import JapanTaxLaw.InheritanceTaxArt59SupplementaryReadingSpec
+#print axioms JapanTaxLaw.InheritanceTaxArt59SupplementaryReading.spec_agrees
+#print axioms JapanTaxLaw.InheritanceTaxArt59SupplementaryReading.spec_text_agrees
+#print axioms JapanTaxLaw.InheritanceTaxArt59SupplementaryReading.reading_clears_targets
