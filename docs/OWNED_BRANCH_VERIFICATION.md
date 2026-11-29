@@ -452,6 +452,21 @@ $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
   (first runs interrupted by server restarts; one L7 drift signal regenerated)
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Five further serial 300-unit batches of the short-dispatch guard (no new
+pipeline, continuing the existing honest class) added 1500 units, failed=0,
+into five new shards; main ledger still 95.7 MB. Batches were kept small because
+long-running background jobs were repeatedly killed by server restarts.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=319541, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=77311, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=77311 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=77311 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 306 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+  (L7 + coverage drift on first run, regenerated, then clean)
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
