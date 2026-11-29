@@ -17,11 +17,11 @@ only from recorded evidence in `data/verification_evidence.json`.
 
 | status | units |
 |---|---:|
-| NOT_STARTED | 154116 |
-| PARTIAL | 90883 |
+| NOT_STARTED | 154101 |
+| PARTIAL | 90853 |
 | PROVED_SCOPE | 0 |
-| FULLY_VERIFIED | 21705 |
-| BLOCKED | 1403 |
+| FULLY_VERIFIED | 21746 |
+| BLOCKED | 1407 |
 | STALE | 0 |
 
 ## Verification axes required for FULLY_VERIFIED
