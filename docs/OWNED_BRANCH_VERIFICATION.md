@@ -675,6 +675,22 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Eighth content-bearing family: `batch_range_sharded_pipeline.py` covers 11 units
+with 「A円を超えB円以下」 plus co-occurring numerals (excluded by the narrow range
+guard). The actual edges are typed as Nat constants; the range predicate and
+the independent two-negated-comparison spec agree universally over all Nat
+amounts; all four boundaries are kernel-decided. Other constants RECORDED NOT
+resolved. 2 tests added. Batches verified=8/3/0, failed=0.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=316916, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79936, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79936 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79936 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 342 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
