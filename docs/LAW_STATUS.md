@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 218
+- with >=1 pinned literal check (semantic model): 217
 - with recorded human legal review: 0
 
 ## All laws
@@ -318,7 +318,7 @@ a completion flag.
 | `503CO0000000065` | 炭酸二カリウムに対して課する不当廉売関税に関する政令 | 503CO0000000065_20260709_508CO0000000223 | CurrentEnforced | YES | ok | 8 | YES (1) | NO |
 | `503CO0000000128` | 電子計算機を使用して作成する国税関係帳簿書類の保存方法等の特例に関する法律施行令 | 503CO0000000128_20240101_504CO0000000147 | CurrentEnforced | YES | ok | 8 | NO (0) | NO |
 | `503M60000008031` | 過疎地域の持続的発展の支援に関する特別措置法第二十四条の地方税の課税免除又は不均一課税に | 503M60000008031_20240401_506M60000008035 | CurrentEnforced | YES | ok | 7 | YES (1) | NO |
-| `504M60000008016` | 新型コロナウイルス感染症対策地方税減収補塡特別交付金に関する省令 | 504M60000008016_20220318_000000000000000 | CurrentEnforced | YES | ok | 6 | YES (1) | NO |
+| `504M60000008016` | 新型コロナウイルス感染症対策地方税減収補塡特別交付金に関する省令 | 504M60000008016_20220318_000000000000000 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `504CO0000000179` | 国際関係の緊急時に特定の国を原産地とする物品に課する関税に関する政令 | 504CO0000000179_20260401_508CO0000000086 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `504CO0000000300` | 森林環境税及び森林環境譲与税に関する法律施行令 | 504CO0000000300_20260401_508CO0000000083 | CurrentEnforced | YES | ok | 15 | YES (1) | NO |
 | `504CO0000000372` | 溶融亜鉛めっき鉄線に対して課する不当廉売関税に関する政令 | 504CO0000000372_20221208_000000000000000 | CurrentEnforced | YES | ok | 6 | YES (3) | NO |
