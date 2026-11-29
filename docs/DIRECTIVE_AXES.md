@@ -5,19 +5,19 @@ Do not hand-edit. Regenerate with `python scripts/ci/directive_axes.py`.
 Eight technical axes are tracked separately; full technical evidence does NOT establish human legal review or whole-article coverage. COMPUTABLE_SLICE_ONLY units are never counted as whole-article norms.
 
 - normative units: 396854
-- expanded units (with committed evidence): 1314
+- expanded units (with committed evidence): 1317
 - independent human legal review axis: `LEGAL_REVIEW_PENDING` (never auto-satisfied)
 
 | axis | achieved units | remaining units |
 |---|---:|---:|
-| SOURCE_ACQUIRED | 1314 | 395540 |
-| VERSION_PINNED | 1314 | 395540 |
-| STRUCTURE_IDENTIFIED | 1308 | 395546 |
-| NORM_DECOMPOSED | 1313 | 395541 |
-| NORMS_FORMALIZED | 1314 | 395540 |
-| SPEC_IMPL_CORRESPONDENCE | 1314 | 395540 |
-| BOUNDARY_CHECKED | 1314 | 395540 |
-| SOURCE_AUDITED | 1314 | 395540 |
+| SOURCE_ACQUIRED | 1317 | 395537 |
+| VERSION_PINNED | 1317 | 395537 |
+| STRUCTURE_IDENTIFIED | 1311 | 395543 |
+| NORM_DECOMPOSED | 1316 | 395538 |
+| NORMS_FORMALIZED | 1317 | 395537 |
+| SPEC_IMPL_CORRESPONDENCE | 1317 | 395537 |
+| BOUNDARY_CHECKED | 1317 | 395537 |
+| SOURCE_AUDITED | 1317 | 395537 |
 
 ## Normative detail categories recorded separately
 
