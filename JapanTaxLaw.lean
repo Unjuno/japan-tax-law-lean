@@ -2706,6 +2706,9 @@ import JapanTaxLaw.TaxAccountantPenaltyCapTests
 import JapanTaxLaw.TaxAccountantRegDelegatedAmount
 import JapanTaxLaw.TaxAccountantRegDelegatedAmountSpec
 import JapanTaxLaw.TaxAccountantRegDelegatedAmountTests
+import JapanTaxLaw.TaxAffairsExperienceTwoYears
+import JapanTaxLaw.TaxAffairsExperienceTwoYearsSpec
+import JapanTaxLaw.TaxAffairsExperienceTwoYearsTests
 import JapanTaxLaw.TaxBaseRounding
 import JapanTaxLaw.TaxBaseRoundingSpec
 import JapanTaxLaw.TaxBaseRoundingTests
