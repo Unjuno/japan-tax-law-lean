@@ -6032,6 +6032,32 @@ def checks():
            "article", "第七百三十三条の十八",
            ["納税者又は特別徴収義務者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超える"])
 
+    # Batch 375 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 701_66(1) 三以下 ↔ LocalTax701_66ThreeInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の六十六",
+           ["三年以下の拘禁刑若し"])
+
+    yield ("地方税法 art. 701_61(4) 三百万以下 ↔ LocalTax701_61ThreeMillionInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の六十一",
+           ["三百万円以下の部分に相当"])
+
+    yield ("地方税法 art. 191(1) 三十万以下 ↔ LocalTax191ThreeHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第百九十一条",
+           ["をした者は、三十万円以下の罰金"])
+
+    yield ("地方税法 art. 292(1) 五百万以下 ↔ LocalTax292FiveMillionInclusive.lean",
+           "325AC0000000226",
+           "article", "第二百九十二条",
+           ["金額が五百万円以下であること。"])
+
+    yield ("地方税法 art. 71_42(1) 五十万以下 ↔ LocalTax71_42FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十一条の四十二",
+           ["刑又は五十万円以下の罰金に処す"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
