@@ -16505,3 +16505,12 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 0/5 含まれる、6/50 除外。D=PASS。
 - **C/U**: 手数料額・検査期間区分・他の車両区分・臨時検査の0.5乗は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+
+### InheritanceTaxArt59SupplementaryReading.lean — 相続税法 附則第五十九条第五項第二文（納期限・金額・利子税の読替え）— Batch EA17
+
+- **pin**: law `325AC0000000073`, 附則 第五十九条 第五項 第二文; needle = 全文 424 文字（原文から一字一句 independent re-extraction）。附則条文のため file-kind locator を使用し、`find_article_text`（本則のみ）の誤認を回避。
+- **独立再抽出**: 原文の三つの読替え（第一号の「の納期限までの期間の月数」→「の納期限までの期間」、第一号の控除後金額→「金額」、第二号の月数按分利子税額→「に応じ、利子税の割合を乗じて算出した金額」）を `Phrase` の三組と `unrelated` に写像。実装はパターン一致、独立仕様は連鎖した命題的等価条件で書き、全称定理 `spec_agrees` / `spec_text_agrees` が全 inhabitant と任意リストで照合（公理は `propext` / `Quot.sound` のみ、`sorryAx`・`Classical.choice` なし）。
+- **H/T/D**: 三つの置換がすべて適用されること、置換済み・無関係文言が不変であること、冪等性・長さ保存・置換後に対象が残らないことをカーネルで決定。境界的数量カテゴリは 0 個（空）/ 1 個（単一対象）/ 0 個への saturation。D=PASS。
+- **C/U**: 「この場合において」の発動条件、同項の実質計算（納期限・割合・分割納付の算術）、他項・他号は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
