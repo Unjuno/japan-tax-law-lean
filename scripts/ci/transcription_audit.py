@@ -6396,6 +6396,32 @@ def checks():
            "article", "第二百九十九条",
            ["又は五十万円以下の罰金に処する。一前条の規"])
 
+    # Batch 403 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 354(1) 五十万以下 ↔ LocalTax354FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百五十四条",
+           ["は、その違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。一前条の規定による帳簿書類その他の物件の"])
+
+    yield ("地方税法 art. 526(1) 五十万以下 ↔ LocalTax526FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第五百二十六条",
+           ["違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。一前条の規定によ"])
+
+    yield ("地方税法 art. 589(1) 五十万以下 ↔ LocalTax589FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第五百八十九条",
+           ["は、その違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。一前条の規定による帳簿書類その他"])
+
+    yield ("地方税法 art. 675(1) 五十万以下 ↔ LocalTax675FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第六百七十五条",
+           ["は、その違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。一前条の規定による帳簿書類その他の物件の検査を拒"])
+
+    yield ("地方税法 art. 144_33(5) 五十万以下 ↔ LocalTax144_33FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の三十三",
+           ["違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。一前条第"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
