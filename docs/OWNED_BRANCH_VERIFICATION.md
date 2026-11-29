@@ -467,6 +467,23 @@ $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
   (L7 + coverage drift on first run, regenerated, then clean)
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New companion guard `batch_cross_law_long_sharded_pipeline.py` covers the
+401-1200 char slice of resolved cross-law links that the short-text cross-law
+pipeline excludes (3284 candidates measured). Same honest link gate and
+independent spec; resolved law/article/version recorded, referenced content NOT
+resolved. 4 guard tests added. Three serial batches verified=300/300/103,
+failed=0, into three shards; main ledger still 95.7 MB.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=318838, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=78014, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=78014 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=78014 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 310 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+  (long runs interrupted by restarts; final clean run recorded)
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
