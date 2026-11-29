@@ -1,140 +1,266 @@
 {
   "records": [
     {
-      "local_id": "LOCAL-011002",
-      "name": "札幌市税条例",
+      "acquisition": "webfetch text (SSL-blocked direct HTTP)",
+      "contains_article_1": true,
+      "contains_article_26": true,
+      "contains_tax_rate": true,
       "lg_code": "011002",
+      "local_id": "LOCAL-011002",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": true,
+          "article_26_present": true,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "札幌市税条例",
+      "note": "条例本文テキスト（未施行条文含む）。機械的取得のみ、人間レビューなし。webfetch経由のため元HTMLバイトとの同一性は未検証。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "北海道",
-      "source_url": "https://www.city.sapporo.jp/ncms/reiki/d1w_reiki_nonframe/H325901010044/H325901010044_misikou_j.html",
+      "size_bytes": 1122168,
       "source_file": "data\\raw\\local_ordinances\\011002_sapporo_city_tax_ordinance.txt",
       "source_sha256": "78c9a8add670c25d710597028aa350a2dd52275d23311b1ce9421d4fc28a2b86",
-      "size_bytes": 1122168,
-      "acquisition": "webfetch text (SSL-blocked direct HTTP)",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "contains_tax_rate": true,
-      "contains_article_26": true,
-      "contains_article_1": true,
-      "note": "条例本文テキスト（未施行条文含む）。機械的取得のみ、人間レビューなし。webfetch経由のため元HTMLバイトとの同一性は未検証。"
+      "source_url": "https://www.city.sapporo.jp/ncms/reiki/d1w_reiki_nonframe/H325901010044/H325901010044_misikou_j.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED"
     },
     {
-      "local_id": "LOCAL-141003",
-      "name": "横浜市税条例",
+      "acquired_at": "2026-11-25T13:14:54+00:00",
+      "contains_tax_rate": true,
       "lg_code": "141003",
+      "local_id": "LOCAL-141003",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "横浜市税条例",
+      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "神奈川県",
-      "source_url": "https://cgi.city.yokohama.lg.jp/somu/reiki/reiki_honbun/g202RG00000570.html",
+      "size_bytes": 1687065,
       "source_file": "data\\raw\\local_ordinances\\141003_横浜市_tax_ordinance.html",
       "source_sha256": "c61a8d62283fdc98d274b074a92c890d2f3e6db7261145515a438a7395898ea1",
-      "size_bytes": 1687065,
-      "acquired_at": "2026-11-25T13:14:54+00:00",
-      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 268114,
-      "contains_tax_rate": true
+      "source_url": "https://cgi.city.yokohama.lg.jp/somu/reiki/reiki_honbun/g202RG00000570.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 268114
     },
     {
-      "local_id": "LOCAL-231002",
-      "name": "名古屋市市税条例",
+      "acquired_at": "2026-11-25T13:15:19+00:00",
+      "contains_tax_rate": true,
       "lg_code": "231002",
+      "local_id": "LOCAL-231002",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "名古屋市市税条例",
+      "note": "条例本文 (HTML/PDF); 機械的取得のみ、人間レビューなし。PDFは未抽出。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "愛知県",
-      "source_url": "https://www1.g-reiki.net/k_nagoya/reiki_honbun/i502RG00000432.html",
+      "size_bytes": 1194120,
       "source_file": "data\\raw\\local_ordinances\\231002_名古屋市_tax_ordinance.html",
       "source_sha256": "d10051690c9577c14cd19c6073ea40629bd4577f130196d35aa544130f347866",
-      "size_bytes": 1194120,
-      "acquired_at": "2026-11-25T13:15:19+00:00",
-      "note": "条例本文 (HTML/PDF); 機械的取得のみ、人間レビューなし。PDFは未抽出。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 184165,
-      "contains_tax_rate": true
+      "source_url": "https://www1.g-reiki.net/k_nagoya/reiki_honbun/i502RG00000432.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 184165
     },
     {
-      "local_id": "LOCAL-271004",
-      "name": "大阪市市税条例",
+      "acquired_at": "2026-11-25T13:15:19+00:00",
+      "contains_tax_rate": null,
       "lg_code": "271004",
+      "local_id": "LOCAL-271004",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": false,
+          "has_income_tax": false,
+          "has_tax_rate": false,
+          "has_uniform_tax": false,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "大阪市市税条例",
+      "note": "条例本文 (HTML/PDF); 機械的取得のみ、人間レビューなし。PDFは未抽出。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "大阪府",
-      "source_url": "https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000506/506788/sizeijourei.pdf",
+      "size_bytes": 1417616,
       "source_file": "data\\raw\\local_ordinances\\271004_大阪市_tax_ordinance.pdf",
       "source_sha256": "d8941e0259c105ca3e866d9a24cfeda635c2ed2bff964699b84bde1fc43ccb04",
-      "size_bytes": 1417616,
-      "acquired_at": "2026-11-25T13:15:19+00:00",
-      "note": "条例本文 (HTML/PDF); 機械的取得のみ、人間レビューなし。PDFは未抽出。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 0,
-      "contains_tax_rate": null
+      "source_url": "https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000506/506788/sizeijourei.pdf",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 0
     },
     {
-      "local_id": "LOCAL-401307",
-      "name": "福岡市市税条例",
+      "acquired_at": "2026-11-25T13:29:59+00:00",
+      "contains_tax_rate": true,
       "lg_code": "401307",
+      "local_id": "LOCAL-401307",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "福岡市市税条例",
+      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "福岡県",
-      "source_url": "https://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00000302.html",
+      "size_bytes": 1184270,
       "source_file": "data\\raw\\local_ordinances\\401307_福岡市_tax_ordinance.html",
       "source_sha256": "58217d10bd31801ecd4190e718fdb99f2a4ddd305cb5c35f7c1c3ae312efbd77",
-      "size_bytes": 1184270,
-      "acquired_at": "2026-11-25T13:29:59+00:00",
-      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 187254,
-      "contains_tax_rate": true
+      "source_url": "https://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00000302.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 187254
     },
     {
-      "local_id": "LOCAL-281000",
-      "name": "神戸市市税条例",
+      "acquired_at": "2026-11-25T14:16:35+00:00",
+      "contains_tax_rate": true,
       "lg_code": "281000",
+      "local_id": "LOCAL-281000",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "神戸市市税条例",
+      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "兵庫県",
-      "source_url": "https://www1.g-reiki.net/city.kobe/reiki_honbun/k302RG00000443.html",
+      "size_bytes": 3237614,
       "source_file": "data\\raw\\local_ordinances\\281000_神戸市_tax_ordinance.html",
       "source_sha256": "cc57f4267c9c3e50c137e65d773b73e9f442e7be5e5ca4a03bb232eb37230602",
-      "size_bytes": 3237614,
-      "acquired_at": "2026-11-25T14:16:35+00:00",
-      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 508539,
-      "contains_tax_rate": true
+      "source_url": "https://www1.g-reiki.net/city.kobe/reiki_honbun/k302RG00000443.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 508539
     },
     {
-      "local_id": "LOCAL-262048",
-      "name": "宇治市税条例",
+      "acquired_at": "2026-11-26T07:52:54+00:00",
+      "contains_tax_rate": true,
       "lg_code": "262048",
+      "local_id": "LOCAL-262048",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "宇治市税条例",
+      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "京都府",
-      "source_url": "https://reiki-web.city.uji.kyoto.jp/reiki/reiki_honbun/k106RG00000300.html",
+      "size_bytes": 2275648,
       "source_file": "data\\raw\\local_ordinances\\262048_宇治市_tax_ordinance.html",
       "source_sha256": "5d195a7f26cf872963f452f6c9c420f833117c2a2e5718092c76f1ec37359cf5",
-      "size_bytes": 2275648,
-      "acquired_at": "2026-11-26T07:52:54+00:00",
-      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 341293,
-      "contains_tax_rate": true
+      "source_url": "https://reiki-web.city.uji.kyoto.jp/reiki/reiki_honbun/k106RG00000300.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 341293
     },
     {
-      "local_id": "LOCAL-402168",
-      "name": "小郡市税条例",
+      "acquired_at": "2026-11-26T07:52:55+00:00",
+      "contains_tax_rate": true,
       "lg_code": "402168",
+      "local_id": "LOCAL-402168",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "小郡市税条例",
+      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "福岡県",
-      "source_url": "http://www1.g-reiki.net/ogori/reiki_honbun/q018RG00000158.html",
+      "size_bytes": 2282315,
       "source_file": "data\\raw\\local_ordinances\\402168_小郡市_tax_ordinance.html",
       "source_sha256": "843ed3b60d9d46e6b8862cdbde74e9ea0e89ef67af53ed511547f6ef0863b77a",
-      "size_bytes": 2282315,
-      "acquired_at": "2026-11-26T07:52:55+00:00",
-      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 348175,
-      "contains_tax_rate": true
+      "source_url": "http://www1.g-reiki.net/ogori/reiki_honbun/q018RG00000158.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 348175
     },
     {
-      "local_id": "LOCAL-404217",
-      "name": "桂川町税条例",
+      "acquired_at": "2026-11-26T07:52:57+00:00",
+      "contains_tax_rate": true,
       "lg_code": "404217",
+      "local_id": "LOCAL-404217",
+      "mechanical_review": {
+        "facts": {
+          "article_1_present": false,
+          "article_26_present": false,
+          "has_fixed_tax": true,
+          "has_income_tax": true,
+          "has_tax_rate": true,
+          "has_uniform_tax": true,
+          "uniform_3000": false
+        },
+        "note": "SHA pin and statutory phrase extraction only; NOT human legal review",
+        "sha_verified": true,
+        "tool": "goal208/review_ordinances.py"
+      },
+      "name": "桂川町税条例",
+      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。 | mechanically reviewed (SHA + phrase extraction); human legal review pending",
       "pref_name": "福岡県",
-      "source_url": "http://www1.g-reiki.net/keisen/reiki_honbun/q046RG00000154.html",
+      "size_bytes": 2332676,
       "source_file": "data\\raw\\local_ordinances\\404217_桂川町_tax_ordinance.html",
       "source_sha256": "bf2300de90dc8120118e685021b0b6d5e29d3f6b562ced4544bd549fe3b05ee1",
-      "size_bytes": 2332676,
-      "acquired_at": "2026-11-26T07:52:57+00:00",
-      "note": "条例本文HTML; 機械的取得のみ、人間レビューなし。",
-      "status": "ACQUIRED_NOT_REVIEWED",
-      "text_len_normalized": 354574,
-      "contains_tax_rate": true
+      "source_url": "http://www1.g-reiki.net/keisen/reiki_honbun/q046RG00000154.html",
+      "status": "ACQUIRED_MECHANICALLY_REVIEWED",
+      "text_len_normalized": 354574
     }
   ]
 }
