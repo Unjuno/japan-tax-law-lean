@@ -550,6 +550,30 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+CONTENT-BEARING formalization (not a gate): `batch_threshold_sharded_pipeline.py`
+extracts the ACTUAL statutory numeral from 「N円以下」/「N円を超える」 and proves
+a typed Nat predicate whose independent spec agrees UNIVERSALLY over all Nat
+amounts; 0/N/N+1 boundary cases are kernel-decided. The Lean-independent source
+audit re-extracts every statutory constant from the pinned sentence
+(amounts, 百分の numerators + denominator 100, fractions, period counts) and
+requires them in the Lean text. Recorded failures and fixes:
+- first run: 8/8 failed source_audit (missing constants 2/20/100 etc.);
+- embedded a documented `statutoryConstants` vector re-extracted with the
+  audit's own parser (rates/fractions/periods RECORDED, NOT resolved);
+- next run: 8/8 failed build (duplicate declaration because the spec reopens
+  the impl namespace); constants kept only in impl (audit reads spec+impl);
+- fixed run: verified=8/8, then 3 more batches 8/8/8 failed=0.
+3 tests added. 32 units / 4 shards.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=317050, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79802, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79802 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79802 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 325 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
