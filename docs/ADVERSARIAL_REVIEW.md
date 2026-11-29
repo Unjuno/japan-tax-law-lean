@@ -16497,3 +16497,11 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 0→1, 5→5, 10→10, 20→10 (k=1)。普遍定理 2 件。D=PASS。
 - **C/U**: 税率表の検索・標準税率の認定・他号は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+### HalfTonPassengerCarClass.lean — 災害特別交付税政令 art.7 第一号イ(1)（車両重量0.5トン以下）— Batch EA16
+
+- **pin**: law `346AC0000000089`, article 第七条 第一号イ(1); needle「車両重量が〇・五トン以下のもの」.
+- **独立再抽出**: 車両重量を 0.1 トン単位で表し `scaled <= 5`（以下は含む）。独立仕様は `scaled < 6` で書き、ブリッジは初等的 Nat 補題（公理依存なし）。
+- **H/T/D**: 0/5 含まれる、6/50 除外。D=PASS。
+- **C/U**: 手数料額・検査期間区分・他の車両区分・臨時検査の0.5乗は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。

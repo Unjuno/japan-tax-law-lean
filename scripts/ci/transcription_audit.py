@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
+    yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
+           "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
     # UnevenTaxRateClamp — 震災復興特別交付税省令 art.2 不均一課税税率の上下限
     yield ("震災復興特別交付税省令 art.2（不均一課税税率の clamp）↔ UnevenTaxRateClamp.lean",
            "507M60000008043", "article", "第二条", ["当該率が標準税率を超えるときは当該標準税率とし、当該率がそれぞれの税率区分に係る標準税率に０．１を乗じて得た率に満たないときは当該標準税率に０．１を乗じて得た率とする"])
