@@ -11,6 +11,7 @@ never a completion gate or a semantic/legal claim.
 
 | law_id | stated article | needle hits | scoped positions | D |
 |---|---|---:|---:|---|
+| `346AC0000000089` | 第七条 | 5 | 5 | PASS |
 | `507M60000008043` | 第二条 | 3 | 3 | PASS |
 | `504CO0000000372` | 第一条 | 3 | 3 | PASS |
 | `504CO0000000372` | 第一条 | 3 | 3 | PASS |
@@ -178,6 +179,7 @@ never a completion gate or a semantic/legal claim.
 | `332CO0000000043` | (file-level) | 235 | 236 | PASS |
 | `330AC0000000104` | (file-level) | 20 | 21 | PASS |
 | `325AC0000000073` | (file-level) | 9 | 10 | PASS |
+| `329AC0000000188` | 2 | 3 | 3 | FAIL |
 | `325AC0000000073` | (file-level) | 16 | 17 | PASS |
 | `347AC0000000007` | (file-level) | 18 | 19 | PASS |
 | `332AC0000000026` | (file-level) | 3 | 6 | PASS |
@@ -868,5 +870,3 @@ never a completion gate or a semantic/legal claim.
 | `337CO0000000135` | 第二十五条 | 3 | 3 | PASS |
 | `143AC0000000054` | (file-level) | 3 | 3 | PASS |
 | `347M50000008026` | 第一条 | 2 | 2 | PASS |
-| `325CO0000000245` | (file-level) | 7 | 7 | PASS |
-| `332AC0000000026` | (file-level) | 3 | 3 | PASS |
