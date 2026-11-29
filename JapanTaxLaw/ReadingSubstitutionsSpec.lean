@@ -13,6 +13,6 @@ def tableValid : Bool :=
 theorem allPairsValid : tableValid = true := by
   native_decide
 
-theorem countIs294 : pairCount = 294 := by native_decide
+theorem countIs367 : pairCount = 367 := by native_decide
 
 end JapanTaxLaw.ReadingSubstitutions
