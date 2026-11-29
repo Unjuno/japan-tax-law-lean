@@ -99,9 +99,15 @@ def rule_evidence_ledger(root: Path = REPO) -> dict:
     ev_p = Path(root) / "data" / "verification_evidence.json"
     problems: list[str] = []
     state = json.loads(state_p.read_text(encoding="utf-8")) if state_p.exists() else {}
-    ev = json.loads(ev_p.read_text(encoding="utf-8")) if ev_p.exists() else {}
+    shard_dir = ev_p.parent / "evidence_shards"
+    if shard_dir.exists():
+        ev = {"records": {}}
+        for sp in sorted(shard_dir.glob("shard_*.json")):
+            ev["records"].update(json.loads(sp.read_text(encoding="utf-8")).get("records", {}))
+    else:
+        ev = json.loads(ev_p.read_text(encoding="utf-8")) if ev_p.exists() else {}
     records = ev.get("records", {})
-    if not state_p.exists() or not ev_p.exists():
+    if not state_p.exists() or not (ev_p.exists() or shard_dir.exists()):
         problems.append("missing_durable_ledger")
     for uid, recs in records.items():
         for r in recs:

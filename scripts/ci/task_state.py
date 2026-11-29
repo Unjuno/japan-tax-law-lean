@@ -17,12 +17,14 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 STATE_PATH = REPO / "data" / "task_state.json"
 EVIDENCE_PATH = REPO / "data" / "verification_evidence.json"
+EVIDENCE_SHARD_DIR = EVIDENCE_PATH.parent / "evidence_shards"
 
 SCHEMA_STATE = "task-state-v2"
 SCHEMA_EVIDENCE = "verification-evidence-v1"
@@ -175,7 +177,32 @@ def merge_state(state: dict, generated_units: list[dict]) -> dict:
     return state
 
 
+def _shard_dir_for(path: Path) -> Path:
+    return path.parent / "evidence_shards"
+
+
+def _shard_path(shard_dir: Path, uid: str) -> Path:
+    key = uid[0].lower() if uid and uid[0].lower() in "0123456789abcdef" else "other"
+    return shard_dir / f"shard_{key}.json"
+
+
 def load_evidence(path: Path = EVIDENCE_PATH) -> dict:
+    """Load evidence from shards when present, else the legacy single file.
+
+    Sharding keeps each durable file well under GitHub's 100 MB hard limit.
+    It changes no records, axes or identifiers — only their storage layout.
+    """
+    shard_dir = _shard_dir_for(path)
+    if shard_dir.exists():
+        merged: dict = {"schema": SCHEMA_EVIDENCE, "records": {}}
+        for p in sorted(shard_dir.glob("shard_*.json")):
+            merged["records"].update(_read_json(p, {"records": {}}).get("records", {}))
+        legacy = _read_json(path, {})
+        for k, v in legacy.items():
+            if k != "records":
+                merged[k] = v
+        merged.setdefault("schema", SCHEMA_EVIDENCE)
+        return merged
     ev = _read_json(path, {"schema": SCHEMA_EVIDENCE, "records": {}})
     ev.setdefault("schema", SCHEMA_EVIDENCE)
     ev.setdefault("records", {})
@@ -190,8 +217,29 @@ def save_evidence(evidence: dict, path: Path = EVIDENCE_PATH) -> None:
     records recorded by a concurrent or interleaved writer.
     """
     evidence["schema"] = SCHEMA_EVIDENCE
-    on_disk = _read_json(path, {"records": {}})
     ours = evidence.setdefault("records", {})
+    shard_dir = _shard_dir_for(path)
+    if shard_dir.exists():
+        grouped: dict[Path, dict] = defaultdict(dict)
+        for uid, recs in ours.items():
+            grouped[_shard_path(shard_dir, uid)][uid] = recs
+        for sp, incoming in grouped.items():
+            on_disk = _read_json(sp, {"records": {}}).get("records", {}) or {}
+            merged = {uid: list(recs) for uid, recs in on_disk.items()}
+            for uid, recs in incoming.items():
+                if uid not in merged:
+                    merged[uid] = list(recs)
+                    continue
+                seen = {(r.get("axis"), r.get("evidence_ref"), r.get("date"))
+                        for r in merged[uid]}
+                for r in recs:
+                    key = (r.get("axis"), r.get("evidence_ref"), r.get("date"))
+                    if key not in seen:
+                        merged[uid].append(r)
+                        seen.add(key)
+            _atomic_write(sp, {"schema": SCHEMA_EVIDENCE, "records": merged})
+        return
+    on_disk = _read_json(path, {"records": {}})
     for uid, recs in (on_disk.get("records") or {}).items():
         if uid not in ours:
             ours[uid] = list(recs)
