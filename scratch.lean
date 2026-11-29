@@ -1,0 +1,2 @@
+import JapanTaxLaw.UnForcesLocalTaxEnforcementDateReiwa1Spec
+#print axioms JapanTaxLaw.UnForcesLocalTaxEnforcementDateReiwa1.agree_enforcement_date

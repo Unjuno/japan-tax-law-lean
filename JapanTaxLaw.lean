@@ -2921,3 +2921,6 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
+import JapanTaxLaw.UnForcesLocalTaxEnforcementDateReiwa1
+import JapanTaxLaw.UnForcesLocalTaxEnforcementDateReiwa1Spec
+import JapanTaxLaw.UnForcesLocalTaxEnforcementDateReiwa1Tests
