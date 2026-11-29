@@ -2093,6 +2093,34 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. All ledgers are committed here: batch 401 had not yet written
 Lean files when this evidence update was computed.
 
+### Eighty-sixth iteration (batch 401)
+
+A seventy-seventh delegated agent produced five units (`LocalTax78FiveHundredThousandInclusive`,
+`328_11FiveHundredThousandInclusive`, `265FiveHundredThousandInclusiveAlt`,
+`483FiveHundredThousandInclusiveAlt`, `299FiveHundredThousandInclusiveAlt3`)
+with independent specs, kernel tests, scoped needles and batch-401 review;
+build 3123 jobs, transcription 995/995 with zero FAIL, invariants 17/17.
+Near-duplicate score vs modelled needles maxed at 0.8462 (threshold 0.85
+unchanged). Pairwise similarity among the picks reached 0.9524 because distinct
+penalty articles repeat identical statutory text; the parent independently
+verified each needle verbatim in its own article (78/328_11/265/483/299) with a
+unique id, so no re-modelling occurred.
+
+CI run `46318055322` on `895fc600cf` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T86.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2107 NOT_STARTED=394742 evidence=2110
+after:  FULLY_VERIFIED=2112 NOT_STARTED=394737 evidence=2115
+delta:  FULLY_VERIFIED=+5 NOT_STARTED=-5  evidence=+5
+progress_ledger: COUNTED; NOT_STARTED delta -5; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 403 is present uncommitted in the same worktree.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
