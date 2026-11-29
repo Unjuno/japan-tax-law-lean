@@ -533,6 +533,23 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New `batch_temporal_sharded_pipeline.py` addresses the objective's 時間的適用 axis
+with a NON-RETROACTIVE ORDERING gate (distinct from conjunction/rebuttal):
+`appliesAt c b n := if n then !b else true`, with no_retroactivity,
+old_rule_continues and independent-spec agreement. Commencement, fact time and
+rule selection are caller-established NOT resolved; actual dates NOT computed.
+3 tests added. Three serial batches verified=300/300/293, failed=0, into three
+shards; main ledger still 95.7 MB.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=317082, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79770, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79770 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79770 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 322 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

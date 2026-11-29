@@ -1,0 +1,3 @@
+- batch BulkTemporal79fc17c8b6cd: 300 temporal norms; ordering gate only; shard=data\evidence_shards\temporal-79fc17c8b6cd.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkTemporal9b5c7a06f972: 300 temporal norms; ordering gate only; shard=data\evidence_shards\temporal-9b5c7a06f972.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkTemporal7b4236b15b68: 293 temporal norms; ordering gate only; shard=data\evidence_shards\temporal-7b4236b15b68.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
