@@ -1,1 +1,2 @@
 - batch BulkDeemSh2b4302af1726: 300 long-form deeming norms; gate scope only; shard=data\evidence_shards\deeming-2b4302af1726.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkDeemSh3081f3ef8e10: 288 long-form deeming norms; gate scope only; shard=data\evidence_shards\deeming-3081f3ef8e10.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.

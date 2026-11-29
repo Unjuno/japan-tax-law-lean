@@ -783,6 +783,20 @@ No normative-unit status changed.
 $ python -m unittest scripts.tests.test_independent_decomposition_audit → 4 tests OK
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 
+Short-dispatch class exhausted (300+266 in the final two batches). Remaining
+sharded guards continued: four 300-unit DELEGATION batches (1200 units) and one
+DEEMING batch (288 units), failed=0 across all; reading/effect guards returned 0.
+Inputs remain explicitly NOT resolved; main ledger unchanged.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=308776, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=88076, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=88076 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=88076 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 348 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
