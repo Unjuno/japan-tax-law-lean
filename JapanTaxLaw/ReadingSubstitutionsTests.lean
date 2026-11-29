@@ -4,7 +4,7 @@ import JapanTaxLaw.ReadingSubstitutionsSpec
 
 namespace JapanTaxLaw.ReadingSubstitutions
 
-example : pairCount = 196 := countIs196
+example : pairCount = 294 := countIs294
 example : tableValid = true := allPairsValid
 
 end JapanTaxLaw.ReadingSubstitutions
