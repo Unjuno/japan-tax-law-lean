@@ -12,12 +12,12 @@ reconstruction only, never semantic fidelity to the statute.
 
 - normative units: 268107
 - NOT_STARTED: 154460
-- PARTIAL: 90905
+- PARTIAL: 90895
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 21341
-- BLOCKED: 1401
+- FULLY_VERIFIED: 21349
+- BLOCKED: 1403
 - STALE: 0
-- adversarial-review evidence recorded: 110605 (separate axis)
+- adversarial-review evidence recorded: 110603 (separate axis)
 - human legal review completed: 0 (separate axis)
 - registered checks passing does NOT imply all obligations complete
 

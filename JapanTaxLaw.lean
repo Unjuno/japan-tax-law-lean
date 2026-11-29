@@ -678,6 +678,9 @@ import JapanTaxLaw.AggregateAmountsTests
 import JapanTaxLaw.RateApplication
 import JapanTaxLaw.RateApplicationSpec
 import JapanTaxLaw.RateApplicationTests
+import JapanTaxLaw.MinimumPeriod
+import JapanTaxLaw.MinimumPeriodSpec
+import JapanTaxLaw.MinimumPeriodTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
