@@ -1622,6 +1622,29 @@ progress_ledger: COUNTED; NOT_STARTED delta -13; new modules 15
 All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending.
 
+### Sixty-eighth iteration (batch 363)
+
+A fifty-eighth delegated agent produced five units (`LocalTax192OneMillionStrict`,
+`530TenMillionStrict`, `314_2TwentyEightThousandStrict`,
+`152ThreeHundredThousandInclusive`, `609ThreeMillionStrict`) with independent
+specs, kernel tests, scoped needles and batch-363 review; build 2838 jobs,
+transcription 900, invariants 17/17. All ids passed mandatory generator-gate
+pre-validation with verbatim scoped article+paragraph needles and near-duplicate
+ratios below 0.85; penalty, decimal and rate templates were rejected. CI run
+`46207452341` on `a5c78c092f` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T68.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=1964 NOT_STARTED=394885 evidence=1967
+after:  FULLY_VERIFIED=1972 NOT_STARTED=394877 evidence=1975
+delta:  FULLY_VERIFIED=+8 NOT_STARTED=-8  evidence=+8
+progress_ledger: COUNTED; NOT_STARTED delta -8; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
