@@ -1926,6 +1926,34 @@ progress_ledger: COUNTED; NOT_STARTED delta -12; new modules 30
 All ten target modules carry `kernel_proof` citing the correct run. Legal
 review stays pending.
 
+### Eightieth iteration (batch 389)
+
+A seventy-first delegated agent produced five units (`LocalTax74_15FiveHundredThousandStrict`,
+`314_7NineMillionInclusive`, `314_7EighteenMillionInclusive`,
+`314_2OneMillionInclusive`, `163OneMillionStrict`) with independent specs,
+kernel tests, scoped needles and batch-389 review; build 3033 jobs, transcription
+965/965 with zero FAIL and exact pinned `ArticleTitle` arguments, invariants
+17/17. Near-duplicate checks used the shared exact helper (per-unit max 0.8354,
+pairwise max 0.8000, 0.85 threshold unchanged); decimal-fragment context was
+verified per unit. Two units are distinct threshold bands of art. 314_7; the
+agent's extra exploration heuristics were recorded in the review doc.
+
+CI run `46270579779` on `afc2f1b6d1` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T80.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2071 NOT_STARTED=394778 evidence=2074
+after:  FULLY_VERIFIED=2077 NOT_STARTED=394772 evidence=2080
+delta:  FULLY_VERIFIED=+6 NOT_STARTED=-6  evidence=+6
+progress_ledger: COUNTED; NOT_STARTED delta -6; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 391 is present uncommitted in the same worktree; they are
+committed with that batch instead.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
