@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 218
+- with >=1 pinned literal check (semantic model): 217
 - with recorded human legal review: 0
 
 ## All laws
@@ -58,7 +58,7 @@ a completion flag.
 | `329AC0000000149` | 日本国における国際連合の軍隊の地位に関する協定の実施に伴う所得税法等の臨時特例に関する法 | 329AC0000000149_20190107_430AC0000000016 | CurrentEnforced | YES | ok | 48 | YES (1) | NO |
 | `329CO0000000128` | 日本国における国際連合の軍隊の地位に関する協定の実施に伴う所得税法等の臨時特例に関する法 | 329CO0000000128_20190107_430CO0000000161 | CurrentEnforced | YES | ok | 17 | NO (0) | NO |
 | `329CO0000000150` | 関税法施行令 | 329CO0000000150_20260701_508CO0000000217 | CurrentEnforced | YES | ok | 534 | YES (2) | NO |
-| `329AC0000000188` | 日本国における国際連合の軍隊の地位に関する協定の実施に伴う地方税法の臨時特例に関する法律 | 329AC0000000188_20260401_508AC0000000002 | CurrentEnforced | YES | ok | 19 | YES (1) | NO |
+| `329AC0000000188` | 日本国における国際連合の軍隊の地位に関する協定の実施に伴う地方税法の臨時特例に関する法律 | 329AC0000000188_20260401_508AC0000000002 | CurrentEnforced | YES | ok | 19 | NO (0) | NO |
 | `329CO0000000155` | 関税定率法施行令 | 329CO0000000155_20260401_508CO0000000085 | CurrentEnforced | YES | ok | 306 | YES (4) | NO |
 | `329AC0000000194` | 遺産、相続及び贈与に対する租税に関する二重課税の回避及び脱税の防止のための日本国とアメリ | 329AC0000000194_20010106_411AC0000000160 | CurrentEnforced | YES | ok | 11 | YES (1) | NO |
 | `329CO0000000164` | 税関関係手数料令 | 329CO0000000164_20250401_507CO0000000141 | CurrentEnforced | YES | ok | 119 | YES (5) | NO |
