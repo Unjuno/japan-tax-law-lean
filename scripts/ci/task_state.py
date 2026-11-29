@@ -78,7 +78,11 @@ def _atomic_write(path: Path, payload: dict) -> None:
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2, sort_keys=True)
+            # Compact JSON is byte-for-byte equivalent after parsing and keeps
+            # the durable ledgers under GitHub's 100 MB file limit (the
+            # pretty-printed evidence ledger exceeded it at ~101 MB).
+            json.dump(payload, f, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
             f.write("\n")
         os.replace(tmp, path)
     finally:
