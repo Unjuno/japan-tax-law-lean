@@ -1954,6 +1954,34 @@ stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 391 is present uncommitted in the same worktree; they are
 committed with that batch instead.
 
+### Eighty-first iteration (batch 391)
+
+A seventy-second delegated agent produced five units (`LocalTax154ThreeStrict`,
+`70FiveHundredThousandInclusive`, `72_8FiveHundredThousandInclusive`,
+`72_10ThreeHundredThousandInclusive`, `356ThreeHundredThousandInclusive`) with
+independent specs, kernel tests, scoped needles and batch-391 review; build 3048
+jobs, transcription 970/970 with zero FAIL, invariants 17/17. The
+decimal-fragment-sensitive art. 154 unit was independently re-checked against
+the pinned raw text (`総排気量が三リットルを超え、三・五リットル以下`): the
+modelled literal 3 is standalone and the adjacent 3.5 L is unmodelled; the
+hardened gate returns `clause_correspondence=True`. Near-duplicate checks used
+the shared exact helper (max 0.8421, pairwise 0.8000, threshold 0.85 unchanged).
+
+CI run `46286302355` on `628d096968` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T81.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2077 NOT_STARTED=394772 evidence=2080
+after:  FULLY_VERIFIED=2086 NOT_STARTED=394763 evidence=2089
+delta:  FULLY_VERIFIED=+9 NOT_STARTED=-9  evidence=+9
+progress_ledger: COUNTED; NOT_STARTED delta -9; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 393 is present uncommitted in the same worktree.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
