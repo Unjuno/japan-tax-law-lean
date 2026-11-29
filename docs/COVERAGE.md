@@ -62,7 +62,7 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 859 | n/a | n/a |
+| pinned literal checks | 858 | n/a | n/a |
 | distinct article pins | 246 | 42584 | 0.58% |
 | pinned Lean modules (cross-law) | 1385 | n/a | n/a |
 
