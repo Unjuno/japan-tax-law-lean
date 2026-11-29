@@ -1829,6 +1829,9 @@ import JapanTaxLaw.MergerMaxCapitalTests
 import JapanTaxLaw.MinisterialNecessityException
 import JapanTaxLaw.MinisterialNecessityExceptionSpec
 import JapanTaxLaw.MinisterialNecessityExceptionTests
+import JapanTaxLaw.MissingPersonOneYear
+import JapanTaxLaw.MissingPersonOneYearSpec
+import JapanTaxLaw.MissingPersonOneYearTests
 import JapanTaxLaw.MonthCountExclusiveBand
 import JapanTaxLaw.MonthCountExclusiveBandSpec
 import JapanTaxLaw.MonthCountExclusiveBandTests
