@@ -693,6 +693,9 @@ import JapanTaxLaw.AmountDifferenceTests
 import JapanTaxLaw.ZeroFloor
 import JapanTaxLaw.ZeroFloorSpec
 import JapanTaxLaw.ZeroFloorTests
+import JapanTaxLaw.ComputedCap
+import JapanTaxLaw.ComputedCapSpec
+import JapanTaxLaw.ComputedCapTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests

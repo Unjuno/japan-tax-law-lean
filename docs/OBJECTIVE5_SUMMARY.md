@@ -9,17 +9,17 @@ regenerating this file is NOT a completion claim.
 |---|---:|
 | all_target_version_units | 268107 |
 | decomposed_classified_units | 203744 |
-| source_acquired_units | 114071 |
-| partial_units | 90821 |
-| fully_verified_units | 21813 |
+| source_acquired_units | 114088 |
+| partial_units | 90795 |
+| fully_verified_units | 21825 |
 | proved_scope_units | 0 |
-| blocked_units | 1437 |
-| source_fidelity_audited_units | 23587 |
-| independent_adversarial_units | 21813 |
+| blocked_units | 1468 |
+| source_fidelity_audited_units | 23630 |
+| independent_adversarial_units | 21825 |
 | human_legal_reviewed_units | 0 |
 | units_with_unresolved_conditions | 139841 |
 | unresolved_condition_instances | 162447 |
-| units_with_owner | 20400 |
+| units_with_owner | 20443 |
 
 Completion requires all target-version norms decomposed, formalized,
 kernel-proved and source-audited; the counts above are reported separately
