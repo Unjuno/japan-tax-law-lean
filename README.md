@@ -1056,3 +1056,5 @@ JapanTaxLaw/CustomsTariffSupplArt1Showa60EnforcementDate.lean    # 関税定率�
 JapanTaxLaw/CustomsTariffSupplArt1Showa61EnforcementDate.lean    # 関税定率法 附則 art.1 昭和61年施行 1986-04-01 L4
 
 JapanTaxLaw/CustomsTariffSupplArt1Showa49EnforcementDate.lean    # 関税定率法 附則 art.1 昭和49年施行 1974-04-01 L4
+
+JapanTaxLaw/CustomsTariffSupplArt1Showa56EnforcementDate.lean    # 関税定率法 附則 art.1 昭和56年施行 1981-04-01 L4
