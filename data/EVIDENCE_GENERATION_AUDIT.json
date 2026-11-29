@@ -2354,6 +2354,23 @@
         49
       ]
     },
+    "CustomsTariffSupplArt1Showa55EnforcementDate": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [
+        "五十五",
+        "四"
+      ],
+      "kernel_attested": true,
+      "kernel_decided_examples": 6,
+      "needles_scoped": true,
+      "scoped_article_chars": 521,
+      "spec_literals": [
+        4,
+        55
+      ]
+    },
     "CustomsTariffSupplArt1Showa56EnforcementDate": {
       "adversarial_review": true,
       "boundary_examples_found": 3,
@@ -24229,6 +24246,23 @@
           "百五"
         ]
       },
+      "NORM|a38d8b3429a95c8e3c97a459daa2c80d77040076a16c8a82df9ad2061df5baff": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 6,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "CustomsTariffSupplArt1Showa55EnforcementDate",
+        "spec_kanji_in_原文": [
+          "五十五",
+          "四"
+        ]
+      },
       "NORM|a47eb944841a83250ad8b75321ad4d928058891d28acfbd59d8242275256f9f2": {
         "checks": {
           "cross_law": true,
@@ -41567,6 +41601,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"100\": [\"百\"], \"105\": [\"百五\"]}; statutory rate = 21/20; needles scoped",
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[6]/Article:90_12/Article#90_12/Paragraph#1/Item#6/Subitem1#4/Subitem2#2/Subitem2Sentence/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/EnergyEfficiency105PctTests.lean sha256=f0837b5a30d9f3c58528bcba1ff2c0a346d32ec3edf6a4a53277d64ecc64b8c8 (7 kernel-decided examples)"
+    },
+    "NORM|a38d8b3429a95c8e3c97a459daa2c80d77040076a16c8a82df9ad2061df5baff": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 6 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=143AC0000000054_20260601_508AC0000000005 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/CustomsTariffSupplArt1Showa55EnforcementDate.lean sha256=6714ca2f703e03bd1fea64fc660ca26344584a69a3ecccce568724556fa5e397",
+      "independent_spec": "JapanTaxLaw/CustomsTariffSupplArt1Showa55EnforcementDateSpec.lean sha256=999a4b128f948dfcdc4feba70a0a9e7d1392e63fd2dbad6bc7eca9530f853586 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46244068164: commit eb57061cd24eed702a257e175f11dc08deeb5d2f, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [4, 55] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"4\": [\"四\"], \"55\": [\"五十五\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/143AC0000000054_20260601_508AC0000000005.law.json#LawBody[32]/SupplProvision/SupplProvision[1]/Article:1/Article#1/Paragraph#1/ParagraphSentence/Sentence#1 sha256=924a01d3014fd93ea50c6588d5a7ed414becef2ca806918081a18a6ef986ae9c (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/CustomsTariffSupplArt1Showa55EnforcementDateTests.lean sha256=0a25186c9cdc94c2653ba5986cc5d9e4215678d49fa15f7cf3ddcc2de2a15eae (6 kernel-decided examples)"
     },
     "NORM|a47eb944841a83250ad8b75321ad4d928058891d28acfbd59d8242275256f9f2": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
