@@ -27,20 +27,18 @@ def upperScaled : Nat := 700
 
 theorem lowerBoundaryIncluded : inBoronRange 80 := by
   unfold inBoronRange lowerScaled upperScaled
-  exact ⟨by decide, by decide⟩
+  decide
 
 theorem upperBoundaryIncluded : inBoronRange 700 := by
   unfold inBoronRange lowerScaled upperScaled
-  exact ⟨by decide, by decide⟩
+  decide
 
 theorem justBelowLowerExcluded : ¬ inBoronRange 79 := by
   unfold inBoronRange lowerScaled upperScaled
-  intro h
-  exact (Nat.not_succ_le_self 79) h.1
+  decide
 
 theorem justAboveUpperExcluded : ¬ inBoronRange 701 := by
   unfold inBoronRange lowerScaled upperScaled
-  intro h
-  exact (Nat.not_succ_le_self 700) h.2
+  decide
 
 end JapanTaxLaw.BoronContentInterval

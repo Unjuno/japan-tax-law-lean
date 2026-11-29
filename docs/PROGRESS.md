@@ -197,3 +197,15 @@ lake clean && lake build                                                # 再現
 都及び特別区の標準税収入額の算定方法に関する省令 附則 art.1 StandardTaxRevenueCalculationEnforcementDate.lean（施行日 平成31年4月1日=2019-04-01 — 他条・実体規定 NOT MODELLED）
 
 関税定率法 附則 art.1 CustomsTariffSupplArt1Showa59EnforcementDate.lean（施行日 昭和59年4月1日=1984-04-01、ただし書各号 NOT MODELLED）
+
+関税定率法 附則 art.1 CustomsTariffSupplArt1Showa60EnforcementDate.lean（施行日 昭和60年4月1日=1985-04-01、ただし書各号 NOT MODELLED）
+
+関税定率法 附則 art.1 CustomsTariffSupplArt1Showa61EnforcementDate.lean（施行日 昭和61年4月1日=1986-04-01、ただし書各号 NOT MODELLED）
+
+関税定率法 附則 art.1 CustomsTariffSupplArt1Showa49EnforcementDate.lean（施行日 昭和49年4月1日=1974-04-01、ただし書各号 NOT MODELLED）
+
+関税定率法 附則 art.1 CustomsTariffSupplArt1Showa56EnforcementDate.lean（施行日 昭和56年4月1日=1981-04-01、ただし書各号 NOT MODELLED）
+
+関税定率法 附則 art.1 CustomsTariffSupplArt1Showa58EnforcementDate.lean（施行日 昭和58年4月1日=1983-04-01、ただし書各号 NOT MODELLED）
+
+関税定率法 附則 art.1 CustomsTariffSupplArt1Showa55EnforcementDate.lean（施行日 昭和55年4月1日=1980-04-01、ただし書各号 NOT MODELLED）
