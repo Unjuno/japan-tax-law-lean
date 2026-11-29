@@ -175,6 +175,9 @@ import JapanTaxLaw.CertFeeTests
 import JapanTaxLaw.Certificate200k
 import JapanTaxLaw.Certificate200kSpec
 import JapanTaxLaw.Certificate200kTests
+import JapanTaxLaw.CertificateIssueDeadlineWithin15
+import JapanTaxLaw.CertificateIssueDeadlineWithin15Spec
+import JapanTaxLaw.CertificateIssueDeadlineWithin15Tests
 import JapanTaxLaw.CertificationIssuanceDeadlineFifteenDays
 import JapanTaxLaw.CertificationIssuanceDeadlineFifteenDaysSpec
 import JapanTaxLaw.CertificationIssuanceDeadlineFifteenDaysTests
@@ -2939,6 +2942,3 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
-import JapanTaxLaw.CertificateIssueDeadlineWithin15
-import JapanTaxLaw.CertificateIssueDeadlineWithin15Spec
-import JapanTaxLaw.CertificateIssueDeadlineWithin15Tests
