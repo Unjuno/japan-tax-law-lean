@@ -26,10 +26,10 @@ rounding and enforcement dates are recorded in independent fields
 (data/DIRECTIVE_AXES.json), never merged into one generic blob.
 
 - conditions: 1075 units
-- exceptions: 221 units
+- exceptions: 222 units
 - effects: 419 units
-- delegations: 208 units
-- periods: 140 units
+- delegations: 210 units
+- periods: 142 units
 - amounts: 330 units
 - rounding: 28 units
 - enforcement_dates: 28 units
