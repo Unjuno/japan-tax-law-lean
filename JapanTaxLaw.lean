@@ -933,6 +933,9 @@ import JapanTaxLaw.ExplorationReserveTests
 import JapanTaxLaw.ExtraDepreciationBelow10
 import JapanTaxLaw.ExtraDepreciationBelow10Spec
 import JapanTaxLaw.ExtraDepreciationBelow10Tests
+import JapanTaxLaw.FacilityCostAtLeast100M
+import JapanTaxLaw.FacilityCostAtLeast100MSpec
+import JapanTaxLaw.FacilityCostAtLeast100MTests
 import JapanTaxLaw.FifthWheelGrossWeight
 import JapanTaxLaw.FifthWheelGrossWeightSpec
 import JapanTaxLaw.FifthWheelGrossWeightTests
@@ -2573,6 +2576,9 @@ import JapanTaxLaw.SpecialMeasuresBracket400k950kTests
 import JapanTaxLaw.SpecialMeasuresBracket50To80M
 import JapanTaxLaw.SpecialMeasuresBracket50To80MSpec
 import JapanTaxLaw.SpecialMeasuresBracket50To80MTests
+import JapanTaxLaw.SpecialMeasuresBracket95To130
+import JapanTaxLaw.SpecialMeasuresBracket95To130Spec
+import JapanTaxLaw.SpecialMeasuresBracket95To130Tests
 import JapanTaxLaw.SpecialMeasuresCasinoRatio
 import JapanTaxLaw.SpecialMeasuresCasinoRatioSpec
 import JapanTaxLaw.SpecialMeasuresCasinoRatioTests
@@ -2895,6 +2901,9 @@ import JapanTaxLaw.UnForcesStatusAgreementEnforcementDateTests
 import JapanTaxLaw.UnevenTaxInvestmentThreshold
 import JapanTaxLaw.UnevenTaxInvestmentThresholdSpec
 import JapanTaxLaw.UnevenTaxInvestmentThresholdTests
+import JapanTaxLaw.UnevenTaxRateClamp
+import JapanTaxLaw.UnevenTaxRateClampSpec
+import JapanTaxLaw.UnevenTaxRateClampTests
 import JapanTaxLaw.UnreportedSurcharge
 import JapanTaxLaw.UnreportedSurchargeSpec
 import JapanTaxLaw.UnreportedSurchargeTests

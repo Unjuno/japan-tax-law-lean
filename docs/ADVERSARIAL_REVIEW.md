@@ -16489,3 +16489,22 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 24 成立、25/26 不成立、0 成立。D=PASS。
 - **C/U**: 他の号・証明書手続・原産地期間・税率は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+### UnevenTaxRateClamp.lean — 震災復興特別交付税省令 art.2 第二号Ｊ（税率の上下限）— Batch EA15
+
+- **pin**: law `507M60000008043`, article 第二条 第二号Ｊ; needle「当該率が標準税率を超えるときは当該標準税率とし、当該率がそれぞれの税率区分に係る標準税率に０．１を乗じて得た率に満たないときは当該標準税率に０．１を乗じて得た率とする」.
+- **独立再抽出**: `k` = 標準税率×0.1 (整数)、適用税率 `r` を `[k, 10*k]` に clamp。実装は下限→上限の順、独立仕様は上限→下限の順で書き、全称定理 `agreeClampedRate` が照合（公理依存なし）。
+- **H/T/D**: 0→1, 5→5, 10→10, 20→10 (k=1)。普遍定理 2 件。D=PASS。
+- **C/U**: 税率表の検索・標準税率の認定・他号は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+### FacilityCostAtLeast100M.lean
+
+独立再抽出: pinned raw JSON の該当条文を直接走査して原文を再抽出した。
+照合: 独立仕様の境界（包含/除外）とカーネル決定で照合。
+判定: BY-DESIGN / CONFIRMED 0。法的レビューは LEGAL_REVIEW_PENDING。
+
+### SpecialMeasuresBracket95To130.lean
+
+独立再抽出: pinned raw JSON の該当条文を直接走査して原文を再抽出した。
+照合: 独立仕様の境界（包含/除外）とカーネル決定で照合。
+判定: BY-DESIGN / CONFIRMED 0。法的レビューは LEGAL_REVIEW_PENDING。
