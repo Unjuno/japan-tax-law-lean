@@ -11,13 +11,13 @@ reconstruction only, never semantic fidelity to the statute.
 ## Counts (independent axes)
 
 - normative units: 268107
-- NOT_STARTED: 157944
-- PARTIAL: 94671
+- NOT_STARTED: 155652
+- PARTIAL: 91943
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 15393
-- BLOCKED: 99
+- FULLY_VERIFIED: 19253
+- BLOCKED: 1259
 - STALE: 0
-- adversarial-review evidence recorded: 107061 (separate axis)
+- adversarial-review evidence recorded: 109414 (separate axis)
 - human legal review completed: 0 (separate axis)
 - registered checks passing does NOT imply all obligations complete
 
@@ -33,7 +33,7 @@ SOURCE_LOCATION, SOURCE_CORRESPONDENCE_AUDIT, DECOMPOSITION_AUDIT, SPEC_INDEPEND
 | `ce0119477403` | 143AC0000000054 | 第2条 | PARTIAL |
 | `1827dc9c7d7b` | 143AC0000000054 | 第3条 | PARTIAL |
 | `cf403b98fe4b` | 143AC0000000054 | 第3_2条 | PARTIAL |
-| `f38a87dbca26` | 143AC0000000054 | 第3_2条 | PARTIAL |
+| `f38a87dbca26` | 143AC0000000054 | 第3_2条 | FULLY_VERIFIED |
 | `b670d0823622` | 143AC0000000054 | 第3_2条 | PARTIAL |
 | `4316501ee5a7` | 143AC0000000054 | 第3_3条 | PARTIAL |
 | `155db9460de6` | 143AC0000000054 | 第3_3条 | PARTIAL |

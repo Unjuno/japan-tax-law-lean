@@ -669,6 +669,9 @@ import JapanTaxLaw.PreconditionCounterexamples
 import JapanTaxLaw.TemporalApplication
 import JapanTaxLaw.TemporalApplicationSpec
 import JapanTaxLaw.TemporalApplicationTests
+import JapanTaxLaw.ExceptionOverride
+import JapanTaxLaw.ExceptionOverrideSpec
+import JapanTaxLaw.ExceptionOverrideTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
