@@ -17,10 +17,10 @@ only from recorded evidence in `data/verification_evidence.json`.
 
 | status | units |
 |---|---:|
-| NOT_STARTED | 154465 |
-| PARTIAL | 90913 |
+| NOT_STARTED | 154461 |
+| PARTIAL | 90909 |
 | PROVED_SCOPE | 0 |
-| FULLY_VERIFIED | 21329 |
+| FULLY_VERIFIED | 21337 |
 | BLOCKED | 1400 |
 | STALE | 0 |
 
