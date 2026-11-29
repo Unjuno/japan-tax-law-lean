@@ -1,0 +1,19 @@
+import JapanTaxLaw.LocalTax614TwoMillionFiveHundredThousandInclusiveSpec
+
+/- Kernel-decided boundary checks for 「しくは二百五十万円以下の罰金に処し」. -/
+namespace JapanTaxLaw.LocalTax614TwoMillionFiveHundredThousandInclusive
+
+open JapanTaxLaw.TaxFinance
+
+example : inScopeBool 0 = true := by decide  -- zero
+example : inScopeBool 1 = true := by decide  -- small_input
+example : inScopeBool 2_499_999 = true := by decide  -- threshold_below
+example : inScopeBool 2_500_000 = true := by decide  -- threshold_at (inclusive)
+example : inScopeBool 2_500_001 = false := by decide  -- threshold_above
+example : inScope 0 := by unfold inScope; decide  -- zero (Prop)
+example : inScope 2_500_000 := by unfold inScope; decide  -- threshold_at (inclusive, Prop)
+example : ¬ inScope 2_500_001 := by unfold inScope; decide  -- outside (Prop)
+example : inScope 2_500_000 ↔ specInScope 2_500_000 := agree_scope 2_500_000
+example (amount : Nat) : inScope amount ↔ specInScope amount := agree_scope amount
+
+end JapanTaxLaw.LocalTax614TwoMillionFiveHundredThousandInclusive
