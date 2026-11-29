@@ -591,6 +591,23 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Third content-bearing family: `batch_period_sharded_pipeline.py` covers 146
+dependency-ready units with one statutory period (年/月/日/回 以内/以下/未満/
+を超える) plus other numerals. The actual period is typed as a Nat threshold;
+the complementary-comparison spec agrees universally over all Nat elapsed
+counts. Operators are mapped explicitly and other constants are recorded by
+the audit's parser but NOT resolved. 3 tests added. Four batches verified=
+8/8/8/8, failed=0, into four shards.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=316986, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79866, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79866 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79866 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 331 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
