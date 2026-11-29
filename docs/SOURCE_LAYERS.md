@@ -24,9 +24,9 @@ layer is never folded into the statutory ledger.
 ## Obligation counts (separate denominators)
 
 - normative_units_total: 396854
-- fully_verified_units: 1369
+- fully_verified_units: 1374
 - proved_scope_units: 0
-- not_started_units: 395483
+- not_started_units: 395478
 - blocked_units: 2
 - human_legal_reviews: 0
 
