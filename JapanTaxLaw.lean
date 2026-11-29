@@ -2888,6 +2888,9 @@ import JapanTaxLaw.WeightInterval5M25MTests
 import JapanTaxLaw.WeightTaxTransfer
 import JapanTaxLaw.WeightTaxTransferSpec
 import JapanTaxLaw.WeightTaxTransferTests
+import JapanTaxLaw.WeldedJointAntidumpingRate
+import JapanTaxLaw.WeldedJointAntidumpingRateSpec
+import JapanTaxLaw.WeldedJointAntidumpingRateTests
 import JapanTaxLaw.WidowDependentIncomeCeiling5M
 import JapanTaxLaw.WidowDependentIncomeCeiling5MSpec
 import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
