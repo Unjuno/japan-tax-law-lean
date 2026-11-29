@@ -2895,6 +2895,9 @@ import JapanTaxLaw.UnForcesStatusAgreementEnforcementDateTests
 import JapanTaxLaw.UnevenTaxInvestmentThreshold
 import JapanTaxLaw.UnevenTaxInvestmentThresholdSpec
 import JapanTaxLaw.UnevenTaxInvestmentThresholdTests
+import JapanTaxLaw.UnevenTaxRateClamp
+import JapanTaxLaw.UnevenTaxRateClampSpec
+import JapanTaxLaw.UnevenTaxRateClampTests
 import JapanTaxLaw.UnreportedSurcharge
 import JapanTaxLaw.UnreportedSurchargeSpec
 import JapanTaxLaw.UnreportedSurchargeTests
