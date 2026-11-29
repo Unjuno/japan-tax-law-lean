@@ -690,6 +690,9 @@ import JapanTaxLaw.SequentialPriorityTests
 import JapanTaxLaw.AmountDifference
 import JapanTaxLaw.AmountDifferenceSpec
 import JapanTaxLaw.AmountDifferenceTests
+import JapanTaxLaw.ZeroFloor
+import JapanTaxLaw.ZeroFloorSpec
+import JapanTaxLaw.ZeroFloorTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
