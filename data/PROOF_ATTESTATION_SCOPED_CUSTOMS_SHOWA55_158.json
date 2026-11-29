@@ -1,0 +1,32 @@
+{
+  "commit": "eb57061cd24eed702a257e175f11dc08deeb5d2f",
+  "jobs": {
+    "Build Lean project and check axioms": {
+      "conclusion": "success",
+      "job_url": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46244068164",
+      "required_steps": [
+        "Build explicitly",
+        "No sorry/admit in adopted proofs",
+        "Axioms of key theorems",
+        "Reproducibility check 1 (clean build)",
+        "Reproducibility check 2 (clean build)"
+      ]
+    }
+  },
+  "modules": {
+    "CustomsTariffSupplArt1Showa55EnforcementDate.lean": {
+      "sha256": "6714ca2f703e03bd1fea64fc660ca26344584a69a3ecccce568724556fa5e397"
+    },
+    "CustomsTariffSupplArt1Showa55EnforcementDateSpec.lean": {
+      "sha256": "999a4b128f948dfcdc4feba70a0a9e7d1392e63fd2dbad6bc7eca9530f853586"
+    },
+    "CustomsTariffSupplArt1Showa55EnforcementDateTests.lean": {
+      "sha256": "0a25186c9cdc94c2653ba5986cc5d9e4215678d49fa15f7cf3ddcc2de2a15eae"
+    }
+  },
+  "note": "Scoped honest attestation: Lean+axiom job succeeded on this commit; semantic audit not green here because evidence axes were not yet generated. Covers ONLY the Lean job.",
+  "run_conclusion": "lean_job_only",
+  "schema": 1,
+  "scope": "lean_job_only",
+  "workflow_run": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46244068164"
+}
