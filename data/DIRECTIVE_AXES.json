@@ -12,43 +12,43 @@
   "axis_totals": {
     "BOUNDARY_CHECKED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1313,
-      "remaining_units": 395541
+      "achieved_units": 1314,
+      "remaining_units": 395540
     },
     "NORMS_FORMALIZED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1313,
-      "remaining_units": 395541
+      "achieved_units": 1314,
+      "remaining_units": 395540
     },
     "NORM_DECOMPOSED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1312,
-      "remaining_units": 395542
+      "achieved_units": 1313,
+      "remaining_units": 395541
     },
     "SOURCE_ACQUIRED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1313,
-      "remaining_units": 395541
+      "achieved_units": 1314,
+      "remaining_units": 395540
     },
     "SOURCE_AUDITED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1313,
-      "remaining_units": 395541
+      "achieved_units": 1314,
+      "remaining_units": 395540
     },
     "SPEC_IMPL_CORRESPONDENCE": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1313,
-      "remaining_units": 395541
+      "achieved_units": 1314,
+      "remaining_units": 395540
     },
     "STRUCTURE_IDENTIFIED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1307,
-      "remaining_units": 395547
+      "achieved_units": 1308,
+      "remaining_units": 395546
     },
     "VERSION_PINNED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1313,
-      "remaining_units": 395541
+      "achieved_units": 1314,
+      "remaining_units": 395540
     }
   },
   "detail_note": "Only units with substantive committed evidence are expanded; all other units take the NOT_STARTED / LEGAL_REVIEW_PENDING defaults, reproducible by regenerating build/task_queue.json with scripts/ci/task_queue.py.",
@@ -41829,6 +41829,37 @@
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
+    "NORM|efa09d98292a1de5055d9a7bdf08343c4d14f2f9bf9e64ad90a5bd4ddf492e34": {
+      "article": "1",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "420CO0000000210",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [],
+        "delegations": [],
+        "effects": [],
+        "enforcement_dates": [],
+        "exceptions": [
+          "ただし"
+        ],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "420CO0000000210_20081001_000000000000000",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
     "NORM|efa7147857af66e50f5676b3b145e19f68d6e1272a9f7febdf72a9994815af7e": {
       "article": "23_10",
       "axes": {
@@ -44461,20 +44492,20 @@
     "delegations": 208,
     "effects": 419,
     "enforcement_dates": 28,
-    "exceptions": 221,
+    "exceptions": 222,
     "periods": 140,
     "rounding": 28
   },
   "note": "Eight technical axes are tracked separately; full technical evidence does NOT establish human legal review or whole-article coverage. COMPUTABLE_SLICE_ONLY units are never counted as whole-article norms.",
   "schema": "directive_axes/v1",
   "scope_counts": {
-    "COMPUTABLE_SLICE_ONLY": 1307,
+    "COMPUTABLE_SLICE_ONLY": 1308,
     "FULL_ARTICLE": 6
   },
   "technical_status_counts": {
     "BLOCKED": 2,
-    "FULLY_VERIFIED": 1313,
-    "NOT_STARTED": 395539,
+    "FULLY_VERIFIED": 1314,
+    "NOT_STARTED": 395538,
     "PARTIAL": 0,
     "PROVED_SCOPE": 0
   },
