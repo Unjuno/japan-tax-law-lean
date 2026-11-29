@@ -6136,6 +6136,32 @@ def checks():
            "article", "第七百一条の三十六",
            ["をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処"])
 
+    # Batch 385 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 314_7(2) 四以内 ↔ LocalTax314_7FourInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の七",
+           ["都道府県等が指定対象期間の初日前四年以内（当該都道府県等が指定を受けていた期間に限る。次号において「特定期間」という。）において前各号に掲げる基準のうち適合すべきこととされていたものに適合していなかつ"])
+
+    yield ("地方税法 art. 314_2(1) 一万五千以下 ↔ LocalTax314_2FifteenThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の二",
+           ["命保険料の払込みに充てた場合には、当該剰余金又は割戻金の額（旧生命保険料に係る部分の金額に限る。）を控除した残額。以下（２）及び（３）（ｉｉ）において同じ。）が一万五千円以下である場合"])
+
+    yield ("地方税法 art. 691(3) 百万を超える ↔ LocalTax691OneMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第六百九十一条",
+           ["百万円を超える場合には、情状により、当該各項の罰金の額は、当該各項の規定にかかわらず、百万円を超える額でその免れた税額又は納入しなかつた金額に相当する額以下の額とするこ"])
+
+    yield ("地方税法 art. 71_37(2) 二百万を超える ↔ LocalTax71_37TwoMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七十一条の三十七",
+           ["かつた金額が二百万円を超える場合には、情状により、同項の罰金の額は、同項の規定にかかわらず、二百万円を超える額でその納入しなかつた金額に相"])
+
+    yield ("地方税法 art. 72_80(3) 二以上 ↔ LocalTax72_80TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十二条の八十",
+           ["二以上ある場合における第一項の規定の適用、前項に規定する信託財産の給付を受けることとされている者に該当するかどうかの判定その他前二項の規"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
