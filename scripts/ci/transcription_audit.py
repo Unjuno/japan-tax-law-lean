@@ -5569,6 +5569,11 @@ def checks():
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
+    # 酒税法 art.14 — AlcoholSalesCessationTwoYears.lean
+    yield ("酒税法 14（二年以上販売業をしない）↔ AlcoholSalesCessationTwoYears.lean",
+           "328AC0000000006", "article", "第十四条",
+           ['二年以上引き続き酒類の販売業をしない場合'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")

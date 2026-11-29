@@ -22,6 +22,9 @@ import JapanTaxLaw.AircraftScopeTests
 import JapanTaxLaw.AlcoholDegree45
 import JapanTaxLaw.AlcoholDegree45Spec
 import JapanTaxLaw.AlcoholDegree45Tests
+import JapanTaxLaw.AlcoholSalesCessationTwoYears
+import JapanTaxLaw.AlcoholSalesCessationTwoYearsSpec
+import JapanTaxLaw.AlcoholSalesCessationTwoYearsTests
 import JapanTaxLaw.AmamiCostFloor5M
 import JapanTaxLaw.AmamiCostFloor5MSpec
 import JapanTaxLaw.AmamiCostFloor5MTests
