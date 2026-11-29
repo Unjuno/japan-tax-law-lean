@@ -5583,6 +5583,11 @@ def checks():
     yield ("租税特別措置法 art. 5（95万円以上130万円未満）↔ SpecialMeasuresBracket95To130.lean",
            "332AC0000000026", "file", None,
            ["九十五万円以上百三十万円未満の金額"])
+    # 租税特別措置法施行規則 art.3_18 — ForeignCorpDocSixMonthWindow.lean
+    yield ("租税特別措置法施行規則 3の18（確認書類六月以内）↔ ForeignCorpDocSixMonthWindow.lean",
+           "332M50000040015", "article", "第三条の十八",
+           ['当該外国法人の名称の記載のあるもので、特定振替機関等の営業所等の長又は適格外国仲介業者の特定国外営業所等の長に提示する日前六月以内に作成されたものに限る。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
