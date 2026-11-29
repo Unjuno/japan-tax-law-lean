@@ -6,16 +6,16 @@ Directive §5: a new model counts as progress ONLY when the number of
 unverified units decreases. This ledger records measured deltas, not
 the count of models or theorems. It makes no completion claim.
 
-head: `a7bb380b9c9e`
+head: `9308250b6a85`
 verdict: **COUNTED**
 
 | status | count | delta |
 |---|---:|---:|
-| NOT_STARTED | 395543 | -1 |
+| NOT_STARTED | 395542 | -1 |
 | PARTIAL | 0 | +0 |
 | PROVED_SCOPE | 0 | +0 |
-| FULLY_VERIFIED | 1309 | +1 |
+| FULLY_VERIFIED | 1310 | +1 |
 | BLOCKED | 2 | +0 |
 
-new Lean modules since previous snapshot: 3
+new Lean modules since previous snapshot: 0
 NOT_STARTED reduction: 1
