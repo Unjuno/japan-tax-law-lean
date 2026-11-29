@@ -4982,6 +4982,17 @@
         58
       ]
     },
+    "InheritanceTaxArt59SupplementaryReading": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [],
+      "kernel_attested": true,
+      "kernel_decided_examples": 19,
+      "needles_scoped": true,
+      "scoped_article_chars": 2198,
+      "spec_literals": []
+    },
     "InheritanceTaxArt67LocalSurchargeProhibition": {
       "adversarial_review": false,
       "boundary_examples_found": 0,
@@ -11565,6 +11576,20 @@
         "spec_kanji_in_原文": [
           "二千三百五十万"
         ]
+      },
+      "NORM|04b6d44ade06008d19d4905278267d4f840442fb0ec58c7d670137fd3aa14ac7": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 19,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "InheritanceTaxArt59SupplementaryReading",
+        "spec_kanji_in_原文": []
       },
       "NORM|04e09b475b6a50125ce2bdc666334501f1cea71383b8d1a60090ba6cca8ac426": {
         "checks": {
@@ -32241,6 +32266,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"23500000\": [\"二千三百五十万\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/340AC0000000033_20261001_507AC0000000070.law.json#LawBody[3]/MainProvision/MainProvision[1]/Article:86/Article#86/Paragraph#1/Item#1/ItemSentence/Column#1/Sentence#1 sha256=94c4a7ad83726cde60787967ed4e959585ad0af9279d25db9aa02264b3fe606b (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/BasicDeductionIncome23M50Tests.lean sha256=4f7586c5d1846e6ec0f11357d54494de887b59fee3613a31e721509c34ae0a07 (11 kernel-decided examples)"
+    },
+    "NORM|04b6d44ade06008d19d4905278267d4f840442fb0ec58c7d670137fd3aa14ac7": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 19 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=325AC0000000073_20260401_506AC0000000008 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt59SupplementaryReading.lean sha256=d021b8b169176b572ad3b85fab85fd0565658ceff8d24d22f46bbfc037b540c0",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt59SupplementaryReadingSpec.lean sha256=362b9475b82e2d07bd8baca87637fbf2a0a2b70de09d6f40d70bf952ece566fa (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46308434974: commit da3edcd44300, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['この場合において、同項第一号中「の納期限までの期']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['この場合において、同項第一号中「の納期限までの期']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[76]/SupplProvision/SupplProvision[2]/Article:59/Article#59/Paragraph#5/ParagraphSentence/Sentence#2 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/InheritanceTaxArt59SupplementaryReadingTests.lean sha256=25938964887ff446848fa4ebadb2e424a3fb0a6132375efda63d94f5733e0564 (19 kernel-decided examples)"
     },
     "NORM|04e09b475b6a50125ce2bdc666334501f1cea71383b8d1a60090ba6cca8ac426": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
