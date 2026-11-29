@@ -2035,6 +2035,32 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 397 is present uncommitted in the same worktree.
 
+### Eighty-fourth iteration (batch 397)
+
+A seventy-fifth delegated agent produced five units (`LocalTax74_23FiveHundredThousandInclusive`,
+`733_18FiveHundredThousandInclusiveAlt`, `701_61FiveHundredThousandInclusive`,
+`73_9FiveHundredThousandInclusive`, `733_5FiveHundredThousandInclusive`) with
+independent specs, kernel tests, scoped needles and batch-397 review; build 3093
+jobs, transcription 985/985 with zero FAIL, invariants 17/17. Near-duplicate
+scores via the shared exact helper maxed at 0.8276 (pairwise 0.8101, threshold
+0.85 unchanged); the art. 448 「〇・〇二リットル」 (0.02 L) candidate was
+rejected. Full raw context confirmed every 五十万 spelling is standalone.
+
+CI run `46302607062` on `6704f30085` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T84.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2096 NOT_STARTED=394753 evidence=2099
+after:  FULLY_VERIFIED=2101 NOT_STARTED=394748 evidence=2104
+delta:  FULLY_VERIFIED=+5 NOT_STARTED=-5  evidence=+5
+progress_ledger: COUNTED; NOT_STARTED delta -5; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. All ledgers are committed here: batch 399 had not yet written
+Lean files when this evidence update was computed.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
