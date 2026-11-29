@@ -6713,6 +6713,38 @@
       "head": "2046404f2e91d647dfe089b477717956b4ed2f18",
       "new_modules": [],
       "verdict": "NO_CHANGE"
+    },
+    {
+      "counts": {
+        "BLOCKED": 2,
+        "FULLY_VERIFIED": 1316,
+        "NOT_STARTED": 395536,
+        "PARTIAL": 0,
+        "PROVED_SCOPE": 0
+      },
+      "delta": {
+        "BLOCKED": 0,
+        "FULLY_VERIFIED": 3,
+        "NOT_STARTED": -3,
+        "PARTIAL": 0,
+        "PROVED_SCOPE": 0
+      },
+      "head": "ca4ee05d854273aba5fcf514c20e2ea9b9e54edf",
+      "new_modules": [
+        "JapanTaxLaw/CarbonContentCeiling.lean",
+        "JapanTaxLaw/CarbonContentCeilingSpec.lean",
+        "JapanTaxLaw/CarbonContentCeilingTests.lean",
+        "JapanTaxLaw/CustomsTariffArt15ExhibitionGoodsScopeException.lean",
+        "JapanTaxLaw/CustomsTariffArt15ExhibitionGoodsScopeExceptionSpec.lean",
+        "JapanTaxLaw/CustomsTariffArt15ExhibitionGoodsScopeExceptionTests.lean",
+        "JapanTaxLaw/CustomsTariffArt17ReexportGoodsDelegation.lean",
+        "JapanTaxLaw/CustomsTariffArt17ReexportGoodsDelegationSpec.lean",
+        "JapanTaxLaw/CustomsTariffArt17ReexportGoodsDelegationTests.lean",
+        "JapanTaxLaw/InheritanceTaxArt32EquivalentCauseDelegation.lean",
+        "JapanTaxLaw/InheritanceTaxArt32EquivalentCauseDelegationSpec.lean",
+        "JapanTaxLaw/InheritanceTaxArt32EquivalentCauseDelegationTests.lean"
+      ],
+      "verdict": "COUNTED"
     }
   ]
 }
