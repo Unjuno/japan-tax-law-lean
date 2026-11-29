@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 317
-- presence-facts-only complete: 317
-- NOT_STARTED: 317
+- articles with explicit pin: 318
+- presence-facts-only complete: 318
+- NOT_STARTED: 318
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
@@ -334,3 +334,4 @@ source positions. Human legal review is a separate axis and is pending.
 | `417CO0000000289` | 第五条 | SeparateTariffApplication | YES | YES | NO | NOT_STARTED |
 | `337CO0000000135` | 第二十五条 | FirstDemandNoticeDate | YES | YES | NO | NOT_STARTED |
 | `347M50000008026` | 第一条 | AviationFuelGrantHalfFloor | YES | YES | NO | NOT_STARTED |
+| `425M60000008049` | 第一条 | FukushimaCertifiedLandWindow1Y | YES | YES | NO | NOT_STARTED |
