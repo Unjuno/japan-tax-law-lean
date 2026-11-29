@@ -1,0 +1,2 @@
+- batch BulkDelegShbf78c5efa463: 300 delegation norms; authority gate only; shard=data\evidence_shards\delegation-bf78c5efa463.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkDelegShd999b82bcc29: 300 delegation norms; authority gate only; shard=data\evidence_shards\delegation-d999b82bcc29.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.

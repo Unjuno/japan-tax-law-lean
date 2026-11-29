@@ -484,6 +484,21 @@ $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
   (long runs interrupted by restarts; final clean run recorded)
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New `batch_delegation_sharded_pipeline.py`: delegation norms (政令/省令/規則/
+告示/内閣府令で定める) get their own authority gate (statutory authority &&
+lower-instrument determination, with authority_alone_insufficient proved by
+`cases a <;> rfl`); delegated content remains NOT resolved. 3 tests added.
+Two serial 300-unit batches verified=300/300, failed=0, into two shards.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=318238, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=78614, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=78614 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=78614 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 313 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
