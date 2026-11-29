@@ -422,6 +422,36 @@ $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
   (first run: coverage ledger drift signal; after regeneration, clean)
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Dependency-aware cross-law pipeline:
+- `scripts/ci/dependency_gate.py` treats a dependency as satisfied ONLY when the
+  queue marks `sufficient=True` and resolution does not start with `unresolved`.
+  Earlier pipelines skipped ANY non-empty `dependencies` list; 16,447 units with
+  explicitly resolved law_name/law_id/article/enforcement_version were therefore
+  unreachable. All 16,447 accepted by the new selector have a resolved law_id,
+  0 have unhandled conditions or insufficient pointers.
+- `batch_cross_law_sharded_pipeline.py` models the cross-law LINK (local condition
+  && caller-established resolved dependency), with requires_both,
+  dependency_required, independent spec and exhaustive agree. The resolved link
+  is recorded in `cross_law_proof`; referenced content remains NOT resolved.
+- First build failed honestly: `local` is a reserved Lean keyword used as a
+  parameter name. No evidence was written (verified=0 failed=1000). Renamed to
+  `loc`, verified with a 3-unit batch (verified=3 failed=0).
+- A long background 1000-unit batch and four foreground 300-unit batches ran
+  CONCURRENTLY after session restarts; the collision guard refused the
+  background shard (300 id collisions, 0 overwrite) and the unreferenced
+  modules were removed. Subsequent batches ran serially: verified=300 x4,
+  failed=0. Recorded as a process error, not a proof failure.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=321041, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=75811, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=75811 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=75811 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 306 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+  (first runs interrupted by server restarts; one L7 drift signal regenerated)
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
