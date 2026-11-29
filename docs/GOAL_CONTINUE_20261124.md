@@ -1838,6 +1838,34 @@ progress_ledger: COUNTED; NOT_STARTED delta -4; new modules 15
 All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending.
 
+### Seventy-seventh iteration (batch 381)
+
+A sixty-seventh delegated agent produced five units (`LocalTax733_11FiveHundredThousandInclusive`,
+`471FiveHundredThousandInclusive`, `301ThreeHundredThousandInclusive`,
+`189FiveHundredThousandInclusive`, `701_36FiveHundredThousandInclusive`) with
+independent specs, kernel tests, scoped needles and batch-381 review; build 2973
+jobs, transcription 945, invariants 17/17. Every id passed mandatory
+generator-gate pre-validation with verbatim scoped article+paragraph needles,
+explicit raw-context checks proving no 「・」 decimal truncation, and
+near-duplicate ratios below 0.85. CI run `46245775795` on `ad95fbc3dd` completed
+`success`; `data/PROOF_ATTESTATION_SCOPED_T77.json` binds 15 module hashes from
+committed blobs at that commit to that green run.
+
+In parallel, source-layer acquisition continued to 73 pinned byte snapshots
+(L2/L3/L4/L5/L6 = 10/22/24/16/1); the first historical e-Gov revision was
+pinned at `95e4146d` and `source_layers.py` now records L6 pins in its backlog
+placeholder instead of hard-coding `NOT_PINNED`. Source-layer tests 9/9 pass.
+
+```
+before: FULLY_VERIFIED=2041 NOT_STARTED=394808 evidence=2044
+after:  FULLY_VERIFIED=2046 NOT_STARTED=394803 evidence=2049
+delta:  FULLY_VERIFIED=+5 NOT_STARTED=-5  evidence=+5
+progress_ledger: COUNTED; NOT_STARTED delta -5; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
