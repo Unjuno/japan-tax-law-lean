@@ -687,6 +687,9 @@ import JapanTaxLaw.DecimalPlaceRoundingTests
 import JapanTaxLaw.SequentialPriority
 import JapanTaxLaw.SequentialPrioritySpec
 import JapanTaxLaw.SequentialPriorityTests
+import JapanTaxLaw.AmountDifference
+import JapanTaxLaw.AmountDifferenceSpec
+import JapanTaxLaw.AmountDifferenceTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
