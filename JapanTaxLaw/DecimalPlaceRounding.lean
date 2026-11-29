@@ -14,9 +14,13 @@ namespace JapanTaxLaw.DecimalPlaceRounding
 
 def roundDown (v scale : Nat) : Nat := (v / scale) * scale
 def roundHalfUp (v scale : Nat) : Nat := ((v + scale / 2) / scale) * scale
+def ceilDiv (v scale : Nat) : Nat := v / scale + (if v % scale = 0 then 0 else 1)
+def roundUp (v scale : Nat) : Nat := ceilDiv v scale * scale
 
 example : roundDown 1234 1000 = 1000 := by decide
 example : roundHalfUp 1500 1000 = 2000 := by decide
 example : roundHalfUp 1499 1000 = 1000 := by decide
+example : roundUp 1201 1000 = 2000 := by decide
+example : roundUp 2000 1000 = 2000 := by decide
 
 end JapanTaxLaw.DecimalPlaceRounding
