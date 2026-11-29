@@ -6006,6 +6006,32 @@ def checks():
            "article", "第七十二条の九十五",
            ["項の罰金の額は、同項の規定にかかわらず、五百万円を超える額でその免れた税額に"])
 
+    # Batch 373 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 700_67(1) 三以下 ↔ LocalTax700_67ThreeInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百条の六十七",
+           ["し、又はその現状を改変して、その財産の価額を減損し、若しくはその滞納処分に係る滞納処分費を増大させる行為をしたときは、その者は、三年以下の拘禁刑若し"])
+
+    yield ("地方税法 art. 324(6) 五百万を超える ↔ LocalTax324FiveMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第三百二十四条",
+           ["らず、五百万円を超える額でその免れ"])
+
+    yield ("地方税法 art. 701_61(4) 三百万を超える ↔ LocalTax701_61ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七百一条の六十一",
+           ["ころにより計算した金額を控除した税額）が三百万円を超えるときは、同項に規定す"])
+
+    yield ("地方税法 art. 733_21(5) 五十万を超える ↔ LocalTax733_21FiveHundredThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第七百三十三条の二十一",
+           ["免れた税額が五十万円を超える場合には、情状により"])
+
+    yield ("地方税法 art. 733_18(5) 三百万を超える ↔ LocalTax733_18ThreeMillionStrict.lean",
+           "325AC0000000226",
+           "article", "第七百三十三条の十八",
+           ["納税者又は特別徴収義務者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超える"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
