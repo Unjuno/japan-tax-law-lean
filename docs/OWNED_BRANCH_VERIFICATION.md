@@ -691,6 +691,23 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Ninth content-bearing family: `batch_lower_bound_sharded_pipeline.py` covers 46
+dependency-ready units with 「N円以上」 plus co-occurring numerals (excluded by
+the narrow lower-bound guard). The actual bound N is typed as a Nat constant;
+the predicate and the independent negation-of-strict-below spec agree
+universally over all Nat amounts, with kernel-decided N-1/N/2N boundaries.
+Zero bounds are excluded (underflow needs a dedicated model). Other constants
+RECORDED NOT resolved. 2 tests added. Five batches verified=8/8/8/8/8, failed=0.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=316876, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79976, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79976 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79976 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 344 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
