@@ -6058,6 +6058,32 @@ def checks():
            "article", "第七十一条の四十二",
            ["刑又は五十万円以下の罰金に処す"])
 
+    # Batch 377 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 739_6(3) 百五十万以下 ↔ LocalTax739_6OneMillionFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百三十九条の六",
+           ["百五十万円以下の罰金に処し、又はこ"])
+
+    yield ("地方税法 art. 729(1) 二百五十万以下 ↔ LocalTax729TwoMillionFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百二十九条",
+           ["禁刑若しくは二百五十万円以下の罰金"])
+
+    yield ("地方税法 art. 733_25(1) 三以下 ↔ LocalTax733_25ThreeInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百三十三条の二十五",
+           ["若しくはその滞納処分に係る滞納処分費を増大させる行為をしたときは、その者は、三年以下の拘禁"])
+
+    yield ("地方税法 art. 71_55(5) 一五十万以下 ↔ LocalTax71_55FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十一条の五十五",
+           ["一五十万円以下の部分に相当"])
+
+    yield ("地方税法 art. 701_66(3) 二以下 ↔ LocalTax701_66TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の六十六",
+           ["、二年以下の拘禁刑若しくは"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
