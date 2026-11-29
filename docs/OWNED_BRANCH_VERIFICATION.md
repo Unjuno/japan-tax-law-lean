@@ -753,6 +753,22 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Twenty serial 300-unit short-dispatch batches total in this phase (10+10), adding
+6000 units overall with failed=0 into twenty shards. L2-L5 source layers were
+re-checked: ordinances (1965 jurisdictions), treaties (96 partners) and circular
+families (7) are ENUMERATED_NOT_ACQUIRED with official counts in
+`docs/SOURCE_LAYERS.md`; case law is an unenumerated auxiliary layer. Their text
+acquisition is a separate external-data task, NOT counted as formalization.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=310830, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=86022, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=86022 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=86022 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 348 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
