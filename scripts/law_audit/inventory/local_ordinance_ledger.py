@@ -7,9 +7,12 @@ establishes the target population at municipality granularity from the
 authoritative MIC local-government code list committed in
 data/local_governments.json.
 
-Honesty: NOTHING here is acquired, parsed, formalized or verified. Every local
-government's tax-ordinance status is NOT_ACQUIRED. National laws, treaties,
-guidance and case law remain in their own layers and are never merged here.
+Honesty: this ledger fixes the TARGET population. Most local governments are
+NOT_ACQUIRED; a small number of acquired snapshots are listed from
+`data/local_ordinance_acquisitions.json` with their own status. Nothing in this
+layer is formalized or kernel-proved, and human legal review is a separate axis
+(currently 0). National laws, treaties, guidance and case law remain in their
+own layers and are never merged here.
 """
 from __future__ import annotations
 
@@ -103,9 +106,13 @@ def report(payload: dict) -> str:
         "This ledger fixes the TARGET population at municipality granularity "
         "from the authoritative MIC local-government code list.",
         "",
-        "NOTHING in this layer is acquired, parsed, formalized, proved or "
-        "reviewed. It is separated from the 327-law national inventory, the "
-        "treaty layer and the interpretive layer; no cross-layer counts are merged.",
+        f"Acquired snapshots: {payload['acquired']} of "
+        f"{payload['local_governments_total']} ({payload['acquisition_coverage_pct']}%). "
+        "Acquired snapshots are SHA-pinned and mechanically phrase-reviewed only; "
+        "none is formalized or kernel-proved, and human legal review is a separate "
+        "axis (currently 0). This layer is separated from the 327-law national "
+        "inventory, the treaty layer and the interpretive layer; no cross-layer "
+        "counts are merged.",
         "",
         f"- source: {payload['source_url']}",
         f"- source sha256: `{payload['source_sha256']}`",
@@ -129,7 +136,7 @@ def report(payload: dict) -> str:
         lines.append(f"| {pref} | {counts[pref]} | {acq_by_pref.get(pref, 0)} |")
     lines += [
         "",
-        "## Acquired snapshots (not legally reviewed)",
+        "## Acquired snapshots (mechanically reviewed; human legal review pending)",
         "",
         "| local_id | name | sha256 (first 12) | status |",
         "|---|---|---|---|",

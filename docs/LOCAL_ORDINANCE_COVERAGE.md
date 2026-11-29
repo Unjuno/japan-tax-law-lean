@@ -4,7 +4,7 @@ Do not hand-edit. Regenerate: `python scripts/law_audit/inventory/local_ordinanc
 
 Objective §2 requires 地方税条例 to be collected per municipality. This ledger fixes the TARGET population at municipality granularity from the authoritative MIC local-government code list.
 
-NOTHING in this layer is acquired, parsed, formalized, proved or reviewed. It is separated from the 327-law national inventory, the treaty layer and the interpretive layer; no cross-layer counts are merged.
+Acquired snapshots: 9 of 1794 (0.5017%). Acquired snapshots are SHA-pinned and mechanically phrase-reviewed only; none is formalized or kernel-proved, and human legal review is a separate axis (currently 0). This layer is separated from the 327-law national inventory, the treaty layer and the interpretive layer; no cross-layer counts are merged.
 
 - source: 総務省 全国地方公共団体コード (nojimage/local-gov-code-jp mirror)
 - source sha256: `9b5a7f7c11f1901d89d4cb5fd08ba6bfc02d3727a9b720dccd8abcd6d60d735f`
@@ -67,7 +67,7 @@ NOTHING in this layer is acquired, parsed, formalized, proved or reviewed. It is
 | 鳥取県 | 20 | 0 |
 | 鹿児島県 | 44 | 0 |
 
-## Acquired snapshots (not legally reviewed)
+## Acquired snapshots (mechanically reviewed; human legal review pending)
 
 | local_id | name | sha256 (first 12) | status |
 |---|---|---|---|
