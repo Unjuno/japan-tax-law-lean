@@ -25,7 +25,7 @@ Conditions, exceptions, effects, delegations, periods, amounts,
 rounding and enforcement dates are recorded in independent fields
 (data/DIRECTIVE_AXES.json), never merged into one generic blob.
 
-- conditions: 1075 units
+- conditions: 1076 units
 - exceptions: 222 units
 - effects: 419 units
 - delegations: 210 units
