@@ -608,6 +608,24 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Fourth content-bearing family: `batch_rounding_sharded_pipeline.py` covers
+truncation (切り捨て) units with co-occurring numerals, excluded by the narrow
+rounding guard. The actual statutory unit U is typed as a Nat constant;
+`x / U * U` and the independent `x - x % U` spec agree universally via kernel
+Nat lemmas (no omega / Quot.sound). Two independent checks: general source
+correspondence plus the dedicated rounding_audit confirming `def unit`.
+Competing modes (切り上げ/四捨五入/以上) are excluded by the guard. 3 tests added.
+One batch verified=6 failed=0 (class exhausted) into one shard.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=316980, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79872, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79872 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79872 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 334 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
