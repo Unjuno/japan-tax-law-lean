@@ -16481,3 +16481,11 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 80/700 含まれる、79/701 除外、0 除外。D=PASS。
 - **C/U**: 証明書手続・他元素・炭素量・横断面・亜鉛めっきは NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+### CarbonContentCeiling.lean — 不当廉売関税政令 art.1 第一号（炭素含有量上限）— Batch EA14
+
+- **pin**: law `504CO0000000372`, article 第一条; needle「炭素の含有量が全重量の〇・二五パーセント未満のもの」.
+- **独立再抽出**: 0.25% を 10^4 倍スケールで 25 と表現。`scaled < 25`（未満は狭義）。独立仕様は `scaled <= 24` で書き、ブリッジ `agreeBelowCeiling` は初等的 Nat 補題で証明（公理依存なし）。
+- **H/T/D**: 24 成立、25/26 不成立、0 成立。D=PASS。
+- **C/U**: 他の号・証明書手続・原産地期間・税率は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
