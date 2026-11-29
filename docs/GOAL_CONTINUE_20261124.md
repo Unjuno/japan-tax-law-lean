@@ -1895,6 +1895,37 @@ are present uncommitted in the same worktree; those three module-scanning
 ledgers are committed together with the two batches instead, so no committed
 ledger ever describes uncommitted modules.
 
+### Seventy-ninth iteration (batches 383 and 387)
+
+Two sixty-ninth/seventieth delegated agents produced ten units (`LocalTax71_55ThreeMillionStrict`,
+`169TwoInclusive`, `314_2TwentyFiveThousandStrict`, `72_49_3FiveMillionStrict`,
+`295OneMillionThreeHundredFiftyThousandStrict`, `72_39_2OneMillionInclusive`,
+`701_7OneMillionStrict`, `72_49_3TenMillionStrict`,
+`700_57ThreeHundredThousandInclusive`, `314_2TwentyFourMillionInclusive`) with
+independent specs, kernel tests, scoped needles and mechanical reviews. Both
+batches wrote into one worktree concurrently; batch 387's five initially
+invalid transcription yields had empty `ArticleTitle` arguments and were fixed
+to the exact pinned titles before the audit reached 960 PASS / 0 FAIL. Umbrella
+3015/3015, build 3003 + 3018 jobs, invariants 17/17. Every id passed
+mandatory generator-gate pre-validation with verbatim scoped article+paragraph
+needles, full raw-context decimal-fragment checks, exact near-duplicate scores
+below 0.85 via the shared helper, no literal 1, and independent specs.
+
+CI run `46262377136` on `997577898d` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T79.json` binds 30 module hashes from committed
+blobs at that commit to that green run. Twelve unique task units were newly
+evidenced (some ids are shared with already-modelled needles).
+
+```
+before: FULLY_VERIFIED=2059 NOT_STARTED=394790 evidence=2062
+after:  FULLY_VERIFIED=2071 NOT_STARTED=394778 evidence=2074
+delta:  FULLY_VERIFIED=+12 NOT_STARTED=-12  evidence=+12
+progress_ledger: COUNTED; NOT_STARTED delta -12; new modules 30
+```
+
+All ten target modules carry `kernel_proof` citing the correct run. Legal
+review stays pending.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
