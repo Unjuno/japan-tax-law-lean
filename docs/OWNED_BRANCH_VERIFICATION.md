@@ -769,6 +769,20 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Independent decomposition-coverage audit improved (measurement, not formalization):
+the earlier 1363 "ambiguous" groups were an artifact of grouping by
+(source_file, provision, provision_no, article) — repeated article numbers under
+different LawBody/SupplProvision siblings collapsed together (confirmed on a law
+with LawBody[45] and LawBody[49] both containing Article 1). The audit now groups
+by the queue's structural path prefix up to `Article:` and, when several same-
+number nodes remain, accepts ONLY a unique exact text match. Measured:
+groups=33652, compared=31630, exact=31630, mismatch=0,
+disambiguated_by_text=17268, skipped_ambiguous=2022 (still NOT PASS),
+units_compared=390780 (was 258694), unresolved_units_in_compared=178285.
+No normative-unit status changed.
+$ python -m unittest scripts.tests.test_independent_decomposition_audit → 4 tests OK
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

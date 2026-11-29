@@ -98,8 +98,11 @@ def render(payload: dict) -> str:
         "ordering used `ordinal` (law-wide) instead of the generator's document "
         "order in the queue file. The cause was confirmed on pinned article 4 "
         "(file order exact, ordinal order not) and the reconstruction was "
-        "corrected. Groups whose article number is ambiguous within one provision "
-        "class are skipped and counted as UNRESOLVED_SCOPE, never as PASS.",
+        "corrected. Groups are keyed by the queue's structural path prefix up to "
+        "`Article:` so repeated article numbers under different LawBody/SupplProvision "
+        "siblings are not collapsed. When several same-number article nodes remain, "
+        "only a UNIQUE exact text match is accepted (recorded as disambiguated_by_text); "
+        "multiple matches stay UNRESOLVED_SCOPE, never PASS.",
         "",
         "| metric | value |",
         "|---|---:|",
@@ -107,6 +110,7 @@ def render(payload: dict) -> str:
         f"| exact reconstruction | {s['exact']} |",
         f"| reconstruction mismatch | {s['mismatch']} |",
         f"| ambiguous scope skipped (NOT PASS) | {s['skipped_ambiguous']} |",
+        f"| disambiguated by unique text match | {s['disambiguated_by_text']} |",
         f"| missing source skipped (NOT PASS) | {s['skipped_missing_source']} |",
         f"| units in compared groups | {s['units_compared']} |",
         f"| unresolved units in compared groups | {s['unresolved_units']} |",
@@ -134,8 +138,14 @@ def build() -> dict:
         sf = t.get("source_file") or ""
         if not sf:
             continue
+        # Include the structural prefix up to `Article:` from the queue's
+        # source_path. Repeated article numbers across different LawBody /
+        # SupplProvision siblings otherwise collapse into one false "ambiguous"
+        # group (e.g. LawBody[45] and LawBody[49] both contain Article 1).
+        sp = str(t.get("source_path") or "")
+        prefix = sp.split("/Article:")[0] if "/Article:" in sp else sp
         key = (sf, t.get("provision", ""), str(t.get("provision_no") or ""),
-               str(t.get("article") or ""))
+               str(t.get("article") or ""), prefix)
         groups[key].append(t)
 
     docs: dict[str, dict] = {}
@@ -143,8 +153,9 @@ def build() -> dict:
     mismatches: list[dict] = []
     summary = dict(groups_examined=0, groups_compared=0, exact=0, mismatch=0,
                    skipped_ambiguous=0, skipped_missing_source=0,
-                   units_compared=0, unresolved_units=0, original_chars=0)
-    for (sf, provision, provision_no, article), tasks in sorted(groups.items()):
+                   disambiguated_by_text=0, units_compared=0,
+                   unresolved_units=0, original_chars=0)
+    for (sf, provision, provision_no, article, prefix), tasks in sorted(groups.items()):
         summary["groups_examined"] += 1
         path = REPO / sf
         if not path.exists():
@@ -155,15 +166,34 @@ def build() -> dict:
             nodes_cache[sf] = article_nodes(docs[sf])
         candidates = [n for scope, num, n in nodes_cache[sf]
                       if num == article and (not provision or scope == provision)]
-        if len(candidates) != 1:
-            summary["skipped_ambiguous"] += 1
-            continue
-        original = norm_independent(extract_text(candidates[0]))
         # The generator emits units in document order in the queue file;
         # `ordinal` is law-wide, not article-local, so sorting by it would
         # corrupt the reconstruction (verified against pinned article 4).
         ordered = list(tasks)
         reconstructed = norm_independent("".join(str(t.get("text") or "") for t in ordered))
+        # Text-based disambiguation: among all same-number article nodes,
+        # accept ONLY if exactly one node's reconstructed text equals the
+        # queue units' text. Multiple matches stay unresolved; zero matches
+        # is a genuine reconstruction mismatch.
+        if len(candidates) != 1:
+            matching = [n for n in candidates
+                        if norm_independent(extract_text(n)) == reconstructed]
+            if len(matching) == 1:
+                summary["disambiguated_by_text"] += 1
+                original = norm_independent(extract_text(matching[0]))
+            elif len(matching) > 1:
+                summary["skipped_ambiguous"] += 1
+                continue
+            else:
+                summary["mismatch"] += 1
+                mismatches.append({"source_file": sf, "provision": provision,
+                                   "provision_no": provision_no, "article": article,
+                                   "original_len": -1,
+                                   "reconstructed_len": len(reconstructed),
+                                   "units": len(ordered), "reason": "no_candidate_matched"})
+                continue
+        else:
+            original = norm_independent(extract_text(candidates[0]))
         summary["groups_compared"] += 1
         summary["units_compared"] += len(ordered)
         summary["unresolved_units"] += sum(1 for t in ordered

@@ -4,21 +4,22 @@ Do not hand-edit. Regenerate with `python scripts/ci/independent_decomposition_a
 
 The original article text is re-derived from the pinned raw JSON with an independent iterative traversal; queue unit texts are reconstructed separately. This is a mechanical exact-coverage decision only — not a Lean proof, not a semantic or legal-correctness claim.
 
-Method note: an initial run produced 5427 false mismatches because unit ordering used `ordinal` (law-wide) instead of the generator's document order in the queue file. The cause was confirmed on pinned article 4 (file order exact, ordinal order not) and the reconstruction was corrected. Groups whose article number is ambiguous within one provision class are skipped and counted as UNRESOLVED_SCOPE, never as PASS.
+Method note: an initial run produced 5427 false mismatches because unit ordering used `ordinal` (law-wide) instead of the generator's document order in the queue file. The cause was confirmed on pinned article 4 (file order exact, ordinal order not) and the reconstruction was corrected. Groups are keyed by the queue's structural path prefix up to `Article:` so repeated article numbers under different LawBody/SupplProvision siblings are not collapsed. When several same-number article nodes remain, only a UNIQUE exact text match is accepted (recorded as disambiguated_by_text); multiple matches stay UNRESOLVED_SCOPE, never PASS.
 
 | metric | value |
 |---|---:|
-| groups examined | 15725 |
-| exact reconstruction | 14362 |
+| groups examined | 33652 |
+| exact reconstruction | 31630 |
 | reconstruction mismatch | 0 |
-| ambiguous scope skipped (NOT PASS) | 1363 |
+| ambiguous scope skipped (NOT PASS) | 2022 |
+| disambiguated by unique text match | 17268 |
 | missing source skipped (NOT PASS) | 0 |
-| units in compared groups | 258694 |
-| unresolved units in compared groups | 117036 |
-| original characters compared | 13661924 |
+| units in compared groups | 390780 |
+| unresolved units in compared groups | 178285 |
+| original characters compared | 21705496 |
 
 ## Verdict
 
 - all compared groups exact: True
-- groups actually compared: 14362
+- groups actually compared: 31630
 - skipped groups are never counted as PASS
