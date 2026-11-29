@@ -91,6 +91,15 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
+    yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
+           "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
+    # UnevenTaxRateClamp — 震災復興特別交付税省令 art.2 不均一課税税率の上下限
+    yield ("震災復興特別交付税省令 art.2（不均一課税税率の clamp）↔ UnevenTaxRateClamp.lean",
+           "507M60000008043", "article", "第二条", ["当該率が標準税率を超えるときは当該標準税率とし、当該率がそれぞれの税率区分に係る標準税率に０．１を乗じて得た率に満たないときは当該標準税率に０．１を乗じて得た率とする"])
+    # CarbonContentCeiling — 不当廉売関税政令 art.1 炭素含有量 0.25 percent ceiling
+    yield ("不当廉売関税政令 art.1（炭素含有量0.25パーセント未満）↔ CarbonContentCeiling.lean",
+           "504CO0000000372", "article", "第一条", ["炭素の含有量が全重量の〇・二五パーセント未満のもの"])
     # BoronContentInterval — 不当廉売関税政令 art.1 ロ(1) ほう素含有量区間
     yield ("不当廉売関税政令 art.1 ロ(1)（ほう素0.0008%〜0.007%）↔ BoronContentInterval.lean",
            "504CO0000000372", "article", "第一条", ["ほう素の含有量が全重量の〇・〇〇〇八パーセント以上〇・〇〇七パーセント以下のもの"])
@@ -1415,6 +1424,26 @@ def checks():
            "340CO0000000097",
            "file", None,
            ["総数又は総額の百分の五十を超える数又は金額の株式又は出資を有する場合", "第四条"])
+    # 地方税法 art.20の4の2 — LocalTaxArt20_4_2RoundDown1000.lean
+    yield ("地方税法 art.20の4の2（千円未満端数切り捨て）↔ LocalTaxArt20_4_2RoundDown1000.lean",
+           "325AC0000000226", "file", None,
+           ["その額に千円未満の端数があるとき、又はその全額が千円未満であるときは、その端数金額又はその全額を切り捨てる。", "第二十条の四の二"])
+    # 地方税法 art.23 — LocalTaxArt23IncomeCeiling5M.lean
+    yield ("地方税法 art.23（前年合計所得500万円以下）↔ LocalTaxArt23IncomeCeiling5M.lean",
+           "325AC0000000226", "file", None,
+           ["前年の合計所得金額が五百万円以下であること。", "第二十三条"])
+    # 地方税法 art.71の28 — LocalTaxArt71_28DividendTaxRate5Percent.lean
+    yield ("地方税法 art.71の28（配当割税率 百分の五）↔ LocalTaxArt71_28DividendTaxRate5Percent.lean",
+           "325AC0000000226", "file", None,
+           ["配当割の税率は、百分の五とする。", "第七十一条の二十八"])
+    # 地方税法 art.8(2) — LocalTaxArt8DecisionWithin60Days.lean
+    yield ("地方税法 art.8(2)（申出から60日以内の決定）↔ LocalTaxArt8DecisionWithin60Days.lean",
+           "325AC0000000226", "file", None,
+           ["その申出を受けた日から六十日以内に決定をし", "第八条"])
+    # 相続税法 art.23 — ResidualPeriodUpToTen.lean
+    yield ("相続税法 art.23（残存期間十年以下）↔ ResidualPeriodUpToTen.lean",
+           "325AC0000000073", "file", None,
+           ["残存期間が十年以下のもの", "第二十三条"])
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
@@ -5564,11 +5593,19 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["\u6761\u7d04\u306e\u898f\u5b9a\u306b\u3088\u308a\u8f38\u5165\u306e\u5f8c\u7279\u5b9a\u306e\u7528\u9014\u306b\u4f9b\u3055\u308c\u308b\u3053\u3068\u3092\u6761\u4ef6\u3068\u3057\u3066\u95a2\u7a0e\u3092\u514d\u9664\u3059\u308b\u3053\u3068\u3068\u3055\u308c\u3066\u3044\u308b\u8ca8\u7269\u3067\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3082\u306e"])
-    # コロナ減収補塡特例交付金省令 art.2(1) — CovidLocalTaxGrantThousandRounding.lean
-    yield ("コロナ減収補塡特例交付金省令 2(1)（五百/千端数）↔ CovidLocalTaxGrantThousandRounding.lean",
-           "504M60000008016", "article", "第二条",
-           ['その算定の過程及び算定した額に五百円未満の端数があるときはその端数金額を切り捨て、五百円以上千円未満の端数があるときはその端数金額を千円として計算するものとする。'])
+    # 航空機燃料譲与税法施行規則 art.1(2) — AviationFuelGrantHalfFloor.lean
+    yield ("航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean",
+           "347M50000008026", "article", "第一条",
+           ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
+
+    # InheritanceTaxArt59SupplementaryReading — 相続税法 附則59(5) 読替え
+    # Norm unit NORM|04b6d44ade06008d19d4905278267d4f840442fb0ec58c7d670137fd3aa14ac7
+    # Needle sits in an 附則 (SupplProvision) article; find_article_text sees main only,
+    # so use the file-kind locator. Verified verbatim-unique in the pinned law snapshot.
+    yield ("\u76f8\u7d9a\u7a0e\u6cd5 \u9644\u5247\u7b2c\u4e94\u5341\u4e5d\u6761\u7b2c\u4e94\u9805\u7b2c\u4e8c\u6587\uff08\u7d0d\u671f\u9650\u30fb\u91d1\u984d\u30fb\u5229\u5b50\u7a0e\u306e\u8aad\u66ff\u3048\uff09\u2194 InheritanceTaxArt59SupplementaryReading.lean (verbatim-unique needle in pinned \u9644\u5247 article; file-kind locator because find_article_text sees main provision only)",
+           "325AC0000000073", "file", "59",
+           ["\u3053\u306e\u5834\u5408\u306b\u304a\u3044\u3066\u3001\u540c\u9805\u7b2c\u4e00\u53f7\u4e2d\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u300d\u3068\u3001\u300c\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u5f53\u8a72\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u91d1\u984d\u300d\u3068\u3001\u540c\u9805\u7b2c\u4e8c\u53f7\u4e2d\u300c\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u53c8\u306f\u524d\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u306e\u3044\u305a\u308c\u304b\u9045\u3044\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u305d\u306e\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\u300d\u3068\u3059\u308b\u3002"])
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
