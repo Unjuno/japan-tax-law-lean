@@ -1866,6 +1866,35 @@ progress_ledger: COUNTED; NOT_STARTED delta -5; new modules 15
 All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending.
 
+### Seventy-eighth iteration (batch 385)
+
+A sixty-eighth delegated agent produced five units (`LocalTax314_7FourInclusive`,
+`314_2FifteenThousandInclusive`, `691OneMillionStrict`, `71_37TwoMillionStrict`,
+`72_80TwoInclusive`) with independent specs, kernel tests, scoped needles and
+batch-385 review; build 2988 jobs, transcription 950, invariants 17/17. Every
+id passed mandatory generator-gate pre-validation with verbatim scoped
+article+paragraph needles, explicit raw-context checks proving no 「・」 decimal
+truncation, exact near-duplicate scores below 0.85 and a 0.78 pairwise cap
+(actual max 0.7712). The near-duplicate sweep used the shared sound
+upper-bound helper with full coverage (10,463 fully gated candidates), no
+sampling and no threshold weakening. CI run `46257133739` on `0927145b9f`
+completed `success`; `data/PROOF_ATTESTATION_SCOPED_T78.json` binds 15 module
+hashes from committed blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2046 NOT_STARTED=394803 evidence=2049
+after:  FULLY_VERIFIED=2059 NOT_STARTED=394790 evidence=2062
+delta:  FULLY_VERIFIED=+13 NOT_STARTED=-13  evidence=+13
+progress_ledger: COUNTED; NOT_STARTED delta -13; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Note: this iteration's ledger commit intentionally excludes
+`LAW_STATUS.md`, `COVERAGE.md` and `L7_LEDGER.md`, because batches 383 and 387
+are present uncommitted in the same worktree; those three module-scanning
+ledgers are committed together with the two batches instead, so no committed
+ledger ever describes uncommitted modules.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
