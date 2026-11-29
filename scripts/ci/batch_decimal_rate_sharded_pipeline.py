@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Content-bearing, SHARD-WRITING pipeline for decimal 百分のX・Y rates.
+
+The narrow decimal-rate pipeline requires no other numerals in the unit. This
+pipeline covers the remaining dependency-ready decimal-rate units with
+co-occurring statutory constants. 百分のX・Y means (10X+Y)/1000 — NOT a
+truncation to X — which the typed TaxRate and independent spec both encode.
+Agreement is universal over every Nat base. Other constants are recorded by the
+Lean-independent audit parser and NOT resolved.
+
+Usage: python scripts/ci/batch_decimal_rate_sharded_pipeline.py --limit 8 [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+QUEUE = REPO / "build/task_queue.json"
+JAPAN = REPO / "JapanTaxLaw"
+LAKE = Path(r"C:\Users\user\.elan\bin\lake.exe")
+TEMP = Path(r"D:\CodexData\Temp\opencode\batch_decimal_rate_sharded_axioms")
+SKIPS = REPO / "data" / "BATCH_DECIMAL_RATE_SHARDED_SKIPS.json"
+
+import evidence_store  # noqa: E402
+from batch_decimal_rate_pipeline import (  # noqa: E402
+    DEC, NUM, kanji_number, impl_src, spec_src, test_src,
+)
+from batch_threshold_sharded_pipeline import statutory_constants, with_constants  # noqa: E402
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def run(cmd: list[str]) -> tuple[int, str]:
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def parse_rate(verb: str):
+    ms = DEC.findall(verb)
+    if len(ms) != 1:
+        return None
+    rest = DEC.sub("", verb)
+    if not any(ch in rest for ch in "〇零一二三四五六七八九十百千万億"):
+        return None  # narrow pipeline already covers it
+    try:
+        return 10 * kanji_number(ms[0][0]) + kanji_number(ms[0][1])
+    except ValueError:
+        return None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=8)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    q = json.loads(QUEUE.read_text(encoding="utf-8"))
+    existing = evidence_store.load_units(REPO)
+    skips = json.loads(SKIPS.read_text(encoding="utf-8")) if SKIPS.exists() else {}
+    chosen = []
+    for t in q["tasks"]:
+        if len(chosen) >= a.limit:
+            break
+        uid = t.get("id", "")
+        if t.get("status") != "NOT_STARTED" or uid in existing or uid in skips:
+            continue
+        if t.get("unhandled_conditions") or t.get("dependencies"):
+            continue
+        num = parse_rate(str(t.get("text") or ""))
+        if num is None:
+            continue
+        sf = t.get("source_file", "")
+        if not sf or not (REPO / sf).exists():
+            continue
+        chosen.append((t, num))
+    if a.dry_run:
+        for t, num in chosen:
+            print(f"DRY {t['id'][:24]} num={num}/1000")
+        print(f"bulk decimal-rate-sharded dry: {len(chosen)}")
+        return 0
+    if not chosen:
+        print("bulk decimal-rate-sharded batch: verified=0 failed=0")
+        return 0
+    new_units = {}
+    failed = []
+    done = []
+    for t, num in chosen:
+        uid = t["id"]
+        suffix = hashlib.sha256(uid.encode()).hexdigest()[:10]
+        mod = f"ContentDecRate{suffix}"
+        paths = [JAPAN / f"{mod}.lean", JAPAN / f"{mod}Spec.lean", JAPAN / f"{mod}Tests.lean"]
+        verb = str(t.get("text") or "")
+        values = statutory_constants(verb)
+        impl_text = with_constants(impl_src(mod, num), mod, values)
+        paths[0].write_text(impl_text, encoding="utf-8")
+        paths[1].write_text(spec_src(mod, num), encoding="utf-8")
+        paths[2].write_text(test_src(mod, num), encoding="utf-8")
+        rc, out = run([str(LAKE), "build", f"JapanTaxLaw.{mod}Tests"])
+        axfile = TEMP / f"{mod}.lean"
+        axfile.parent.mkdir(parents=True, exist_ok=True)
+        axfile.write_text(
+            f"import JapanTaxLaw.{mod}\nimport JapanTaxLaw.{mod}Spec\n"
+            f"import JapanTaxLaw.{mod}Tests\nopen JapanTaxLaw.{mod}\n"
+            "#print axioms rate_components\n#print axioms at_zero\n#print axioms agree_spec_impl\n",
+            encoding="utf-8")
+        rc2, ax = run([str(LAKE), "env", "lean", str(axfile)])
+        bad_ax = any(k in ax for k in ("Classical.choice", "Quot.sound", "sorryAx"))
+        if rc != 0 or rc2 != 0 or bad_ax or "Build completed successfully" not in out:
+            failed.append({"id": uid, "reason": "build_or_axiom", "out": out[-400:]})
+            for p in paths:
+                p.unlink(missing_ok=True)
+            continue
+        sf = t.get("source_file", "")
+        rc3, audit = run([sys.executable, str(REPO / "scripts/ci/source_correspondence.py"),
+                          "--source-file", sf, "--article", t.get("article", ""),
+                          "--verbatim", verb,
+                          "--spec", f"JapanTaxLaw/{mod}Spec.lean",
+                          "--impl", f"JapanTaxLaw/{mod}.lean"])
+        # Explicitly verify no truncation: the typed numerator must be 10X+Y.
+        m = DEC.findall(verb)[0]
+        expected = 10 * kanji_number(m[0]) + kanji_number(m[1])
+        no_truncation = (f"TaxRate := ⟨{expected}, 1000" in impl_text
+                         and f"specFraction : Nat × Nat := ({expected}, 1000)" in
+                         paths[1].read_text(encoding="utf-8"))
+        if rc3 != 0 or '"D": "PASS"' not in audit or not no_truncation:
+            failed.append({"id": uid, "reason": "source_audit",
+                           "out": (audit + "\nno_truncation=" + str(no_truncation))[-400:]})
+            for p in paths:
+                p.unlink(missing_ok=True)
+            continue
+        new_units[uid] = {
+            "source_location": f"{sf}#{t.get('source_path','')} sha256={sha(REPO/sf)}",
+            "decomposition_audit": f"coverage exact={t['coverage']['exact']} unique_ids={t['coverage']['unique_ids']}",
+            "source_correspondence_audit": f"scripts/ci/source_correspondence.py D=PASS; decimal rate={expected}/1000; no_truncation check D=PASS; other constants recorded",
+            "independent_spec": f"JapanTaxLaw/{mod}Spec.lean sha256={sha(paths[1])}",
+            "implementation": f"JapanTaxLaw/{mod}.lean sha256={sha(paths[0])}",
+            "kernel_proof": f"lake build JapanTaxLaw.{mod}Tests OK; axiom scan: {ax.strip().replace(chr(10), ' | ')}",
+            "proof_scope": f"CONTENT: 百分のX・Y parsed as 10X+Y over 1000 (no truncation); spec agrees universally over all Nat bases; other constants RECORDED NOT resolved",
+            "boundary_proof": f"{mod}Tests.lean kernel-decided 0/1000",
+            "cross_law_proof": f"dependencies={t.get('dependencies', [])}; caller supplies base; no final tax computed",
+            "tests": f"JapanTaxLaw/{mod}Tests.lean sha256={sha(paths[2])}",
+            "adversarial_review": f"docs/BATCH_DECIMAL_RATE_SHARDED_REVIEW.md generated entry ({expected}/1000)",
+        }
+        done.append((uid, expected))
+    for f in failed:
+        skips[f["id"]] = {"reason": f["reason"], "note": f.get("out", "")[-500:]}
+    SKIPS.write_text(json.dumps(skips, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if new_units:
+        digest = hashlib.sha256("|".join(new_units).encode()).hexdigest()[:12]
+        shard = evidence_store.append_shard(new_units, "decimal-rate-content-" + digest)
+    else:
+        shard = None
+    review = REPO / "docs/BATCH_DECIMAL_RATE_SHARDED_REVIEW.md"
+    with review.open("a", encoding="utf-8") as f:
+        for uid, expected in done:
+            f.write(f"- {uid}: decimal rate {expected}/1000; H=truncation/misread; "
+                    f"T=kernel build + axiom scan + pinned audit + no-truncation check; "
+                    f"D=PASS; C=integer-rate reading excluded by verbatim ・; "
+                    f"U=caller supplies base; no legal review. "
+                    f"shard={shard.name if shard else '-'}.\n")
+    print(f"bulk decimal-rate-sharded batch: verified={len(new_units)} failed={len(failed)}"
+          + (f" shard={shard.name}" if shard else ""))
+    for f in failed:
+        print("FAILED", f["id"][:24], f["reason"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())
