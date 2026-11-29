@@ -1,12 +1,27 @@
 {
   "acquisition_evidence": {
     "L2_ORDINANCE": {
-      "acquisition_status": "MUNICIPAL_GAZETTE_ORDINANCE_TEXT_PINNED",
+      "acquisition_status": "GAZETTE_AND_FULL_ORDINANCE_PINNED",
       "article_needle": "渋谷区特別区税条例（昭和３９年渋谷区条例第４９号）の一部を次のように改正する",
       "authority": "渋谷区（公式公報）",
       "bytes": 1490324,
       "caveat": "Gazette amendment text only; full consolidated ordinance not yet acquired.",
       "extracted_text_file": "data/raw_l2/SHIBUYA_KOHO_20260721.txt",
+      "full_ordinance_pin": {
+        "article_needle": "東京都都税条例 第二十四条の二 都民税は、次の各号に掲げる者に対して、それぞれ当該各号に掲げる額によつて課する",
+        "authority": "東京都例規集データベース (official)",
+        "bytes": 3488564,
+        "caveat": "Ordinance text pinned; no article normalized, proven or legally reviewed.",
+        "extracted_text_chars": 509485,
+        "extracted_text_file": "data/raw_l2/TOKYO_TAX_ORDINANCE_FULL.txt",
+        "http_last_modified": "Wed, 21 Oct 2026 00:37:44 GMT",
+        "legal_review": "LEGAL_REVIEW_PENDING",
+        "sha256": "a33201d3f8f5f79d7a6db5c005f9756495f670dfe9e9571805e86e2a87d3e2e8",
+        "snapshot_file": "data/raw_l2/TOKYO_TAX_ORDINANCE_FULL.html",
+        "source_id": "TOKYO_TAX_ORDINANCE_FULL_20261021",
+        "status": "FULL_ORDINANCE_TEXT_PINNED",
+        "url": "https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00000577.html"
+      },
       "http_last_modified": "Mon, 13 Jul 2026 01:11:30 GMT",
       "layer_id": "L2_ORDINANCE",
       "legal_review": "LEGAL_REVIEW_PENDING",
@@ -44,9 +59,61 @@
       "snapshot_file": "data/raw_l3/MOF_tax_convention_list_20261124.html",
       "source_id": "MOF_TAX_CONVENTION_LIST_20261124",
       "url": "https://www.mof.go.jp/tax_policy/summary/international/tax_convention/tax_convetion_list_jp.html"
+    },
+    "L4_CIRCULAR": {
+      "acquisition_status": "INTERPRETATION_CIRCULAR_TEXT_PINNED",
+      "article_needle": "法第12条の適用上、資産から生ずる収益を享受する者がだれであるか",
+      "authority": "国税庁 (National Tax Agency, official)",
+      "bytes": 9229,
+      "caveat": "Administrative interpretation only, not statutory text; no norm formalized or legally reviewed.",
+      "extracted_text_file": "data/raw_l4/NTA_INCOME_BASIC_CIRCULAR_12_1.txt",
+      "http_last_modified": "Thu, 18 Jan 2024 09:30:23 GMT",
+      "layer_id": "L4_CIRCULAR",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "semantic_scope": "所得税基本通達 12-1 〜 12-3（資産から生ずる収益を享受する者等の判定）",
+      "sha256": "6d7c8e5c2dbede33097e680c7122b84e9e3ffe973fae6a2e6ea4e36b3cf0ced2",
+      "snapshot_file": "data/raw_l4/NTA_INCOME_BASIC_CIRCULAR_12_1.html",
+      "source_id": "NTA_INCOME_BASIC_CIRCULAR_12_1",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/03/01.htm"
+    },
+    "L5_CASELAW": {
+      "acquisition_status": "CASELAW_TEXT_PINNED",
+      "authority": "裁判所ウェブサイト (courts.go.jp, official)",
+      "bytes": 1092739,
+      "caveat": "Interpretation material only; no holding extracted as a norm, no counterexample accepted, no legal review.",
+      "extracted_text_file": "data/raw_l5/TOKYO_DC_20170411_HOJIN_TAX.txt",
+      "http_last_modified": "Tue, 23 Sep 2025 14:17:30 GMT",
+      "layer_id": "L5_CASELAW",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "pages": 206,
+      "semantic_scope": "東京地方裁判所 平成29年4月11日判決 平成21年(行ウ)第472号 法人税更正処分取消等請求事件",
+      "sha256": "5294d79a270995d1dc6a2a9030f28e67f2e0b2e5c5f773f3519c71147560154b",
+      "snapshot_file": "data/raw_l5/TOKYO_DC_20170411_HOJIN_TAX.pdf",
+      "source_id": "TOKYO_DC_20170411_HOJIN_TAX",
+      "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88360.pdf"
+    },
+    "L6_HISTORICAL": {
+      "acquisition_status": "REVISION_HISTORY_AND_HISTORICAL_TEXT_PINNED",
+      "authority": "e-Gov 法令API v2 (official)",
+      "bytes": 11371,
+      "caveat": "Historical versions are a separate layer; no old/new provision comparison has been formalized.",
+      "historical_text_pin": {
+        "bytes": 11144274,
+        "revision_id": "143AC0000000054_20170401_429AC0000000013",
+        "sha256": "2e5a208c4ff96ac985a0c643a66624c3dc810a8f7a74eeb03a6e8edc1c3dffe3",
+        "snapshot_file": "data/raw_l6/CUSTOMS_TARIFF_20170401_HISTORICAL.json",
+        "url": "https://laws.e-gov.go.jp/api/2/law_data/143AC0000000054_20170401_429AC0000000013"
+      },
+      "layer_id": "L6_HISTORICAL",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "revision_count": 15,
+      "sha256": "409803a56a8a1abbb23e89f3ef0966aa6258f913fda6add0144de4f5e1dabaf2",
+      "snapshot_file": "data/raw_l6/CUSTOMS_TARIFF_REVISIONS.json",
+      "source_id": "EGOV_CUSTOMS_TARIFF_REVISION_HISTORY",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/143AC0000000054"
     }
   },
-  "acquisition_evidence_count": 2,
+  "acquisition_evidence_count": 5,
   "backlog": {
     "note": "Backlog placeholders are not evidence of acquisition, proof or legal review.",
     "task_count": 5,
@@ -257,10 +324,10 @@
   "tool": "scripts/ci/source_layers.py",
   "verification_pipeline": {
     "blocked_units": 2,
-    "fully_verified_units": 1305,
+    "fully_verified_units": 1312,
     "human_legal_reviews": 0,
     "normative_units_total": 396854,
-    "not_started_units": 395547,
+    "not_started_units": 395540,
     "note": "Separate denominators; unknown (None) means the input is absent, never zero.",
     "proved_scope_units": 0
   }
