@@ -659,6 +659,22 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Seventh content-bearing family: `batch_deduction_sharded_pipeline.py` covers 17
+dependency-ready units with 「N円を控除」 beyond the narrow sentence-final form.
+The actual deduction N is typed as a Nat constant; saturating `base - min base N`
+and the independent explicit-branch spec agree universally over all Nat bases.
+Eligibility is caller-established NOT resolved; other constants RECORDED NOT
+resolved. 2 tests added. Three batches verified=8/8/1, failed=0.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=316927, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=79925, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=79925 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=79925 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 340 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
