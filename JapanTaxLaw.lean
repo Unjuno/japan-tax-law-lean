@@ -672,6 +672,9 @@ import JapanTaxLaw.TemporalApplicationTests
 import JapanTaxLaw.ExceptionOverride
 import JapanTaxLaw.ExceptionOverrideSpec
 import JapanTaxLaw.ExceptionOverrideTests
+import JapanTaxLaw.AggregateAmounts
+import JapanTaxLaw.AggregateAmountsSpec
+import JapanTaxLaw.AggregateAmountsTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
