@@ -29,10 +29,10 @@ rounding and enforcement dates are recorded in independent fields
 - exceptions: 222 units
 - effects: 419 units
 - delegations: 208 units
-- periods: 139 units
+- periods: 140 units
 - amounts: 330 units
 - rounding: 28 units
-- enforcement_dates: 22 units
+- enforcement_dates: 28 units
 
 ## Reading this ledger
 
