@@ -11,13 +11,13 @@ reconstruction only, never semantic fidelity to the statute.
 ## Counts (independent axes)
 
 - normative units: 268107
-- NOT_STARTED: 160701
-- PARTIAL: 103075
+- NOT_STARTED: 159228
+- PARTIAL: 99886
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 4311
-- BLOCKED: 20
+- FULLY_VERIFIED: 8942
+- BLOCKED: 51
 - STALE: 0
-- adversarial-review evidence recorded: 104304 (separate axis)
+- adversarial-review evidence recorded: 105777 (separate axis)
 - human legal review completed: 0 (separate axis)
 - registered checks passing does NOT imply all obligations complete
 
