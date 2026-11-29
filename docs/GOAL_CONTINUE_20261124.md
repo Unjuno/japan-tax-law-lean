@@ -1805,6 +1805,39 @@ progress_ledger: COUNTED; NOT_STARTED delta -8; new modules 15
 All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending.
 
+### Seventy-sixth iteration (batch 379, with gate hardening)
+
+A sixty-sixth delegated agent produced five units (`LocalTax144_12FiveHundredThousandInclusive`,
+`729TwoInclusive`, `700_60ThreeHundredThousandInclusive`, `733_25TwoInclusive`,
+`267ThreeHundredThousandInclusive`) with independent specs, kernel tests, scoped
+needles and batch-379 review; build 2958 jobs, transcription 940, invariants
+17/17. The agent's original `LocalTax448FiveInclusive` was REJECTED before
+integration: its needle 「〇五リットル以下」 truncated the statute's
+「総排気量が〇・〇五リットル以下」 (0.05 L), so literal 5 was a misformalization.
+It was replaced by art. 267 「三十万円以下」 after verifying the full paragraph
+contains no decimal point. All ids passed mandatory generator-gate
+pre-validation with verbatim scoped article+paragraph needles and near-duplicate
+ratios below 0.85.
+
+In response to the defect, `generate_verification_evidence.py` was hardened with
+`standalone_occurrence()`: a kanji numeral occurring inside a 「・」 decimal run
+no longer certifies an integer statutory literal. An in-memory `build()`
+regression confirmed 1980 attested units both before and after (delta 0).
+
+CI run `46241241750` on `920a3741cf` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T76.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2037 NOT_STARTED=394812 evidence=2040
+after:  FULLY_VERIFIED=2041 NOT_STARTED=394808 evidence=2044
+delta:  FULLY_VERIFIED=+4 NOT_STARTED=-4  evidence=+4
+progress_ledger: COUNTED; NOT_STARTED delta -4; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
