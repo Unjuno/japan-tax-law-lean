@@ -246,3 +246,35 @@ Verified before the race: on the reconciled branch, `verification_evidence.json`
 contained `NORM|4c6c0978…` (SeparateTariffApplication) with all 11 evidence
 axes, while `NORM|30ed71fa…` (art.7(7)) was correctly absent until its own
 CI-green attestation is bound. Do not report it as verified before then.
+
+## UPDATE 2026-11-30 (integration blocker — concurrent merge rate)
+
+PR #942 (art.7(7) unit + TARIFF scoped attestation) is fully prepared:
+kernel build passed, all key theorems axiom-free, independent spec,
+H/T/D/C/U review, transcription pin, canonical umbrella, all guards True,
+full 55/57-gate suite green locally, and CI was SUCCESS at head
+`beea59885` (run 46135074796). Auto-merge (squash) was enabled via GraphQL.
+
+It could not be merged because main advances during every 23-27 minute CI
+run (13-27 commits per cycle), flipping `mergeStateStatus` to DIRTY. This is
+an environment limit, not a gate failure: no gate, integrity guard, or the
+family-only `rules.py::_classify_law_name` classifier was weakened.
+
+Additional verified failure modes and fixes found along the way:
+- `_fastpush.py` heads drifted in CI because they skipped the local
+  `run_python_gates.py`; only heads from the full `_recon_unit.py` driver
+  were CI-green. Local generator order must match `run_python_gates.py`
+  (`reference_candidates.py` before `coverage_ledger.py`).
+- Merge conflicts on `scripts/ci/transcription_audit.py` and
+  `TRANSCRIPTION_CHECK_REGISTRY.json` silently dropped this unit's check;
+  the invariant guard detected it (`ALL_GREEN False`, no push) and
+  `_guardrestore.py` now restores both after every re-merge.
+
+Measured main `8643ae9b8`: 396,854 units; FULLY_VERIFIED=1,377;
+NOT_STARTED=395,475; BLOCKED=2; human legal reviews 0/3,438; all-normatives-
+complete=False. PR 764 is merged; PR 942 remains open with auto-merge armed.
+INVSTART attestation is intentionally absent until PR 942 is green+merged.
+No §5 whole-target completion is claimed. Resume: re-merge main, run
+`_guardrestore.py`, then `_recon_unit.py` to fixed point, push, and watch
+GraphQL auto-merge; bind INVSTART attestation from the resulting green
+commit's blobs, regenerate, re-measure.
