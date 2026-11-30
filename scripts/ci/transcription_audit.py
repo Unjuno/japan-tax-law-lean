@@ -5693,6 +5693,12 @@ def checks():
     # InheritanceTaxArt43CollectionRefundMattersDelegation.lean - InheritanceTaxArt43CollectionRefundMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
     yield ("inheritance tax law art.43 collection-refund matters delegation - InheritanceTaxArt43CollectionRefundMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u8ca1\u7523\u306e\u53ce\u7d0d\u53c8\u306f\u904e\u8aa4\u7d0d\u984d\u306e\u9084\u4ed8\u306b\u95a2\u3059\u308b\u624b\u7d9a\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # InheritanceTaxArt46WithdrawalMattersDelegation.lean - InheritanceTaxArt46WithdrawalMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.46(12) withdrawal matters delegation - InheritanceTaxArt46WithdrawalMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u306e\u64a4\u56de\u306b\u95a2\u3059\u308b\u624b\u7d9a\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
+    # InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.48-2(7) specified-goods matters delegation - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7279\u5b9a\u7269\u7d0d\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
