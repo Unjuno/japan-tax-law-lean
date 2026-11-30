@@ -1922,6 +1922,9 @@ import JapanTaxLaw.NonpaymentSurchargeTests
 import JapanTaxLaw.NoticeCopyDocument
 import JapanTaxLaw.NoticeCopyDocumentSpec
 import JapanTaxLaw.NoticeCopyDocumentTests
+import JapanTaxLaw.NtaBasicCircular12_1IncomeAttribution
+import JapanTaxLaw.NtaBasicCircular12_1IncomeAttributionSpec
+import JapanTaxLaw.NtaBasicCircular12_1IncomeAttributionTests
 import JapanTaxLaw.NursingCareBand2_5
 import JapanTaxLaw.NursingCareBand2_5Spec
 import JapanTaxLaw.NursingCareBand2_5Tests
