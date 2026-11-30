@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # AlcoholContentInterval — 酒税法施行令 art.13 アルコール分36〜45度
+    yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
+           "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
     # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
     yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
            "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
@@ -1655,14 +1658,6 @@ def checks():
            "143AC0000000054",
            "article", "第七条",
            ["\u524d\u9805\u306e\u8abf\u67fb\u306f\u3001\u7b2c\u4e8c\u5341\u4e5d\u9805\u306e\u898f\u5b9a\u306b\u3088\u308b\u8acb\u6c42\u304c\u3042\u3064\u305f\u65e5\u304b\u3089\u4e00\u5e74\u4ee5\u5185\u306b\u7d42\u4e86\u3059\u308b\u3082\u306e\u3068\u3059\u308b\u3002"])
-
-    # CustomsTariffArt7InvestigationStartDeadline.lean — NORM|30ed71fa... (art.7(7))
-    # Distinct from the art.7(31) unit above: deadline runs from the day the
-    # investigation STARTED, not from a request under 第二十九項.
-    yield ("customs tariff art.7 investigation start deadline - CustomsTariffArt7InvestigationStartDeadline.lean",
-           "143AC0000000054",
-           "article", "第七条",
-           ["前項の調査は、当該調査を開始した日から一年以内に終了するものとする。"])
 
     # 関税定率法 art. 7 — InvestigationExtensionSixMonths.lean (six-month ceiling)
     yield ("関税定率法 art. 7（調査期間の延長: 六月以内に限り延長する — 上限のみをモデル化、特別の理由の認定・元の期間・延長判断は caller-established）↔ InvestigationExtensionSixMonths.lean",
@@ -5614,6 +5609,14 @@ def checks():
     yield ("\u76f8\u7d9a\u7a0e\u6cd5 \u9644\u5247\u7b2c\u4e94\u5341\u4e5d\u6761\u7b2c\u4e94\u9805\u7b2c\u4e8c\u6587\uff08\u7d0d\u671f\u9650\u30fb\u91d1\u984d\u30fb\u5229\u5b50\u7a0e\u306e\u8aad\u66ff\u3048\uff09\u2194 InheritanceTaxArt59SupplementaryReading.lean (verbatim-unique needle in pinned \u9644\u5247 article; file-kind locator because find_article_text sees main provision only)",
            "325AC0000000073", "file", "59",
            ["\u3053\u306e\u5834\u5408\u306b\u304a\u3044\u3066\u3001\u540c\u9805\u7b2c\u4e00\u53f7\u4e2d\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u300d\u3068\u3001\u300c\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u5f53\u8a72\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u91d1\u984d\u300d\u3068\u3001\u540c\u9805\u7b2c\u4e8c\u53f7\u4e2d\u300c\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u53c8\u306f\u524d\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u306e\u3044\u305a\u308c\u304b\u9045\u3044\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u305d\u306e\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\u300d\u3068\u3059\u308b\u3002"])
+
+    # CustomsTariffArt7InvestigationStartDeadline.lean — NORM|30ed71fa... (art.7(7))
+    # Distinct from art.7(31): deadline runs from the investigation start.
+    yield ("customs tariff art.7 investigation start deadline - CustomsTariffArt7InvestigationStartDeadline.lean",
+           "143AC0000000054",
+           "article", "第七条",
+           ["前項の調査は、当該調査を開始した日から一年以内に終了するものとする。"])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
