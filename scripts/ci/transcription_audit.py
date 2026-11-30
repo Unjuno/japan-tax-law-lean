@@ -5676,6 +5676,11 @@ def checks():
            "412CO0000000277", "article", "第五条",
            ["審査会に、関税・知的財産分科会（以下「分科会」という。）を置く。"])
 
+    # たばこ税法 art.7 — TobaccoStorageFilingOneMonth.lean
+    yield ("たばこ税法 附則7（一月以内貯蔵場所申告）↔ TobaccoStorageFilingOneMonth.lean",
+           "359AC0000000072", "file", None,
+           ['申告書を、施行日から起算して一月以内に、その貯蔵場所の所在地を所轄する税務署長に提出しなければならない。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
