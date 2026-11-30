@@ -16356,6 +16356,19 @@
       "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:50_4/Article#50_4/Paragraph#1/ParagraphSentence/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/LocalSeparateIncomeTaxRate4Tests.lean sha256=11d2b0230b01e3af1faa12d1a44ecf44f5072d70a8685628818bf9e8bb52b986 (8 kernel-decided examples)"
     },
+    "NORM|e78f6d9b6656ad2f410587651d8ef5db4526ea90e926caa8f41a0816105f0bbf": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 23 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=5; enforced revision=325AC0000000211_20261102_508AC0000000062 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/LocalAllocationTaxHeisei17Reading.lean sha256=c0d880e162776213c2f145c96a686e426cdb049644e4930d22137071c64a5dad",
+      "independent_spec": "JapanTaxLaw/LocalAllocationTaxHeisei17ReadingSpec.lean sha256=947d951cabd3a909e32347c6a1cbd00d13fc87a1c5b2ca2fae6675c93a136b31 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46374148189: commit e63507662e29, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['平成十七年度分の地方交付税における都及び特別区に']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['平成十七年度分の地方交付税における都及び特別区に']; verbatim spellings found in scoped 原文 = {}; statutory rate = 3/4; needles scoped",
+      "source_location": "data/raw/325AC0000000211_20261102_508AC0000000062.law.json#LawBody[160]/SupplProvision/SupplProvision[3]/Article:5/Article#5/Paragraph#5/ParagraphSentence/Sentence#1 sha256=151df453a55442acb1cdca91f420bc5f7b04b914b85d86b575311ff6e3a7cd95 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/LocalAllocationTaxHeisei17ReadingTests.lean sha256=7986671d59939b24093f1a318894d580a7e6f662c71979a17d6252e600776521 (23 kernel-decided examples)"
+    },
     "NORM|e79d806ff6c8022c657a36effef9d00acb6dcdc408ed3060d9419699c8cef58a": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 10 kernel-decided examples covering boundary inputs",
