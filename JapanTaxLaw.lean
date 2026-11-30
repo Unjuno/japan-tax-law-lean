@@ -2925,12 +2925,12 @@ import JapanTaxLaw.UnevenTaxInvestmentThresholdTests
 import JapanTaxLaw.UnevenTaxRateClamp
 import JapanTaxLaw.UnevenTaxRateClampSpec
 import JapanTaxLaw.UnevenTaxRateClampTests
-import JapanTaxLaw.UnreportedSurcharge
-import JapanTaxLaw.UnreportedSurchargeSpec
-import JapanTaxLaw.UnreportedSurchargeTests
 import JapanTaxLaw.UnfiledReturnSurtaxArt66Para3
 import JapanTaxLaw.UnfiledReturnSurtaxArt66Para3Spec
 import JapanTaxLaw.UnfiledReturnSurtaxArt66Para3Tests
+import JapanTaxLaw.UnreportedSurcharge
+import JapanTaxLaw.UnreportedSurchargeSpec
+import JapanTaxLaw.UnreportedSurchargeTests
 import JapanTaxLaw.UrbanDev2000sqm
 import JapanTaxLaw.UrbanDev2000sqmSpec
 import JapanTaxLaw.UrbanDev2000sqmTests

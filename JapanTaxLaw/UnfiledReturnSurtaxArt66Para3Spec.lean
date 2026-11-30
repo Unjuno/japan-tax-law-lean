@@ -25,11 +25,11 @@ than as the impl's explicit reduced literals.
 
 namespace JapanTaxLaw.UnfiledReturnSurtaxArt66Para3
 
-/-- 五十万円, rebuilt from the kanji numeral 五・十・万. -/
-def specFirstCap : Nat := 5 * 10 * 10000
+/-- 五十万円, rebuilt from the kanji numeral 五・十 with five decimal places. -/
+def specFirstCap : Nat := 5 * 10 * 10 * 10 * 10 * 10
 
-/-- 三百万円, rebuilt from the kanji numeral 三・百・万. -/
-def specSecondCap : Nat := 3 * 100 * 10000
+/-- 三百万円, rebuilt from the kanji numeral 三・百 with four decimal places. -/
+def specSecondCap : Nat := 3 * 100 * 10 * 10 * 10 * 10
 
 /-- Independent, conditional formulation of the three statutory slices. -/
 def specSlice (index : Nat) (x : Nat) : Nat :=
