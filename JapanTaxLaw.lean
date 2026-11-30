@@ -1973,6 +1973,9 @@ import JapanTaxLaw.NonpaymentSurchargeTests
 import JapanTaxLaw.NoticeCopyDocument
 import JapanTaxLaw.NoticeCopyDocumentSpec
 import JapanTaxLaw.NoticeCopyDocumentTests
+import JapanTaxLaw.NuclearSiteLandOneYearWindow
+import JapanTaxLaw.NuclearSiteLandOneYearWindowSpec
+import JapanTaxLaw.NuclearSiteLandOneYearWindowTests
 import JapanTaxLaw.NursingCareBand2_5
 import JapanTaxLaw.NursingCareBand2_5Spec
 import JapanTaxLaw.NursingCareBand2_5Tests
