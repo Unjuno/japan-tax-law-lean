@@ -5655,6 +5655,11 @@ def checks():
     # AlcoholContentInterval — 酒税法施行令 art.13 アルコール分36〜45度
     yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
            "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
+    # 租税条約等特例法施行規則 art.9_2 — TreatyBenefitFilingTwoMonths.lean
+    yield ("租税条約等特例法施行規則 9の2（二月以内届出）↔ TreatyBenefitFilingTwoMonths.lean",
+           "344M50000048001", "article", "第九条の二",
+           ['その事業年度終了の日の翌日から二月以内に、その者の法人税の納税地の所轄税務署長に提出しなければならない。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
