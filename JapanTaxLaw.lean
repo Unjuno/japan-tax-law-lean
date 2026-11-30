@@ -702,6 +702,9 @@ import JapanTaxLaw.PresumptionTests
 import JapanTaxLaw.SurchargeAddition
 import JapanTaxLaw.SurchargeAdditionSpec
 import JapanTaxLaw.SurchargeAdditionTests
+import JapanTaxLaw.Deadline
+import JapanTaxLaw.DeadlineSpec
+import JapanTaxLaw.DeadlineTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
