@@ -16539,3 +16539,11 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 1000/100 成立、1000/99 不成立、100/10 成立、100/9 不成立、0/0 成立。D=PASS。
 - **C/U**: 見積価額の算定・公売手続・他の保証金方法は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+### ExamScoreThreshold45.lean — 沖縄復帰特別措置省令 art.15（経験年数加算の45%適格ゲート）— Batch EA19
+
+- **pin**: law `347M50000040044`, enforcement 1974-07-11, article 15; needle「総点数の百分の四十五以上」. Historical enforcement version is pinned separately.
+- **独立再抽出**: 得点 >= 総点数 × 0.45 を整数化し `45 * total <= 100 * score` で表現。独立仕様は既約分数 `9 * total <= 20 * score`。乗法キャンセル補題で照合（公理依存なし）。
+- **H/T/D**: 100/45 成立、100/44 不成立、200/90 成立、200/89 不成立、0/0 成立。D=PASS。
+- **C/U**: 第十四条の60%/40%合格基準、7月単位の端数処理、年数加算・30年上限・試験手続は NOT MODELLED。本45%は合格線ではなく加算適格ゲート。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
