@@ -6008,6 +6008,19 @@
       "source_location": "data/raw/507M60000008043_20250425_000000000000000.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:2/Article#2/Paragraph#1/Item#3/ItemSentence/Sentence#1 sha256=02d256b8f5b48afc01a886eebb88ed78eec7d84d4726a543088115ba8f32f60e (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/UnevenTaxRateClampTests.lean sha256=c7f600aba704793388a2dc6764ef7139336a112dca36492ac83595f8b8773e18 (9 kernel-decided examples)"
     },
+    "NORM|4d997a309015a001a873a8e6799972db1d18624d6538a2364526cbdab6cb05b6": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=4; enforced revision=420CO0000000164_20090401_421CO0000000107 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/TariffRateReadingScope.lean sha256=624428438ac0647242d13b0e5a8c877dbc3f49b14e145a41f7e3c779d648e885",
+      "independent_spec": "JapanTaxLaw/TariffRateReadingScopeSpec.lean sha256=6d4aaf6a1a478ecab33decd397421ec546c345e4881cd3a007a653798af49fc8 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46360278510: commit f5911ab973b1120c2b88406843c1ae55e61c2fca, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [2, 4, 5, 13, 15, 16, 17, 43, 54] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"13\": [\"十三\"], \"15\": [\"十五\"], \"16\": [\"十六\"], \"17\": [\"十七\"], \"2\": [\"二\"], \"4\": [\"四\"], \"43\": [\"四十三\"], \"5\": [\"五\"], \"54\": [\"五十四\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/420CO0000000164_20090401_421CO0000000107.law.json#LawBody[2]/MainProvision/MainProvision[13]/Article:14/Article#14/Paragraph#3/TableStruct/Table/TableRow/TableColumn/Sentence sha256=f151fa2897b78abea4318281271a53637b198c0549e24abcbaae6b7c4508baba (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/TariffRateReadingScopeTests.lean sha256=993a67ce0a7c9c3c61bf037b6bbe836e2e5f2f31498be05beb94ca1a0e2d3d0d (12 kernel-decided examples)"
+    },
     "NORM|4d9c4c58e4ce14c1dbef1ac2cc60a3f4f764c31c86e0ae9f520ea8ac2dd79a3d": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs",
