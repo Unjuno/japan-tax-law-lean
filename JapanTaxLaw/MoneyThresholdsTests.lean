@@ -13,4 +13,10 @@ example : exceeds 500_000 500_000 = specExceeds 500_000 500_000 :=
 example : exceeds 500_001 500_000 = specExceeds 500_001 500_000 :=
   exceeds_agrees 500_001 500_000
 
+example : atMost 500 500 = true := atMost_boundary 500
+example : below 500 500 = false := below_boundary 500
+example : below 499 500 = true := by decide
+example : atMost 499 500 = true := by decide
+example : atMost 501 500 = false := by decide
+
 end JapanTaxLaw.MoneyThresholds

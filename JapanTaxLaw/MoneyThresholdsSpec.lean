@@ -33,4 +33,25 @@ theorem exceeds_agrees (amount threshold : Nat) :
   · have hz : amount - threshold = 0 := Nat.sub_eq_zero_of_le (by omega)
     simp [h, hz]
 
+
+-- Upper-bound thresholds (円以下 / 円未満). Independent direct comparisons.
+def atMost (amount limit : Nat) : Bool := amount ≤ limit
+def below (amount limit : Nat) : Bool := amount < limit
+
+theorem atMost_spec (a l : Nat) : atMost a l = decide (a ≤ l) := rfl
+theorem below_spec (a l : Nat) : below a l = decide (a < l) := rfl
+
+theorem atMost_of_below (a l : Nat) : below a l = true → atMost a l = true := by
+  intro h
+  simp [below, atMost] at h ⊢
+  omega
+
+theorem atMost_boundary (l : Nat) : atMost l l = true := by
+  unfold atMost
+  simp
+
+theorem below_boundary (l : Nat) : below l l = false := by
+  unfold below
+  simp
+
 end JapanTaxLaw.MoneyThresholds
