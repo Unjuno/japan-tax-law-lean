@@ -1140,6 +1140,9 @@ import JapanTaxLaw.HeaviestRecordedWeightTests
 import JapanTaxLaw.HeavyOilQuotaOrderEnforcementDate
 import JapanTaxLaw.HeavyOilQuotaOrderEnforcementDateSpec
 import JapanTaxLaw.HeavyOilQuotaOrderEnforcementDateTests
+import JapanTaxLaw.Heisei24Article2ParagraphScope
+import JapanTaxLaw.Heisei24Article2ParagraphScopeSpec
+import JapanTaxLaw.Heisei24Article2ParagraphScopeTests
 import JapanTaxLaw.HeiseiFY6Attribution
 import JapanTaxLaw.HeiseiFY6AttributionSpec
 import JapanTaxLaw.HeiseiFY6AttributionTests
@@ -3005,6 +3008,3 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
-import JapanTaxLaw.Heisei24Article2ParagraphScope
-import JapanTaxLaw.Heisei24Article2ParagraphScopeSpec
-import JapanTaxLaw.Heisei24Article2ParagraphScopeTests
