@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 218
+- with >=1 pinned literal check (semantic model): 217
 - with recorded human legal review: 0
 
 ## All laws
@@ -323,7 +323,7 @@ a completion flag.
 | `504CO0000000300` | 森林環境税及び森林環境譲与税に関する法律施行令 | 504CO0000000300_20260401_508CO0000000083 | CurrentEnforced | YES | ok | 15 | YES (1) | NO |
 | `504CO0000000372` | 溶融亜鉛めっき鉄線に対して課する不当廉売関税に関する政令 | 504CO0000000372_20221208_000000000000000 | CurrentEnforced | YES | ok | 6 | YES (3) | NO |
 | `504M60000040057` | 溶融亜鉛めっき鉄線に対して課する不当廉売関税に関する政令第一条第一項第一号に規定する電気 | 504M60000040057_20221208_000000000000000 | CurrentEnforced | YES | ok | 2 | NO (0) | NO |
-| `504M60000400091` | 溶融亜鉛めっき鉄線に対して課する不当廉売関税に関する政令第一条第一項第一号に規定する電気 | 504M60000400091_20221208_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
+| `504M60000400091` | 溶融亜鉛めっき鉄線に対して課する不当廉売関税に関する政令第一条第一項第一号に規定する電気 | 504M60000400091_20221208_000000000000000 | CurrentEnforced | YES | ok | 5 | NO (0) | NO |
 | `505M60000008043` | 地方団体に対して交付すべき令和五年度分の震災復興特別交付税の額の算定方法、決定時期及び決 | 505M60000008043_20240426_506M60000008046 | CurrentEnforced | YES | ok | 10 | YES (1) | NO |
 | `506AC0000000001` | 令和六年能登半島地震災害の被災者に係る所得税法及び災害被害者に対する租税の減免、徴収猶予 | 506AC0000000001_20240221_000000000000000 | CurrentEnforced | YES | ok | 9 | NO (0) | NO |
 | `506CO0000000033` | 令和六年能登半島地震災害の被災者に係る所得税法及び災害被害者に対する租税の減免、徴収猶予 | 506CO0000000033_20240221_000000000000000 | CurrentEnforced | YES | ok | 13 | NO (0) | NO |
