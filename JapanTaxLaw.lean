@@ -374,6 +374,9 @@ import JapanTaxLaw.CustomsAirCargoTests
 import JapanTaxLaw.CustomsBoard20
 import JapanTaxLaw.CustomsBoard20Spec
 import JapanTaxLaw.CustomsBoard20Tests
+import JapanTaxLaw.CustomsBoardIPSubcommittee
+import JapanTaxLaw.CustomsBoardIPSubcommitteeSpec
+import JapanTaxLaw.CustomsBoardIPSubcommitteeTests
 import JapanTaxLaw.CustomsBondedFacilityLicenseFeeItem3
 import JapanTaxLaw.CustomsBondedFacilityLicenseFeeItem3Spec
 import JapanTaxLaw.CustomsBondedFacilityLicenseFeeItem3Tests
