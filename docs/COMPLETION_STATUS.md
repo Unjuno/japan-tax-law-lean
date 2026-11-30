@@ -7,23 +7,23 @@ obligations being complete. SKIP is never counted as PASS.
 
 ## Axis A — registered checks (last recorded gate run)
 
-- results file available: False
-- PASS: 0
-- FAIL: 0
+- results file available: True
+- PASS: 46
+- FAIL: 8
 - SKIP: 0
 - required gates SKIPped: 0
 - gate results commit: df408f02b412fbf521647d933c14347977415c06
-- current HEAD commit: 3d0191ac09ea11c9a3cda25558459f89c53cb848
+- current HEAD commit: cba5894b5ce1eb7c43ef054e9347c0b9443a1381
 - results bound to this commit: False
 - registered checks all green: False
 
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395462
+- NOT_STARTED: 395458
 - PARTIAL: 0
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1390
+- FULLY_VERIFIED: 1394
 - BLOCKED: 2
 - units with an open blocker: 2
 - units with unhandled conditions: 180150
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1390 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1390 | 396854 |
-| source-audited (原文 correspondence evidence) | 1390 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1394 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1394 | 396854 |
+| source-audited (原文 correspondence evidence) | 1394 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1390 |
-| boundary_proof | 1390 |
-| cross_law_proof | 1390 |
-| decomposition_audit | 1390 |
-| implementation | 1390 |
-| independent_spec | 1390 |
-| kernel_proof | 1390 |
-| proof_scope | 1390 |
-| source_correspondence_audit | 1390 |
-| source_location | 1390 |
-| tests | 1390 |
+| adversarial_review | 1394 |
+| boundary_proof | 1394 |
+| cross_law_proof | 1394 |
+| decomposition_audit | 1394 |
+| implementation | 1394 |
+| independent_spec | 1394 |
+| kernel_proof | 1394 |
+| proof_scope | 1394 |
+| source_correspondence_audit | 1394 |
+| source_location | 1394 |
+| tests | 1394 |
 
 ## Verdict
 
