@@ -18162,6 +18162,32 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle in clause + all spec numerals in scoped article: ['その金額が二百万円を超える場合には、二百万円']; verbatim spellings found in scoped 原文 = {\"100\": [\"百\"], \"100000\": [], \"10000000\": [], \"110000\": [], \"130000\": [], \"150000\": [], \"2\": [\"二\"], \"2000000\": [\"二百万\"], \"220000\": [], \"24000000\": [], \"24500000\": [], \"25000000\": [], \"260000\": [], \"290000\": [], \"300000\": [], \"330000\": [], \"380000\": [], \"4\": [], \"430000\": [], \"5\": [], \"530000\": [], \"9000000\": [], \"9500000\": []}; statutory rate = none; needles scoped",
       "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:34/Article#34/Paragraph#1/Item#2/ItemSentence/Column#2/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/LocalIncomeTaxTests.lean sha256=017a1f256a089f692a0f6f7c5971879339d07ba26a588ff0ae0a6c3d01450104 (55 kernel-decided examples)"
+    },
+    "NORM|a99f2c8d38b8b341c18a1d33686b6e1a04c1988b50ec61c439f910a9a47cdaf9": {
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[5]/Article:42/Article#42/Paragraph#33/ParagraphSentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary concerning goods prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS inheritance tax law InheritanceTaxArt42NecessaryMattersDelegation; 871/871 checks; whole-law file locator; needle unique; exact codepoints; law identity 325AC0000000073 Act; U+6EDE=0",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt42NecessaryMattersDelegationSpec.lean sha256=054e28f289471f105eb0710b3a35d608d5c31ed02a197e19e9f441c3fb51efb5 (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt42NecessaryMattersDelegation.lean sha256=ffb1cf90238ce4baeeb31a8e810d0ca3a1bb184c65267ab1fd8084415158d810 (相続税法 art.42(33) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_InheritanceTaxArt42NecessaryMattersDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/InheritanceTaxArt42NecessaryMattersDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/InheritanceTaxArt42NecessaryMattersDelegationTests.lean sha256=f04a12e6a70a97c40fa08e5ba5be994c0f147e0ed594f767f27781800f22f4bf (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_InheritanceTaxArt42NecessaryMattersDelegation.md — NO FINDINGS with all 15 mandated checks independently reproduced from authoritative sources for both units (raw law JSON, INVENTORY, task queue, audit helper, #print axioms probe and full lean build). Verdict recorded before completion claim; human legal review remains pending."
+    },
+    "NORM|81b90419fb5bc2d27b48284faa82073c515d3fe4296e9139ddf60042ec673ae7": {
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[5]/Article:43/Article#43/Paragraph#7/ParagraphSentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary for collection of goods tax or refund of overpayment prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS inheritance tax law InheritanceTaxArt43CollectionRefundMattersDelegation; 871/871 checks; whole-law file locator; needle unique; exact codepoints; law identity 325AC0000000073 Act; U+6EDE=0",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt43CollectionRefundMattersDelegationSpec.lean sha256=cf409ec618a1406d586fb49543b5c03854a74b89665b3d6437d969aef9036f56 (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt43CollectionRefundMattersDelegation.lean sha256=89b6da8048f8cfe4ffb18f9dee4e2ce0e35bdfa79a9642117539a07db679d45c (相続税法 art.43(7) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_InheritanceTaxArt43CollectionRefundMattersDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/InheritanceTaxArt43CollectionRefundMattersDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/InheritanceTaxArt43CollectionRefundMattersDelegationTests.lean sha256=b31bdde18deedbc75aa843f87f5df5fb002afe480122d6232cbf5d13981f2a8f (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_InheritanceTaxArt43CollectionRefundMattersDelegation.md — NO FINDINGS with all 15 mandated checks independently reproduced from authoritative sources for both units (raw law JSON, INVENTORY, task queue, audit helper, #print axioms probe and full lean build). Verdict recorded before completion claim; human legal review remains pending."
     }
   }
 }
