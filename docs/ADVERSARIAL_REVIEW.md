@@ -16522,3 +16522,12 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 36/40/45 含まれる、35/46 除外。D=PASS。
 - **C/U**: 飲料の分類・税率・他条は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+
+### LocalAllocationTaxHeisei17Reading.lean — 地方交付税法 附則第五条第五項（平成十七年度 都区に係る読替え）— Batch EA18
+
+- **pin**: law `325AC0000000211`, 附則 第五条 第五項; needle = 全文（原文から一字一句 independent re-extraction）。附則条文のため file-kind locator を使用。
+- **独立再抽出**: 8 つの読替え対象文言を `AdjSlot` に写像。実装は直接パターン一致、独立仕様は明示的リストへの `List.elem` メンバーシップ判定で書き、全称定理 `spec_agrees` / `spec_text_agrees` が全 inhabitant と任意リストで照合。百分の七十五を 75/100 としてモデル化し、Nat 除算の境界をカーネル決定。
+- **H/T/D**: 8  substitutions すべて、非対象不変、冪等、長さ保存、対象クリア、75/100 の 0/74/75/76 境界。D=PASS。
+- **C/U**: 発動条件、第十四条の実質計算、総務省令で定める率、他の調整額・他項は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
