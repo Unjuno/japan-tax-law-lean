@@ -963,6 +963,20 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New content-bearing family from the UNRESOLVED pool:
+`batch_transitional_sharded_pipeline.py` handles 「なお従前の例による」 transitional
+continuation norms (2276 candidates in UNRESOLVED). The actual temporal structure
+(pre-commencement && former rule) is typed as a Bool gate with an independent
+branch spec and `old_rule_never_after` proof. Effective date and rule substance
+remain NOT resolved; the units KEEP their unhandled conditions, so the queue
+correctly derives PROVED_SCOPE (not FULLY_VERIFIED) — no false completion.
+First evidence run referenced a missing review doc; the artifact audit caught it
+(100 missing), the pipeline and doc were fixed, then 5 batches verified=100 each.
+Queue: FULLY_VERIFIED=105301 unchanged, PROVED_SCOPE=500 (was 0),
+NOT_STARTED=291051. 3 tests added; 355 tests OK; lake build OK;
+34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

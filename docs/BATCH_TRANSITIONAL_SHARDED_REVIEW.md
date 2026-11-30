@@ -1,0 +1,7 @@
+# Transitional continuation — shard evidence review
+
+- transitional continuation gate: H=old-rule continuation misread; T=kernel build + axiom scan + pinned source audit; D=PASS; C=effective date / rule substance unresolved; U=caller establishes inputs. Units retain unhandled conditions, so the queue derives PROVED_SCOPE, not FULLY_VERIFIED.
+- transitional continuation gate: H=old-rule continuation misread; T=kernel build + axiom scan + pinned source audit; D=PASS; C=effective date / rule substance unresolved; U=caller establishes inputs. Units retain unhandled conditions, so the queue derives PROVED_SCOPE, not FULLY_VERIFIED.
+- transitional continuation gate: H=old-rule continuation misread; T=kernel build + axiom scan + pinned source audit; D=PASS; C=effective date / rule substance unresolved; U=caller establishes inputs. Units retain unhandled conditions, so the queue derives PROVED_SCOPE, not FULLY_VERIFIED.
+- transitional continuation gate: H=old-rule continuation misread; T=kernel build + axiom scan + pinned source audit; D=PASS; C=effective date / rule substance unresolved; U=caller establishes inputs. Units retain unhandled conditions, so the queue derives PROVED_SCOPE, not FULLY_VERIFIED.
+- transitional continuation gate: H=old-rule continuation misread; T=kernel build + axiom scan + pinned source audit; D=PASS; C=effective date / rule substance unresolved; U=caller establishes inputs. Units retain unhandled conditions, so the queue derives PROVED_SCOPE, not FULLY_VERIFIED.
