@@ -2314,6 +2314,33 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 417 is present uncommitted in the same worktree.
 
+### Ninety-fourth iteration (batch 417)
+
+An eighty-fifth delegated agent produced five units (`LocalTax72_64FiveHundredThousandInclusive`,
+`72_70FiveHundredThousandInclusive`, `710ThreeHundredThousandInclusive`,
+`733_7ThreeHundredThousandInclusive`, `701_38ThreeHundredThousandInclusive`)
+with independent specs, kernel tests, scoped needles and batch-417 review;
+build 3243 jobs, transcription 1035/1035 with zero FAIL, invariants 17/17.
+A bounded check confirmed 相続税法's single-literal pool is exhausted; all five
+units are from 地方税法. Near-duplicate score vs modelled needles maxed at
+0.8235 (threshold 0.85 unchanged); bare 五十万 at 0.8571 and 罰金 windows at
+1.0000 were rejected.
+
+CI run `46382622335` on `3168c76483` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T94.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2204 NOT_STARTED=394645 evidence=2207
+after:  FULLY_VERIFIED=2209 NOT_STARTED=394640 evidence=2212
+delta:  FULLY_VERIFIED=+5 NOT_STARTED=-5  evidence=+5
+progress_ledger: COUNTED; NOT_STARTED delta -5; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 419 is present uncommitted in the same worktree.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
