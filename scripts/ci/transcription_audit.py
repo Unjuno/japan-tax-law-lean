@@ -94,6 +94,7 @@ def checks():
     # AuctionDepositFloor10 — 国税徴収法 art.100 公売保証金10%下限
     yield ("国税徴収法 art.100（公売保証金＝見積価額の10%以上）↔ AuctionDepositFloor10.lean",
            "334AC0000000147", "article", "第百条", ["見積価額の百分の十以上の額"])
+
     # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
     yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
            "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
@@ -5671,14 +5672,12 @@ def checks():
             "五十万円を超え三百万円以下の部分に相当する税額", "百分の二十の割合",
             "三百万円を超える部分に相当する税額", "百分の三十の割合"])
 
-
     # 関税等不服審査会令 第五条 — CustomsBoardIPSubcommittee.lean
     # Norm unit NORM|2275122ead484dd730f7ac8f3d999a090a2f30986d9bde70050439c6e998f44c
     # Needle is verbatim-unique in the pinned ordinance.
     yield ("関税等不服審査会令 第五条（関税・知的財産分科会の設置）↔ CustomsBoardIPSubcommittee.lean",
            "412CO0000000277", "article", "第五条",
            ["審査会に、関税・知的財産分科会（以下「分科会」という。）を置く。"])
-
 
     # LocalAllocationTaxHeisei17Reading — 地方交付税法 附則5(5) 読替え
     # Norm unit NORM|e78f6d9b6656ad2f410587651d8ef5db4526ea90e926caa8f41a0816105f0bbf
@@ -5692,6 +5691,12 @@ def checks():
 
     # InheritanceTaxArt43CollectionRefundMattersDelegation.lean - InheritanceTaxArt43CollectionRefundMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
     yield ("inheritance tax law art.43 collection-refund matters delegation - InheritanceTaxArt43CollectionRefundMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u8ca1\u7523\u306e\u53ce\u7d0d\u53c8\u306f\u904e\u8aa4\u7d0d\u984d\u306e\u9084\u4ed8\u306b\u95a2\u3059\u308b\u624b\u7d9a\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
+    # InheritanceTaxArt52ExtensionInterestDelegation.lean - InheritanceTaxArt52ExtensionInterestDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.52(6) extension-interest calculation delegation - InheritanceTaxArt52ExtensionInterestDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u5ef6\u7d0d\u306e\u8a31\u53ef\u3001\u5374\u4e0b\u3001\u53d6\u4e0b\u3052\u53c8\u306f\u53d6\u6d88\u3057\u306b\u4fc2\u308b\u5229\u5b50\u7a0e\u306e\u984d\u306e\u8a08\u7b97\u306b\u3064\u3044\u3066\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
+    # InheritanceTaxArt2TransitionalMeasuresDelegation.lean - InheritanceTaxArt2TransitionalMeasuresDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.2 supplementary transitional measures delegation - InheritanceTaxArt2TransitionalMeasuresDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u306e\u6cd5\u5f8b\u306e\u65bd\u884c\u306b\u95a2\u3057\u5fc5\u8981\u306a\u7d4c\u904e\u63aa\u7f6e\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
     # InheritanceTaxArt46WithdrawalMattersDelegation.lean - InheritanceTaxArt46WithdrawalMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
     yield ("inheritance tax law art.46(12) withdrawal matters delegation - InheritanceTaxArt46WithdrawalMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u306e\u64a4\u56de\u306b\u95a2\u3059\u308b\u624b\u7d9a\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
