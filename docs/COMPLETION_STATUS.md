@@ -13,20 +13,20 @@ obligations being complete. SKIP is never counted as PASS.
 - SKIP: 0
 - required gates SKIPped: 0
 - gate results commit: df408f02b412fbf521647d933c14347977415c06
-- current HEAD commit: a837efc632af3eb06049d5c082f0bc48f1b66745
+- current HEAD commit: c864d96478f8ff06ddf50fe5dd45c67112e53506
 - results bound to this commit: False
 - registered checks all green: False
 
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395468
+- NOT_STARTED: 395467
 - PARTIAL: 0
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1384
+- FULLY_VERIFIED: 1385
 - BLOCKED: 2
 - units with an open blocker: 2
-- units with unhandled conditions: 180617
+- units with unhandled conditions: 180150
 
 ## Axis C — independent human legal determination (separate, not a gate)
 
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1384 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1384 | 396854 |
-| source-audited (原文 correspondence evidence) | 1384 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1385 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1385 | 396854 |
+| source-audited (原文 correspondence evidence) | 1385 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1384 |
-| boundary_proof | 1384 |
-| cross_law_proof | 1384 |
-| decomposition_audit | 1384 |
-| implementation | 1384 |
-| independent_spec | 1384 |
-| kernel_proof | 1384 |
-| proof_scope | 1384 |
-| source_correspondence_audit | 1384 |
-| source_location | 1384 |
-| tests | 1384 |
+| adversarial_review | 1385 |
+| boundary_proof | 1385 |
+| cross_law_proof | 1385 |
+| decomposition_audit | 1385 |
+| implementation | 1385 |
+| independent_spec | 1385 |
+| kernel_proof | 1385 |
+| proof_scope | 1385 |
+| source_correspondence_audit | 1385 |
+| source_location | 1385 |
+| tests | 1385 |
 
 ## Verdict
 
