@@ -8,22 +8,22 @@ obligations being complete. SKIP is never counted as PASS.
 ## Axis A — registered checks (last recorded gate run)
 
 - results file available: True
-- PASS: 57
-- FAIL: 0
+- PASS: 56
+- FAIL: 1
 - SKIP: 0
 - required gates SKIPped: 0
-- gate results commit: 2916b36f4d3c045de05652d426f1da8dc84a53a6
-- current HEAD commit: abff83b9b573ec6232c2789009fc0bbbb15a937e
+- gate results commit: dbb205a7b41600e6ad0e8bb15071fab4b08eaf2f
+- current HEAD commit: 9c3d28d3c2feec62a1917174ced6bf02f9242ea1
 - results bound to this commit: False
 - registered checks all green: False
 
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395478
+- NOT_STARTED: 395473
 - PARTIAL: 0
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1374
+- FULLY_VERIFIED: 1379
 - BLOCKED: 2
 - units with an open blocker: 2
 - units with unhandled conditions: 180617
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1374 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1374 | 396854 |
-| source-audited (原文 correspondence evidence) | 1374 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1379 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1379 | 396854 |
+| source-audited (原文 correspondence evidence) | 1379 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1374 |
-| boundary_proof | 1374 |
-| cross_law_proof | 1374 |
-| decomposition_audit | 1374 |
-| implementation | 1374 |
-| independent_spec | 1374 |
-| kernel_proof | 1374 |
-| proof_scope | 1374 |
-| source_correspondence_audit | 1374 |
-| source_location | 1374 |
-| tests | 1374 |
+| adversarial_review | 1379 |
+| boundary_proof | 1379 |
+| cross_law_proof | 1379 |
+| decomposition_audit | 1379 |
+| implementation | 1379 |
+| independent_spec | 1379 |
+| kernel_proof | 1379 |
+| proof_scope | 1379 |
+| source_correspondence_audit | 1379 |
+| source_location | 1379 |
+| tests | 1379 |
 
 ## Verdict
 
