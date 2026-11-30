@@ -12,10 +12,10 @@ reconstruction only, never semantic fidelity to the statute.
 
 - normative units: 268107
 - NOT_STARTED: 153168
-- PARTIAL: 89258
+- PARTIAL: 89251
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 23981
-- BLOCKED: 1700
+- BLOCKED: 1707
 - STALE: 0
 - adversarial-review evidence recorded: 111881 (separate axis)
 - human legal review completed: 0 (separate axis)

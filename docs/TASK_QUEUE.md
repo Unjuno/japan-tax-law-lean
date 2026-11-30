@@ -10,7 +10,7 @@ only from recorded evidence in `data/verification_evidence.json`.
 - inventory snapshot: 2026-11-15
 - laws in inventory: 327
 - normative work units: 268107
-- units with unresolved conditions: 139841
+- units with unresolved conditions: 137727
 - provisions mechanically reconstructed: 62981/62981
 
 ## Status counts (distinct axes — not a completion claim)
@@ -18,10 +18,10 @@ only from recorded evidence in `data/verification_evidence.json`.
 | status | units |
 |---|---:|
 | NOT_STARTED | 153168 |
-| PARTIAL | 89258 |
+| PARTIAL | 89251 |
 | PROVED_SCOPE | 0 |
 | FULLY_VERIFIED | 23981 |
-| BLOCKED | 1700 |
+| BLOCKED | 1707 |
 | STALE | 0 |
 
 ## Verification axes required for FULLY_VERIFIED

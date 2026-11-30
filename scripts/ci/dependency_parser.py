@@ -90,10 +90,71 @@ def build_title_index(laws: list[dict]) -> dict[str, dict]:
     return index
 
 
-def _find_law(name: str, laws: list[dict], title_index: dict[str, dict] | None = None) -> dict | None:
+# Alias table for amendment-law references whose parent law is named but whose
+# full amended-law title is not in the 327-law inventory.  Keyed by the base law
+# name that appears before "の一部を改正する法律" / "等の一部を改正する法律".
+_AMENDMENT_PARENT_ALIASES: dict[str, str] = {
+    "所得税法": "所得税法",
+    "法人税法": "法人税法",
+    "相続税法": "相続税法",
+    "消費税法": "消費税法",
+    "国税通則法": "国税通則法",
+    "租税特別措置法": "租税特別措置法",
+    "地方税法": "地方税法",
+    "関税法": "関税法",
+    "関税定率法": "関税定率法",
+    "印紙税法": "印紙税法",
+    "登録免許税法": "登録免許税法",
+    "酒税法": "酒税法",
+    "たばこ税法": "たばこ税法",
+    "揮発油税法": "揮発油税法",
+    "石油ガス税法": "石油ガス税法",
+    "電源開発促進税法": "電源開発促進税法",
+    "国税徴収法": "国税徴収法",
+    "国税犯則取締法": "国税犯則取締法",
+    "税理士法": "税理士法",
+    "国税不服審判所法": "国税不服審判所法",
+    "国税犯則取締法": "国税犯則取締法",
+    "関税暫定措置法": "関税暫定措置法",
+    "外国為替及び外国貿易法": "外国為替及び外国貿易法",
+    "貨物関税法": "貨物関税法",
+    "関税法": "関税法",
+}
+
+# Shorthand names used inside the customs-tariff law for itself.
+_SHORTHAND_ALIASES: dict[str, str] = {
+    "旧定率法": "関税定率法",
+    "新定率法": "関税定率法",
+    "定率法": "関税定率法",
+    "旧法": None,  # resolved to current_law_id by caller
+    "新法": None,
+    "改正法": None,
+}
+
+
+def _find_law(name: str, laws: list[dict], title_index: dict[str, dict] | None = None,
+              current_law_id: str = "") -> dict | None:
     target = _norm(name)
     if not target:
         return None
+    # Amendment-law reference: "X法等の一部を改正する法律（...）" resolves to X法.
+    m = re.search(r"([一-龥々]{2,18}法)等?の一部を改正する法律", name)
+    if m:
+        base = m.group(1)
+        name = _AMENDMENT_PARENT_ALIASES.get(base, base)
+        target = _norm(name)
+    # Shorthand aliases.
+    if name in _SHORTHAND_ALIASES:
+        alias = _SHORTHAND_ALIASES[name]
+        if alias is None:
+            # '新法'/'旧法'/'改正法' resolve to the current law when available.
+            if current_law_id:
+                for law in laws:
+                    if str(law.get("law_id")) == current_law_id:
+                        return law
+            return None
+        name = alias
+        target = _norm(name)
     if title_index is not None:
         if target in title_index:
             return title_index[target]
@@ -121,7 +182,7 @@ def parse_dependencies(text: str, laws: list[dict] | None = None,
         tail = text[match.end(): match.end() + 90]
         before = text[max(0, match.start() - 24): match.end()]
         art = ARTICLE_RE.search(tail)
-        law = _find_law(name, laws, title_index)
+        law = _find_law(name, laws, title_index, current_law_id)
         historical = any(c in before for c in ("改正前", "旧法", "従前"))
         rev = (law or {}).get("current_revision") or {}
         status = str((law or {}).get("current_revision_status", ""))
