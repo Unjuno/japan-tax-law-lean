@@ -1040,6 +1040,13 @@ normative-unit status changed. One test updated for the 4-tuple API.
 $ python -m unittest scripts.tests.test_independent_decomposition_audit → 4 tests OK
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 
+Three 100-unit transitional batches completed in a background job before a
+server restart cancelled the remaining two; their shards were present and the
+queue was regenerated to pick them up. 300 units added, failed=0.
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=2791,
+NOT_STARTED=288760. 364 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
