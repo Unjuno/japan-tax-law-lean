@@ -6448,6 +6448,32 @@ def checks():
            "article", "第四百二十六条",
            ["前号に規定する者を除くほか、拘禁刑以上の刑に処せられた者であつてその執行を終わつてから、又は執行を受けることがなくなつてから、二年を経過しない者"])
 
+    # Batch 403 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 144_37(1) 五十万以下 ↔ LocalTax144_37FalseReportFineFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第百四十四条の三十七",
+           ["一年以下の拘禁刑又は五十万円以下の罰金に処する。一第百四十四条の三十四第一項から第三項までの規定による届出をせず、又は偽つたとき。二第百四十四条の三十五第一項から第三項までの規定による報"])
+
+    yield ("地方税法 art. 96(1) 五十万以下 ↔ LocalTax96FalseAnswerFineFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第九十六条",
+           ["五十万円以下の罰金に処する。一第九十四条第六項の場合において、国税徴収法第百四十一条の"])
+
+    yield ("地方税法 art. 72_49_10(1) 五十万以下 ↔ LocalTax72_49_10FalseReportFineFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十二条の四十九の十",
+           ["次の各号のいずれかに該当する場合には、その違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。一第七十二条の四十九の五第一項の規定による帳簿書類その他の物件の検査を拒み、妨げ、又は忌避したとき。二第七十二条の四十九の五第一項の規定に"])
+
+    yield ("地方税法 art. 74_18(1) 五十万以下 ↔ LocalTax74_18FalseReportFineFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十四条の十八",
+           ["五十万円以下の罰金に処する。一第七十四条の十六の規定による報告をせず、又は偽つたとき。二前条の規定に違反して、帳簿を備えず、若しくは帳簿の記載をせず、若しくは偽り、又"])
+
+    yield ("地方税法 art. 328_16(2) 五十万以下 ↔ LocalTax328_16SpecialCollectionSlipFineFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百二十八条の十六",
+           ["一年以下の拘禁刑又は五十万円以下の罰金に処する。一第三百二十八条の十四に規定する特別徴収票をその提出期限までに市町村長に提出せず、又は当該特別徴収票に偽りの記載をして市町村長に提出したと"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
