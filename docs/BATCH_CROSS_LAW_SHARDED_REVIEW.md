@@ -7,3 +7,8 @@
 - batch BulkCrossLaw63dbe2c9499e: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-63dbe2c9499e.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
 - batch BulkCrossLaw3f65e3ee407a: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-3f65e3ee407a.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
 - batch BulkCrossLawfa6e50e28fd4: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-fa6e50e28fd4.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkCrossLawc053583ff06e: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-c053583ff06e.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkCrossLaw0c402124517f: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-0c402124517f.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkCrossLaw06616f8badb4: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-06616f8badb4.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkCrossLaw465358f27dcc: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-465358f27dcc.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkCrossLawf0c9abf97324: 300 cross-law-linked norms; link gate only; shard=data\evidence_shards\cross-law-f0c9abf97324.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
