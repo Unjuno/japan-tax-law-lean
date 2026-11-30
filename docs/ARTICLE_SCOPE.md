@@ -6,13 +6,11 @@ A whole-text numeric match is NOT article-level verification. This is a
 source-fidelity diagnostic (D=PASS means needle in stated article only),
 never a completion gate or a semantic/legal claim.
 
-- checks with article/table-cell scoped needles: 877
+- checks with article/table-cell scoped needles: 866
 - checks with no scoped unit: 0
 
 | law_id | stated article | needle hits | scoped positions | D |
 |---|---|---:|---:|---|
-| `347M50000040044` | 第十五条 | 2 | 2 | PASS |
-| `334AC0000000147` | 第百条 | 2 | 2 | PASS |
 | `346AC0000000089` | 第七条 | 5 | 5 | PASS |
 | `507M60000008043` | 第二条 | 3 | 3 | PASS |
 | `504CO0000000372` | 第一条 | 3 | 3 | PASS |
@@ -196,6 +194,8 @@ never a completion gate or a semantic/legal claim.
 | `325AC0000000226` | (file-level) | 6 | 7 | PASS |
 | `325AC0000000226` | (file-level) | 687 | 688 | PASS |
 | `325AC0000000073` | (file-level) | 35 | 36 | PASS |
+| `143AC0000000054` | 第十八条 | 2 | 2 | PASS |
+| `325AC0000000226` | 第二十条の三 | 2 | 2 | PASS |
 | `330AC0000000104` | 第四条 | 2 | 2 | PASS |
 | `332AC0000000055` | 第九条 | 2 | 2 | PASS |
 | `143AC0000000054` | 第十四条 | 3 | 3 | PASS |
@@ -877,14 +877,3 @@ never a completion gate or a semantic/legal claim.
 | `143AC0000000054` | (file-level) | 3 | 3 | PASS |
 | `347M50000008026` | 第一条 | 2 | 2 | PASS |
 | `325AC0000000073` | 59 | 3 | 3 | FAIL |
-| `325AC0000000073` | (file-level) | 3 | 3 | PASS |
-| `337M50000040026` | 第十三条 | 3 | 3 | PASS |
-| `337AC0000000066` | 第六十六条 | 6 | 21 | PASS |
-| `412CO0000000277` | 第五条 | 2 | 2 | PASS |
-| `325AC0000000211` | 5 | 2 | 2 | FAIL |
-| `325AC0000000073` | (file-level) | 2 | 2 | PASS |
-| `325AC0000000073` | (file-level) | 2 | 2 | PASS |
-| `325AC0000000073` | (file-level) | 2 | 2 | PASS |
-| `325AC0000000073` | (file-level) | 2 | 2 | PASS |
-| `325AC0000000073` | (file-level) | 2 | 2 | PASS |
-| `325AC0000000073` | (file-level) | 2 | 2 | PASS |
