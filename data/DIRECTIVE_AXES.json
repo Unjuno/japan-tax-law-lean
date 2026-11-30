@@ -12,43 +12,43 @@
   "axis_totals": {
     "BOUNDARY_CHECKED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1376,
-      "remaining_units": 395478
+      "achieved_units": 1383,
+      "remaining_units": 395471
     },
     "NORMS_FORMALIZED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1376,
-      "remaining_units": 395478
+      "achieved_units": 1383,
+      "remaining_units": 395471
     },
     "NORM_DECOMPOSED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1375,
-      "remaining_units": 395479
+      "achieved_units": 1382,
+      "remaining_units": 395472
     },
     "SOURCE_ACQUIRED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1376,
-      "remaining_units": 395478
+      "achieved_units": 1383,
+      "remaining_units": 395471
     },
     "SOURCE_AUDITED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1376,
-      "remaining_units": 395478
+      "achieved_units": 1383,
+      "remaining_units": 395471
     },
     "SPEC_IMPL_CORRESPONDENCE": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1376,
-      "remaining_units": 395478
+      "achieved_units": 1383,
+      "remaining_units": 395471
     },
     "STRUCTURE_IDENTIFIED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1370,
-      "remaining_units": 395484
+      "achieved_units": 1377,
+      "remaining_units": 395477
     },
     "VERSION_PINNED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1376,
-      "remaining_units": 395478
+      "achieved_units": 1383,
+      "remaining_units": 395471
     }
   },
   "detail_note": "Only units with substantive committed evidence are expanded; all other units take the NOT_STARTED / LEGAL_REVIEW_PENDING defaults, reproducible by regenerating build/task_queue.json with scripts/ci/task_queue.py.",
@@ -3416,7 +3416,8 @@
         ],
         "delegations": [],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [],
@@ -3658,7 +3659,8 @@
         "conditions": [],
         "delegations": [],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [],
@@ -4915,6 +4917,40 @@
         "rounding": []
       },
       "revision": "332CO0000000043_20261101_507CO0000000127",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
+    "NORM|17614fe65e0bd64b4e8b6eb8755b958aa45de6b4aa53b38d7a2a6005b807cc26": {
+      "article": "3",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "506AC0000000001",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [
+          "場合",
+          "限り"
+        ],
+        "delegations": [],
+        "effects": [
+          "とする"
+        ],
+        "enforcement_dates": [],
+        "exceptions": [],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "506AC0000000001_20240221_000000000000000",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
@@ -7482,6 +7518,37 @@
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
+    "NORM|2275122ead484dd730f7ac8f3d999a090a2f30986d9bde70050439c6e998f44c": {
+      "article": "5",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "412CO0000000277",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [
+          "以下"
+        ],
+        "delegations": [],
+        "effects": [],
+        "enforcement_dates": [],
+        "exceptions": [],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "412CO0000000277_20160401_428CO0000000168",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
     "NORM|227cf0ede3fa7b0356cfe37be6d69c400ae7664993aa5d19db6d22a064918c88": {
       "article": "42_4",
       "axes": {
@@ -8346,6 +8413,42 @@
         "rounding": []
       },
       "revision": "414CO0000000262_20110401_423CO0000000088",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
+    "NORM|2767df3f354919ceef2e22160e004cbac7494faa76df9587c9312f801ccb3f14": {
+      "article": "3",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "506AC0000000001",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [
+          "場合",
+          "以下"
+        ],
+        "delegations": [
+          "政令で定める"
+        ],
+        "effects": [],
+        "enforcement_dates": [],
+        "exceptions": [
+          "を除く"
+        ],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "506AC0000000001_20240221_000000000000000",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
@@ -9679,7 +9782,8 @@
         ],
         "delegations": [],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [],
@@ -13664,7 +13768,8 @@
           "省令で定める"
         ],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [
@@ -14932,6 +15037,37 @@
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
+    "NORM|4ac3abc57c3595aeb1891d66f1c09c6196042699c5340740b5a0e75b98195dbf": {
+      "article": "7",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "425CO0000000025",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [
+          "以上"
+        ],
+        "delegations": [],
+        "effects": [],
+        "enforcement_dates": [],
+        "exceptions": [],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "425CO0000000025_20221202_504CO0000000367",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
     "NORM|4ada6b225cd3b074828ecc6ba97b127ccd729ed7bcd483340569bc7e568e2417": {
       "article": "42_4",
       "axes": {
@@ -15379,6 +15515,51 @@
         "rounding": []
       },
       "revision": "340AC0000000033_20261001_507AC0000000070",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
+    "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644": {
+      "article": "66",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "337AC0000000066",
+      "norm_details": {
+        "amounts": [
+          "三百万円"
+        ],
+        "conditions": [
+          "場合",
+          "とき",
+          "に該当",
+          "該当する",
+          "以下",
+          "を超える",
+          "超え"
+        ],
+        "delegations": [
+          "政令で定める"
+        ],
+        "effects": [
+          "とする"
+        ],
+        "enforcement_dates": [],
+        "exceptions": [
+          "にかかわらず"
+        ],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "337AC0000000066_20261101_507AC0000000013",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
@@ -16525,7 +16706,9 @@
           "以下"
         ],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -17389,7 +17572,8 @@
         "conditions": [],
         "delegations": [],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [],
@@ -17872,7 +18056,9 @@
           "場合"
         ],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -22405,7 +22591,9 @@
           "場合"
         ],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -24411,7 +24599,8 @@
         ],
         "delegations": [],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [],
@@ -26674,7 +26863,9 @@
           "場合"
         ],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [
@@ -28252,7 +28443,9 @@
         "amounts": [],
         "conditions": [],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -30458,7 +30651,9 @@
           "場合"
         ],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [
           "を除く",
@@ -32184,7 +32379,9 @@
           "該当する"
         ],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -33025,7 +33222,9 @@
         "amounts": [],
         "conditions": [],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -34976,6 +35175,39 @@
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
+    "NORM|bed9b3b91b41838c27c05ce72407b844534db444a8af3b870cbf57297dbaa5b0": {
+      "article": "1",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "329CO0000000128",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [],
+        "delegations": [],
+        "effects": [],
+        "enforcement_dates": [
+          "昭和五十九年九月一日"
+        ],
+        "exceptions": [
+          "ただし"
+        ],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "329CO0000000128_20190107_430CO0000000161",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
     "NORM|bf176925dd0fb1c6a4f129d0337cfd48d64928e220992e8a7f524e4cc48b6624": {
       "article": "2",
       "axes": {
@@ -36037,6 +36269,37 @@
         "rounding": []
       },
       "revision": "325AC0000000073_20260401_506AC0000000008",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
+    "NORM|c3dacd3db5c9f63fae773108a4cdda6eb8f5260a13360ced3417a28b7a17ed35": {
+      "article": "22_3",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "326M50000040055",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [],
+        "delegations": [],
+        "effects": [
+          "しなければならない"
+        ],
+        "enforcement_dates": [],
+        "exceptions": [],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "326M50000040055_20260901_506M60000040025",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
@@ -39036,7 +39299,9 @@
           "場合"
         ],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [
           "を除く"
@@ -39179,7 +39444,9 @@
         "delegations": [
           "省令で定める"
         ],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [
@@ -39955,7 +40222,9 @@
         "amounts": [],
         "conditions": [],
         "delegations": [],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -40485,7 +40754,8 @@
         "conditions": [],
         "delegations": [],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [],
@@ -40648,7 +40918,9 @@
         "delegations": [
           "省令で定める"
         ],
-        "effects": [],
+        "effects": [
+          "しなければならない"
+        ],
         "enforcement_dates": [],
         "exceptions": [],
         "periods": [],
@@ -41259,7 +41531,8 @@
         ],
         "delegations": [],
         "effects": [
-          "課する"
+          "課する",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [
@@ -41919,7 +42192,8 @@
         "conditions": [],
         "delegations": [],
         "effects": [
-          "とする"
+          "とする",
+          "しなければならない"
         ],
         "enforcement_dates": [],
         "exceptions": [],
@@ -42606,7 +42880,8 @@
           "政令で定める"
         ],
         "effects": [
-          "控除する"
+          "控除する",
+          "しなければならない"
         ],
         "enforcement_dates": [
           "平成二十八年一月一日"
@@ -46462,25 +46737,25 @@
     "enforcement_dates"
   ],
   "norm_detail_counts": {
-    "amounts": 334,
-    "conditions": 1116,
-    "delegations": 211,
-    "effects": 426,
-    "enforcement_dates": 31,
-    "exceptions": 241,
+    "amounts": 335,
+    "conditions": 1121,
+    "delegations": 213,
+    "effects": 441,
+    "enforcement_dates": 32,
+    "exceptions": 244,
     "periods": 146,
     "rounding": 29
   },
   "note": "Eight technical axes are tracked separately; full technical evidence does NOT establish human legal review or whole-article coverage. COMPUTABLE_SLICE_ONLY units are never counted as whole-article norms.",
   "schema": "directive_axes/v1",
   "scope_counts": {
-    "COMPUTABLE_SLICE_ONLY": 1370,
+    "COMPUTABLE_SLICE_ONLY": 1377,
     "FULL_ARTICLE": 6
   },
   "technical_status_counts": {
     "BLOCKED": 2,
-    "FULLY_VERIFIED": 1376,
-    "NOT_STARTED": 395476,
+    "FULLY_VERIFIED": 1383,
+    "NOT_STARTED": 395469,
     "PARTIAL": 0,
     "PROVED_SCOPE": 0
   },

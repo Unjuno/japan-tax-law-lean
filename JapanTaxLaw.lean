@@ -377,6 +377,9 @@ import JapanTaxLaw.CustomsAirCargoTests
 import JapanTaxLaw.CustomsBoard20
 import JapanTaxLaw.CustomsBoard20Spec
 import JapanTaxLaw.CustomsBoard20Tests
+import JapanTaxLaw.CustomsBoardIPSubcommittee
+import JapanTaxLaw.CustomsBoardIPSubcommitteeSpec
+import JapanTaxLaw.CustomsBoardIPSubcommitteeTests
 import JapanTaxLaw.CustomsBondedFacilityLicenseFeeItem3
 import JapanTaxLaw.CustomsBondedFacilityLicenseFeeItem3Spec
 import JapanTaxLaw.CustomsBondedFacilityLicenseFeeItem3Tests
@@ -2384,6 +2387,9 @@ import JapanTaxLaw.RegistryShipFeesTests
 import JapanTaxLaw.RegistryTrustMarriageFees
 import JapanTaxLaw.RegistryTrustMarriageFeesSpec
 import JapanTaxLaw.RegistryTrustMarriageFeesTests
+import JapanTaxLaw.Reiwa5ElectionCondition
+import JapanTaxLaw.Reiwa5ElectionConditionSpec
+import JapanTaxLaw.Reiwa5ElectionConditionTests
 import JapanTaxLaw.Reiwa8LocalGrantCoefficientScale
 import JapanTaxLaw.Reiwa8LocalGrantCoefficientScaleSpec
 import JapanTaxLaw.Reiwa8LocalGrantCoefficientScaleTests
@@ -2536,6 +2542,9 @@ import JapanTaxLaw.ShipRegistrationRateReduction4PerMilleTests
 import JapanTaxLaw.ShortMeasure180Days
 import JapanTaxLaw.ShortMeasure180DaysSpec
 import JapanTaxLaw.ShortMeasure180DaysTests
+import JapanTaxLaw.Showa59EarlyEnforcementRanges
+import JapanTaxLaw.Showa59EarlyEnforcementRangesSpec
+import JapanTaxLaw.Showa59EarlyEnforcementRangesTests
 import JapanTaxLaw.SignedAdjustmentAmount
 import JapanTaxLaw.SignedAdjustmentAmountSpec
 import JapanTaxLaw.SignedAdjustmentAmountTests
@@ -2940,6 +2949,9 @@ import JapanTaxLaw.UnevenTaxInvestmentThresholdTests
 import JapanTaxLaw.UnevenTaxRateClamp
 import JapanTaxLaw.UnevenTaxRateClampSpec
 import JapanTaxLaw.UnevenTaxRateClampTests
+import JapanTaxLaw.UnfiledReturnSurtaxArt66Para3
+import JapanTaxLaw.UnfiledReturnSurtaxArt66Para3Spec
+import JapanTaxLaw.UnfiledReturnSurtaxArt66Para3Tests
 import JapanTaxLaw.UnreportedSurcharge
 import JapanTaxLaw.UnreportedSurchargeSpec
 import JapanTaxLaw.UnreportedSurchargeTests
