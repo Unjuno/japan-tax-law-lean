@@ -1062,3 +1062,7 @@ JapanTaxLaw/CustomsTariffSupplArt1Showa56EnforcementDate.lean    # 関税定率�
 JapanTaxLaw/CustomsTariffSupplArt1Showa58EnforcementDate.lean    # 関税定率法 附則 art.1 昭和58年施行 1983-04-01 L4
 
 JapanTaxLaw/CustomsTariffSupplArt1Showa55EnforcementDate.lean    # 関税定率法 附則 art.1 昭和55年施行 1980-04-01 L4
+
+JapanTaxLaw/TobaccoTaxTransitionEnforcementDate.lean    # たばこ税法の一部改正に伴う経過措置に関する政令 施行日2017-04-01（附則 art.1）L4
+JapanTaxLaw/TobaccoTaxTransitionEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/TobaccoTaxTransitionEnforcementDateTests.lean # 同上 退行テスト
