@@ -705,6 +705,9 @@ import JapanTaxLaw.SurchargeAdditionTests
 import JapanTaxLaw.Deadline
 import JapanTaxLaw.DeadlineSpec
 import JapanTaxLaw.DeadlineTests
+import JapanTaxLaw.DivisionQuotient
+import JapanTaxLaw.DivisionQuotientSpec
+import JapanTaxLaw.DivisionQuotientTests
 import JapanTaxLaw.TariffSpecificFloor
 import JapanTaxLaw.TariffSpecificFloorSpec
 import JapanTaxLaw.TariffSpecificFloorTests
