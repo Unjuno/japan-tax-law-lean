@@ -16531,3 +16531,12 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 8  substitutions すべて、非対象不変、冪等、長さ保存、対象クリア、75/100 の 0/74/75/76 境界。D=PASS。
 - **C/U**: 発動条件、第十四条の実質計算、総務省令で定める率、他の調整額・他項は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+
+### ReciprocityDiscountBondCredit.lean — 相互主義非課税法施行令 art.17(1)(1)（割引債の税額控除）— Batch EA19
+
+- **pin**: law `337CO0000000227`, 本則 art.17(1)(1) 第二欄; needle = 全文 146 文字（原文から独立再抽出）。
+- **独立再抽出**: (所得税額×所有期間割合) − (期間対応差益×所有期間割合×百分の十) の Nat 飽和減算。実装は `if den = 0`、独立仕様は `match den with` でゼロ除算を防ぎ、全称定理 `agree_applyRatio` が全 Nat 分母で照合（有限標本ではない）。
+- **H/T/D**: 100/2 で 45、100/1 で 90、分母 0 で 0、利益 0 で控除なし、過大控除は 0 に saturation。百分の十の 9/10/11 境界をカーネル決定。D=PASS。
+- **C/U**: 所有期間割合の算定・源泉徴収税額の認定・適用要件・他号は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
