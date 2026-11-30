@@ -1,12 +1,12 @@
 # Adversarial audit of the completion gate
 
-repo: `D:\CodexData\Temp\opencode\jtl-unit27`
+repo: `D:\CodexData\Temp\opencode\jtl-next-unit`
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
 - evidence file: D:\CodexData\Temp\opencode\jtl-next-unit\data\verification_evidence.json
-- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1374}
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1375}
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|
