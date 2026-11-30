@@ -2147,6 +2147,33 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 405 is present uncommitted in the same worktree.
 
+### Eighty-eighth iteration (batch 405)
+
+A seventy-ninth delegated agent produced five units (`LocalTax314_7GiftReturnThirtyPercentInclusive`,
+`161FalseReportFineInclusive`, `536RebatePartialFiveHundredThousandInclusive`,
+`407TwoYearsNotElapsedStrict`, `426TwoYearsNotElapsedStrict`) with independent
+specs, kernel tests, scoped needles and batch-405 review; build 3153 jobs,
+transcription 1005/1005 with zero FAIL, invariants 17/17. Near-duplicate score
+vs modelled needles maxed at 0.8395 (threshold 0.85 unchanged); pairwise 0.9037
+reflects genuine repeated 「二年を経過しない者」 text in distinct arts. 407/426.
+The parent independently verified the rate unit: the clause parses to 3/10 and
+the single spec literal 30/100 equals that rate exactly.
+
+CI run `46330301499` on `2f6b3739a5` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T88.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2117 NOT_STARTED=394732 evidence=2120
+after:  FULLY_VERIFIED=2123 NOT_STARTED=394726 evidence=2126
+delta:  FULLY_VERIFIED=+6 NOT_STARTED=-6  evidence=+6
+progress_ledger: COUNTED; NOT_STARTED delta -6; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 407 is present uncommitted in the same worktree.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
