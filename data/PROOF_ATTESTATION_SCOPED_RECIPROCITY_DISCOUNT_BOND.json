@@ -1,0 +1,37 @@
+{
+  "commit": "ec1ffe414b30",
+  "jobs": {
+    "Build Lean project and check axioms": {
+      "conclusion": "success",
+      "job_url": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46410750875",
+      "required_steps": [
+        "Set up job",
+        "Run actions/checkout@v4",
+        "Install Lean toolchain",
+        "Build explicitly",
+        "No sorry/admit in adopted proofs",
+        "Axioms of key theorems",
+        "Reproducibility check 1 (clean build)",
+        "Reproducibility check 2 (clean build)",
+        "Post Run actions/checkout@v4",
+        "Complete job"
+      ]
+    }
+  },
+  "modules": {
+    "ReciprocityDiscountBondCredit.lean": {
+      "sha256": "de03ecaa631b543ae234a81e2c6c6fdb48c4373f7d1f821651dca35f69ddeccc"
+    },
+    "ReciprocityDiscountBondCreditSpec.lean": {
+      "sha256": "487c90b7bc84b28dfbf6a308a68d84dc5f27c2b902fc1e9980ed2443fcb8742b"
+    },
+    "ReciprocityDiscountBondCreditTests.lean": {
+      "sha256": "64c4de5a4b8ce09e31fd64afba00643c15605f4345497b3007096cdff8ab2b92"
+    }
+  },
+  "note": "Scoped attestation: kernel-built at commit ec1ffe41 in run 46410750875 (job 141820710648); only the Lean job is attested.",
+  "run_conclusion": "lean_job_only",
+  "schema": 1,
+  "scope": "lean_job_only",
+  "workflow_run": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46410750875"
+}
