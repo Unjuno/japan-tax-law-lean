@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 323
-- presence-facts-only complete: 323
-- NOT_STARTED: 323
+- articles with explicit pin: 325
+- presence-facts-only complete: 325
+- NOT_STARTED: 325
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
@@ -17,6 +17,8 @@ source positions. Human legal review is a separate axis and is pending.
 
 | law_id | article | module | presence | scoped | review | authoritative status |
 |---|---|---|---|---|---|---|
+| `347M50000040044` | 第十五条 | ExamScoreThreshold45 | YES | YES | YES | NOT_STARTED |
+| `334AC0000000147` | 第百条 | AuctionDepositFloor10 | YES | YES | YES | NOT_STARTED |
 | `346AC0000000089` | 第七条 | HalfTonPassengerCarClass | YES | YES | YES | NOT_STARTED |
 | `507M60000008043` | 第二条 | UnevenTaxRateClamp | YES | YES | YES | NOT_STARTED |
 | `504CO0000000372` | 第一条 | CarbonContentCeiling | YES | YES | YES | NOT_STARTED |
