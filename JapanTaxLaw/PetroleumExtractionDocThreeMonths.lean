@@ -7,7 +7,7 @@ import JapanTaxLaw.TaxFinance
 
 Pinned sources:
   Law id: 353AC0000000025
-  Revision: current enforced revision in data/INVENTORY.json
+  Revision: 353AC0000000025_20260525_506AC0000000052
   Article 12, relevant provision cell.
   Normative unit: NORM|34095b635a9b2dd43b0c23cbdaefd60aa3cb480db83521c79c02408883a57e50
 
