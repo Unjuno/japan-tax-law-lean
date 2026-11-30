@@ -7,6 +7,9 @@ example : bookedAmount 1000 300 = 700 := by decide
 example : bookedAmount 1000 1000 = 0 := by decide
 example : bookedAmount 1000 1200 = 0 := by decide
 example : bookedAmount 0 0 = 0 := by decide
+-- small-input / boundary just around the zero floor (kernel-decided Nat arithmetic)
+example : bookedAmount 1 0 = 1 := by decide
+example : bookedAmount 1 2 = 0 := by decide
 example : specBooked 1000 300 = 700 := by decide
 example : specBooked 1000 1200 = 0 := by decide
 example : specBooked 1000 300 = bookedAmount 1000 300 := agreeBookedAmount 1000 300
