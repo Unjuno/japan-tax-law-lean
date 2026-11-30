@@ -1,0 +1,3 @@
+- fraction-value gate: H=misparsed fraction; T=kernel build + axiom scan + pinned audit; D=PASS; C=decimal numerators excluded; U=caller supplies base; units retain unhandled conditions -> PROVED_SCOPE.
+- fraction-value gate: H=misparsed fraction; T=kernel build + axiom scan + pinned audit; D=PASS; C=decimal numerators excluded; U=caller supplies base; units retain unhandled conditions -> PROVED_SCOPE.
+- fraction-value gate: H=misparsed fraction; T=kernel build + axiom scan + pinned audit; D=PASS; C=decimal numerators excluded; U=caller supplies base; units retain unhandled conditions -> PROVED_SCOPE.

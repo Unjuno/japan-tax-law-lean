@@ -1074,6 +1074,17 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=3358,
 NOT_STARTED=288193. 368 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Bare fraction fragments in UNRESOLVED: the comparison-based fraction guard left
+most 「十分の五」/「百分の二十」 fragments unmatched. A pure fraction-VALUE
+pipeline was added: `batch_fraction_value_unresolved_sharded_pipeline.py` types
+num/den with positive denominator and proves base*num/den against an independent
+plain-pair spec universally; DIMENSION and Nat domain recorded. Decimal numerators
+(二・五) excluded to avoid misparse. 2 tests added. Three 100-unit batches
+verified=100 each, failed=0.
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=3658,
+NOT_STARTED=287893. 370 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
