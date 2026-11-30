@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 217
+- with >=1 pinned literal check (semantic model): 218
 - with recorded human legal review: 0
 
 ## All laws
@@ -149,7 +149,7 @@ a completion flag.
 | `347AC0000000007` | 航空機燃料税法 | 347AC0000000007_20250601_504AC0000000068 | CurrentEnforced | YES | ok | 43 | YES (3) | NO |
 | `347CO0000000057` | 航空機燃料税法施行令 | 347CO0000000057_20250401_507CO0000000006 | CurrentEnforced | YES | ok | 19 | YES (1) | NO |
 | `347AC0000000013` | 航空機燃料譲与税法 | 347AC0000000013_20240401_506AC0000000004 | CurrentEnforced | YES | ok | 49 | YES (1) | NO |
-| `347M50000040023` | 酒類用粗留アルコール等の関税割当制度に関する省令 | 347M50000040023_20010106_412M50000040069 | CurrentEnforced | YES | ok | 9 | NO (0) | NO |
+| `347M50000040023` | 酒類用粗留アルコール等の関税割当制度に関する省令 | 347M50000040023_20010106_412M50000040069 | CurrentEnforced | YES | ok | 9 | YES (1) | NO |
 | `347CO0000000150` | 沖縄の復帰に伴う国税関係以外の大蔵省関係法令の適用の特別措置等に関する政令 | 347CO0000000150_20251231_507CO0000000426 | CurrentEnforced | YES | ok | 88 | YES (1) | NO |
 | `347CO0000000151` | 沖縄の復帰に伴う国税関係法令の適用の特別措置等に関する政令 | 347CO0000000151_20251231_507CO0000000426 | CurrentEnforced | YES | ok | 322 | YES (2) | NO |
 | `347CO0000000160` | 沖縄の復帰に伴う地方税関係以外の自治省関係法令の適用の特別措置等に関する政令 | 347CO0000000160_19750430_350CO0000000141 | CurrentEnforced | YES | ok | 31 | YES (1) | NO |
