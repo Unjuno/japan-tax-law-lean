@@ -17,5 +17,5 @@ verdict: **COUNTED**
 | FULLY_VERIFIED | 1385 | +1 |
 | BLOCKED | 2 | +0 |
 
-new Lean modules since previous snapshot: 0
+new Lean modules since previous snapshot: 3
 NOT_STARTED reduction: 1
