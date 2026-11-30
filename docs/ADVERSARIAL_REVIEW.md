@@ -16514,3 +16514,11 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 三つの置換がすべて適用されること、置換済み・無関係文言が不変であること、冪等性・長さ保存・置換後に対象が残らないことをカーネルで決定。境界的数量カテゴリは 0 個（空）/ 1 個（単一対象）/ 0 個への saturation。D=PASS。
 - **C/U**: 「この場合において」の発動条件、同項の実質計算（納期限・割合・分割納付の算術）、他項・他号は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+### AlcoholContentInterval.lean — 酒税法施行令 art.13（アルコール分36〜45度）— Batch EA17
+
+- **pin**: law `337M50000040026`, article 第十三条; needle「アルコール分が四十五度以下三十六度以上のもの」.
+- **独立再抽出**: 原文は上限を先に記述するが、意味は 36度以上 かつ 45度以下（共に含む）。実装は `36 <= d ∧ d <= 45`、独立仕様は狭義後続境界 `35 < d ∧ d < 46` で書き、初等的 Nat 補題で照合（公理依存なし）。
+- **H/T/D**: 36/40/45 含まれる、35/46 除外。D=PASS。
+- **C/U**: 飲料の分類・税率・他条は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
