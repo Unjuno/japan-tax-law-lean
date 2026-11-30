@@ -11,10 +11,10 @@ verdict: **UNCOUNTED**
 
 | status | count | delta |
 |---|---:|---:|
-| NOT_STARTED | 395478 | +0 |
+| NOT_STARTED | 395477 | -1 |
 | PARTIAL | 0 | +0 |
 | PROVED_SCOPE | 0 | +0 |
-| FULLY_VERIFIED | 1374 | +0 |
+| FULLY_VERIFIED | 1375 | +1 |
 | BLOCKED | 2 | +0 |
 
 new Lean modules since previous snapshot: 6
