@@ -977,6 +977,16 @@ NOT_STARTED=291051. 3 tests added; 355 tests OK; lake build OK;
 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Second UNRESOLVED-pool class: `batch_notapply_sharded_pipeline.py` handles
+「適用しない」 non-application norms (145 candidates) with a distinct exclusion
+gate (`base && !excluded`, `exclusion_absorbs`). An automated template rename
+initially left inconsistent binders and wrong test expectations; both were
+fixed and pinned by 3 tests. Batches verified=100/45, failed=0 (class exhausted).
+These units retain unhandled conditions → PROVED_SCOPE, never FULLY_VERIFIED.
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=645,
+NOT_STARTED=290906. 358 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
