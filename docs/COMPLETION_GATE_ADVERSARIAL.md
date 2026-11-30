@@ -1,6 +1,6 @@
 # Adversarial audit of the completion gate
 
-repo: `D:\CodexData\Temp\opencode\jtl-next-unit`
+repo: `D:\CodexData\Temp\opencode\jtl-unit29`
 
 verdict: **PASS** (0 MUST failures)
 
