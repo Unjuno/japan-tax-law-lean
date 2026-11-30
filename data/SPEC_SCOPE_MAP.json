@@ -494972,23 +494972,23 @@
         "kind": "UNRESOLVED",
         "law_id": "425CO0000000025",
         "normative_id": "NORM|6cde0c702cfc05d5f89e41950cd69fe34e944584cb7289da7ec0a6bff997c870",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "UNIT_HAS_UNRESOLVED_CONDITIONS"
       },
       {
         "article": "7",
-        "in_scope": false,
+        "in_scope": true,
         "kind": "STRUCTURE",
         "law_id": "425CO0000000025",
         "normative_id": "NORM|c52bb55d16babcea1f7045e0a93c082a881e4c5837d47a6a640f0c0e8e25d9ed",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "EXPLICIT_SCOPE_MATCH"
       },
       {
         "article": "7",
-        "in_scope": false,
+        "in_scope": true,
         "kind": "CONDITION",
         "law_id": "425CO0000000025",
         "normative_id": "NORM|4ac3abc57c3595aeb1891d66f1c09c6196042699c5340740b5a0e75b98195dbf",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "EXPLICIT_SCOPE_MATCH"
       },
       {
         "article": "7",
@@ -494996,15 +494996,15 @@
         "kind": "UNRESOLVED",
         "law_id": "425CO0000000025",
         "normative_id": "NORM|99bbaf932e514f1220f7c20a67aa41fbc7fd1c7b9afa194e0b6bd2bc7e46d61a",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "UNIT_HAS_UNRESOLVED_CONDITIONS"
       },
       {
         "article": "7",
-        "in_scope": false,
+        "in_scope": true,
         "kind": "CONDITION",
         "law_id": "425CO0000000025",
         "normative_id": "NORM|9a4863d40ec66247e5fec33d6673ea2e088885c4bf367704c5fe9a798be98460",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "EXPLICIT_SCOPE_MATCH"
       },
       {
         "article": "7",
@@ -495012,15 +495012,15 @@
         "kind": "UNRESOLVED",
         "law_id": "425CO0000000025",
         "normative_id": "NORM|fab9ab0e083974faa3a5e935cf60e52c684f97ddd2a3f129bd622a565f77daf4",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "UNIT_HAS_UNRESOLVED_CONDITIONS"
       },
       {
         "article": "7",
-        "in_scope": false,
+        "in_scope": true,
         "kind": "READING",
         "law_id": "425CO0000000025",
         "normative_id": "NORM|988825fb63fe0221ba6bb5abadd5f6e5c5089c361ebf81c42fb00ed91249bbb6",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "EXPLICIT_SCOPE_MATCH"
       }
     ],
     "TaxRounding": [
@@ -519239,10 +519239,17 @@
       "spec_file": "JapanTaxLaw/TaxErasureTotal60Spec.lean"
     },
     "TaxResearchCouncilQuorum": {
-      "articles": [],
-      "header_chars": 150,
-      "law_ids": [],
-      "revisions": [],
+      "articles": [
+        "7",
+        "七"
+      ],
+      "header_chars": 666,
+      "law_ids": [
+        "425CO0000000025"
+      ],
+      "revisions": [
+        "425CO0000000025_20221202_504CO0000000367"
+      ],
       "spec_file": "JapanTaxLaw/TaxResearchCouncilQuorumSpec.lean"
     },
     "TaxRounding": {
