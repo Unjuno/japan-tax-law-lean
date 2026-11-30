@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "tool": "auxiliary norm formalization (manual, reviewable)",
+  "rule": "auxiliary-layer norms are kept separate from L0; never counted as statute verification or legal approval",
+  "records": [
+    {
+      "layer_id": "L4_CIRCULAR",
+      "source_pin": "NTA_INCOME_BASIC_CIRCULAR_12_1",
+      "source_sha256": "6d7c8e5c2dbede33097e680c7122b84e9e3ffe973fae6a2e6ea4e36b3cf0ced2",
+      "needle": "法第12条の適用上、資産から生ずる収益を享受する者がだれであるかは、その収益の基因となる資産の真実の権利者がだれであるかにより判定すべきであるが、それが明らかでない場合には、その資産の名義者が真実の権利者であるものと推定する。",
+      "modules": [
+        "NtaBasicCircular12_1IncomeAttribution.lean",
+        "NtaBasicCircular12_1IncomeAttributionSpec.lean",
+        "NtaBasicCircular12_1IncomeAttributionTests.lean"
+      ],
+      "review": "docs/adversarial/reviews-nta-circular-12-1.md",
+      "status": "NORMALIZED_BOUNDED",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "not_modelled": "12-2以降の事業所得帰属、証拠評価、立証責任、課税処理"
+    }
+  ]
+}
