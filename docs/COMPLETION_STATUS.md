@@ -7,13 +7,13 @@ obligations being complete. SKIP is never counted as PASS.
 
 ## Axis A — registered checks (last recorded gate run)
 
-- results file available: False
-- PASS: 0
-- FAIL: 0
+- results file available: True
+- PASS: 56
+- FAIL: 1
 - SKIP: 0
 - required gates SKIPped: 0
-- gate results commit: (none)
-- current HEAD commit: 4eab5973a03cdee5a0fa3fa44bafba0761b337f4
+- gate results commit: dbb205a7b41600e6ad0e8bb15071fab4b08eaf2f
+- current HEAD commit: a9dd1c4cb316b3e9b69cc31fd8ad7ea575b15e2c
 - results bound to this commit: False
 - registered checks all green: False
 
