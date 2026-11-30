@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 218 | 327 | 66.67% |
+| laws with >=1 pinned literal check | 217 | 327 | 66.36% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 855 | n/a | n/a |
-| distinct article pins | 245 | 42584 | 0.58% |
-| pinned Lean modules (cross-law) | 1367 | n/a | n/a |
+| pinned literal checks | 866 | n/a | n/a |
+| distinct article pins | 248 | 42584 | 0.58% |
+| pinned Lean modules (cross-law) | 1398 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1523 |
+| unpinned Lean modules (not counted as verified) | 1576 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -272,7 +272,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `412CO0000000276` 関税・外国為替等審議会令
 - `412CO0000000277` 関税等不服審査会令
 - `412CO0000000278` 国税審議会令
-- `413M60000008054` 原子力発電施設等立地地域の振興に関する特別措置法第十条の地方税の不均一課税に伴う措置が適用される場合等を定める省令
 - `414CO0000000116` 経済連携協定に基づく関税の緊急措置に関する政令
 - `414CO0000000262` ポリエステル短繊維に対して課する不当廉売関税に関する政令
 - `414M60000008042` 沖縄振興特別措置法第九条等の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令
