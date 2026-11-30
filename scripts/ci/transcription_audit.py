@@ -6708,6 +6708,32 @@ def checks():
            "article", "第六百九十七条",
            ["は五十万円以下"])
 
+    # Batch 427 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 701_6(1) 五十万以下 ↔ LocalTax701_6FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の六",
+           ["は五十万円以下"])
+
+    yield ("地方税法 art. 701_20(1) 五十万以下 ↔ LocalTax701_20FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の二十",
+           ["は五十万円以下"])
+
+    yield ("地方税法 art. 701_67(1) 五十万以下 ↔ LocalTax701_67FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百一条の六十七",
+           ["は五十万円以下"])
+
+    yield ("地方税法 art. 708(1) 五十万以下 ↔ LocalTax708FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百八条",
+           ["は五十万円以下"])
+
+    yield ("地方税法 art. 715(1) 五十万以下 ↔ LocalTax715FiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第七百十五条",
+           ["は五十万円以下"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
