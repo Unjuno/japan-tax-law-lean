@@ -5655,6 +5655,11 @@ def checks():
     # AlcoholContentInterval — 酒税法施行令 art.13 アルコール分36〜45度
     yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
            "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
+    # 地方交付税法施行令 art.31 — ShareholderOfficerOverlapHalf.lean
+    yield ("地方交付税法施行令 31（役員二分の一以上兼務）↔ ShareholderOfficerOverlapHalf.lean",
+           "325CO0000000071", "article", "第三十一条",
+           ['当該株主法人の役員の二分の一以上又は代表する権限を有する役員が、当該特定法人の役員若しくは使用人を兼務している者又は当該特定法人の役員若しくは使用人であつた者であること。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
