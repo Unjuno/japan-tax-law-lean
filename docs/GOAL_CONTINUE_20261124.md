@@ -2422,6 +2422,31 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 425 is present uncommitted in the same worktree.
 
+### Ninety-eighth iteration (batch 425)
+
+An eighty-ninth delegated agent produced five units (`LocalTax333FiveHundredThousandInclusive`,
+`375...`, `543...`, `615...`, `697...`) with independent specs, kernel tests,
+scoped needles and batch-425 review; build 3303 jobs, transcription 1055/1055
+with zero FAIL, invariants 17/17. Near-duplicate score vs modelled needles was
+0.8235 for every pick (threshold 0.85 unchanged); bare 五十万 at 0.8571 was
+rejected. Pairwise 1.0000 reflects identical penalty text in genuinely distinct
+articles, each verified verbatim in its own scoped article.
+
+CI run `46439245693` on `ac06aad9da` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T98.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2224 NOT_STARTED=394625 evidence=2227
+after:  FULLY_VERIFIED=2229 NOT_STARTED=394620 evidence=2232
+delta:  FULLY_VERIFIED=+5 NOT_STARTED=-5  evidence=+5
+progress_ledger: COUNTED; NOT_STARTED delta -5; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 427 is present uncommitted in the same worktree.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
