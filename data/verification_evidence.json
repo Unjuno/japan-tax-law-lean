@@ -10051,6 +10051,19 @@
       "source_location": "data/raw/322CO0000000268_20251201_507CO0000000120.law.json#LawBody[32]/SupplProvision/SupplProvision[3]/Article:3/Article#3/Paragraph#5/Item#2/ItemSentence/Column#1/Sentence#1 sha256=f6fe1c9380cd7659d682d0b6d294c920f364045905a23f624f372c419a66a21c (revision from INVENTORY current_revision, matched raw revision_info)",
       "tests": "JapanTaxLaw/DisasterVictimIncomeBracketTests.lean sha256=dec781424fe20c76ab8d2696f507ebb97cad4e407a32336b8ddfb309faec26fe (kernel-decided boundary checks)"
     },
+    "NORM|875db4b3ee244ec39c6d1c082f2b31e0dd89d754e909fbb6bc89cdb596f5e2ca": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=325AC0000000073_20260401_506AC0000000008 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt1_3NonNationalException.lean sha256=fb209382863ba85959edd799489ca3a3508cd857940577b0ac12bd97c6b0c807",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt1_3NonNationalExceptionSpec.lean sha256=a8d035782a9276cf13e9f521d9260a87ee6df91ef10f31853ac6f5ce9be79222 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46398155204: commit 8ac55633c, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['日本国籍を有しない個人（当該相続又は遺贈に係る被']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['日本国籍を有しない個人（当該相続又は遺贈に係る被']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:1_3/Article#1_3/Paragraph#1/Item#2/Subitem1#2/Subitem1Sentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/InheritanceTaxArt1_3NonNationalExceptionTests.lean sha256=7b08c39dec5926686d975a27e519f42ce275bc474996a2d7a466247a9d36402d (12 kernel-decided examples)"
+    },
     "NORM|87b1a3403b442fbf09c1d3bc4e541f1e88589596f4d4a4fab60fc387abf685e9": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 37 kernel-decided examples covering boundary inputs",
