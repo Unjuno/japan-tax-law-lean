@@ -71,7 +71,7 @@
     "AlcoholContentInterval": {
       "adversarial_review": false,
       "boundary_examples_found": 0,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [
         "三十五",
         "二",
@@ -222,14 +222,14 @@
     },
     "AuctionDepositFloor10": {
       "adversarial_review": false,
-      "boundary_examples_found": 0,
-      "independent_spec": false,
+      "boundary_examples_found": 4,
+      "independent_spec": true,
       "kanji_literals": [
         "十",
         "百"
       ],
       "kernel_attested": true,
-      "kernel_decided_examples": 7,
+      "kernel_decided_examples": 12,
       "needles_scoped": true,
       "scoped_article_chars": 1459,
       "spec_literals": [
@@ -465,7 +465,7 @@
     "BoronContentInterval": {
       "adversarial_review": false,
       "boundary_examples_found": 0,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [
         "七十九",
         "七百",
@@ -665,7 +665,7 @@
     "CarbonContentCeiling": {
       "adversarial_review": false,
       "boundary_examples_found": 0,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [
         "二十四"
       ],
@@ -3479,7 +3479,7 @@
     "FifthWheelGrossWeight": {
       "adversarial_review": true,
       "boundary_examples_found": 2,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [],
       "kernel_attested": true,
       "kernel_decided_examples": 11,
@@ -4136,7 +4136,7 @@
     "HalfTonPassengerCarClass": {
       "adversarial_review": false,
       "boundary_examples_found": 0,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [
         "六"
       ],
@@ -4158,6 +4158,25 @@
       "needles_scoped": true,
       "scoped_article_chars": 686,
       "spec_literals": []
+    },
+    "Heisei24Article2ParagraphScope": {
+      "adversarial_review": false,
+      "boundary_examples_found": 4,
+      "independent_spec": true,
+      "kanji_literals": [
+        "三",
+        "二",
+        "二十四"
+      ],
+      "kernel_attested": true,
+      "kernel_decided_examples": 11,
+      "needles_scoped": true,
+      "scoped_article_chars": 72,
+      "spec_literals": [
+        2,
+        3,
+        24
+      ]
     },
     "HeiseiFY6Attribution": {
       "adversarial_review": true,

@@ -1,7 +1,7 @@
 import JapanTaxLaw.AuctionDepositFloor10
 
 /-! Independent spec: express the same 10% floor as `10 * estimate <= 100 * deposit`.
-The universal bridge is a linear inequality proved by omega. -/
+The universal bridge uses elementary multiplication cancellation. -/
 namespace JapanTaxLaw.AuctionDepositFloor10
 
 @[reducible] def specAtLeastTenPercent (estimate deposit : Nat) : Prop :=
