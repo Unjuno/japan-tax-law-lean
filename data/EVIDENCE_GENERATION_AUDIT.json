@@ -1672,7 +1672,7 @@
       "kanji_literals": [
         "二"
       ],
-      "kernel_attested": false,
+      "kernel_attested": true,
       "kernel_decided_examples": 17,
       "needles_scoped": true,
       "scoped_article_chars": 432,
@@ -17547,6 +17547,22 @@
         "module": "InheritanceTaxArt1_3TenYearResidence",
         "spec_kanji_in_原文": [
           "十"
+        ]
+      },
+      "NORM|463d855217ba10ebb8176a3ee6b99caea8e9f218d1b4507acdecb27201dbd2b0": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 17,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "CustomsReducedGoodsExportWithinTwoYears",
+        "spec_kanji_in_原文": [
+          "二"
         ]
       },
       "NORM|46867af69849a271b34d3e75f11c977e3a6be6b25e1c468b134446ad5e6245ad": {
@@ -37171,6 +37187,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:1_3/Article#1_3/Paragraph#1/Item#2/Subitem1#1/Subitem2#1/Subitem2Sentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/InheritanceTaxArt1_3TenYearResidenceTests.lean sha256=683a6807bca23aa40626e0e1cbdfecaec8351019d575365ce419dda399d7926f (12 kernel-decided examples)"
+    },
+    "NORM|463d855217ba10ebb8176a3ee6b99caea8e9f218d1b4507acdecb27201dbd2b0": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 17 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=143AC0000000054_20260601_508AC0000000005 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/CustomsReducedGoodsExportWithinTwoYears.lean sha256=fc88341611d71a86c01f582be80831ae1d594fa0a67cf230a55013d3581e7a24",
+      "independent_spec": "JapanTaxLaw/CustomsReducedGoodsExportWithinTwoYearsSpec.lean sha256=403f69bcab4e568ffdcdf001cd91e6fefe28c7457cf814ef93ade68441ea1d91 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46326325800: commit 51adc799969da16cc23b85c7848457d7b5d20c21, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [2] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"2\": [\"二\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/143AC0000000054_20260601_508AC0000000005.law.json#LawBody[1]/MainProvision/MainProvision[31]/Article:18/Article#18/Paragraph#3/ParagraphSentence/Sentence#1 sha256=924a01d3014fd93ea50c6588d5a7ed414becef2ca806918081a18a6ef986ae9c (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/CustomsReducedGoodsExportWithinTwoYearsTests.lean sha256=42f9809af5be32f06b316b1d98892988c619959858f540ad7acb2f2655cf0b47 (17 kernel-decided examples)"
     },
     "NORM|46867af69849a271b34d3e75f11c977e3a6be6b25e1c468b134446ad5e6245ad": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
