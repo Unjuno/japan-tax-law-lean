@@ -19,6 +19,9 @@ import JapanTaxLaw.AircraftFuelTaxPayableTests
 import JapanTaxLaw.AircraftScope
 import JapanTaxLaw.AircraftScopeSpec
 import JapanTaxLaw.AircraftScopeTests
+import JapanTaxLaw.AlcoholContentInterval
+import JapanTaxLaw.AlcoholContentIntervalSpec
+import JapanTaxLaw.AlcoholContentIntervalTests
 import JapanTaxLaw.AlcoholDegree45
 import JapanTaxLaw.AlcoholDegree45Spec
 import JapanTaxLaw.AlcoholDegree45Tests

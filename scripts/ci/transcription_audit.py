@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # AlcoholContentInterval — 酒税法施行令 art.13 アルコール分36〜45度
+    yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
+           "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
     # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
     yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
            "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
