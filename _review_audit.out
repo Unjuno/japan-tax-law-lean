@@ -1,0 +1,888 @@
+PASS  災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean
+PASS  震災復興特別交付税省令 art.2（不均一課税税率の clamp）↔ UnevenTaxRateClamp.lean
+PASS  不当廉売関税政令 art.1（炭素含有量0.25パーセント未満）↔ CarbonContentCeiling.lean
+PASS  不当廉売関税政令 art.1 ロ(1)（ほう素0.0008%〜0.007%）↔ BoronContentInterval.lean
+PASS  law 407M50000200018 art.1 米の調理調整品 ↔ PreparedRiceCerealMaterial.lean
+PASS  law 403M50000040054 art.1 国税収納命令官等 電子情報処理組織 ↔ ElectronicTaxCollectionSystem.lean
+PASS  law 363AC0000000108 art.38 元年軽減対象小売等 ↔ ReducedRetailSalesAllocation.lean
+PASS  law 362CO0000000335 art.3 外国法人 株主等償還差益 ↔ ForeignCorpRedemptionTaxCredit.lean
+PASS  地方税法施行規則 art.8の13（ゴルフ場利用税額のあん分・過誤納控除・十分の七）↔ GolfCourseTaxGrantSevenTenths.lean
+PASS  特別とん譲与税法 art.2(2)（二以上の開港所在市町村・税関収入額を算定基礎）↔ PortMunicipalityAllocationBase.lean
+PASS  口蹄疫特例法施行令 art.2(6)（特別区への準用）↔ SpecialWardReading.lean
+PASS  関税暫定措置法施行令 art.3（便益関税の税率・低い税率の優先）↔ BenefitTariffLowerRate.lean
+PASS  石油ガス税法施行規則 art.12(3)一（領収不能金額＝重量×税率−他法控除額）↔ PetroleumGasRefundAmount.lean
+PASS  DoubtfulReceivableDeduction ↔ DoubtfulReceivableDeduction.lean
+PASS  FifthWheelGrossWeight ↔ FifthWheelGrossWeight.lean
+PASS  ShipProvisionalRateReduction ↔ ShipProvisionalRateReduction.lean
+PASS  経済連携協定緊急措置政令 art.2(1)(1)（関税制度地域の国包含）↔ CustomsTerritoryCountryInclusion.lean
+PASS  国税審議会令 art.4(1) ただし書（補欠委員の残任期間）↔ SubstituteMemberResidualTerm.lean
+PASS  沖縄減免税割当省令 art.4(2)（分割証明書交付）↔ OkinawaDividedCertificateIssuance.lean
+PASS  報復関税等政令 art.2(1) ただし書（直ちに措置をとる場合の例外）↔ ImmediateRetaliationException.lean
+PASS  相殺関税政令 art.7(4) ただし書（証拠不提出の例外）↔ EvidenceNonSubmissionException.lean
+PASS  とうもろこし等関税割当省令 art.4(2)（分割証明書交付）↔ DividedCertificateIssuance.lean
+PASS  関税割当制度政令 art.2(4) ただし書（特に必要な場合の例外）↔ MinisterialNecessityException.lean
+PASS  国際観光旅客税法施行規則 art.3(2) ホ（課税旅客数＝イ−(ロ+ハ+ニ)）↔ TouristTaxTaxablePassengers.lean
+PASS  税制調査会組織規則 art.7（委員の三分の一以上の出席）↔ TaxResearchCouncilQuorum.lean
+PASS  航空機燃料税法 art. 14(1) 第四号（納付すべき税額＝二号税額−前号税額）↔ AircraftFuelTaxPayable.lean
+PASS  自動車重量譲与税法 art. 4（譲与額の千円未満端数を控除）↔ AutoWeightGrantRounding.lean
+PASS  米軍地位協定臨時特例法施行令 art.3_2(2)（前条二・三項準用）↔ PrevParagraphTwoThreeReading.lean
+PASS  特別とん譲与税法 art.6(1)（都を市とみなす）↔ TokyoAsCityDeeming.lean
+PASS  国税徴収法施行規則 art.1_6（随意契約時の公売規定準用）↔ PrivateContractPublicAuctionReading.lean
+PASS  石油ガス税法施行規則 art.1(5)（承認取消し時も同様）↔ ApprovalRevocationSameTreatment.lean
+PASS  BusinessTaxCollectionCostRate5.lean — 地方税法施行規則 art.24の28 徴収費5%
+PASS  LightMotorVehicleTaxShortfallSurcharge35.lean — 地方税法 art.30の2 不足額加算35%
+PASS  MotorVehicleTaxShortfallSurcharge35.lean — 地方税法 art.12の5 不足額加算35%
+PASS  SpecialMeasuresOrderRate75.lean — 租税特別措置法施行令 art.5の5 75%
+PASS  法人税法 art. 66（法人税率）↔ CorporateTaxRate.lean (smeRate 19% / ordinaryRate 23.2% / 年800万円 cap / 資本金1億円以下)
+PASS  相続税法 art. 21-7（贈与税の税率）↔ GiftTax.lean (giftRateTable 10/15/20/30/40/45/50%, 上限55%)
+PASS  相続税法 art. 21-5（贈与税の基礎控除・六十万円）↔ GiftTax.lean (giftBasicDeduction 600_000)
+PASS  所得税法 art. 89(1)（税率）↔ IndividualIncomeTax.lean (taxBands 5/10/20/23/33/40%, topTaxRate 45%)
+PASS  印紙税法 別表第一 第一号（契約書）↔ StampTable.lean (contractStampDuty)
+PASS  印紙税法 別表第一 第二号（請負に関する契約書）↔ StampTable.lean (workContractStampDuty)
+PASS  租税特別措置法 art. 31の4（長期譲渡所得の概算取得費）↔ DeemedCapitalGainsCost.lean (transferPrice * 5 / 100)
+PASS  租税特別措置法 art. 67の2(1)（特定の医療法人の法人税率の特例・百分の十九）↔ PhaseECorpRates.lean (specialMedicalCorpTax)
+PASS  租税特別措置法 art. 68(1)(2)（特定の協同組合等の法人税率の特例）↔ PhaseECorpRates.lean (coopSpecialCap 1_000_000_000, coopSpecialExcessRate 22%)
+PASS  相続税法 art. 19-2（配偶者に対する相続税額の軽減・イの法定相続分／一億六千万円の下限額・ロの課税価格）↔ SpouseRelief.lean (spouseReliefYiBasis, spouseReliefRelevantBasis, spouseRelief, taxAfterSpouseRelief)
+PASS  租税特別措置法 art. 87の2（低アルコール分の蒸留酒類等に係る酒税の税率の特例: 十一度未満 10万円／十一度以上十三度未満 10万円＋10度超一度ごとに1万円）↔ LowAlcoholDutySpecialRate.lean
+PASS  租税特別措置法 art. 9の3の二（上場株式等の配当等に係る源泉徴収義務等の特例: 百分の十五（大口株主等については百分の二十）／控除対象額は所得税の額を限度とする）↔ ListedDividendWithholding.lean (listedDividendRate, withholdingGross, withholdingDeduction, withholdingNet)
+PASS  租税特別措置法 art. 31の3（居住用財産を譲渡した場合の長期譲渡所得の課税の特例: ¥60,000,000 以下で百分の十／超で ¥6,000,000 + 百分の十五）↔ ResidentialTransferSpecialTax.lean (residentialGainTax, residentialBoundary)
+PASS  租税特別措置法 art. 31の2（優良住宅地の造成等のために土地等を譲渡した場合の長期譲渡所得の課税の特例: ¥20,000,000 以下で百分の十／超で ¥2,000,000 + 百分の十五）↔ ExcellentLandTransferSpecialTax.lean (excellentLandGainTax, excellentLandBoundary)
+PASS  租税特別措置法 art. 70の2の5(1)（直系尊属から贈与を受けた場合の贈与税の税率の特例）↔ SpecialGiftRate.lean (specialGiftRateTable)
+PASS  租税特別措置法 art. 91(1)(2)（不動産譲渡契約書等に係る印紙税の税率の特例）↔ StampDutySpecial91.lean (special91Item1/2)
+PASS  法人税法 art. 67(1)(5)(6)（特定同族会社の留保金額に加算される特別税率 10/15/20%・留保控除額・月数按分）↔ CorporateSurtax.lean (specialSurtax, retentionMinDeduction, incomeFortyPct, prorated)
+PASS  相続税法 art. 18(1)（相続税額の加算・百分の二十）↔ InheritanceSurcharge.lean (surcharge20, inheritanceSurcharge)
+PASS  国税通則法 art. 118(1)（課税標準の端数計算等・千円未満切り捨て）↔ TaxRounding.lean (thousandYenFloor)
+PASS  国税通則法 art. 119(1)（確定金額の端数計算等・百円未満切り捨て）↔ TaxRounding.lean (hundredYenFloor)
+PASS  相続税法 art. 15(1)（遺産に係る基礎控除：三千万円と六百万円に相続人の数を乗じた金額との合計額）↔ InheritanceTax.lean (inheritanceBasicDeduction)
+PASS  相続税法 art. 16（相続税の総額における速算表・10%/15%/20%/30%/40%/45%/50%, 上限55%）↔ InheritanceTax.lean (inheritanceRateTable, inheritanceTopRate)
+PASS  相続税法 art. 19(1)（相続開始前七年以内の贈与加算・三年超の部分は百万円控除）↔ GiftAddBack.lean (giftAddBack)
+PASS  相続税法 art. 20（相次相続控除）↔ InheritanceSuccessiveDeduction.lean (successiveRate1/2/3)
+PASS  相続税法 art. 21-6(1)（贈与税の配偶者控除・二千万円上限）↔ SpousalGiftDeduction.lean (spousalDeduction)
+PASS  印紙税法 art. 20（印紙納付に係る過怠税）↔ StampDuty.lean (stampAuditPenalty/stampDeclaredPenalty/stampDutyFloor)
+PASS  登録免許税法 別表第一（一）（不動産の登記）↔ RegistrationTax.lean (realEstateMilleRate)
+PASS  登録免許税法 別表第一（二）第三十二号 (一)〜(九)（人の資格の登録若しくは認定又は技能証明）↔ RegistrationQualificationFees.lean
+PASS  登録免許税法 別表第一（二）第三十二号 五十九〜六十八（信書便・消防検定・債権回収・通関・酒類・たばこ・塩・著作権等 登録/免許/許可 ↔ RegistrationQualificationFeesP2A.lean
+PASS  登録免許税法 別表第一（二）第三十二号 六十九〜七十五（放射性同位元素・研究施設・水道・食品検査・採血・臓器あつせん 登録/認可/許可 ↔ RegistrationQualificationFeesP2B.lean
+PASS  登録免許税法 別表第一（二）第三十二号 七十六〜八十二（精神保健指定医・医薬品医療機器・特定細胞加工物・介護・確定拠出年金・在宅就業・有料職業紹介・建築物環境衛生 ↔ RegistrationQualificationFeesP3C.lean
+PASS  登録免許税法 別表第一（二）第三十二号 八十三〜八十九（労働安全衛生・作業環境測定・卸売市場・農産物検査・JAS・肥料・特定飼料 ↔ RegistrationQualificationFeesP3D.lean
+PASS  登録免許税法 別表第一（二）第三十二号 九十〜九十六（食品循環資源・農林漁業民宿・木材・馬主・農林中央金庫代理業・電子決済代行・商品取引所・商品先物取引業 ↔ RegistrationQualificationFeesP4E.lean
+PASS  登録免許税法 別表第一（二）第三十二号 九十七〜百二（石油パイプライン・石油輸入・揮発油販売・LPガス・ガス小売・高圧ガス・熱供給 ↔ RegistrationQualificationFeesP4F.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百三〜百十（熱供給・小売電気・登録電気工事・エネルギー消費性能判定・工業用水道・深海底鉱業・アルコール事業・航空機製造 ↔ RegistrationQualificationFeesP5G.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百十一〜百十九（電気用品検査・消費生活用製品検査・JIS認証・計量器校正・工業所有権・前払式割賦販売・フロン類再生・鉄道事業等 ↔ RegistrationQualificationFeesP5H.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百二十〜百二十四（鉄道・索道・軌道・運河開設・港湾技術基準・船舶製造施設・小型船造船業 ↔ RegistrationQualificationFeesP6I.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百二十五〜百二十九（船舶製造工事認定・海洋汚染防止・船舶保安規程・再資源化解体・船舶運航事業 ↔ RegistrationQualificationFeesP6J.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百三十〜百三十四（船舶安全法認定・海洋汚染防止法・船舶保安規程・船舶運航事業・港湾運送事業 ↔ RegistrationQualificationFeesP7K.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百三十五〜百三十九（内航海運・船舶職員登録・船員派遣・船員法登録・航空法許可・無人航空機・貨物利用運送 ↔ RegistrationQualificationFeesP7L.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百四十〜百五十一（証券金融・貸金業・資金決済関連・監査法人・宅建業・マンション管理業等 ↔ RegistrationQualificationFeesP8M.lean
+PASS  登録免許税法 別表第一（二）第三十二号 百五十二〜百五十九（測量業・住宅性能評価・建築物エネルギー消費性能・廃棄物再生利用・太陽電池廃棄物再資源化・希少野生動植物登録機関等 ↔ RegistrationQualificationFeesP8N.lean
+PASS  登録免許税法 別表第一（二）第二十四号（一）イ〜ヨ（株式会社等の設立・資本金増加・各種の登記）↔ RegistrationCommercialTax.lean + RegistrationCommercialTaxTable.lean
+PASS  地方税法 art. 34(2)/(1)二号/六号/八号/八の二/十号/十二号（道府県民税 基礎控除・医療費控除・障害者控除・寡婦控除・ひとり親控除・配偶者控除・特定親族特別控除）↔ LocalIncomeTax.lean
+PASS  相続税法 art. 19-3/19-4（未成年者控除（十万円 × 18歳達年数）／障害者控除（十万円／特別障害者二十万円 × 85歳達年数）、一年未満・端数は一年とする）↔ InheritanceMinorDisabledDeduction.lean (minorDeduction, disabledDeduction, yearsCeil)
+PASS  地方税法 art. 314の3（市町村民税 所得割の税率・百分の六／指定都市の区域内住所者百分の八）↔ LocalInhabitantTax.lean (localInhabitantStandardRate)
+PASS  法人税法 art. 64の5（損益通算: 通算対象欠損金額／通算対象所得金額 — 割合×プール配分）↔ CorporateGroupLossOffset.lean
+PASS  法人税法 art. 57（欠損金の繰越し: 前十年以内の欠損金を損金算入／ただし書: 百分の五十上限／第十一項: 中小法人等の場合は「所得の金額」へ読み替え）↔ CorporateLossCarryforward.lean
+PASS  地方税法 art. 34(1)九号（勤労学生 ¥260,000 控除）／第十一号（控除対象扶養親族・特定扶養親族 ¥450,000・老人扶養親族 ¥380,000）／art. 34(4)（同居直系尊属・¥450,000）↔ LocalIncomeTax.lean
+PASS  地方税法 art. 34(1)第十号の二（配偶者特別控除: 所得 ¥1,000,000／¥1,300,000／¥1,330,000 の帯域・三分の二・三分の一・¥10,000 切り上げ）↔ SpouseSpecialDeduction.lean
+PASS  地方税法 art. 34(1)第三号／第四号（社会保険料控除・小規模企業共済等掛金控除）↔ SocialInsuranceMutualAidDeduction.lean
+PASS  地方税法 art. 34(1)第一号（雑損控除 災害関連支出 ¥50,000 以下／超／全額 の閾値計算・超える金額控除）↔ DisasterLossDeduction.lean
+PASS  地方税法 art. 34(1)第五号／第五号の三（生命保険料控除 新旧区分の帯域計算・¥28,000 合計上限・¥70,000 上限／地震保険料控除 ¥25,000 上限）↔ LocalInsuranceDeduction.lean
+PASS  消費税法 art. 29（税率: 百分の七・八／軽減対象課税資産の譲渡等及び保税地域から引き取られる軽減対象課税貨物 百分の六・二四）↔ ConsumptionTaxRate.lean (standardRate 78/1000, reducedRate 624/10000)
+PASS  消費税法 art. 28(1)(2)(3)（課税標準: 対価の額／ただし書著しく低い役員譲渡は資産の価額／特定課税仕入れは支払対価の額／消費・使用・贈与は資産の価額）↔ ConsumptionTaxableBase.lean
+PASS  消費税法 art. 28(4)（保税地域から引き取られる課税貨物の課税標準: 関税定率法art.4〜4の9に準じた価格＋消費税以外の消費税等（附帯税除く）＋関税の額（附帯税除く））↔ ConsumptionTaxImportBase.lean
+PASS  消費税法 art. 30(1)（仕入れに係る消費税額の控除: 課税標準額に対する消費税額から 課税仕入れ税額＋特定課税仕入れ税額（支払対価×7.8%）＋保税課税貨物税額 を控除）↔ ConsumptionTaxInputCredit.lean
+PASS  国税通則法 art. 67（不納付加算税: 告知に係る税額等に百分の十／予知でない納付は百分の五）↔ NonpaymentSurcharge.lean
+PASS  国税通則法 art. 66（無申告加算税: 納付税額×15%／予知でないとき10%／3項三段階 50万以下15%・50万超300万以下20%・300万超30%、軽減時各−5pt）↔ UnreportedSurcharge.lean
+PASS  国税通則法 art. 60（延滞税: 未納税額に年14.6%／納期限の翌日から二月を経過する日まで等は年7.3% — 日割り分母は条文に明示なく未モデル化）↔ DelinquencyTax.lean
+PASS  国税通則法 art. 58（還付加算金: 還付金等に年7.3%／差押命令送達の翌日から7日間・仮差押え期間は控除 — 日割り分母は条文に明示なく未モデル化）↔ RefundInterest.lean
+PASS  法人税法 art. 64の7（欠損金の通算: 割合は合計額零→零・1超→1にキャップ／非特定欠損金配賦額＝金額×割合 — 配分規定全体は未モデル化）↔ GroupLossRatio.lean
+PASS  相続税法 art. 21の12（相続時精算課税の特別控除: 2500万円から既控除合計を控除した残額と控除後課税価格の低い方を控除 — 既控除額・控除後課税価格は caller-established）↔ GiftSpecialDeduction.lean
+PASS  関税定率法 art. 6（報復関税等: 別表税率による関税のほか課税価格と同額以下の関税を課すことができる — 追加関税の上限をモデル化、国・貨物指定／WTO承認／政令細目・通常関税は caller-established）↔ CustomsRetaliatoryDuty.lean
+PASS  相続税法 art. 21の13/26/17（相続時精算課税20%・立木評価85%・各相続人税額の課税価格按分）↔ InheritanceMiscRates.lean
+PASS  法人税法 art. 87/82の5/145の12（退職年金積立金1%・国際最低課税額90.7%・外国法人退職年金1%）↔ CorporateMiscRates.lean
+PASS  関税法 art. 14の5（換価代金からの充当: 公売・売却代金から関税に先だつ費用を控除した金額を限度 — 代金・費用・充当額は caller-established、7の17/11 は計算式なしで NOT MODELLED）↔ CustomsProcedureRates.lean
+PASS  租税特別措置法 art. 36/37の15/41の10（資産譲渡5000万円上限・貸付信託不足額控除・定期積金給付補填金15%分離課税 — 29の4 は数式なしで NOT MODELLED、各額は caller-established）↔ SpecialMeasuresMisc.lean
+PASS  所得税法 art. 208/175/179（源泉徴収: 年金(−保険料対応額)×10%・利子15%配当20%・外国法人20%/10%/15% — 区分判定・政令計算は NOT MODELLED、各額は caller-established）↔ IncomeWithholdingRates.lean
+PASS  相続税法 art. 23/25（資産評価: 地上権・永小作権の残存期間別割合表5/10/20/30/40/50/60/70/80/90%を時価に乗じる／25条の90%部分 — 22/24 は NOT MODELLED、時価・期間は caller-established）↔ InheritanceAssetValuation.lean
+PASS  租税特別措置法施行令 art. 25の18/40の5の2（按分: 物納非課税部分＝財産価額×政令額/財産価額／特定贈与者控除＝110万円×贈与者課税価格/合計 — 各額は caller-established、分母0→0 defensive）↔ SpecialMeasuresApportionment.lean
+PASS  法人税法施行令 art. 79の2/82の3/83の4（固定資産圧縮限度額＝帳簿価額×(補助金等/取得費)、82の3/83の4は「達するまで」min — 各額は caller-established、分母0→0 defensive、切り捨て）↔ CorpAssetCompression.lean
+PASS  登録免許税法 別表第一（一）(一)〜(五)（不動産登記: 所有権保存4/1000・移転4/20/1000・地上権等10/2/1000・配偶者居住権2/1000・地役権一個1500円・抵当権設定4/1000 — 課税標準は caller-established）↔ RegistryRealEstateFeesP1A.lean
+PASS  登録免許税法 別表第一（一）(六)〜(十)（抵当権移転1/2/1000・根抵当権一部譲渡2/1000・順位変更/先順位同意一件千円・信託4/2/1000 — 課税標準・件数は caller-established、共有者数除算は入力済み）↔ RegistryRealEstateFeesP1B.lean
+PASS  登録免許税法 別表第一（二）十〜十二（著作権・出版権・著作隣接権の登録: 定額24件＋質権設定/信託の割合型4/1000・2/1000 — 件数・債権金額は caller-established）↔ RegistryCopyrightFees.lean
+PASS  登録免許税法 別表第一（二）十三〜十四（特許権・実用新案権の登録: 移転/専用実施権等の定額＋質権設定4/1000・信託2/1000 — 原文「一万五千円」を採用、件数・債権金額は caller-established）↔ RegistryPatentFees.lean
+PASS  登録免許税法 別表第一（二）二（船舶の登記: 船舶の価額千分の4/20/28/1.5・債権金額千分の4/1/2等 — 千分の1.5は15/10000でNat符号化、課税標準・件数は caller-established）↔ RegistryShipFees.lean
+PASS  登録免許税法 別表第一（二）四〜四の四（ダム使用権・公共施設等運営権・樹木採取権・漁港水面施設運営権: 価額千分の1/5/4/2・一件千円 — 四の二（二）イは「法人の合併」のみ、課税標準・件数は caller-established）↔ RegistryPropertyRightsFees.lean
+PASS  登録免許税法 別表第一（二）十九〜二十二の二（鉱業権・租鉱権・砂鉱権・特定鉱業権・試掘権/貯留権: 整数千分率9件＋十万平方メートル当たり面積型14件＋定額76件 — 小数点率なし、課税標準・面積・件数は caller-established）↔ RegistryMiningFees.lean
+PASS  登録免許税法 別表第一（二）二十二〜二十五（外国会社・投資法人等: 千分の4/2の割合型2件＋定額42件 — 二十四（一）は RegistrationCommercialTax と重複回避、二十五（三）登記の抹消¥10,000 を Adversarial Review C-1 で追加）↔ RegistryForeignCompanyFees.lean
+PASS  登録免許税法 別表第一（二）三十三〜三十八（認定個人情報保護団体・警備員講習機関・カジノ・銀行等・電子決済代行・保険・信託: 定額55件、割合型なし）↔ RegistryQualificationFeesJ1.lean
+PASS  登録免許税法 別表第一（二）三十九〜四十九（担保付社債信託事業・各種金融業登録: 定額45件、四十二・四十三は削除条項で fee def なし、割合型なし）↔ RegistryQualificationFeesJ2.lean
+PASS  地方税法施行令 art. 43の13（軽油引取数量の減少: 特約業者1/100・元売業者0.3%=30/10000 — 区分・数量は caller-established、小数点率は10倍過大回避のため分母10000）↔ LocalTaxLightOilQuantity.lean
+PASS  地方税法施行令 art. 44の3（自動車税の積雪軽減: 割合=1−月数×0.75/10（原文「十分の〇・七五」を3/40に通分、4ヶ月で0.7）— 月数は4でキャップ、caller-established）↔ LocalTaxVehicleSnowRate.lean
+PASS  地方税法施行令 art. 9の14/9の18（政令で定める率 百分の九十九 = 99/100、課税標準×99/100 切り捨て — 課税標準・該当性は caller-established）↔ LocalTaxOrderRate99A.lean
+PASS  地方税法施行令 art. 9の22（99%）/35の4の5（百分の七・七 = 77/1000、1000→77 を三層検証）↔ LocalTaxOrderRate77.lean
+PASS  地方税法施行令 art. 21の8（医療施設の適用除外: 医療収入割合≤3/10を医療収入*10≤3*総収入で判定、「おおむね常時」等は caller-established）↔ LocalTaxMedicalIncomeRatio.lean
+PASS  地方税法施行令 art. 56の50（事業所税の課税標準特例: 従業者給与総額×指定都市等所在床面積/全床面積、分母0→0・切り捨て — 面積・給与額は caller-established）↔ LocalTaxOfficeApportionment.lean
+PASS  地方税法 art. 701の42（事業所税の税率: 資産割 一平方メートルにつき六百円／従業者割 百分の〇・二五 = 25/10000）↔ BusinessOfficeTaxRate.lean
+PASS  相続税法 art. 24(1) 一号〜三号（定期金の評価: 有期/無期/終身 = max(解約返戻金, 一時金, 基礎額) — 無期は平均額÷予定利率、複利現価率・予定利率・余命年数は NOT MODELLED / caller-established）↔ InheritanceAnnuityMaxima.lean
+PASS  相続税法 art. 24(1) 四号・24(3)(4)（一時金＝給付金額、3項＝min(有期,終身)、4項＝max(有期,終身) — 契約種別は caller-established Bool、有期/終身の算出額は別モジュール）↔ InheritanceAnnuityMinMax.lean
+PASS  相続税法 art. 24(2)(5)（死亡による給付終了の特例: 権利者分＋第三者分の加算、死亡時期・第三者該当性は caller-established — 5項「準用」は数式なしで NOT MODELLED）↔ InheritanceAnnuityDeathException.lean
+PASS  法人税法施行令 art. 148（通算法人の控除限度額 = 調整前控除限度額−控除限度調整額、調整前 = 第一号×第三号/第二号 — 各号算定・第3項以降は NOT MODELLED）↔ ConsolidationCreditLimit.lean
+PASS  法人税法施行令 art. 157（信託に係る退職年金等積立金額 = (一号+二号−三号−四号)×調整割合、saturating — 各号算定・調整割合算定は NOT MODELLED）↔ TrustPensionReserve.lean
+PASS  地方税法施行令 art. 12（市町村民税の経過措置税率: 均等割290/150/430/230円・所得割×80%・制限税率×1.5 — 第2項以降の他条文準用は NOT MODELLED）↔ ResidentTaxTransitionalRates.lean
+PASS  NTSC NonTaxSavingsCeiling — NonTaxSavingsCeiling.lean
+PASS  LVTD LandValueTaxBasicDeduction — LandValueTaxBasicDeduction.lean
+PASS  SpecialDeliveryTaxMarch.lean
+PASS  ExplorationReserve.lean
+PASS  QualifiedInvoiceTaxAmount.lean
+PASS  CorporateSpecialTaxBase.lean
+PASS  AmamiCurrencyConversion.lean
+PASS  TonnageTax.lean
+PASS  GasolineDeduction.lean
+PASS  AuctionDepositValuation.lean
+PASS  GasolineTransferRounding.lean
+PASS  LegalRatePresentValue.lean
+PASS  RefundRounding.lean
+PASS  CustomsStorageFee.lean
+PASS  TobaccoTaxFixedAmount.lean
+PASS  RoadGrantAllocation.lean
+PASS  WeightTaxTransfer.lean
+PASS  TransitionalTariffRate.lean
+PASS  ProvisionalTariffRate.lean
+PASS  ReformDoubleBasicDeduction.lean
+PASS  TonnageTaxPenalty.lean
+PASS  CertFee.lean
+PASS  国際観光旅客税法 art. 15（税率: 出国一回につき三千円）↔ InternationalTouristTaxRate.lean
+PASS  航空機燃料税法 art. 11（税率: 一キロリットルにつき二万六千円）↔ AviationFuelTaxRate.lean (ratePerKilolitre 26_000)
+PASS  揮発油税法 art.27(2)（相当金額の三倍が百万円超の罰金範囲）↔ GasolineTaxArt27TripleFineRange.lean
+PASS  特別とん税法 art.10(1)（3年/50万円の上限）↔ SpecialTonnageArt10PenaltyCap.lean
+PASS  関税定率法 art.8(6)（六月以内の延長）↔ CustomsTariffArt8ExtensionSixMonths.lean
+PASS  所得税法 art.2(1)（同一生計配偶者 合計所得千万円以下）↔ IncomeTaxSpouseIncomeCeiling10M.lean
+PASS  関税定率法 art.7(9)（約束の有効期間五年以内）↔ CustomsTariffUndertakingValidity5Years.lean
+PASS  相続税法 art.16 表（五千万円超一億円以下）↔ InheritanceTaxArt16Bracket50M100M.lean
+PASS  所得税法 art.2(1)（合計所得85万円以下・他10万円以下）↔ IncomeTaxArt2Income850kOther100k.lean
+PASS  所得税法 art.2(1)（扶養親族 19歳以上23歳未満）↔ IncomeTaxArt2DependentAge19To23.lean
+PASS  登録免許税法 art.17(2)（船舶本登記 千分の四控除）↔ ShipRegistrationRateReduction4PerMille.lean
+PASS  租税特別措置法施行令 附則 art.124(6)（千分の25→8 読替え）↔ SpecialTaxOrderArt124Rate25To8.lean
+PASS  租税特別措置法施行令 art.80(3)（資本金×千分の三・五・7.5万円下限）↔ SpecialTaxOrderArt80CapitalFeeFloor75k.lean
+PASS  所得税法施行令 art.2の3（300万→350万 読替え）↔ IncomeTaxOrderArt2_3Amount3500000.lean
+PASS  地方揮発油税法 art.7(2)（44/287・243/287 配分）↔ LocalGasolineArt7PaymentAllocation287.lean
+PASS  相続税法 art.21の7 表（二百万円以下）↔ InheritanceTaxArt21_7Bracket2M.lean
+PASS  相続税法 art.16 表（六億円を超える金額）↔ InheritanceTaxArt16BracketOver600M.lean
+PASS  航空機燃料税法 art.14(1)(4)（前号税額を控除した納付すべき税額）↔ AircraftFuelNetTax.lean
+PASS  租税特別措置法施行令 art.80(3) 第2号（合同会社 3万円下限）↔ SpecialTaxOrderArt80CapitalFeeFloor30k.lean
+PASS  地方税法 art.768(3)（委員定数6〜12人）↔ LocalTaxArt768CommitteeSize6To12.lean
+PASS  相続税法 art.39(6)（提出日未記載時3か月後みなし）↔ InheritanceTaxArt39DeemedThreeMonthDate.lean
+PASS  地方税法 art.350（固定資産税 標準税率1.4%）↔ LocalTaxArt350FixedAssetStandardRate1p4.lean
+PASS  法人税法施行令 art.7(1)（年間450h かつ 通算800h）↔ CorpOrderArt7TeachingHours450And800.lean
+PASS  法人税法施行令 art.7(1)（年間授業800時間以上）↔ CorpOrderArt7TeachingHours800.lean
+PASS  地価税法 附則 art.5（平成4年 千分の二）↔ LandValueTaxArt5Heisei4Rate2PerMille.lean
+PASS  法人税法施行令 art.4(3)(1)（他会社持株50%超）↔ CorpOrderArt4OwnershipOver50Percent.lean
+PASS  地方税法 art.20の4の2（千円未満端数切り捨て）↔ LocalTaxArt20_4_2RoundDown1000.lean
+PASS  地方税法 art.23（前年合計所得500万円以下）↔ LocalTaxArt23IncomeCeiling5M.lean
+PASS  地方税法 art.71の28（配当割税率 百分の五）↔ LocalTaxArt71_28DividendTaxRate5Percent.lean
+PASS  地方税法 art.8(2)（申出から60日以内の決定）↔ LocalTaxArt8DecisionWithin60Days.lean
+PASS  相続税法 art.23（残存期間十年以下）↔ ResidualPeriodUpToTen.lean
+PASS  地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)
+PASS  揮発油税法 art. 9（税率: 一キロリットルにつき二万四千三百円）↔ GasolineTaxRate.lean (ratePerKilolitre 24_300)
+PASS  関税定率法 art.14 第十七号ただし書（同内容の物品は二本以内）↔ CustomsSameContentLimit.lean (sameContentLimit 2)
+PASS  地方税法 art.180(3)（百アール未満の端数は百アールとみなす）↔ LocalTaxAresRounding.lean (fractionUnitAres 100)
+PASS  関税定率法 art.8(2) para.8（前項の調査は第四項の調査終了日までに終了）↔ CustomsInvestigationDeadline.lean (endDay ≤ refDay)
+PASS  関税定率法 art.7(15)（第七項本文中「一年以内に」を「一年以内において速やかに」と読み替える）↔ CustomsReadingSubstitution.lean (readingSubstitution)
+PASS  日米地位協定関税特例法 art.12(6)（関税法の適用については外国貨物とみなす）↔ UsForcesDeemedForeignGoods.lean (scoped to 関税法)
+PASS  災害被害者租税減免法 art.2(1)（合計所得金額七百五十万円以下であるとき）↔ DisasterVictimIncomeLimit.lean (incomeLimit 7500000)
+PASS  相続税法 art.1_2(1)（配偶者及び民法877条に規定する親族をいう）↔ InheritanceCivilCodeRelativeRef.lean (cross-law reference to 民法877)
+PASS  地方交付税法 附則（昭和三八年法律第二三号）第一条（公布から九十日以内に政令で定める日から施行）↔ LocalAllocationTaxEnforcementDate.lean (verbatim-unique needle in pinned 地方交付税法 snapshot; law identity/location checked structurally)
+PASS  納税貯蓄組合法 art.14（十万円以下の過料に処する）↔ TaxSavingsPenaltyCeiling.lean (penaltyCeilingYen 100000)
+PASS  関税法 art.29（保税地域は五種とする）↔ BondedAreaKinds.lean (kindCount 5)
+PASS  相続税法施行規則 art.30（法59条1項ただし書の財務省令で定める額は百万円）↔ InheritanceRegPrescribedAmount.lean (prescribedAmountYen 1000000)
+PASS  地方税法施行令 art.6の9の2(1)（地方税法15条の4(1)の政令で定める額は二千円）↔ LocalTaxOrderArt15_4Amount.lean (delegatedAmountYen 2000)
+PASS  税理士法施行令 art.6の2(2)（税理士法9条2項の政令で定める額は八千八百円）↔ TaxAccountantRegDelegatedAmount.lean (delegatedAmountYen 8800)
+PASS  災害被害者租税減免等施行令 附則第三条（災害時の合計所得金額の見積額が四百五十万円を超え六百万円以下である被災給与所得者）↔ DisasterVictimIncomeBracket.lean (lowerBoundYen 4500000 / upperBoundYen 6000000)
+PASS  災害被害者租税減免等施行令 附則第三条(5)第三号（災害時の合計所得金額の見積額が四百万円を超え四百五十万円以下である報酬等の支払を受ける者）↔ DisasterVictimRemunerationBracket.lean (lowerBoundYen 4000000 / upperBoundYen 4500000)
+PASS  災害被害者租税減免等施行令 附則第三条(5)第四号（災害時の合計所得金額の見積額が四百五十万円を超え六百万円以下である報酬等の支払を受ける者）↔ DisasterVictimRemunerationUpperBracket.lean (lowerBoundYen 4500000 / upperBoundYen 6000000)
+PASS  災害被害者租税減免等施行令 附則第三条(5)第一号（災害時の合計所得金額の見積額が六百万円を超え七百五十万円以下である被災給与所得者等）↔ DisasterGrantIncomeBracket.lean (lowerBoundYen 6000000 / upperBoundYen 7500000)
+PASS  customs tariff art.8 investigation deadline - CustomsTariffArt8InvestigationDeadline.lean
+PASS  customs tariff art.7 extension para17 - CustomsTariffArt7ExtensionPara17.lean
+PASS  customs tariff art.7 prev paragraph reading - CustomsTariffArt7PrevParagraphReading.lean
+PASS  customs tariff art.7 reading application - CustomsTariffArt7ReadingApplication.lean
+PASS  customs tariff art.6 retaliatory delegation - CustomsTariffArt6RetaliatoryDelegation.lean
+PASS  customs tariff art.7 provisional period - CustomsTariffArt7ProvisionalPeriod.lean
+PASS  customs tariff art.7 investigation deadline - CustomsTariffArt7InvestigationDeadline.lean
+PASS  関税定率法 art. 7（調査期間の延長: 六月以内に限り延長する — 上限のみをモデル化、特別の理由の認定・元の期間・延長判断は caller-established）↔ InvestigationExtensionSixMonths.lean
+PASS  customs tariff art.14 proviso reading - CustomsTariffArt14ProvisoReading.lean
+PASS  customs tariff art.12 mining emergency condition - CustomsTariffArt12MiningEmergencyCondition.lean
+PASS  customs tariff art.15 religious gift delegation - CustomsTariffArt15ReligiousGiftDelegation.lean
+PASS  customs tariff art.18 prev-art.para5 reading - CustomsTariffArt18PrevPara5Reading.lean
+PASS  customs tariff art.13(7) proviso exception - CustomsTariffArt13Para7ProvisoException.lean
+PASS  customs tariff art.18 prev-art.para3 relief reading - CustomsTariffArt18PrevPara3ReliefReading.lean
+PASS  customs tariff art.19 art13(7) proviso reading - CustomsTariffArt19Art13Para7ProvisoReading.lean
+PASS  customs tariff art.14 disabled-person equipment delegation - CustomsTariffArt14DisabledPersonEquipmentDelegation.lean
+PASS  customs tariff art.17 duty exemption reading - CustomsTariffArt17DutyExemptionReading.lean
+PASS  customs tariff art.17 export container delegation - CustomsTariffArt17ExportContainerDelegation.lean
+PASS  customs tariff art.17 container delegation - CustomsTariffArt17ContainerDelegation.lean
+PASS  customs tariff art.14 item10 proviso reading - CustomsTariffArt14Item10ProvisoReading.lean
+PASS  customs tariff art.14 unconditional exemption - CustomsTariffArt14UnconditionalExemption.lean
+PASS  customs tariff art.9 short-term condition - CustomsTariffArt9ShortTermCondition.lean
+PASS  customs tariff art.8-2 non-applicability - CustomsTariffArt8_2NonApplicability.lean
+PASS  customs tariff art.9 delegation - CustomsTariffArt9Delegation.lean
+PASS  customs tariff art.8-2 delegation - CustomsTariffArt8_2Delegation.lean
+PASS  customs tariff art.8 anti-dumping delegation - CustomsTariffArt8AntiDumpingDelegation.lean
+PASS  customs tariff art.7 countervailing delegation - CustomsTariffArt7CountervailingDelegation.lean
+PASS  customs tariff art.4 production service delegation - CustomsTariffArt4ProductionServiceDelegation.lean
+PASS  inheritance tax art.56 and 57 title cross-reference - InheritanceTaxArt56And57Ref.lean
+PASS  customs tariff 附則 art.1 enforcement date - CustomsTariffArt1EnforcementDate.lean
+PASS  customs tariff art.14 samples or low-price exception - CustomsTariffArt14SamplesOrLowPriceException.lean
+PASS  customs tariff art.4_9 delegation to cabinet order - CustomsTariffArt4_9Delegation.lean
+PASS  customs tariff art.8 reading substitution - CustomsTariffArt8ReadingSubstitution.lean
+PASS  customs tariff art.8 presumed dumping duty cap - CustomsTariffArt8PresumedDumpingCap.lean
+PASS  customs tariff art.21 region deemed foreign - CustomsTariffArt21Deeming.lean
+PASS  customs tariff art.3 tax base price-or-quantity - CustomsTariffArt3TaxBase.lean
+PASS  local tax art.154 freight ton surcharge - LocalTaxArt154FreightTonSurcharge.lean
+PASS  gift-tax rate bracket 10M-15M - InheritanceGiftTaxRateBracket10M15M.lean
+PASS  local tax art.734 dual amount 120k/140k yen - LocalTaxArt734AmountTier1.lean
+PASS  gift-tax rate bracket 4M-6M - InheritanceGiftTaxRateBracket4M6M.lean
+PASS  income tax revenue bracket <= 1.9M yen - IncomeTaxRevenueBracket1900k.lean
+PASS  tax <= 100k yen -> 2 month retention - CustomsTaxRetentionPeriodTier1.lean
+PASS  old-age pension annual amount < 180k yen - OldAgePensionAnnualAmountCeiling.lean
+PASS  per capita flat tax standard rate 3000 yen - LocalTaxPerCapitaStandardRate.lean
+PASS  delegated amount 3000 yen - LocalTaxEnforcementDelegatedAmount3000.lean
+PASS  administrative fine 100k yen - LocalTaxArt803AdministrativeFine.lean
+PASS  fine ceiling 100M yen - LocalTaxArt144_33FineTier3.lean
+PASS  light oil delivery tax rate 15000 yen per kilolitre - LightOilDeliveryTaxRate.lean
+PASS  fine ceiling 200M yen - LocalTaxArt144_33FineTier2.lean
+PASS  fine ceiling 300M yen - LocalTaxArt144_33FineTier1.lean
+PASS  capital strictly over 5 billion yen - LocalTaxCapitalOverFiveBillion.lean
+PASS  sub-1000 rounding half-up of 4880yen*L - LocalAllocationTaxRounding.lean
+PASS  donation aggregate strict limit < 1000 yen - DonationAggregateStrictLimit.lean
+PASS  balance-sheet presentation units 1/1000/1000000 yen - TaxAccountantBalanceSheetUnits.lean
+PASS  delegated amount 100M yen - NationalTaxCommonDelegatedAmount.lean
+PASS  penalty imprisonment 12mo OR fine 2M yen - CustomsTemporaryMeasurePenalty.lean
+PASS  duty-free price ceiling 200k yen - CustomsTemporaryMeasureDutyFreeThreshold.lean
+PASS  public sale guarantee deposit 500k yen - PublicSaleGuaranteeDeposit.lean
+PASS  税関関係手数料令 第二条(1)3 bonded facility license fee 16400/16200円 - CustomsBondedFacilityLicenseFeeItem3.lean
+PASS  税理士法 第六十一条(1) fine ceiling 100万円 - TaxAccountantFineLimit.lean
+PASS  酒税法 附則第三十八条(1) sake alcohol bracket 15-16deg 570600円 - LiquorTaxSakeAlcoholBracket15_16.lean
+PASS  地方税法施行規則 第二条の三の五(3)2 specified-relative income ceiling 850k - LocalTaxSpecifiedRelativeIncomeCeiling.lean
+PASS  相続税法 第二十一条の七 gift-tax rate bracket 2M-3M - InheritanceGiftTaxRateBracket2M3M.lean
+PASS  地方税法 第七十六条(1) golf course use tax standard rate 800円 - GolfCourseUseTaxStandardRate.lean
+PASS  地方税法 第二十三条(1)第八号 (控除対象配偶者, taxpayer income ceiling 10M) - LocalTaxDeductionSpouse.lean
+PASS  地方税法 第二十一条(1) penalty (三年以下の拘禁刑又は二十万円以下の罰金) - LocalTaxArt21Penalty.lean
+PASS  地方税法 第七十二条の二十四の七(1)第三号 bracket 4M-8M - LocalTaxIncomeBracket4_8.lean
+PASS  災害被害者租税減免等施行令 附則第三条(5)第二号 bracket 7.5M-10M - DisasterGrantUpperBracket.lean
+PASS  相続税法 第十六条の表(1) bracket 300M-600M - InheritanceTaxRateBracket300_600.lean
+PASS  相続税法 第十六条の表(1) bracket 200M-300M - InheritanceTaxRateBracket200_300.lean
+PASS  相続税法 第十六条の表(1) bracket 100M-200M - InheritanceTaxRateBracket100_200.lean
+PASS  相続税法 第十六条の表(1)（三千万円を超え五千万円以下の金額）↔ InheritanceTaxRateBracket30_50.lean (lowerBoundYen 30000000 / upperBoundYen 50000000)
+PASS  相続税法 第三十八条(4) exception - InheritanceTaxDelinquencyException.lean
+PASS  相続税法施行規則 第三十条(6)第一号 condition - InheritanceRegSurrenderValueCondition.lean
+PASS  関税定率法施行令 art.1の2(1)第三号（課税価格が十万円を超えるもの）↔ CustomsDutiableValueThreshold.lean (thresholdYen 100000, 超え strict)
+PASS  在日米軍特例法 art. 11(3)（免税物品の用途外譲渡違反の罰則: 一年以下の拘禁刑又は五十万円以下の罰金 — 代替刑、併科なし。違反要件・徴収・法人重課・附則は NOT MODELLED）↔ UsForcesDutyFreePenalty.lean
+PASS  ForestGrantRounding.lean
+PASS  MultiDonorDeduction.lean
+PASS  ExamFee.lean
+PASS  DutyFreeTransfer.lean
+PASS  SavingsDepositInterest.lean
+PASS  PowderSakeQuantity.lean
+PASS  TobaccoRate.lean
+PASS  StampExchangeFee.lean
+PASS  RemittanceReportLimit.lean
+PASS  OkinawaExamPass.lean
+PASS  TravelerExemptionLimit.lean
+PASS  MortgageRegistrationCapital.lean
+PASS  石油ガス譲与税法 art.4（譲与時期ごとの譲与額・千円未満端数控除）↔ OilGasGrantArt4Rounding.lean
+PASS  OilGasGrantTax.lean
+PASS  SpecialCorporationGrantTax.lean
+PASS  OilCoalTaxRate.lean
+PASS  RawMaterialRatio.lean
+PASS  LocalTaxShortfallRounding.lean
+PASS  AntiDumpingRate.lean
+PASS  AntiDumpingRate53.lean
+PASS  GasolineTaxCombination.lean
+PASS  PowderCoefficientRounding.lean
+PASS  ContainerSpec.lean
+PASS  RoadWidthThreshold.lean
+PASS  LandValuePerSquareMeter.lean
+PASS  PassengerCapacity.lean
+PASS  PowerDevelopmentTaxRate.lean
+PASS  ForestAreaRounding.lean
+PASS  AntiDumpingRate308.lean
+PASS  AntiDumpingRate694.lean
+PASS  TariffQuotaAmount.lean
+PASS  TaxJudgeCount.lean
+PASS  TaxExaminerCount.lean
+PASS  ConsumptionTaxSpecialDate.lean
+PASS  PeriodEndDayException.lean
+PASS  PaymentDeadline.lean
+PASS  AntiDumpingRate952.lean
+PASS  AntiDumpingRate372.lean
+PASS  SpecialUseExemption.lean
+PASS  ForeignDesignation.lean
+PASS  ExcludedDutyFreeGoods.lean
+PASS  FilingRoute.lean
+PASS  AircraftScope.lean
+PASS  FiscalPeriodLength.lean
+PASS  ClosureFilingDeadline.lean
+PASS  TreatyDeduction.lean
+PASS  HousingLoanCredit.lean
+PASS  NickelContent.lean
+PASS  NonUniformRateCap.lean
+PASS  DividendTaxRate.lean
+PASS  RealPropertyAcquisitionTaxRate.lean
+PASS  CarCountReferenceDate.lean
+PASS  FixedAssetEvalEnforcementDate.lean
+PASS  PaymentCeiling.lean
+PASS  RiceContentThreshold.lean
+PASS  AircraftFuelGrantTaxOrderEnforcementDate.lean
+PASS  HeavyOilQuotaOrderEnforcementDate.lean
+PASS  ArrearsChargeRounding.lean
+PASS  CabinetOrderLocalTaxOneYenRounding.lean
+PASS  ElderlySpouseDeduction.lean
+PASS  ForeignBondInterestExemptionScopeEnforcementDate.lean
+PASS  HanshinAwajiDisasterTaxReliefEnforcementDate.lean
+PASS  CorporationTemporarySpecialTaxEnforcementDate.lean
+PASS  PurebredLivestockCertificateEnforcementDate.lean
+PASS  CustomsOfficerBadgeFormEnforcementDate.lean
+PASS  TobaccoSpecialTaxEnforcementDate.lean
+PASS  TobaccoSpecialTaxRuleEnforcementDate.lean
+PASS  ReconstructionSpecialCorporationTaxEnforcementDate.lean
+PASS  ReconstructionSpecialIncomeTaxEnforcementDate.lean
+PASS  FootAndMouthDiseaseResponseEnforcementDate.lean
+PASS  LocalCorporationTaxRuleEnforcementDate.lean
+PASS  SpecialCorporationBusinessTaxEnforcementDate.lean
+PASS  ForeignResidentReciprocityTaxEnforcementDate.lean
+PASS  ManganeseDioxideAntiDumpingDutyEnforcementDate.lean
+PASS  ReconstructionZoneLocalTaxExemptionEnforcementDate.lean
+PASS  StandardTaxRevenueCalculationEnforcementDate.lean
+PASS  CustomsTariffSupplArt1Showa59EnforcementDate.lean
+PASS  所得税法 art. 205（源泉徴収: 報酬等×10%、同一人一回百万円超部分×20%、政令控除後×10% — 政令控除額・区分は NOT MODELLED / caller-established）↔ IncomeArt205Withholding.lean
+PASS  租税特別措置法施行令 art. 25の16（相続財産に係る譲渡所得の特例: 相続税額×割合を残額(収入−取得費−費用)で上限、収入<合計額なら0 — 二号割合算定 NOT MODELLED）↔ InheritedPropertyTransferGain.lean
+PASS  軽油引取税法施行令 art. 23の2（軽油引取税の基準税額: 11,250円×四捨五入(数量×別表率)、指定都市分を控除 — 別表率・第38条額 NOT MODELLED）↔ LightOilBaseTax.lean
+PASS  租税特別措置法 art. 41の3の11（所得金額調整控除: 1項 (min給与1000万−850万)×10%、2項 min給与控除後10万+min年金雑所得10万−10万 — 3項判定基準日 NOT MODELLED）↔ IncomeAdjustmentDeduction.lean
+PASS  租税特別措置法 art. 41の19（特定の基準所得金額の課税の特例: 3.3億超部分×225/1000(22.5%)−基準所得税額、10倍過大回避 — 2項基準所得額算定は NOT MODELLED）↔ SpecialBaselineIncomeTax.lean
+PASS  租税特別措置法施行令 art. 26の12（繰上償還等の場合の所得税還付: (券面−償還)×徴収税率、外国法人分は発行差金の国内帰属割合 — 旧法人法の認定は NOT MODELLED）↔ DiscountBondRefund.lean
+PASS  地方税法 art. 72の49の14（事業主控除: 290万円、1年未満は290万×月数÷12、月数は caller-established）↔ BusinessOwnerDeduction.lean
+PASS  地方税法 art. 74の5（たばこ税の税率: 千本につき千七十円 = 1,070円/千本、定額のみ。課税標準・按分・附則 NOT MODELLED）↔ LocalTobaccoTaxRate.lean
+PASS  地方税法施行令 art. 35の4の6（標準税率超過率 = (基準事業税額−標準税率相当額)/基準事業税額、分母0→0・切り捨て — 基準額・相当額は caller-established）↔ StandardRateExcessRatio.lean
+PASS  地方税法施行令 art. 26（中間納付額に係る延滞金の還付: 延滞金額×還付額/中間納付額、ただし書は第一号−第二号 — 各額・区分は caller-established、2号の延滞金算定 NOT MODELLED）↔ IntermediateSurchargeRefund.lean
+PASS  所得税法 art. 213（非居住者の国内源泉所得: 一号20%・二号10%、年金控除5万×月数・賞金控除50万 — 政令額・該当性は NOT MODELLED / caller-established）↔ IncomeArt213Withholding.lean
+PASS  地方税法 art. 72の20（付加価値割の課税標準: 報酬給与額/収益配分額が70%超なら雇用安定控除 = 報酬給与−収益配分×70%、課税標準 = 付加価値額−控除 — 3項政令みなし額 NOT MODELLED）↔ LocalAddedValueStandard.lean
+PASS  地方交付税法 art. 14（基準財政収入額の算定: 利子割/配当割/株式等譲渡所得割の収入見込額から交付金見込額×75%を控除 — 他税目・経過措置・附則は NOT MODELLED）↔ LocalGrantRevenueBase.lean
+PASS  所得税法 art. 203の3（公的年金等の徴収税額: 残額×5%、超過分・第七号は10%、162,500×月数の閾値 — 各号控除額・政令月割額は NOT MODELLED / caller-established）↔ PublicPensionWithholding.lean
+PASS  地方税法 art. 594（特別土地保有税の税率: 土地 百分の一・四 = 14/1000／取得 百分の三 = 3/100）↔ SpecialLandHoldingTaxRate.lean
+PASS  地方税法 art. 596（特別土地保有税の税額: 課税標準×art.594税率−min(税額, 控除価格×1.4%/4%) — art.594税率・価格・区分は caller-established）↔ SpecialLandHoldingTax.lean
+PASS  法人税法施行令 art. 139の10（留保金額の計算上控除する地方税額: (法人税額−税額控除)×104/1000−min(寄附金×40%, 調整地方税額×20%) — saturating、各額は caller-established）↔ RetainedAmountLocalTax.lean
+PASS  地価税法 art. 22（地価税額 = (課税価格−基礎控除)×千分の3、saturating控除・floor — 課税価格・控除額は caller-established）／art. 23 評価の原則は NOT MODELLED ↔ LandValueTaxRate.lean
+PASS  地方法人税法 art. 10（地方法人税額 = 課税標準法人税額×百分の10.3=103/1000、1000→103 を三層検証／第2項は加算額のsaturating控除 — 基準額・加算額は caller-established）↔ LocalCorporationTaxRate.lean
+PASS  相続税法 art. 23の2（配偶者居住権の評価: 時価−時価×年数割×割合、saturating Nat・floor — 二号「零以下なら零」、三号割合、政令按分・耐用年数端数は NOT MODELLED）↔ SpouseResidenceValuation.lean
+PASS  国税徴収法 art. 104の2（次順位買受申込者の決定: 次順位入札価額の下限＝max(見積価額, 最高入札価額−公売保証金)、適格＝最高未満かつ下限以上 — 入札額・見積額・保証金は caller-established、くじ・時期・特例は NOT MODELLED）↔ TaxCollectionNextBid.lean
+PASS  相続税法 art. 25（定期金給付契約の権利の評価: 解約返戻金の定めなしは基礎額×90%／その他は解約返戻金 — 複利基礎額・予定利率は caller-established）↔ InheritanceAnnuityValuation.lean
+PASS  租税特別措置法施行令 art. 26の27（公的年金等控除最低額の特例: 118万/168万/90万円を65歳以上・年金種別の caller-established Bool で選択）↔ SpecialOrderPensionMinimum.lean
+PASS  租税特別措置法施行令 art. 24（譲渡所得の特別控除額の特例: 5000万円上限・満たない部分・優先順位リスト — 上限キャップのみモデル化、各控除額算定は NOT MODELLED）↔ SpecialOrderCapitalGainDeduction.lean
+PASS  地方税法施行令 art. 56の89の6（支払回数割国保税額の見込額: 前年度税額÷12×12、百円未満端数切り捨て — 原文どおり、52の10の2は定義のみで NOT MODELLED）↔ LocalTaxInsuranceEstimate.lean
+PASS  登録免許税法 別表第一（二）五十〜五十九（監査法人・公認会計士・消防設備等: 定額25件、デーミング/削除行は fee def なし、割合型なし）↔ RegistryQualificationFeesJ3.lean
+PASS  登録免許税法 別表第一（二）二十六〜三十一（投資法人・有限責任事業組合・信託・夫婦財産契約: 定額45件 — 指示は二十六〜二十九だが原文は〜三十一までを含むため原文全件をモデル化、件数は caller-established）↔ RegistryTrustMarriageFees.lean
+PASS  登録免許税法 別表第一（二）六〜九（企業担保権・企業価値担保権・鉄道財団・動産抵当権等: 千分の2.5=25/10000・1.5=15/10000・3・2等＋一件6000円等 — Coordinatorが10倍過大を訂正、課税標準・件数は caller-established）↔ RegistryCorporateSecurityFees.lean
+PASS  登録免許税法 別表第一（二）十五〜十七（意匠権・商標権・回路配置利用権の登録: 定額25件＋質権設定4/1000・信託2/1000 — 育成者権は原文になく NOT MODELLED）↔ RegistryDesignTrademarkFees.lean
+PASS  登録免許税法 別表第一（一）(十一)〜(十五)（相続財産分離・仮登記16区分4/2/10/5/1千分率・表示変更/付記/抹消一個千円・抹消20個超一件二万円 — 課税標準・個数・該当性は caller-established）↔ RegistryRealEstateFeesP1C.lean
+PASS  所得税法 art. 74（社会保険料控除: 支払額をそのまま総所得等から控除 — 社会保険料該当性は caller-established、saturating Nat 減算）↔ IncomeSocialInsuranceDeduction.lean
+PASS  所得税法 art. 84の2（特定親族特別控除: 630k / (所得−840,001)×2 を十万段階で丸め / 1,150k超60k / 1,200k超30k）↔ SpecifiedRelativeSpecialDeduction.lean
+PASS  租税特別措置法施行令 art. 42の3(2)一（持分割合 = (土地持分−旧権利持分)/土地持分、単独権利・零下回り・分母零は零）↔ RedevelopmentShareRatio.lean
+PASS  所得税法 art. 86（基礎控除: 合計所得2350万以下58万・2400万以下48万・2450万以下32万・2500万以下16万・2500万超0 — 境界値を smoke 確認、合計所得額は caller-established）↔ IncomeBasicDeduction.lean
+PASS  法人税法 art. 145の4（外国法人 国際最低課税残余額90.7% — 課税標準額は caller-established、丸め切り捨て）↔ ForeignCorpResidualRate.lean
+PASS  所得税法 art. 84/186の2（扶養控除: 一般38万・特定63万・老人48万を人数倍 — 原文で58万ではなく48万を確認、186の2 は適用順位規定で NOT MODELLED）↔ IncomeDependentDeductions.lean
+PASS  租税特別措置法施行令 art. 46の4（カジノ業務収入割合: 対価合計＋カジノ収入のうちカジノ収入が5%以下かを交差掛で判定 — 各額は caller-established）↔ SpecialMeasuresCasinoRatio.lean
+PASS  法人税法 art. 82の13/82の21/145の8（GloBE: 国際最低課税残余額90.7%・国内最低課税額75.3%・外国法人国内最低75.3% — 課税標準額は caller-established、丸め切り捨て）↔ CorporateGlobeRates.lean
+PASS  所得税法 art. 80/81/82/211/209の3/182/170（寡婦27万・ひとり親35万・勤労学生27万控除／利益分配20%・補てん金15%・利子15%配当20%・分離課税20%/15%）↔ IncomeMiscDeductions.lean
+PASS  関税定率法 art. 10(1)（変質・損傷の場合の関税軽減: 価格低下率基準の軽減（関税額×低下率）／差額（元の関税額−損傷後課税額）以内の軽減 — 低下率・損傷後税額・適用判断は政令・caller-established、第2項以降は未モデル化）↔ CustomsDamageReduction.lean
+PASS  関税定率法 art. 4の7（価格の換算に用いる外国為替相場: 輸入申告の日の相場で換算、関税法第五条第一号貨物は同号に定める日 — 数値換算・丸め・相場値は財務省令委任で未モデル化、換算日の選択のみ）↔ CustomsExchangeRate.lean
+PASS  関税定率法 art. 3の3（少額輸入貨物に対する簡易税率: 課税標準価格の合計額が二十万円以下で除外貨物・申出なしなら別表付表第二の税率を適用 — 税率表そのものは未モデル化、除外該当性は caller-established）↔ CustomsSmallConsignment.lean
+PASS  関税定率法 art. 4の6（航空運送貨物等の特例: 無償見本・緊急輸入貨物等は輸入港までの運賃等を通常运送方法による額に代替／携帯品・小売段階の個人的使用品・居住者への寄贈品は卸取引段階の価格とする — 該当性・政令額・各額は caller-established）↔ CustomsAirCargo.lean
+PASS  関税定率法 art. 4の3（国内販売価格又は製造原価に基づく課税価格: 国内販売価格から加工付加価額・手数料利潤経費・国内運賃・本邦公課を控除／製造原価に利潤一般経費・輸入港まで運賃を加算、申出があれば製造原価法を先立てる — 各額は caller-established）↔ CustomsDomesticValue.lean
+PASS  関税定率法 art. 4の2（同種又は類似の貨物の取引価格による課税価格: 双方あるときは同種を優先、同種がなければ類似、双方なければ次の算定手段へ — 取引価格・政令調整は caller-established）↔ CustomsSimilarGoods.lean
+PASS  関税定率法 art. 4（課税価格の決定の原則: 現実支払価格に輸入港までの運賃等・手数料・無償提供物品役務・知的財産使用対価・売手帰属収益の10項目を「含まれていない限度」で加算 — 各項目は caller-established、政令細目・代替算定は未モデル化）↔ CustomsTransactionPrice.lean
+PASS  関税定率法 art. 4の5（変質又は損傷に係る輸入貨物の課税価格: 変質がなかつた場合の課税価格から減価額を控除 — 減価額・仮想価格は caller-established、underflow は input≤output のときのみ正確）↔ CustomsValueAfterDamage.lean
+PASS  地方税法 art. 35（道府県民税 所得割の税率・百分の四／指定都市の区域内住所者百分の二）↔ LocalIncomeTax.lean (localIncomeStandardRate)
+PASS  地方税法 art. 38（個人の均等割の標準税率・千円）↔ PerCapitaEqualRate.lean (standardRate 1_000)
+PASS  災害減免法 art. 2（合計所得金額による所得税の軽減・免除の区分: 五百万円以下は全部／七百五十万円以下は十分の五／超過は十分の二・五）↔ DisasterIncomeTaxRelief.lean
+PASS  昭和二十二年政令第百九号 art. 3（同一登記所・二箇以上の不動産の嘱託書併合）↔ CombinedRegistrationRequest.lean
+PASS  納税貯蓄組合法 art. 14（過料の上限・十万円以下）↔ TaxSavingsPenaltyCap.lean (penaltyCap 100_000)
+PASS  自動車重量税法 art. 7（〇・五トン単位: 端数は一単位）↔ VehicleWeightUnit.lean (weightUnits)
+PASS  法人税法施行規則 art. 7（六十時間以上の授業時間数）↔ CourseHoursThreshold.lean (annualHoursThreshold 60)
+PASS  国税局課税部等の統括国税調査官等省令 art. 2（資本金額五十億円以上）↔ CapitalFiveBillionThreshold.lean (capitalFloor 5_000_000_000)
+PASS  国税臨時特例法 art. 7(1)(1)（資本金十億円超）↔ CapitalOneBillionExcess.lean (capitalBillionFloor 1_000_000_000, 超える strict)
+PASS  石油石炭税法 art. 23（罰金の範囲・三倍が五十万円超）↔ PetroleumCoalFineRange.lean (fineFloor 500_000, multiplier 3)
+PASS  酒税の保全及び酒類業組合等に関する法律 art. 80（会員総数が資格者数の三分の二以上）↔ TwoThirdsMembershipThreshold.lean (2/3)
+PASS  自家用自動車の一時輸入通関条約特例施行令 art. 2（車両附属品の価格一万円以上）↔ AccessoryPriceFloor.lean (10_000)
+PASS  所得税法等の臨時特例に関する法律 art. 11（一年以下の拘禁刑・五十万円以下の罰金）↔ SCFVPenaltyCeiling.lean (1 year, 500000 yen)
+PASS  石油ガス譲与税法施行規則 art. 5（千円未満の端数を控除）↔ ThousandYenTruncation.lean (roundingUnit 1000)
+PASS  沖縄特例政令 art.19(1)(3)（八百万円以上千万円未満）↔ OkinawaArt19Bracket8M10M.lean (8M-10M bracket, 以上 inclusive / 未満 exclusive)
+PASS  とん税法 art. 12（三年以下の拘禁刑・五十万円以下の罰金・併科）↔ TonTaxPunishment.lean (3 years, 500000 yen, concurrent)
+PASS  自動車重量税法施行規則 art. 6（定款等の添付・準ずるもの）↔ RequiredApplicationDocuments.lean (structural)
+PASS  所得税法施行規則 art.87(3)(2)（満期返戻金等の支払金額百万円以下）↔ IncomeRegPaymentCeiling1M.lean (ceiling 1_000_000, 以下 inclusive)
+PASS  登録免許税法施行規則 art. 12（イからロを控除し零を下回れば零）↔ ClampedSubtraction.lean (saturating subtraction)
+PASS  石油ガス税法 art. 27（罰金範囲・三倍が五十万円超）↔ PetroleumGasFineRange.lean (fineFloor 500_000, multiplier 3)
+PASS  東日本大震災特例法 art.38-2(2)(4)イ（工事費用百万円以上）↔ QuakeReconstructionExpenseFloor1M.lean (floor 1_000_000, 以上 inclusive)
+PASS  地価税法施行令 art. 9（居住面積割合が百分の二十五超百分の五十以下）↔ ResidentialAreaRatioInterval.lean (25% < r <= 50%)
+PASS  ポリエステル短繊維政令 art. 1（3.88<繊度<22.23 dtex, 25<=長さ<=80 mm）↔ PolyesterStapleFiberSpecs.lean (388/2223, 25/80)
+PASS  税理士法 art. 64（百万円以下の過料）↔ TaxAccountantPenaltyCap.lean (1_000_000)
+PASS  国連軍地位協定臨時特例法 art. 2（二十一歳未満の子・生計費十分の五以上負担）↔ DependentAgeSupport.lean (21, 5/10)
+PASS  税制改革法 art. 10（消費税の税率百分の三）↔ ConsumptionTaxRateThreePercent.lean (3/100)
+PASS  税理士法 art. 62（三十万円以下の罰金）↔ TaxAccountantFineCap300k.lean (300_000)
+PASS  ＴＩＲ条約実施特例法 art. 18（五万円以下の罰金）↔ PenaltyCap50k.lean (50_000)
+PASS  溶融亜鉛めっき鋼帯等暫定関税政令 art. 1（ニッケル含有量が全重量の十パーセント超）↔ NickelContentThreshold.lean (10%)
+PASS  関税等不服審査会令 art. 7（委員の三分の一以上の出席で会議・議決）↔ QuorumOneThird.lean (1/3)
+PASS  公共サービス実施民間事業者省令 art. 3（市又は区若しくは総合区→区又は総合区 読替え）↔ ReadingSubstitutionMunicipal.lean (structural)
+PASS  納税貯蓄組合法施行令 art. 3（六月超の期間を六月ごとに区分し各を一期間とみなす）↔ SixMonthPeriodDeeming.lean (6-month ceiling segmentation)
+PASS  法人特別税法 art. 10（法人特別税の税率百分の二・五）↔ CorporateSpecialTaxRate2_5.lean (25/1000)
+PASS  災害被害者租税減免法 art. 5（一年以下の拘禁刑・五十万円以下の罰金）↔ DisasterReliefPenalty.lean (1 year, 500000 yen)
+PASS  国税局課税部等所掌事務範囲省令 art. 2（航空機燃料税額五千万円以上）↔ AviationFuelTaxAmountFloor.lean (50_000_000)
+PASS  関税定率法施行令 art. 13の6（輸入物品の額の総額二十万円を超えない）↔ ImportValueCap200k.lean (200_000)
+PASS  印紙税法施行令 art. 10（相続人が二人以上の場合は連署）↔ JointSignatureHeirThreshold.lean (2 heirs)
+PASS  税理士法施行令 art. 9（会員の二分の一以上出席・出席者の過半数で決する）↔ TwoStageVotingThreshold.lean (1/2 quorum, >1/2 majority)
+PASS  船舶設備規制 art. 21（拡張後最大船長が拡張前の一・一五倍を超えない）↔ MaxLengthMultiplier115.lean (115/100)
+PASS  航空機燃料譲与税法施行規則 art. 4（千五百万人超七千五百万人以下の人数）↔ PopulationInterval15M75M.lean (15M<p<=75M)
+PASS  区域面積規制 art. 3（当該区域の面積が二ヘクタール以上）↔ AreaThreshold2Ha.lean (2 ha)
+PASS  航空機燃料譲与税法施行規則 art. 4（五百万トン超二千五百万トン以下の重量）↔ WeightInterval5M25M.lean (5M<w<=25M)
+PASS  酒税法施行規則 art. 11の8（六月以上の継続雇用期間）↔ EmploymentDuration6Months.lean (6 months)
+PASS  国税徴収法 art. 115（買受代金の納付の期限の上限・三十日）↔ CollectionPeriodCap30.lean (maxPeriodDays 30)
+PASS  地方税法 art. 349の3の二（住宅用地の面積 二百平方メートル以下）↔ ResidentialLandArea200.lean (areaThresholdSqm 200)
+PASS  輸入品内国消費税徴収法 art. 23（罰金範囲・三倍が百万円超）↔ RefundFineRange1M.lean (fineFloor 1_000_000, multiplier 3)
+PASS  不当廉売関税政令 art. 1（横断面の最大寸法一・五ミリメートル超）↔ CrossSection15mm.lean (1.5mm, 15 tenths)
+PASS  登録免許税法施行令 art. 29（登録免許税額の三万円未満の端数）↔ RegistrationTaxTruncation30k.lean (30_000)
+PASS  税理士法 art. 6（会計学に属する科目・二科目）↔ AccountingSubjectsCount.lean (2 subjects)
+PASS  森林環境税法 art. 4（非課税対象者の所得制限・百三十五万円）↔ ForestTaxEligibilityException.lean (1_350_000 ceiling)
+PASS  登録免許税法施行令 art. 21（設備拡張・一・六倍のトン数比率）↔ TonnageExpansionRatioCap.lean (16/10 ratio cap)
+PASS  施行条例 art. 8の3（割合が一を超える場合は一とする）↔ RatioCapAtOne.lean (cap 1)
+PASS  酒税法 art. 23（アルコール分二十一度以上は二十度超一度ごとに一万円加算）↔ LiquorDegreeSteppedAmount.lean (200000 + 10000/deg above 20)
+PASS  所得税法施行令 art. art. 20の2（通勤距離 片道九十五キロメートル以上）↔ CommutingDistance95.lean (commuteThresholdKm 95)
+PASS  所得税法 art. art. 2（控除対象扶養親族の年齢七十歳以上）↔ EligibleDependentAge70.lean (eligibleAge 70)
+PASS  租税特別措置法 art. art. 70の6の8（建物の床面積の合計のうち八百平方メートル以下の部分）↔ BuildingArea800.lean (buildingAreaCap 800)
+PASS  租税特別措置法 art. art. 70の6の8（宅地等の面積の合計のうち四百平方メートル以下の部分）↔ LandArea400.lean (landAreaCap 400)
+PASS  特別とん税法 art. 5（特別とん税 三十六分の二十・とん税 三十六分の十六）↔ SpecialTonSplitRatio.lean (20/36 + 16/36)
+PASS  法人特別税法 art. 7（二十四月に満たない・超える法人の除外）↔ MonthCountExclusiveBand.lean (24-month exclusive band)
+PASS  コンテナー通関特例法施行令 art. 17（承認一件ごとの手数料・電子申請は十一万千八百円）↔ ConditionalApprovalFee.lean (120700 / 111800)
+PASS  石油ガス税法 art. 10（税率一キログラムにつき十七円五十銭）↔ PetroleumGasSenRate.lean (17 yen, 50 sen)
+PASS  地方法人税法 art. 24の3（税率九百七分の九十三）↔ LocalCorpRate93_907.lean (93/907)
+PASS  たばこ税法 art. 11（税率千本につき六千八百二円）↔ TobaccoRatePerThousand.lean (6802 per 1000)
+PASS  法人特別税法 art. 9（一年未満の事業年度の月数按分・四百万円を十二で除す）↔ FiscalYearMonthProration.lean (4M / 12 * months)
+PASS  成年者年齢政令 art. 7（成年者は年齢二十歳以上の人口）↔ AdultAgeThreshold.lean (20 inclusive)
+PASS  関税定率法 art. 14（課税価格の合計額 一万円以下）↔ CustomsSmallConsignmentCap.lean (smallConsignmentCapYen 10000)
+PASS  地方税法 art. 22の6（消去請求期間の延長 三十日以内）↔ TaxErasureExtension30.lean (extensionCapDays 30)
+PASS  地方税法 art. 22の6（消去請求期間の合計 六十日以内）↔ TaxErasureTotal60.lean (totalCapDays 60)
+PASS  地方税法 art. 76（ゴルフ場利用税の税率上限 千二百円）↔ GolfRateCeiling1200.lean (golfRateCapYen 1200)
+PASS  地方税法 art. 34（生活費・教育費の支払 三十八万円以上）↔ LivingSupport380k.lean (supportFloorYen 380000)
+PASS  地方税法 art. 317_6（給与の金額の総額 三十万円以下）↔ SalaryTotal300k.lean (salaryTotalCapYen 300000)
+PASS  地方税法 art. 802（過料 二十万円以下）↔ FineCap200k.lean (fineCapYen 200000)
+PASS  地方税法施行令 art. 9（工事費用の合計額 百万円超）↔ ConstructionCost1M.lean (costThresholdYen 1000000)
+PASS  地方交付税法 art. 12（十八歳以下の人口）↔ PopulationAge18.lean (ageCeiling 18)
+PASS  地方交付税法 art. 12（六十五歳以上の人口）↔ PopulationAge65.lean (ageFloor65 65)
+PASS  税理士法施行規則 art. 27（二百五十六階調以上）↔ Gradation256.lean (gradationFloor 256)
+PASS  酒税法 art. 3（アルコール分 四十五度以下）↔ AlcoholDegree45.lean (degreeCeiling 45)
+PASS  登録免許税法施行令 art. 12（基本送信機 空中線電力五百ワット以下）↔ AntennaPowerCeiling.lean (500 W ceiling)
+PASS  CarnetImportGoods.lean
+PASS  customs tariff art.8 extension para20 - CustomsTariffArt8ExtensionPara20.lean
+PASS  customs tariff art.8 prev reading 6to8 - CustomsTariffArt8PrevReading6to8.lean
+PASS  customs tariff art.8 prev reading 7 8 23 - CustomsTariffArt8PrevReading7_8_23.lean
+PASS  customs tariff art.8 reading 7 8 by 22 - CustomsTariffArt8Reading7_8By22.lean
+PASS  ElectronicSystemDesignation.lean
+PASS  InspectionCity.lean
+PASS  NoticeCopyDocument.lean
+PASS  租税特別措置法施行令 art. 1の8（社外株式五パーセント以上所有）↔ OwnershipPercent5.lean (5% inclusive)
+PASS  酒税法施行規則 art. 50（許可状の有効期間が七日を超えるとき）↔ PermitValidity7Days.lean (7 days strict)
+PASS  酒税法施行規則 art. 12の2（製造見込数量六キロリットル以上）↔ ProductionVolume6KL.lean (6 kL inclusive)
+PASS  PublicityMatter.lean
+PASS  登録免許税法 art. 14（担保付社債金額がない場合 権利一件につき千五百円）↔ RegistrationFeePerItem.lean (1500 per item)
+PASS  登録免許税法 art. 19（計算額が千円に満たない場合は千円）↔ RegistrationTaxFloor1k.lean (1000 floor)
+PASS  TrustedAffairsClassification.lean
+PASS  租税特別措置法 art. 29_2（権利行使価額 年間合計 千二百万円以下）↔ OptionExercise12M.lean (exerciseCapYen 12000000)
+PASS  租税特別措置法 art. 69_4（選択特例対象宅地等 面積合計 四百平方メートル以下）↔ SpecialLand400.lean (specialLandCap400 400)
+PASS  租税特別措置法 art. 69_4（計算面積合計 二百平方メートル以下）↔ SpecialLand200.lean (specialLandCap200 200)
+PASS  租税特別措置法 art. 87（常時使用従業員 三百人超）↔ Employee300.lean (employeeFloor300 300)
+PASS  関税定率法 art. 9（短期の措置 百八十日以内）↔ ShortMeasure180Days.lean (shortMeasureDays 180)
+PASS  地方交付税法 art. 12（七十五歳以上の人口）↔ PopulationAge75.lean (ageFloor75 75)
+PASS  税理士法 art. 8（国税事務従事 通算十五年以上）↔ TaxService15Years.lean (serviceYears15 15)
+PASS  関税法施行令 art. 61（締約国品目証明書 課税価格総額 二十万円以下）↔ Certificate200k.lean (certificateCap200k 200000)
+PASS  地方税法 art. 72_32（資本金の額が一億円を超える法人）↔ CapitalExceed100M.lean (capitalThreshold100M 100000000)
+PASS  税理士法 art. 65（過料 三十万円以下）↔ TaxAccountantFine300k.lean (fineCap300k 300000)
+PASS  租税特別措置法 art. 69_4（選択特例対象宅地等 三百三十平方メートル以下）↔ SpecialLand330.lean (specialLandCap330 330)
+PASS  租税特別措置法施行令 art. 39_10_2（五十人未満の株主から取得）↔ ShareholdersUnder50.lean (shareholderLimit50 50)
+PASS  沖縄振興省令 art.4(1)(3)ロ（機械装置取得価額百万円超）↔ MachineryCostExcess1M.lean (floor 1_000_000, 超える strict)
+PASS  地方税法 art. 314_2（生活費・教育費の支払 三十八万円以上）↔ LivingSupport380kArt314.lean (supportFloorArt314 380000)
+PASS  租税特別措置法 art. 41_16_2（合計所得金額の見積額 百三十二万円以下）↔ Income1320k.lean (incomeCap1320k 1320000)
+PASS  租税特別措置法 art. 68（組合員その他の構成員の数 五十万人以上）↔ Members500k.lean (memberFloor500k 500000)
+PASS  租税特別措置法施行令 art. 27_12_6（導線の中心間隔 百六十五ナノメートル以下）↔ WirePitch165nm.lean (pitchCap165nm 165)
+PASS  税制調査会組織規則 art. 1（委員三十人以内）↔ CouncilMemberCap30.lean (memberCap 30, inclusive)
+PASS  customs tariff art.14 disabled-person equipment delegation - CustomsTariffArt14DisabledPersonEquipmentDelegation.lean
+PASS  customs tariff art.14 item10 proviso reading - CustomsTariffArt14Item10ProvisoReading.lean
+PASS  customs tariff art.14 proviso reading - CustomsTariffArt14ProvisoReading.lean
+PASS  customs tariff art.17 container delegation - CustomsTariffArt17ContainerDelegation.lean
+PASS  customs tariff art.17 duty exemption reading - CustomsTariffArt17DutyExemptionReading.lean
+PASS  customs tariff art.17 export container delegation - CustomsTariffArt17ExportContainerDelegation.lean
+PASS  RoadAreaRate.lean
+PASS  TaxNoticeDeadline.lean
+PASS  地方税法 art. 801（罰金 三十万円以下）↔ LocalFine300k.lean (localFineCap300k 300000)
+PASS  酒税法 art. 3（発泡性酒類 アルコール分 十一度未満）↔ SparklingAlcohol11.lean (alcoholLimit11 11)
+PASS  租税特別措置法 art. 66_4_4（多国籍企業グループ総収入金額 千億円以上）↔ GroupRevenue100B.lean (revenueFloor100B 100000000000)
+PASS  租税特別措置法施行規則 art. 23_10（被相続人 七十歳未満）↔ DeceasedUnder70.lean (ageLimit70 70)
+PASS  相続税法施行規則 art. 11（相続人二人以上の連署申告）↔ JointHeirThreshold2.lean (heirFloor 2, inclusive)
+PASS  租税特別措置法 art. 41_3_8（合計所得金額の見積額 千八百五万円超）↔ Income18M05.lean (incomeFloor18M05 18050000)
+PASS  租税特別措置法 art. 41_16_2（合計所得金額 四百八十九万円超）↔ Income4M89.lean (incomeFloor4M89 4890000)
+PASS  租税特別措置法施行規則 art. 18_21（要耐震改修住宅の床面積 五十平方メートル以上）↔ QuakeFloor50sqm.lean (floorMin50 50)
+PASS  外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律 art. 23（滞在期間 百八十三日を超えない）↔ Stay183Days.lean (stayCap183 183)
+PASS  審議会規則 art. 9（三分の一以上の出席）↔ MeetingQuorumOneThird.lean (quorumDivisor 3, inclusive)
+PASS  所得税法 art. 2（生活費・教育費の支払 三十八万円以上）↔ IncomeSupport380kArt2.lean (supportFloor380k 380000)
+PASS  所得税法 art. 30（退職所得 残額 三百万円以下）↔ RetirementIncome3M.lean (retirementCap3M 3000000)
+PASS  所得税法 art. 35（雑所得以外の合計所得金額 二千万円超）↔ PensionOtherIncome20M.lean (otherIncomeFloor20M 20000000)
+PASS  所得税法 art. 72（災害関連支出の金額 五万円超）↔ DisasterExpense50k.lean (disasterFloor50k 50000)
+PASS  国外財産調書 art. 10（一年以下・五十万円以下の罰則上限）↔ ForeignAssetPenaltyCap.lean (1-year / 50-man-yen caps, inclusive)
+PASS  所得税法 art. 76（新生命保険料の金額の合計額 八万円超）↔ NewLifePremium80k.lean (newLifeFloor80k 80000)
+PASS  所得税法 art. 76（旧生命保険料の金額の合計額 十万円超）↔ OldLifePremium100k.lean (oldLifeFloor100k 100000)
+PASS  所得税法 art. 76（介護医療保険料の金額の合計額 八万円超）↔ CareMedicalPremium80k.lean (careMedicalFloor80k 80000)
+PASS  所得税法 art. 76（新個人年金保険料の金額の合計額 八万円超）↔ NewAnnuityPremium80k.lean (newAnnuityFloor80k 80000)
+PASS  航空機燃料譲与税法 art. 4（千円未満端数切捨て）↔ AviationFuelThousandRoundDown.lean (round down to 1000 yen)
+PASS  租税特別措置法施行令 art. 2（法人所有三分の一超）↔ CorporateOwnershipThird.lean (strict >1/3 ownership)
+PASS  租税特別措置法施行令 art. 16の12（持分百分の五十超）↔ ShareMajority50.lean (strict >50% majority)
+PASS  所得税法 art. 86（合計所得金額 二千三百五十万円以下）↔ BasicDeductionIncome23M50.lean (incomeCap23M50 23500000)
+PASS  所得税法 art. 201（退職手当等 残額 三百万円以下）↔ RetirementResidual3M.lean (residualCap3M 3000000)
+PASS  所得税法 art. 201（退職手当等の合計額 残額 三百万円以下）↔ RetirementAggregate3M.lean (aggregateCap3M 3000000)
+PASS  所得税法 art. 3（扶養親族の年齢 十三歳以上）↔ DependentAge13.lean (ageFloor13 13)
+PASS  資本金区分 art. 1（三段階額 五百万・千万・二千万円）↔ CapitalTieredAmount.lean (tiered by capital)
+PASS  市町村合併補助金 art. 8（昭和47〜52年度の適用期間）↔ MergerGrantFiscalWindow.lean (inclusive [47,52])
+PASS  所得税法 art. 10（旧長期損害保険料 二万円超）↔ OldLongTermPremium20k.lean (premiumFloor20k 20000)
+PASS  法人税法 art. 66（資本金の額 一億円超）↔ CorporateCapital100M.lean (capitalFloor100M 100000000)
+PASS  関税暫定措置法施行令 art. 31（課税価格の総額 二十万円以下（物品又は特例申告貨物））↔ CustomsCertificate200k.lean (customsCertCap200k 200000)
+PASS  関税暫定措置法施行令 art. 31（課税価格の総額 二十万円以下（物品））↔ CustomsGoods200k.lean (customsGoodsCap200k 200000)
+PASS  租税条約等実施特例法施行令 art. 6の9（投資関連所得割合五十分未満）↔ InvestmentIncomeBelowHalf.lean (strict <50%)
+PASS  滅失建物等 art. 31（面積六倍・特例二倍）↔ AreaMultiplierSixTwo.lean (conditional multiplier x6 / x2)
+PASS  公債収入 art. 2（昭和51年度所属の歳入）↔ BondRevenueFiscalYear.lean (single-year FY attribution 51)
+PASS  記録事項等 art. 5（二以上の記録項目の組合せ）↔ CombinableRecordItemsTwo.lean (min 2 items, inclusive)
+PASS  高額適用額 art. 6（順位十件目までの算定）↔ RankedAmountCountTen.lean (rank cutoff 10, inclusive)
+PASS  沖縄 special art. 10（指定郵便局は八月三十一日）↔ PostOfficeExceptionDate.lean (exception date 8/31)
+PASS  disaster tax relief order art.15-4 refund base - DisasterTaxReliefOrderArt15_4RefundBase.lean
+PASS  inheritance tax art.19-4 quasi-application - InheritanceTaxArt19_4QuasiApplication.lean
+PASS  AmamiInvestmentThreshold.lean
+PASS  PopulationDensityBracketFY8.lean
+PASS  PropertyInKindEnforcementDate.lean
+PASS  TonTaxOrderEnforcementDate.lean
+PASS  LocalGasolineGrantTaxOrderEnforcementDate.lean
+PASS  PowerDevelopmentTaxOrderEnforcementDate.lean
+PASS  disaster tax relief order art.10 application item 3-5 effect - DisasterTaxReliefOrderArt10ApplicationItem3_5.lean
+PASS  customs tariff 附則 art.1 staggered enforcement exception - CustomsTariffSupplArt1StaggeredEnforcementException.lean
+PASS  情報通信技術活用省令 art.5(2)(2)（二百五十六階調以上）↔ GrayscaleGradationFloor.lean (floor 256, 以上 inclusive)
+PASS  special measures art.70_3 presumptive heir condition - SpecialMeasuresArt70_3PresumptiveHeirCondition.lean
+PASS  local tax art.48-50 deleted range - LocalTaxArt48To50DeletedRange.lean
+PASS  公債収入 art. 2（平成7年度所属の歳入）↔ HeiseiFY7Attribution.lean (single-year FY attribution 7)
+PASS  customs tariff art.21 deemed foreign region - CustomsTariffArt21DeemedForeignRegion.lean
+PASS  地方税法施行令 art. 12（耐震基準適合住宅の床面積 百二十平方メートル超）↔ LocalSeismic120sqm.lean (seismicFloor120 120)
+PASS  租税特別措置法施行令 art. 27_12_6（導線の中心間隔 二百十ナノメートル超）↔ Semiconductor210nm.lean (pitchFloor210 210)
+PASS  所得税法施行令 art. 11_3（授業時間数 百二十時間以上）↔ CourseHours120.lean (courseFloor120 120)
+PASS  所得税法施行令 art. 319（旧生命保険料 九千円超）↔ OldLifePremium9k.lean (oldLifeFloor9k 9000)
+PASS  租税特別措置法施行令 art. 25_13（信託契約期間 二十年以上）↔ TrustPeriod20Y.lean (trustFloor20Y 20)
+PASS  租税特別措置法施行規則 art. 23_8_6（山林の面積 六百五十ヘクタール超）↔ ForestArea650Ha.lean (forestFloor650 650)
+PASS  法人税法 art. 142_3（政令計算の収益の額 千万円以下）↔ CorpIncome10M.lean (corpIncomeCap10M 10000000)
+PASS  customs tariff suppl art.1 heisei-1 enforcement date - CustomsTariffSupplArt1Heisei1EnforcementDate.lean
+PASS  酒税の保全及び酒類業組合等に関する法律 art. 98（罰金 五十万円以下）↔ LiquorFine500k.lean (liquorFineCap500k 500000)
+PASS  地方税法施行規則 art. 11_2（総トン数 五百トン以上の船舶）↔ Vessel500Ton.lean (vesselFloor500 500)
+PASS  地方税法施行規則 art. 3_2_10（倉庫の床面積 三千平方メートル以上）↔ Warehouse3000sqm.lean (warehouseFloor3000 3000)
+PASS  所得税法施行令 art. 11_3（修業期間の単位数 三十一単位以上）↔ CourseUnits31.lean (unitsFloor31 31)
+PASS  公債収入 art. 2（平成6年度所属の歳入）↔ HeiseiFY6Attribution.lean (single-year FY attribution 6)
+PASS  法人税法施行令 art. 119（株主の数 五十人未満）↔ ShareExchange50Under.lean (shareLimit50 50)
+PASS  法人税法施行令 art. 119（株主の数 五十人以上）↔ ShareExchange50Plus.lean (shareFloor50 50)
+PASS  印紙税法 art. 23（罰金 三十万円以下）↔ StampFine300k.lean (stampFineCap300k 300000)
+PASS  沖縄の復帰に伴う国税関係法令の適用の特別措置等に関する政令 art. 72（移出数量 千三百キロリットル超）↔ OkinawaShochu1300kL.lean (shochuFloor1300 1300)
+PASS  特別交付税に関する省令 art. 3（診療時間の合計 四千六百二十二時間以上）↔ ClinicHours4622.lean (clinicFloor4622 4622)
+PASS  沖縄振興特別措置法第九条等の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令 art. 3（取得価額の合計額 五百万円超）↔ OkinawaEquip5M.lean (equipFloor5M 5000000)
+PASS  沖縄振興特別措置法第九条等の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令 art. 5（取得価額の合計額 五十万円超）↔ OkinawaEquip500k.lean (equipFloor500k 500000)
+PASS  地方法人税法 art. 19_3（資本金等の額 一億円超）↔ LocalCorpCapital100M.lean (localCapitalFloor100M 100000000)
+PASS  酒税の保全及び酒類業組合等に関する法律 art. 101（過料 十万円以下）↔ LiquorFine100k.lean (liquorFineCap100k 100000)
+PASS  租税特別措置法施行令 art. 25_4（施行地区の面積 二千平方メートル以上）↔ UrbanDev2000sqm.lean (urbanDevFloor2000 2000)
+PASS  租税特別措置法施行令 art. 43_3（建築面積 百五十平方メートル以上）↔ BuildingSite150sqm.lean (siteFloor150 150)
+PASS  租税特別措置法施行規則 art. 21_17_3（試みの使用期間 十四日超）↔ TrialPeriod14Days.lean (trialLimit14 14)
+PASS  法人税法施行令 art. 141_6（国外事業所等の金額 千万円以下）↔ ForeignCorpDeduction10M.lean (foreignDeductionCap10M 10000000)
+PASS  法人税法施行規則 art. 7（単位数 十七単位以上）↔ CorpCourseUnits17.lean (corpUnitsFloor17 17)
+PASS  法人税法施行規則 art. 36_4（資本金の額 一億円超（公益法人等を除く））↔ PublicCorpCapital100M.lean (publicCapitalFloor100M 100000000)
+PASS  関税等不服審査会令 art. 1（関税等不服審査会 委員二十人以内）↔ CustomsBoard20.lean (boardCap20 20)
+PASS  酒税の保全及び酒類業組合等に関する法律 art. 5（罰金 五十万円以下）↔ LiquorOrderFine500k.lean (liquorOrderCap500k 500000)
+PASS  地方税法施行規則 art. 25（階調 二百五十六階調以上）↔ LocalGradation256.lean (gradationFloor256 256)
+PASS  租税特別措置法施行令 art. 40_23（敷地の面積 三千平方メートル以上）↔ GiftLand3000sqm.lean (giftLandFloor3000 3000000)
+PASS  酒税法施行令 art. 50（混和後のアルコール分 二十六度以上）↔ LiquorMix26Deg.lean (mixFloor26 26)
+PASS  法人税法 art. 75_4（資本金の額 一億円超）↔ CorpCapital75_4_100M.lean (capitalFloor75_4 100000000)
+PASS  法人税法施行規則 art. 7（単位数 三十一単位以上）↔ CorpUnits31Art7.lean (corpUnitsFloor31 31)
+PASS  租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律施行令 art. 6_6（特定取引契約資産額 一億円超）↔ TreatyAsset100M.lean (treatyAssetFloor100M 100000000)
+PASS  地方法人税法 art. 24_5（資本金等の額 一億円超）↔ LocalCorp24_5_100M.lean (localCapitalFloor24_5 100000000)
+PASS  震災復興特別交付税額 art. 5（符号付き調整額の算定）↔ SignedAdjustmentAmount.lean (signed adjustment chain)
+PASS  昭和二十二年政令第二百六十八号（災害被害者に対する租税の減免、徴収猶予等に関する法律の施行に関する政令） art. 3（災害時の合計所得金額の見積額 六百万円超七百五十万円以下）↔ DisasterIncomeBand6M75M.lean
+PASS  昭和二十二年政令第二百六十八号（災害被害者に対する租税の減免、徴収猶予等に関する法律の施行に関する政令） art. 3（災害時の合計所得金額の見積額 七百五十万円超千万円以下）↔ DisasterIncomeBand75M10M.lean
+PASS  昭和二十二年政令第二百六十八号（災害被害者に対する租税の減免、徴収猶予等に関する法律の施行に関する政令） art. 11（相続税・贈与税 被害部分の価額の割合 十分の一以上）↔ DamageRatioTenthInheritGift.lean
+PASS  昭和二十二年政令第二百六十八号（災害被害者に対する租税の減免、徴収猶予等に関する法律の施行に関する政令） art. 12（相続税 動産等の被害部分の割合 十分の一以上）↔ DamageRatioTenthInheritMovable.lean
+PASS  昭和二十二年政令第二百六十八号（災害被害者に対する租税の減免、徴収猶予等に関する法律の施行に関する政令） art. 12（贈与税 財産の被害部分の割合 十分の一以上）↔ DamageRatioTenthGiftProperty.lean
+PASS  昭和二十二年政令第二百六十八号（災害被害者に対する租税の減免、徴収猶予等に関する法律の施行に関する政令） art. 12（贈与税 動産等の被害部分の割合 十分の一以上）↔ DamageRatioTenthGiftMovable.lean
+PASS  合併資本金額 art. 2（被合併法人二以上の最大額選択）↔ MergerMaxCapital.lean (max selection, trigger >=2)
+PASS  地方税法 art. 52（資本金等の額 千万円超一億円以下）↔ LocalCapitalBand10M100M.lean
+PASS  地方税法 art. 52（資本金等の額 一億円超十億円以下）↔ LocalCapitalBand100M1B.lean
+PASS  地方税法 art. 52（資本金等の額 十億円超五十億円以下）↔ LocalCapitalBand1B5B.lean
+PASS  相続税法 art. 23（地上権の残存期間 二十五年超三十年以下）↔ InheritanceResidual25_30.lean
+PASS  disaster tax relief order art.10 item5 field condition - DisasterTaxReliefOrderArt10Item5FieldCondition.lean
+PASS  法人臨時特別税政令 art. 2（被合併法人二以上の最大額選択）↔ LocalCorpMaxCapital.lean (max selection, trigger >=2)
+PASS  地方税法施行令 art. 48_13（法人税控除限度額6%）↔ LocalCorporateDeductionLimitRate6.lean
+PASS  LocalGrantTaxShares.lean
+PASS  地方税法 art. 71_6（利子割の税率5%）↔ LocalInterestTaxRate5.lean
+PASS  地方税法 art. 50_4（分離課税所得割4%）↔ LocalSeparateIncomeTaxRate4.lean
+PASS  地方税法 art. 328_3（分離課税所得割6%）↔ LocalSeparateIncomeTaxRate6.lean
+PASS  地方税法 art. 71_49（株式等譲渡所得割の税率5%）↔ LocalStockTransferTaxRate5.lean
+PASS  LongTermGainSpecialMeasure.lean
+PASS  所得税額の還付 art. 6（前号控除後の残額）↔ RefundDifferenceAmount.lean (saturating refund residual)
+PASS  StandingTimberDeferredRate30.lean
+PASS  WidowDependentIncomeCeiling5M.lean
+PASS  地方税法施行令 art. 9（床面積 五十平方メートル以上二百四十平方メートル以下）↔ LocalFloorArea50_240.lean
+PASS  地方税法施行令 art. 12（住宅の床面積 四十平方メートル以上二百四十平方メートル以下）↔ LocalFloorArea40_240.lean
+PASS  酒税法 art. 38（アルコール分 十五度以上十六度未満）↔ LiquorTaxBand15to16.lean
+PASS  酒税法 art. 23（酒税額 十二万円＋十二度超一度ごとに一万円加算）↔ LiquorTaxSchedule12.lean
+PASS  税理士法施行令 art. 6_2（税理士試験 受験料 四千円＋二科目目以降千五百円加算）↔ TaxAccountantExamFeeSchedule.lean
+PASS  国税不服審判所支部 art. 2（財務省令指定＋各一人配置）↔ BranchDeputyAppointment.lean (delegation + one per branch)
+PASS  地方税法 art. 51（標準税率超過時の2%上限）↔ LocalTaxRateCeiling2Percent.lean
+PASS  石油ガス譲与税法 art. 4（千円未満端数）↔ OilGasGrantArt4Rounding.lean
+PASS  地方税法 art. 11_2（附則 不動産取得税標準税率3%）↔ PropertyAcquisitionSpecialRate3.lean
+PASS  地方税法施行規則 art. 24_28（事業所税徴収費5%）↔ BusinessTaxCollectionCostRate5.lean
+PASS  地方税法 art. 30_2（軽自動車税 不足額加算35%）↔ LightMotorVehicleTaxShortfallSurcharge35.lean
+PASS  地方税法 art. 12_5（自動車税 不足額加算35%）↔ MotorVehicleTaxShortfallSurcharge35.lean
+PASS  租税特別措置法施行令 art. 5_5（政令割合75%）↔ SpecialMeasuresOrderRate75.lean
+PASS  関税定率法 art. 9（差額関税の上限: 差額-別表関税額以下）↔ CustomsAdditionalDutyCeiling.lean
+PASS  公布後三月以内の政令施行日（委任＋期間上限） ↔ DelegatedEnforcement3M.lean (delegated enforcement date, cap 3 months)
+PASS  公布後六月以内の政令施行日（委任＋期間上限） ↔ DelegatedEnforcement6M.lean (delegated enforcement date, cap 6 months)
+PASS  所得税法施行令 art. 83_2（配偶者の合計所得金額 九十五万円以下）↔ SpouseIncomeCeiling950k.lean
+PASS  租税特別措置法施行令 art. 5_5（政令割合75%）↔ SpecialMeasuresOrderRate75.lean
+PASS  地方税法施行規則 art. 24_28（事業所税徴収費5%）↔ BusinessTaxCollectionCostRate5.lean
+PASS  BusinessTaxCollectionCostRate5.lean — 地方税法施行規則 art.24の28 徴収費5%
+PASS  SpecialMeasuresOrderRate75.lean — 租税特別措置法施行令 art.5の5 75%
+PASS  inheritance tax art.21-16 gift-time valuation - InheritanceTaxArt21_16GiftTimeValuation.lean
+PASS  租税特別措置法 art. 68_3_3（収益分配割合90%超）↔ SpecialMeasuresDistributionRatio90.lean
+PASS  租税特別措置法 art. 83_2_2（特定不動産割合75%以上）↔ SpecialMeasuresRealEstateRatio75.lean
+PASS  所得税法施行令 art. 83_2（配偶者の合計所得金額 九十五万円以下）↔ SpouseIncomeCeiling950k.lean
+PASS  地方税法 art.71_6(1)（利子割の税率 百分の五）↔ InterestSplitRate5Pct.lean (exact 5/100, no rounding)
+PASS  地方税法施行規則 art.24の28（事業所税徴収費5%）↔ BusinessTaxCollectionCostRate5.lean
+PASS  租税特別措置法施行令 art.5の5（政令割合75%）↔ SpecialMeasuresOrderRate75.lean
+PASS  地方揮発油税法 art.15(4)（相当金額の三倍が五十万円超の罰金範囲）↔ LocalGasolineArt15TripleFineRange.lean
+PASS  租税特別措置法 art. 10（試験研究費割合の控除割増率: (割合-10%)*2、三位未満切捨て、10%上限）↔ RndSurchargeRate.lean
+PASS  地方税法施行規則 art. 10_7_3（無料又は低額診療患者の割合 百分の五以上百分の十未満）↔ FreeCarePatientBand5_10.lean
+PASS  地方税法施行規則 art. 10_7_3（無料又は低額診療患者の割合 百分の二以上百分の五未満）↔ FreeCarePatientBand2_5.lean
+PASS  地方税法施行規則 art. 10_7_3（介護医療院入所者の割合 百分の五以上百分の十未満）↔ NursingCareBand5_10.lean
+PASS  地方税法施行規則 art. 10_7_3（介護医療院入所者の割合 百分の二以上百分の五未満）↔ NursingCareBand2_5.lean
+PASS  inheritance tax art.10 ship-aircraft location exception - InheritanceTaxArt10ShipAircraftLocationException.lean
+PASS  災害被害者租税減免法 art. 7（被災酒類等の酒税等税額控除）↔ DisasterExciseTaxCredit.lean
+PASS  租税特別措置法施行令 art. 19_3（所有割合50%超）↔ SpecialMeasuresOwnershipThreshold50.lean
+PASS  地方税法施行規則 art. 3_13_3（所有割合50%超）↔ LocalBusinessOwnershipThreshold50.lean
+PASS  租税特別措置法 art.41_18(2)（控除限度 所得税額の百分の二十五・百円未満切捨て）↔ SpecialIncomeTaxCreditCap25.lean
+PASS  通算法人 第六条（指定された期日が提出期限前の日）↔ FilingDateException.lean
+PASS  国税収納金整理資金法 art. 14（過誤納還付金控除後の歳入組み入れ額）↔ TreasuryCollectionNet.lean
+PASS  地方税法施行規則 art. 3_13_3（所有割合50%超）↔ LocalBusinessOwnershipThreshold50.lean
+PASS  通算法人 第六条（指定期日が提出期限前の日の例外）↔ FilingDateException.lean (exception, strict date-before)
+PASS  地方税法施行令 art. 57_2_8（事業税7.7%）↔ LocalBusinessTaxRate77PerMilleB.lean
+PASS  相続税法 art. 21_11_2（贈与税基礎控除60万円）↔ GiftTaxSettlementBasicDeduction600k.lean
+PASS  相続税法 art. 21_11_2（贈与税基礎控除60万円）↔ GiftTaxSettlementBasicDeduction600k.lean
+PASS  地方税法 art. 24_5（合計所得金額135万円）↔ LocalTaxDependentIncomeCeiling1350k.lean
+PASS  inheritance tax art.25 lump-sum premium condition - InheritanceTaxArt25LumpSumPremiumCondition.lean
+PASS  相続税法 art. 69（無申告罰金上限50万円）↔ InheritanceTaxLateFilingFineCap500k.lean
+PASS  地方税法 art. 55_2（納税猶予100万円例外）↔ LocalTaxDeferralSmallAmountException1M.lean
+PASS  inheritance tax art.67 local surcharge prohibition - InheritanceTaxArt67LocalSurchargeProhibition.lean
+PASS  国際観光旅客税法 art. 24（未納税額二百万円超の罰金区間）↔ TouristTaxFineRange.lean
+PASS  inheritance tax art.13 residual asset debt exception - InheritanceTaxArt13ResidualAssetDebtException.lean
+PASS  地方交付税法施行令 art. 8（錯誤額の千円未満切捨て）↔ GrantErrorRounding1000.lean
+PASS  disaster tax relief order art.16 application submission day - DisasterTaxReliefOrderArt16ApplicationSubmissionDay.lean
+PASS  地方税法施行規則 art. 11_12（外国貿易日数の割合 八十パーセント超）↔ ForeignTradeUsageRatio80.lean
+PASS  地方税法施行規則 art. 15_4（特定共用土地の面積 家屋床面積の十倍超）↔ CommonLandAreaTenTimes.lean
+PASS  関税法 art. 123（消去求請期間の延長 三十日以内）↔ DeletionExtension30Days.lean
+PASS  関税法 art. 110（関税額の十倍が千万円超）↔ CustomsFineTrigger10M10x.lean
+PASS  航空機燃料税法 art. 23（未納入額二百万円超の罰金区間）↔ AviationFuelTaxFineRange.lean
+PASS  災害被害者租税減免法 art.7(3)（控除額五百円未満は控除しない）↔ DisasterLiquorDeduction500YenFloor.lean
+PASS  相続税法 art. 68（脱税罰金上限1000万円）↔ InheritanceTaxEvasionFineCap10M.lean
+PASS  相続税法 art. 70（調書虚偽記載の罰金上限50万円）↔ InheritanceTaxFalseReportFineCap500k.lean
+PASS  相続税法施行令 art. 31（所有割合50%超）↔ InheritanceTaxOrderOwnership50Threshold.lean
+PASS  地方税法施行令 art. 35_4_5（政令率7.7%）↔ LocalBusinessTaxOrderRate77PerMilleC.lean
+PASS  地方税法 art. 52（ホ 資本金等の額1000万円以下）↔ LocalCapitalCeiling10M.lean
+PASS  地方税法 art. 72_39_2（納税猶予100万円例外）↔ LocalTaxDeferralSmallAmountException1MB.lean
+PASS  地方税法 art. 22_2（更正請求書虚偽記載の罰金上限50万円）↔ LocalTaxFalseFilingFineCap500k.lean
+PASS  地方税法 art. 27（罰金上限50万円）↔ LocalTaxOffenseFineCap500k.lean
+PASS  電源開発促進税法 art. 12（税額五十万円超の罰金区間）↔ PowerDevelopmentTaxFineRange.lean
+PASS  地方税法 附則第五条の十二 第四項（特別税額控除額 一万円超分岐）↔ SpecialTaxCreditCap10000.lean
+PASS  関税定率法 附則 art.1（2条3条を除き平成13年1月6日施行）↔ TariffLawSupplArt1Heisei13Enforcement.lean
+PASS  自動車重量譲与税法 art. 1（収入額の千分の三百五十七）↔ AutoWeightGrantRate357.lean
+PASS  地方税法 art. 70（罰金上限50万円）↔ LocalTaxArt70FineCap500k.lean
+PASS  地方税法 art. 71_21（罰金上限50万円）↔ LocalTaxArt71_21FineCap500k.lean
+PASS  酒税法 art. 30_2（第一号数量から前号数量を控除した課税標準数量）↔ TaxableQuantityResidual.lean
+PASS  東日本大震災復興臨時特例法 第二条(1)（均等割標準税率 五百円加算）↔ ReconstructionEqualLevySurcharge500.lean
+PASS  相続税法 art.21の7 表（三百万円超四百万円以下）↔ InheritanceTaxArt21_7Bracket3M4M.lean
+PASS  防衛特別法人税政令 第三条(6)(1)（零下回る額の合計）↔ DefenseCorpShortfallSum.lean
+PASS  地方税法 art. 51（標準税率超過時2%上限）↔ LocalTaxStandardRateCeiling2.lean
+PASS  地方税法 art. 37（2%／指定都市1%）↔ LocalTaxReducedRate2or1.lean
+PASS  地方税法 art. 72_39_2（納税猶予100万円例外）↔ LocalTaxDeferralSmallAmountException1MB.lean
+PASS  防衛特別法人税政令 第三条(6)(1)（零下回る額の合計）↔ DefenseCorpShortfallSum.lean
+PASS  特別とん税法 art.10(1)（3年/50万円の上限）↔ SpecialTonnageArt10PenaltyCap.lean
+PASS  相続税法 art.21の7 表（三百万円超四百万円以下）↔ InheritanceTaxArt21_7Bracket3M4M.lean
+PASS  地方税法 art. 51（標準税率超過時2%上限）↔ LocalTaxStandardRateCeiling2.lean
+PASS  地方税法 art. 37（2%／指定都市1%）↔ LocalTaxReducedRate2or1.lean
+PASS  地方税法 art. 314_6（3%／指定都市4%）↔ LocalInhabitantReducedRate3or4.lean
+PASS  租税特別措置法 art. 10（増減試験研究費割合 3%超）↔ RndExcessOver3.lean
+PASS  租税特別措置法 art. 10（増減試験研究費割合 12%超）↔ RndExcessOver12.lean
+PASS  関税率表 art. 32（フレッシュチーズ・カード要件）↔ FreshCheeseCardQualification.lean
+PASS  local tax law art.154 capacity 30 condition - LocalTaxArt154Capacity30Condition.lean
+PASS  租税特別措置法 art. 10（増減試験研究費割合 3%以下）↔ RndExcessAtMost3.lean
+PASS  租税特別措置法 art. 10（零以上12%以下）↔ RndExcess0To12.lean
+PASS  租税特別措置法 art. 10（4%超の年分）↔ RndExcessOver4Year.lean
+PASS  租税特別措置法 art. 10（7%超の年分）↔ RndExcessOver7Year.lean
+PASS  租税特別措置法 art. 10（増減試験研究費割合 15%超）↔ RndExcessOver15.lean
+PASS  租税特別措置法 art. 10（3%超15%以下）↔ RndExcess3To15.lean
+PASS  租税特別措置法 art. 10_5_4（継続雇用者5%以上）↔ ContinuingIncreaseAtLeast5.lean
+PASS  租税特別措置法 art. 10_5_4（5%／15%分岐）↔ SalaryIncreaseRate5Or15.lean
+PASS  地方税法 art. 314_6（3%／指定都市4%）↔ LocalInhabitantReducedRate3or4.lean
+PASS  特別法人事業譲与税法 art. 31（十一月分75%と財源超過額上限）↔ ExcessFinanceGrant75Cap.lean
+PASS  関税定率法 art.8(6)（六月以内の延長）↔ CustomsTariffArt8ExtensionSixMonths.lean
+PASS  相続税法 art.1の4（贈与前十年以内の住所）↔ GiftTaxTenYearResidenceLookback.lean
+PASS  地方税法 art. 314_6（3%／指定都市4%）↔ LocalInhabitantReducedRate3or4.lean
+PASS  特別とん税法施行令 第三条(1)（特別とん税額 八分の十）↔ SpecialTonSecurityEightTen.lean
+PASS  相続税法 art.1の4（贈与前十年以内の住所）↔ GiftTaxTenYearResidenceLookback.lean
+PASS  租税特別措置法 art. 40_4（租税負担割合20%以上）↔ ForeignSubsidiaryTaxRate20.lean
+PASS  地方税法 art. 72_21（千億超五千億以下）↔ LocalGrantBracket1000To5000.lean
+PASS  地方税法 art. 9_2（四百万超十億以下）↔ LocalTaxIncomeBracket4MTo1B.lean
+PASS  租税特別措置法 art. 42_4（合算3%超）↔ CombinedRndExcessOver3.lean
+PASS  租税特別措置法 art. 42_4（合算3%以下）↔ CombinedRndExcessAtMost3.lean
+PASS  租税特別措置法 art. 42_4（4%超の事業年度）↔ CombinedRndExcessOver4Year.lean
+PASS  租税特別措置法 art. 42_4（7%超の事業年度）↔ CombinedRndExcessOver7Year.lean
+PASS  所得税法 art. 3（青色事業専従者22.5万/21.75万）↔ BlueBusinessDeductAmount.lean
+PASS  租税特別措置法施行令 art. 33_3（準備金25%以下）↔ ReserveAccumulationAtMost25.lean
+PASS  税理士法 art. 8（二以上職務の従事期間通算）↔ TaxAccountantExamExemption.lean
+PASS  所得税法施行令 art. 185（50%超55%以下）↔ AnnuityRatioOver50UpTo55.lean
+PASS  関税暫定措置法 art. 7_3（平均輸入30%超）↔ AverageImportOver30Percent.lean
+PASS  所得税法施行令 art. 182_2（20万円未満）↔ Below200kYen.lean
+PASS  消費税法 art. 34（標準10%／軽減8%）↔ ConsumptionTaxRate10or8.lean
+PASS  税関関係手数料令 art. 4（12.9万/12.8万）↔ CustomsFee129000.lean
+PASS  税関関係手数料令 art. 2（7.6万/7.54万）↔ CustomsFee76000.lean
+PASS  所得税法施行令 art. 133（増加償却10%未満）↔ ExtraDepreciationBelow10.lean
+PASS  租税特別措置法 art. 40_7（外国関係法人20%以上）↔ ForeignRelatedCorpTaxRate20.lean
+PASS  森林環境税施行規則 art. 1_3（林野率85%以上）↔ ForestRateAtLeast85.lean
+PASS  登録免許税法施行規則 art.5(2)（記録重量二以上は最重のもの）↔ HeaviestRecordedWeight.lean
+PASS  航空機燃料譲与税法施行規則 art.4(8)（世帯数〇・七下限）↔ HouseholdCorrectionFloor07.lean
+PASS  所得税法施行令 art. 185（確定年金50%以下）↔ InheritedAnnuityRatioAtMost50.lean
+PASS  所得税法施行令 art. 185（相続税評価割合50%超）↔ InheritedAnnuityRatioOver50.lean
+PASS  所得税法施行令 art. 73（貸付金残額15%以下）↔ LoanBalanceRatioAtMost15.lean
+PASS  地方税法 art.72の24の2(1)（収入保険料×24%）↔ LocalTaxInsuranceBusinessBase24Percent.lean
+PASS  租税特別措置法施行令 art. 40_8（医療法人出資50%超）↔ MedicalCorpCapitalOver50.lean
+PASS  半島振興法不均一課税省令 第一条(1)(1)ロ（取得価額五百万円以上）↔ PeninsulaSpecialDepreciationCostFloor5M.lean
+PASS  電源開発促進税法 art.12（罰金上限＝max(五十万円,相当金額)）↔ PowerDevelopmentTaxPenalty.lean
+PASS  租税特別措置法施行令 art. 43_2（公共施設面積10%以上）↔ PublicFacilityAreaAtLeast10.lean
+PASS  租税特別措置法 art. 37_3（20→10読み替え）↔ RateReading20To10.lean
+PASS  租税特別措置法 art. 37_3（20→25読み替え）↔ RateReading20To25.lean
+PASS  復興特別法人税政令 第三条(3)（一月未満端数切捨て）↔ ReconstructionCorpTaxMonthFloor.lean
+PASS  租税特別措置法施行令 art. 33_3（準備金50-75%）↔ ReserveAccumulationOver50UpTo75.lean
+PASS  関税暫定措置法 art. 7_4（差額75%超）↔ TriggerPriceGapOver75Percent.lean
+PASS  地方税法 art. 1（公布の日から六月を超えない範囲内で施行）↔ EnforcementWithinSixMonths.lean
+PASS  地方税法 art. 1（公布の日から九月を超えない範囲内で施行）↔ EnforcementWithinNineMonths.lean
+PASS  地方税法施行令 art. 54_13（工業生産設備の減価償却資産取得価額 三千二百万円超）↔ IndustrialEquipmentCost32M.lean
+PASS  地方税法施行令 art. 11（一日当たり平均利用者数 十万人以上）↔ StationDailyUsers100k.lean
+PASS  揮発油税法 art. 10（移出に係る納付すべき税額）↔ GasolineTransferPayable.lean
+PASS  租税特別措置法施行令 art. 40_8（医療法人出資50%超）↔ MedicalCorpCapitalOver50.lean
+PASS  半島振興法不均一課税省令 第一条(1)(1)ロ（取得価額五百万円以上）↔ PeninsulaSpecialDepreciationCostFloor5M.lean
+PASS  電源開発促進税法 art.12（罰金上限＝max(五十万円,相当金額)）↔ PowerDevelopmentTaxPenalty.lean
+PASS  租税特別措置法施行令 art. 43_2（公共施設面積10%以上）↔ PublicFacilityAreaAtLeast10.lean
+PASS  租税特別措置法 art. 37_3（20→10読み替え）↔ RateReading20To10.lean
+PASS  租税特別措置法 art. 37_3（20→25読み替え）↔ RateReading20To25.lean
+PASS  復興特別法人税政令 第三条(3)（一月未満端数切捨て）↔ ReconstructionCorpTaxMonthFloor.lean
+PASS  租税特別措置法施行令 art. 33_3（準備金50-75%）↔ ReserveAccumulationOver50UpTo75.lean
+PASS  関税暫定措置法 art. 7_4（差額75%超）↔ TriggerPriceGapOver75Percent.lean
+PASS  揮発油税法 art. 10（移出に係る納付すべき税額）↔ GasolineTransferPayable.lean
+PASS  CityPlanningTaxRateCeiling03.lean restored transcription check
+PASS  LocalTaxBracket195To330.lean restored transcription check
+PASS  地方税法 art. 702_4（都市計画税0.3%上限）↔ CityPlanningTaxRateCeiling03.lean
+PASS  地方税法 art. 37_2（195万超330万以下）↔ LocalTaxBracket195To330.lean
+PASS  地方税法 art. 37_2（195万以下）↔ LocalTaxBracketAtMost195.lean
+PASS  地方税法 art. 37_2（900万超1800万以下）↔ LocalTaxBracket900To1800.lean
+PASS  地方税法 art. 37_2（330万超695万以下）↔ LocalTaxBracket330To695.lean
+PASS  地方税法 art. 37_2（695万超900万以下）↔ LocalTaxBracket695To900.lean
+PASS  租税特別措置法 art. 90_12（効率75%以上）↔ EnergyEfficiency75Pct.lean
+PASS  租税特別措置法 art. 90_12（効率70%以上）↔ EnergyEfficiency70Pct.lean
+PASS  沖縄復帰国税省令 art. 20（課税標準数量の差額）↔ OkinawaTaxableQuantityResidual.lean
+PASS  租税特別措置法 art. 90_12（効率105%以上）↔ EnergyEfficiency105Pct.lean
+PASS  租税特別措置法施行令 art. 51_2（効率116%以上）↔ EnergyEfficiency116Pct.lean
+PASS  customs tariff law art.16 delegated exemption - CustomsTariffArt16DelegatedExemption.lean
+PASS  disaster relief order art.9 following-items governance - DisasterReliefOrderArt9FollowingItemsGovernance.lean
+PASS  不当廉売関税 art. 4（別表・条約の低い税率）↔ GeneralTariffLowerRate.lean
+PASS  国外送金等調書施行規則 第四条(4)(3)ハ（提示日前六月以内作成）↔ DocumentAgeSixMonthCap.lean
+PASS  inheritance tax art.1_2 term definition source - InheritanceTaxArt1_2TermDefinitionSource.lean
+PASS  国際観光旅客税法 art. 25（一年/五十万円の罰則上限）↔ TouristTaxPenaltyBounds.lean
+PASS  法人税法施行令 art. 12（組織変更会社の純資産額）↔ OrganizationChangeNetAssets.lean
+PASS  復興特別法人税省令 第一条(1)(4)（残余財産分配 一月以内）↔ ResidualDistributionOneMonth.lean
+PASS  inheritance tax art.26_2 council delegation - InheritanceTaxArt26_2CouncilDelegation.lean
+PASS  customs tariff law art.15 item3_2 friendship donation exception - CustomsTariffArt15Item3_2FriendshipDonationException.lean
+PASS  関税定率法施行令 art. 2_4（海外市価三万円以下）↔ OverseasMarketPriceCeiling.lean
+PASS  関税法意見申請手続規則 第二条(3)(1)（個人 三月以内書類）↔ OpinionApplicantDocumentWindowThreeMonths.lean
+PASS  inheritance tax art.6 refund reading - InheritanceTaxArt6RefundReading.lean
+PASS  租税特別措置法施行令 art. 21_17_2（取引数-1の割合）↔ PatentTransferRatio.lean
+PASS  inheritance tax art.15 actual child deeming - InheritanceTaxArt15ActualChildDeeming.lean
+PASS  地価税法 art. 18（底地割合による三万円計算）↔ LeaseholdLandShare.lean
+PASS  特別法人事業税施行令 附則第二条(1)(1)（零下限）↔ SpecialCorpBusinessTaxZeroFloor.lean
+PASS  国税収納金整理資金施行令 art. 22（滞納処分費残額の雑収入）↔ DelinquencyCostNet.lean
+PASS  customs tariff law art.8 unfair-sales duty obligor - CustomsTariffArt8UnfairSalesDutyObligor.lean
+PASS  特定貨物 第五条（一般関税・報復関税の別個適用）↔ SeparateTariffApplication.lean (parallel separate tariffs)
+PASS  租税特別措置法施行令 art. 22_8（開放空地20%以上）↔ OpenSpaceRatioAtLeast20.lean
+PASS  相互主義非課税法施行令 art. 7（国内不動産50%以上）↔ DomesticRealEstateRatioAtLeast50.lean
+PASS  租税特別措置法施行令 art. 25_18_3（移転価格120%以下）↔ TransferPriceAtMost120.lean
+PASS  租税特別措置法施行令 art. 25_18_3（移転価格80%以上）↔ TransferPriceAtLeast80.lean
+PASS  地方税法施行令 art. 15（固定資産税課税標準5%）↔ FixedAssetTaxBase5Percent.lean
+PASS  租税特別措置法 art. 10_2（特別試験研究費控除20%）↔ SpecialRndDeduction20Percent.lean
+PASS  租税特別措置法施行令 art. 51_2（効率110%以上）↔ EnergyEfficiency110Pct.lean
+PASS  租税特別措置法 art. 87（5000万超8000万以下）↔ SpecialMeasuresBracket50To80M.lean
+PASS  租税特別措置法施行規則 art. 12（割合50%）↔ SpecialMeasuresRate50.lean
+PASS  租税特別措置法施行規則 art. 19_5（割合90%）↔ SpecialMeasuresRate90.lean
+PASS  租税特別措置法 art. 8_2（私募公社債20→15%）↔ PrivateFundRate20To15.lean
+PASS  相互主義非課税法施行令 art. 14（税率8.5%）↔ ReciprocityRate85PerMille.lean
+PASS  所得税法施行規則 art. 90_2（割合90%）↔ IncomeRegulationRate90.lean
+PASS  租税特別措置法施行令 art. 39_17（持株50%超）↔ ForeignBankShareOver50.lean
+PASS  法人税法施行令 art. 155_32（両割合5%以下）↔ MemberRatiosAtMost5.lean
+PASS  租税特別措置法施行令 art. 33_3（正味収入保険料50%）↔ NetPremium50Percent.lean
+PASS  法人税法施行令 art. 155_8（資産額5%）↔ CorporateAssetFivePercent.lean
+PASS  地方税法施行令 art. 15（都市計画税課税標準5%）↔ CityPlanningTaxBase5Percent.lean
+PASS  租税特別措置法施行令 art. 51_2（効率173%以上）↔ EnergyEfficiency173Pct.lean
+PASS  租税特別措置法 art. 42_14（20%相当額）↔ SpecialMeasures20PercentAmount.lean
+PASS  地方税法施行令 art. 43_8（軽油取扱休止1年以上）↔ LightOilNonHandlingPeriod1Y.lean
+PASS  税理士法 art. 25（所在不明2年以上）↔ TaxAccountantMissingPeriod2Y.lean
+PASS  相続税法 art. 23（残存期間10年超15年以下）↔ ResidualPeriod10To15.lean
+PASS  酒税法 art. 12（酒類製造休止3年以上）↔ SakeNonBrewingPeriod3Y.lean
+PASS  地方税法 art. 734（特別区内外による額）↔ OfficeFeeSpecialWardAmount.lean
+PASS  税関関係手数料令 art. 2（許可手数料21,800円）↔ CustomsPermissionFee21800.lean
+PASS  地方税法 art. 37（障害者控除の二段階額）↔ DisabilityDeductionTiers.lean
+PASS  租税特別措置法施行令 art. 11（千分の七・五読み替え）↔ PerMilleSevenPointFive.lean
+PASS  地方税法 art. 15（施行日以後の不動産取得）↔ RealEstateAcquisitionAfterEnforcement.lean
+PASS  相続税法 art. 18（施行日以後の督促）↔ InheritanceDemandAfterEnforcement.lean
+PASS  地方税法 art. 37_2（1800万超4000万以下）↔ LocalTaxBracket1800To4000.lean
+PASS  地方税法 art. 37_2（4000万超）↔ LocalTaxBracketOver4000.lean
+PASS  地方道路税法 art. 15（十年/百万円の罰則上限）↔ LocalRoadTaxPenaltyBounds.lean
+PASS  customs tariff law art.7 dumping duty obligor - CustomsTariffArt7DumpingDutyObligor.lean
+PASS  customs tariff law art.3_2 zero-rate and exempt goods - CustomsTariffArt3_2ZeroRateAndExemptGoods.lean
+PASS  customs tariff law art.9 extended period reading - CustomsTariffArt9ExtendedPeriodReading.lean
+PASS  国税通則法施行令 25(1)(4)（二回以上→最初の発行日）↔ FirstDemandNoticeDate.lean
+PASS  customs tariff law art.15 treaty goods delegation - CustomsTariffArt15TreatyGoodsDelegation.lean
+PASS  航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean
+PASS  相続税法 附則第五十九条第五項第二文（納期限・金額・利子税の読替え）↔ InheritanceTaxArt59SupplementaryReading.lean (verbatim-unique needle in pinned 附則 article; file-kind locator because find_article_text sees main provision only)
+PASS  inheritance tax law art.32 analogous cause delegation - InheritanceTaxArt32AnalogousCauseDelegation.lean
+PASS  酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean
+PASS  国税通則法 第六十六条第三項（無申告加算税・三百万円超）↔ UnfiledReturnSurtaxArt66Para3.lean
+PASS  関税等不服審査会令 第五条（関税・知的財産分科会の設置）↔ CustomsBoardIPSubcommittee.lean
+PASS  地方交付税法 附則第五条第五項（平成十七年度分の都区に係る基準財政収入額の読替え）↔ LocalAllocationTaxHeisei17Reading.lean
+PASS  inheritance tax law art.42 necessary matters delegation - InheritanceTaxArt42NecessaryMattersDelegation.lean
+PASS  inheritance tax law art.43 collection-refund matters delegation - InheritanceTaxArt43CollectionRefundMattersDelegation.lean
+
+transcription audit: 871/871 checks passed
+(transcription fidelity only — NOT a semantics audit, NOT legal correctness)
+
+NOT YET COVERED by this audit (transcription unverified, treat accordingly):
+  - LocalIncomeTax.lean art. 34 のその他の控除（生命保険料控除・地震保険料控除の参照先／art. 34(1)関連の剰余と差額ベースで補填控除の計算）の literal のうち未検査のもの（医療費控除・障害者控除・寡婦控除・ひとり親控除・配偶者控除・基礎控除・特定親族特別控除は covered）
+  - LocalExemption.lean / LocalPrivilege.lean / LocalObligor.lean（賦課方式の税額算定 literal なし／定義分類器）
+  - KanzeiGoods.lean（関税法 art. 2 の物品定義分類器・税率 literal なし／cross_law の pin のみ）
+  - RegistrationTax.lean の未採用帯域（仮登記・分離の登記等）の literal のうち未検査のもの
+  - RegistrationQualificationFees.lean の未採用帯域（第三十二号（五十六）以降： 免許登録型登記 数百点 の登録）／百六十以降： 国家行政書士等の専門資格の登録等）
+  - ConsumptionTaxRate.lean の次のアンカー外（art. 29(2)／art. 28 課税標準・art. 30 仕入税額控除 等）— モデル未採用かつ未検査
+  - InheritanceSurcharge.lean art. 17 の相続税額算出（相続税法 art. 17 には literal がない・割合計算のみ。InheritanceApportionment.lean としてモデル化済み・literal 監査対象外）
+  - LowAlcoholDutySpecialRate.lean の射程外（酒税法 art. 23 の一般税率そのもの／art. 87 の承認酒類製造者の特例／art. 87の3以降／発泡性の判定／蒸留酒類ホの除外の条文内定義 — 低アルコール特例の税額式のみモデル化）
+  - ListedDividendWithholding.lean の art. 9の3の二(1) 第一号〜六号 のカテゴリ定義・基准日の政令規定／第三項各号の暫定外国税按分計算（art. 9の3 の 15% 読み替えパスと合わせて非モデル化・caller-established）
+  - StampDuty.art. 20 の非常に深い集計（構成要素の合算順そのもの・§20(2) と §20(7) の附帯税の係数の遡及計算・他法令の基礎算定との相互作用等）は未検査（§20(2)(5) の interaction はモデル化済み）
+  - CounterexampleSweep-covered impls (already subject to L6, not pinned-literal audit)
+  - all L3 actor/definition modules (no rate/amount literals to transcribe)
