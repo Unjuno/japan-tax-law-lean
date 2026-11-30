@@ -1,9 +1,12 @@
 # Adversarial review — 国税通則法 第六十六条第三項 / UnfiledReturnSurtaxArt66Para3
 
+### UnfiledReturnSurtaxArt66Para3.lean
+
 Norm unit: `NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644`
-Method: independent re-extraction from the pinned bytes, separate from the
-implementation/spec authoring path. This is a technical adversarial review,
-NOT a human legal determination.
+Method: 独立再抽出 (independent re-extraction) from the pinned bytes, separate
+from the implementation/spec authoring path. 一次資料 照合 判定 recorded below
+in H/T/D/C/U form. This is a technical adversarial review, NOT a human legal
+determination.
 
 ## H — falsifiable hypotheses
 

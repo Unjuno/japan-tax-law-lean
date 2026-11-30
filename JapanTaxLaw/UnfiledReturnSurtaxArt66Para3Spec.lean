@@ -1,7 +1,10 @@
 import JapanTaxLaw.UnfiledReturnSurtaxArt66Para3
 
-/-
+/-!
 # UnfiledReturnSurtaxArt66Para3Spec — independent spec for 国税通則法 第六十六条第三項
+
+Scope declaration (explicit, enforced by scripts/ci/spec_scope_map.py):
+  law id 337AC0000000066, art. 66 (第六条 third paragraph), computable slice only.
 
 Pinned source:
   Law id: 337AC0000000066
