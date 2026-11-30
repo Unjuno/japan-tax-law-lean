@@ -6474,6 +6474,32 @@ def checks():
            "article", "第三百二十八条の十六",
            ["一年以下の拘禁刑又は五十万円以下の罰金に処する。一第三百二十八条の十四に規定する特別徴収票をその提出期限までに市町村長に提出せず、又は当該特別徴収票に偽りの記載をして市町村長に提出したと"])
 
+    # Batch 409 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 599(1) 七以上 ↔ LocalTax599SevenInclusive.lean",
+           "325AC0000000226",
+           "article", "第五百九十九条",
+           ["七月一日前一年以内に基準面積以上の土地を取得"])
+
+    yield ("地方税法 art. 72_24_7(9) 五を超える ↔ LocalTax72_24_7FiveStrict.lean",
+           "325AC0000000226",
+           "article", "第七十二条の二十四の七",
+           ["五項までに規定する標準税率を超える税率で事業税"])
+
+    yield ("地方税法 art. 71_11(1) 二以下 ↔ LocalTax71_11TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十一条の十一",
+           ["道府県知事は、前条第二項の規定による納入申告書（以下本款において「納入申告書」という。）の提出があつた場合におい"])
+
+    yield ("相続税法 art. 19_2(1) 二以下 ↔ InheritanceTax19_2TwoInclusive.lean",
+           "325AC0000000073",
+           "article", "第十九条の二",
+           ["額をもつてその納付すべき相続税額とし、第一号に掲げる金額が第二号に掲げる金額以下であるときは、その納付すべき相続税額は、ないものとする。一当"])
+
+    yield ("地方税法 art. 14_16(2) 二をこえる ↔ LocalTax14_16TwoStrict.lean",
+           "325AC0000000226",
+           "article", "第十四条の十六",
+           ["定により徴収することができる金額は、第一号に掲げる金額から第二号に掲げる金額を控除した額をこえることができない。一前項の譲渡に係る財産の換価代金から同項に規"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
