@@ -9,17 +9,20 @@ Method note: an initial run produced 5427 false mismatches because unit ordering
 | metric | value |
 |---|---:|
 | groups examined | 33652 |
-| exact reconstruction | 31630 |
+| exact reconstruction | 33652 |
 | reconstruction mismatch | 0 |
-| ambiguous scope skipped (NOT PASS) | 2022 |
+| ambiguous scope skipped (NOT PASS) | 0 |
 | disambiguated by unique text match | 17268 |
+| skipped: multiple text matches | 0 |
+| skipped: no article node | 0 |
+| disambiguated by structural path | 2022 |
 | missing source skipped (NOT PASS) | 0 |
-| units in compared groups | 390780 |
-| unresolved units in compared groups | 178285 |
-| original characters compared | 21705496 |
+| units in compared groups | 396852 |
+| unresolved units in compared groups | 180617 |
+| original characters compared | 21802513 |
 
 ## Verdict
 
 - all compared groups exact: True
-- groups actually compared: 31630
+- groups actually compared: 33652
 - skipped groups are never counted as PASS

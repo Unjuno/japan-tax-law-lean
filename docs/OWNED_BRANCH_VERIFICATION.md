@@ -1028,6 +1028,18 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=2491,
 NOT_STARTED=289060. 364 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Independent decomposition audit: the remaining 2022 skipped groups were all
+"multiple identical text matches" (genuine source duplicates). The audit now
+carries independent ancestor paths (`tag[index]` segments) and uses the queue's
+structural path indices as a second discriminator, requiring a subsequence
+match and accepting only a UNIQUE survivor. Result: groups=33652,
+compared=33652, exact=33652, mismatch=0, skipped_ambiguous=0 (was 2022),
+units_compared=396852 (was 390780), disambiguated_by_text=17268,
+disambiguated_by_path=2022. This is a measurement improvement only; no
+normative-unit status changed. One test updated for the 4-tuple API.
+$ python -m unittest scripts.tests.test_independent_decomposition_audit → 4 tests OK
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

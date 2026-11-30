@@ -28,7 +28,7 @@ class TestIndependentAudit(unittest.TestCase):
                 {"tag": "Article", "attr": {"Num": "1"}, "children": [
                     {"tag": "ArticleTitle", "children": ["附則第一条"]}]}]},
         ]}}
-        got = [(scope, num, inda.extract_text(node)) for scope, num, node in inda.article_nodes(doc)]
+        got = [(scope, num, inda.extract_text(node)) for scope, num, _path, node in inda.article_nodes(doc)]
         self.assertEqual(got, [("MAIN", "1", "第一条"), ("SUPPLEMENTARY", "1", "附則第一条")])
 
     def test_committed_report_has_no_mismatch(self):

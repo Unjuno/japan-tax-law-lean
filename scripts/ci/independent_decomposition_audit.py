@@ -39,12 +39,16 @@ def norm_independent(text: str) -> str:
     return _WS.sub("", text or "")
 
 
-def article_nodes(doc: dict) -> list[tuple[str, str, dict]]:
-    """Iterative traversal: yield (provision, article_num, node) in document order."""
-    out: list[tuple[str, str, dict]] = []
-    stack: list[tuple[dict, str]] = [(doc.get("law_full_text") or {}, "")]
+def article_nodes(doc: dict) -> list[tuple[str, str, tuple, dict]]:
+    """Iterative traversal: yield (provision, article_num, path, node) in document order.
+
+    The path is a tuple of `tag[index]` segments for every ancestor, giving an
+    independent structural identity for duplicate article numbers.
+    """
+    out: list[tuple[str, str, tuple, dict]] = []
+    stack: list[tuple[dict, str, tuple]] = [(doc.get("law_full_text") or {}, "", ())]
     while stack:
-        node, scope = stack.pop()
+        node, scope, path = stack.pop()
         if not isinstance(node, dict):
             continue
         tag = node.get("tag", "")
@@ -56,11 +60,11 @@ def article_nodes(doc: dict) -> list[tuple[str, str, dict]]:
         elif tag in ("AppdxTable", "Appdx"):
             child_scope = "APPDX_TABLE"
         if tag == "Article":
-            out.append((child_scope, str((node.get("attr") or {}).get("Num", "")), node))
+            out.append((child_scope, str((node.get("attr") or {}).get("Num", "")), path, node))
         # Reverse-push so children are processed in original document order.
-        for child in reversed(node.get("children", []) or []):
+        for i, child in reversed(list(enumerate(node.get("children", []) or []))):
             if isinstance(child, dict):
-                stack.append((child, child_scope))
+                stack.append((child, child_scope, path + (f"{child.get('tag','')}[{i}]",)))
     return out
 
 
@@ -111,6 +115,9 @@ def render(payload: dict) -> str:
         f"| reconstruction mismatch | {s['mismatch']} |",
         f"| ambiguous scope skipped (NOT PASS) | {s['skipped_ambiguous']} |",
         f"| disambiguated by unique text match | {s['disambiguated_by_text']} |",
+        f"| skipped: multiple text matches | {s.get('skip_multi_text_match', 0)} |",
+        f"| skipped: no article node | {s.get('skip_no_article_node', 0)} |",
+        f"| disambiguated by structural path | {s.get('disambiguated_by_path', 0)} |",
         f"| missing source skipped (NOT PASS) | {s['skipped_missing_source']} |",
         f"| units in compared groups | {s['units_compared']} |",
         f"| unresolved units in compared groups | {s['unresolved_units']} |",
@@ -149,7 +156,7 @@ def build() -> dict:
         groups[key].append(t)
 
     docs: dict[str, dict] = {}
-    nodes_cache: dict[str, list[tuple[str, str, dict]]] = {}
+    nodes_cache: dict[str, list[tuple[str, str, tuple, dict]]] = {}
     mismatches: list[dict] = []
     summary = dict(groups_examined=0, groups_compared=0, exact=0, mismatch=0,
                    skipped_ambiguous=0, skipped_missing_source=0,
@@ -164,8 +171,10 @@ def build() -> dict:
         if sf not in docs:
             docs[sf] = json.loads(path.read_text(encoding="utf-8"))
             nodes_cache[sf] = article_nodes(docs[sf])
-        candidates = [n for scope, num, n in nodes_cache[sf]
+        candidates = [(scope, num, path, n) for scope, num, path, n in nodes_cache[sf]
                       if num == article and (not provision or scope == provision)]
+        if not candidates:
+            summary["skip_no_article_node"] = summary.get("skip_no_article_node", 0) + 1
         # The generator emits units in document order in the queue file;
         # `ordinal` is law-wide, not article-local, so sorting by it would
         # corrupt the reconstruction (verified against pinned article 4).
@@ -176,14 +185,31 @@ def build() -> dict:
         # queue units' text. Multiple matches stay unresolved; zero matches
         # is a genuine reconstruction mismatch.
         if len(candidates) != 1:
-            matching = [n for n in candidates
+            matching = [(scope, num, path, n) for scope, num, path, n in candidates
                         if norm_independent(extract_text(n)) == reconstructed]
             if len(matching) == 1:
                 summary["disambiguated_by_text"] += 1
-                original = norm_independent(extract_text(matching[0]))
+                original = norm_independent(extract_text(matching[0][3]))
             elif len(matching) > 1:
-                summary["skipped_ambiguous"] += 1
-                continue
+                # Several article nodes have identical text (genuine source
+                # duplicates). Use the queue's structural path indices as a
+                # second discriminator: the bracketed ancestor indices in
+                # `prefix` must appear, in order, among the candidate's
+                # ancestor indices. Accept only if exactly one survives.
+                want = [int(x) for x in re.findall(r"\[(\d+)\]", prefix)]
+                by_path = []
+                for scope, num, path, node in candidates:
+                    have = [int(x) for x in re.findall(r"\[(\d+)\]", "/".join(path))]
+                    it = iter(have)
+                    if all(any(v == w for v in it) for w in want):
+                        by_path.append(node)
+                if len(by_path) == 1:
+                    summary["disambiguated_by_path"] = summary.get("disambiguated_by_path", 0) + 1
+                    original = norm_independent(extract_text(by_path[0]))
+                else:
+                    summary["skipped_ambiguous"] += 1
+                    summary["skip_multi_text_match"] = summary.get("skip_multi_text_match", 0) + 1
+                    continue
             else:
                 summary["mismatch"] += 1
                 mismatches.append({"source_file": sf, "provision": provision,
@@ -193,7 +219,7 @@ def build() -> dict:
                                    "units": len(ordered), "reason": "no_candidate_matched"})
                 continue
         else:
-            original = norm_independent(extract_text(candidates[0]))
+            original = norm_independent(extract_text(candidates[0][3]))
         summary["groups_compared"] += 1
         summary["units_compared"] += len(ordered)
         summary["unresolved_units"] += sum(1 for t in ordered
