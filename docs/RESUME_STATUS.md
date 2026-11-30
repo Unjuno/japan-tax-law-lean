@@ -16,8 +16,8 @@ completion claim. Branch `fix/normative-queue-v2`, PR #208 (unmerged).
 | unresolved-condition instances | 162,447 |
 | independent adversarial axes (mechanical only) | 20,895 |
 | H/T/D/C/U source records | 120,550 |
-| ordinances acquired (mechanically reviewed) | 325 / 1,794 (18.11%) |
-| official ordinance URLs discovered (discovery axis) | 1,449 (1,049 still unfetched, 82 fetch failed, 2 unusable) |
+| ordinances acquired (mechanically reviewed) | 623 / 1,794 (34.73%) |
+| official ordinance URLs discovered (discovery axis) | 1,449 (749 still unfetched, 84 fetch failed, 2 unusable) |
 | 附則 references with revision mapping | 0 / 87 |
 | human legal reviews | 0 |
 
@@ -34,7 +34,7 @@ confirm registered checks only; they never imply obligation completion.
   (half-up/floor/ceil/decimal/half-sen/zero-floor), brackets, rate application,
   aggregation, temporal application, exceptions, priority order, min/max
   selection, integer/percent rates, counterexamples for preconditions.
-- 100,000-unit SOURCE H/T/D/C/U cycle; 325 ordinances SHA+phrase reviewed.
+- 100,000-unit SOURCE H/T/D/C/U cycle; 623 ordinances SHA+phrase reviewed.
   §2 discovery: with the user's authorization, Doshisha 条例WebアーカイブDB is
   used as a NON-authoritative index supplying each ordinance's official
   `original_url`; `scripts/law_audit/inventory/discover_local_ordinances.py`
@@ -49,9 +49,9 @@ confirm registered checks only; they never imply obligation completion.
    opaque cross-references (準用), or day-count interest requiring an unstated
    365-day convention. Forcing a generic model onto them would over-claim.
 2. §2 remaining external inputs:
-   - 1,469 ordinances not yet acquired; of these 345 lack a discovered official
+   - 1,171 ordinances not yet acquired; of these 335 lack a discovered official
      URL or candidate (294 + 41) and need another index (e.g. MIC/e-Stat);
-     1,049 have an official URL but are still unfetched;
+     749 have an official URL but are still unfetched;
    - authoritative amendment-law full text (0/87 mappings; the sole
      pin-feasible reference has three candidate amendment laws) — user chose
      to keep these BLOCKED/HISTORICAL;

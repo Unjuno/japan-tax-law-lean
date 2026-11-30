@@ -10,12 +10,12 @@ The Doshisha 条例Webアーカイブデータベース is a **non-authoritative
 
 | status | count |
 |---|---:|
-| ACQUIRED_OFFICIAL_SHA_PINNED | 316 |
+| ACQUIRED_OFFICIAL_SHA_PINNED | 614 |
 | DISCOVERED_NONCANONICAL_CANDIDATE | 10 |
 | DISCOVERED_OFFICIAL_URL_MISSING | 294 |
-| DISCOVERED_OFFICIAL_URL_UNFETCHED | 1049 |
+| DISCOVERED_OFFICIAL_URL_UNFETCHED | 749 |
 | NO_TAX_ORDINANCE_CANDIDATE | 41 |
-| OFFICIAL_FETCH_FAILED | 82 |
+| OFFICIAL_FETCH_FAILED | 84 |
 | OFFICIAL_FETCH_UNUSABLE | 2 |
 
 Acquisition, formalization and human legal review remain separate axes.
