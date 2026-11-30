@@ -1449,6 +1449,11 @@ def checks():
     yield ("関税定率法 art.18(3)（輸入許可の日から二年以内に輸出されない場合）↔ CustomsReducedGoodsExportWithinTwoYears.lean",
            "143AC0000000054", "article", "第十八条",
            ["第一項の規定により関税の軽減を受けた貨物がその輸入の許可の日から二年以内に輸出されないこととなつた場合においては、同項の規定により軽減を受けた関税を、直ちに徴収する。"])
+    # 地方税法 art.20の3(3) — LocalTaxArt20_3CompensationWithinThirtyDays.lean
+    # Norm unit NORM|a00cd1c414ad247a32874915eccbdc5aaf616c7fb4eb3c4971692345ba225d54
+    yield ("地方税法 art.20の3(3)（補償は請求日から三十日以内）↔ LocalTaxArt20_3CompensationWithinThirtyDays.lean (deadlineDays 30)",
+           "325AC0000000226", "article", "第二十条の三",
+           ["前項の補償は、市町村の請求があつた日から、遅くとも、三十日以内にしなければならない。"])
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
