@@ -8,15 +8,16 @@ completion claim. Branch `fix/normative-queue-v2`, PR #208 (unmerged).
 | measure | count |
 |---|---:|
 | target-version norm units | 268,107 |
-| `NOT_STARTED` | 154,036 |
-| `PARTIAL` (source position only) | 90,821 |
-| `FULLY_VERIFIED` | 21,813 (~8.13%) |
-| `BLOCKED` | 1,437 |
+| `NOT_STARTED` | 153,302 |
+| `PARTIAL` (source position only) | 89,390 |
+| `FULLY_VERIFIED` | 23,722 (~8.85%) |
+| `BLOCKED` | 1,693 |
 | units with unresolved conditions | 139,841 |
 | unresolved-condition instances | 162,447 |
-| independent adversarial axes (mechanical only) | 18,986 |
+| independent adversarial axes (mechanical only) | 20,895 |
 | H/T/D/C/U source records | 120,550 |
-| ordinances acquired (mechanically reviewed) | 9 / 1,794 |
+| ordinances acquired (mechanically reviewed) | 134 / 1,794 (7.47%) |
+| official ordinance URLs discovered (discovery axis) | 1,449 (1,249 still unfetched, 75 fetch failed) |
 | 附則 references with revision mapping | 0 / 87 |
 | human legal reviews | 0 |
 
@@ -33,7 +34,12 @@ confirm registered checks only; they never imply obligation completion.
   (half-up/floor/ceil/decimal/half-sen/zero-floor), brackets, rate application,
   aggregation, temporal application, exceptions, priority order, min/max
   selection, integer/percent rates, counterexamples for preconditions.
-- 100,000-unit SOURCE H/T/D/C/U cycle; 9 ordinances SHA+phrase reviewed.
+- 100,000-unit SOURCE H/T/D/C/U cycle; 134 ordinances SHA+phrase reviewed.
+  §2 discovery: with the user's authorization, Doshisha 条例WebアーカイブDB is
+  used as a NON-authoritative index supplying each ordinance's official
+  `original_url`; `scripts/law_audit/inventory/discover_local_ordinances.py`
+  and `acquire_discovered_ordinances.py --limit N` reproduce the discovery and
+  SHA-pinned acquisition. Doshisha-retained text is never used as statute.
 
 ## What remains, and why it is blocked
 
@@ -42,10 +48,14 @@ confirm registered checks only; they never imply obligation completion.
    exhausted; remaining phrase tallies are procedural (申告, 納付, 確定),
    opaque cross-references (準用), or day-count interest requiring an unstated
    365-day convention. Forcing a generic model onto them would over-claim.
-2. §2 needs external inputs only a user can provide:
-   - machine-readable municipality-ordinance URL index (1,785 missing);
+2. §2 remaining external inputs:
+   - 1,660 ordinances not yet acquired; of these 345 lack a discovered official
+     URL or candidate (294 + 41) and need another index (e.g. MIC/e-Stat);
+     1,249 have an official URL but are still unfetched;
    - authoritative amendment-law full text (0/87 mappings; the sole
-     pin-feasible reference has three candidate amendment laws);
-   - human legal reviewers for the separate legal-validity axis (0).
+     pin-feasible reference has three candidate amendment laws) — user chose
+     to keep these BLOCKED/HISTORICAL;
+   - human legal reviewers for the separate legal-validity axis (0) — pending
+     by user decision; technical work continues regardless.
 3. No completion claim is possible while these remain. Resume by selecting
    clean units with the persistent selector, or by supplying the §2 inputs.
