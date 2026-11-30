@@ -5706,6 +5706,15 @@ def checks():
     # InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
     yield ("inheritance tax law art.48-2(7) specified-goods matters delegation - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7279\u5b9a\u7269\u7d0d\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # 租税特別措置法 art. 61の4 — CapitalOver100M.lean (資本金1億円超)
+    yield ("租税特別措置法 art. 61_4（資本金1億円超）↔ CapitalOver100M.lean",
+           "332AC0000000026", "file", None,
+           ["当該適用年度終了の日における資本金の額又は出資金の額が一億円を超える法人"])
+    # 地方税法 art. 734 — OfficeFee3M38M.lean (300万/380万円)
+    yield ("地方税法 art. 734（特別区外にも所在 300万/380万円）↔ OfficeFee3M38M.lean",
+           "325AC0000000226", "file", None,
+           ["三百万円（事務所等が特別区の区域外にも所在する場合以外の場合には、三百八十万円）"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
