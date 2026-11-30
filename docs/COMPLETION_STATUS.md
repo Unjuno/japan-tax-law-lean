@@ -13,17 +13,17 @@ obligations being complete. SKIP is never counted as PASS.
 - SKIP: 0
 - required gates SKIPped: 0
 - gate results commit: df408f02b412fbf521647d933c14347977415c06
-- current HEAD commit: 1af1ac256647a11576f156d6997a52dcb12fb9ce
+- current HEAD commit: af3f91894610186c6725ede98c0d55d44d7e6352
 - results bound to this commit: False
 - registered checks all green: False
 
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395473
+- NOT_STARTED: 395471
 - PARTIAL: 0
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1379
+- FULLY_VERIFIED: 1381
 - BLOCKED: 2
 - units with an open blocker: 2
 - units with unhandled conditions: 180617
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1379 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1379 | 396854 |
-| source-audited (原文 correspondence evidence) | 1379 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1381 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1381 | 396854 |
+| source-audited (原文 correspondence evidence) | 1381 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1379 |
-| boundary_proof | 1379 |
-| cross_law_proof | 1379 |
-| decomposition_audit | 1379 |
-| implementation | 1379 |
-| independent_spec | 1379 |
-| kernel_proof | 1379 |
-| proof_scope | 1379 |
-| source_correspondence_audit | 1379 |
-| source_location | 1379 |
-| tests | 1379 |
+| adversarial_review | 1381 |
+| boundary_proof | 1381 |
+| cross_law_proof | 1381 |
+| decomposition_audit | 1381 |
+| implementation | 1381 |
+| independent_spec | 1381 |
+| kernel_proof | 1381 |
+| proof_scope | 1381 |
+| source_correspondence_audit | 1381 |
+| source_location | 1381 |
+| tests | 1381 |
 
 ## Verdict
 
