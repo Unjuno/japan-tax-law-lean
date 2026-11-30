@@ -8,7 +8,7 @@ Law `334AC0000000147`, Article 100.
 | H | 保証金 >= 見積価額 × 0.1, expressed as `estimate <= 10 * deposit` (円, Nat). |
 | T | pinned needle + kernel boundaries + axiom-free bridge `agreeAtLeastTenPercent`. |
 | D | PASS — 1000/100, 100/10, 0/0 included; 1000/99, 100/9 excluded. |
-| C | Valuation method, auction procedure and other deposit modes out of scope. |
+| C | Valuation method, auction procedure, other deposit modes and the waiver proviso are out of scope. |
 | U | Whole yen only. |
 
 Model: `JapanTaxLaw/AuctionDepositFloor10{,Spec,Tests}.lean`. Human legal review `LEGAL_REVIEW_PENDING`.

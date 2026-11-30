@@ -15,7 +15,7 @@ Norm kind: **DELEGATION** — matters necessary concerning withdrawal of goods p
 |---|---|
 | H | A matter is in scope only if prescribed by cabinet order. |
 | T | `scripts/ci/transcription_audit.py` whole-law check for InheritanceTaxArt46WithdrawalMattersDelegation.lean. |
-| D | PASS — transcription audit 874/874. |
+| D | PASS — whole-law transcription audit (all checks green; see `scripts/ci/transcription_audit.py`). |
 | C | Only the designation gate is modeled. Cabinet-order content and legal correctness are out of scope. |
 | U | Human legal review remains `LEGAL_REVIEW_PENDING`. |
 
