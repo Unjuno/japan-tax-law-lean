@@ -987,6 +987,17 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=645,
 NOT_STARTED=290906. 358 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Third UNRESOLVED-pool class: `batch_formula_sharded_pipeline.py` handles
+「百分のXを乗じて得た金額」 formula norms (48 candidates). The statutory rate is
+typed as TaxRate with denominator 100; DIMENSION (base[yen] x rate[dimensionless]
+= yen), variable meaning and Nat domain are recorded in the generated module;
+the independent spec agrees universally. Competing decimal-rate readings are
+excluded. Units retain unhandled conditions -> PROVED_SCOPE. 2 tests added.
+Batch verified=26, failed=0 (class exhausted).
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=671,
+NOT_STARTED=290880. 360 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

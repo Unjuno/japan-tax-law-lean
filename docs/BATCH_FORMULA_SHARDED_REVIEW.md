@@ -1,0 +1,1 @@
+- formula gate: H=rate misread; T=kernel build + axiom scan + pinned audit; D=PASS; C=decimal-rate readings excluded; U=caller supplies base; units retain unhandled conditions -> PROVED_SCOPE.

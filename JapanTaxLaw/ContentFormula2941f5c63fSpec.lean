@@ -1,0 +1,17 @@
+import JapanTaxLaw.ContentFormula2941f5c63f
+
+/-! Independent restatement using a plain (numerator, denominator) pair,
+    without TaxRate. Agreement is universal over every base amount. -/
+namespace JapanTaxLaw.ContentFormula2941f5c63f
+
+open JapanTaxLaw.TaxFinance
+
+def specFraction : Nat × Nat := (37, 100)
+
+def specAmount (base : Nat) : Nat :=
+  base * specFraction.1 / specFraction.2
+
+theorem agree_spec_impl (base : Nat) : specAmount base = amount base := by
+  simp [specAmount, specFraction, amount, rate, TaxRate.applyFloor]
+
+end JapanTaxLaw.ContentFormula2941f5c63f
