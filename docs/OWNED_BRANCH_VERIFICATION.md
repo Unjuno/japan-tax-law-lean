@@ -1064,6 +1064,16 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=3301,
 NOT_STARTED=288250. 366 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New UNRESOLVED-variant deduction pipeline:
+`batch_deduction_unresolved_sharded_pipeline.py` reuses the saturating-deduction
+template (`base - min base N`, universal spec agreement) for 57 UNRESOLVED units
+with 「N円を控除」, writing to a shard while keeping unhandled conditions.
+2 tests added. Batch verified=57, failed=0. Before this, a count using the frozen
+main ledger rather than the merged shard view was corrected.
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=3358,
+NOT_STARTED=288193. 368 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

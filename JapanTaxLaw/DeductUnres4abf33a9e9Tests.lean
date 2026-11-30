@@ -1,0 +1,14 @@
+import JapanTaxLaw.DeductUnres4abf33a9e9Spec
+
+namespace JapanTaxLaw.DeductUnres4abf33a9e9
+
+example : deduction = 32000 := by rfl
+example : afterDeduction false 0 = 0 := by rfl
+example : afterDeduction false (32000 + 5) = 32000 + 5 := by rfl
+example : afterDeduction true 0 = 0 := by decide
+example : afterDeduction true (32000 - 1) = 0 := by decide
+example : afterDeduction true (32000) = 0 := by decide
+example : afterDeduction true (32000 + 7) = 7 := by decide
+example : specDeduction true (32000 + 7) = afterDeduction true (32000 + 7) := agree_spec_impl true (32000 + 7)
+
+end JapanTaxLaw.DeductUnres4abf33a9e9
