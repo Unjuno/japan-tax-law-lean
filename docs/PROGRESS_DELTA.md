@@ -7,15 +7,15 @@ unverified units decreases. This ledger records measured deltas, not
 the count of models or theorems. It makes no completion claim.
 
 head: `f326a8782f7a`
-verdict: **COUNTED**
+verdict: **NO_CHANGE**
 
 | status | count | delta |
 |---|---:|---:|
-| NOT_STARTED | 395477 | -1 |
+| NOT_STARTED | 395478 | +0 |
 | PARTIAL | 0 | +0 |
 | PROVED_SCOPE | 0 | +0 |
-| FULLY_VERIFIED | 1375 | +1 |
+| FULLY_VERIFIED | 1374 | +0 |
 | BLOCKED | 2 | +0 |
 
 new Lean modules since previous snapshot: 0
-NOT_STARTED reduction: 1
+NOT_STARTED reduction: 0
