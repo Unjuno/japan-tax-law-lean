@@ -8850,6 +8850,21 @@
         30000
       ]
     },
+    "Reiwa5ElectionCondition": {
+      "adversarial_review": true,
+      "boundary_examples_found": 5,
+      "independent_spec": true,
+      "kanji_literals": [
+        "五"
+      ],
+      "kernel_attested": true,
+      "kernel_decided_examples": 9,
+      "needles_scoped": true,
+      "scoped_article_chars": 592,
+      "spec_literals": [
+        5
+      ]
+    },
     "Reiwa8LocalGrantCoefficientScale": {
       "adversarial_review": true,
       "boundary_examples_found": 4,
@@ -13541,6 +13556,22 @@
           "百"
         ]
       },
+      "NORM|17614fe65e0bd64b4e8b6eb8755b958aa45de6b4aa53b38d7a2a6005b807cc26": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 9,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "Reiwa5ElectionCondition",
+        "spec_kanji_in_原文": [
+          "五"
+        ]
+      },
       "NORM|177401da2045261df6446abf1263b5eb3ab6799cf18872b743a0dcfc2c7e82bc": {
         "checks": {
           "cross_law": true,
@@ -15081,6 +15112,22 @@
         "errors": [],
         "module": "GeneralTariffLowerRate",
         "spec_kanji_in_原文": []
+      },
+      "NORM|2767df3f354919ceef2e22160e004cbac7494faa76df9587c9312f801ccb3f14": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 9,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "Reiwa5ElectionCondition",
+        "spec_kanji_in_原文": [
+          "五"
+        ]
       },
       "NORM|27ba36ac793253dc18c7e0d51b413a5554ceb6c5287167eb62ade42a81a59f3a": {
         "checks": {
@@ -34079,6 +34126,19 @@
       "source_location": "data/raw/332CO0000000043_20261101_507CO0000000127.law.json#LawBody[3]/MainProvision/MainProvision[1]/Article:5_5/Article#5_5/Paragraph#8/ParagraphSentence/Sentence#1 sha256=d0ad21a838fd3d2a3b107a001b91a31ee00c267dc776bcd608b0ef018cf5494d (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/SpecialMeasuresOrderRate75Tests.lean sha256=3fa20df228b8000ee69edb55885ac1279344738cbd17fe7d1f5c2efe4fe4ce13 (8 kernel-decided examples)"
     },
+    "NORM|17614fe65e0bd64b4e8b6eb8755b958aa45de6b4aa53b38d7a2a6005b807cc26": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 9 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=506AC0000000001_20240221_000000000000000 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/Reiwa5ElectionCondition.lean sha256=c85ea3f7ba700c6c258bbdb3e6377a90bdfbf233971eb7a719049cd479b99572",
+      "independent_spec": "JapanTaxLaw/Reiwa5ElectionConditionSpec.lean sha256=7b72ea323200ee255728106cd1e530dcbb0e2af96c7dbb050bd39def12ed9446 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46351438144: commit 3225e0fe53b0c5cdb866bd168ff9e06f93c51480, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [5] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"5\": [\"五\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/506AC0000000001_20240221_000000000000000.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:3/Article#3/Paragraph#2/ParagraphSentence/Sentence sha256=ca026cd79404da9c243454e1aaac46352123ee797afb673654386fd765fabe18 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/Reiwa5ElectionConditionTests.lean sha256=039d7eb35b82181abcf60e4d176be2f633ac2b2dbc2435322942820daf176631 (9 kernel-decided examples)"
+    },
     "NORM|177401da2045261df6446abf1263b5eb3ab6799cf18872b743a0dcfc2c7e82bc": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 10 kernel-decided examples covering boundary inputs",
@@ -35339,6 +35399,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['特定貨物に課する不当廉売関税及び一般税率（法の別']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
       "source_location": "data/raw/414CO0000000262_20110401_423CO0000000088.law.json#LawBody[2]/MainProvision/MainProvision[3]/Article:4/Article#4/Paragraph#1/ParagraphSentence/Sentence sha256=fcfc53577dfbe461896f26630df965f9dac64266a269ba4502bfe019a9bba874 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/GeneralTariffLowerRateTests.lean sha256=17e73c7477fa722b7e99fde0ad4ae8e7572a6d1de2f65340e0173568c4cac830 (6 kernel-decided examples)"
+    },
+    "NORM|2767df3f354919ceef2e22160e004cbac7494faa76df9587c9312f801ccb3f14": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 9 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=2; enforced revision=506AC0000000001_20240221_000000000000000 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/Reiwa5ElectionCondition.lean sha256=c85ea3f7ba700c6c258bbdb3e6377a90bdfbf233971eb7a719049cd479b99572",
+      "independent_spec": "JapanTaxLaw/Reiwa5ElectionConditionSpec.lean sha256=7b72ea323200ee255728106cd1e530dcbb0e2af96c7dbb050bd39def12ed9446 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46351438144: commit 3225e0fe53b0c5cdb866bd168ff9e06f93c51480, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [5] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"5\": [\"五\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/506AC0000000001_20240221_000000000000000.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:3/Article#3/Paragraph#1/ParagraphSentence/Sentence#1 sha256=ca026cd79404da9c243454e1aaac46352123ee797afb673654386fd765fabe18 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/Reiwa5ElectionConditionTests.lean sha256=039d7eb35b82181abcf60e4d176be2f633ac2b2dbc2435322942820daf176631 (9 kernel-decided examples)"
     },
     "NORM|27ba36ac793253dc18c7e0d51b413a5554ceb6c5287167eb62ade42a81a59f3a": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
