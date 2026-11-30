@@ -5676,6 +5676,11 @@ def checks():
            "412CO0000000277", "article", "第五条",
            ["審査会に、関税・知的財産分科会（以下「分科会」という。）を置く。"])
 
+    # 税理士法 art.10 — TaxAccountantDisqualificationThreeYears.lean
+    yield ("税理士法 10（三年以内受験禁止）↔ TaxAccountantDisqualificationThreeYears.lean",
+           "326AC1000000237", "article", "第十条",
+           ['国税審議会は、第一項の規定による処分を受けた者に対し、情状により三年以内の期間を定めて税理士試験を受けることができないものとすることができる。'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
