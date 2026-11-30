@@ -7955,6 +7955,27 @@
       "scoped_article_chars": 2539,
       "spec_literals": []
     },
+    "OriginDelegationTarget": {
+      "adversarial_review": true,
+      "boundary_examples_found": 4,
+      "independent_spec": true,
+      "kanji_literals": [
+        "二",
+        "二十九",
+        "四",
+        "百五十"
+      ],
+      "kernel_attested": true,
+      "kernel_decided_examples": 12,
+      "needles_scoped": true,
+      "scoped_article_chars": 559,
+      "spec_literals": [
+        2,
+        4,
+        29,
+        150
+      ]
+    },
     "OverseasMarketPriceCeiling": {
       "adversarial_review": true,
       "boundary_examples_found": 5,
@@ -24640,6 +24661,25 @@
         "module": "QuakeFloor50sqm",
         "spec_kanji_in_原文": [
           "五十"
+        ]
+      },
+      "NORM|99720d5a635a331809eab5f61fdd9ded7e34eaec176c9a498a331cd11c709173": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 12,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "OriginDelegationTarget",
+        "spec_kanji_in_原文": [
+          "二",
+          "二十九",
+          "四",
+          "百五十"
         ]
       },
       "NORM|99a7110b6918554069968b54ba9b4f6b8fea087e8f0f23d49ee42c34cff69cba": {
@@ -43136,6 +43176,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"50\": [\"五十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/332M50000040015_20261101_507M60000040026.law.json#LawBody[4]/MainProvision/MainProvision[1]/Article:18_21/Article#18_21/Paragraph#8/Item#2/Subitem1#1/Subitem2#4/Subitem2Sentence/Sentence#1 sha256=2e5d3e585b99e15ffb030c8b6fa0dcc6ccf7cc9532924fa5b6438a68cc05767c (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/QuakeFloor50sqmTests.lean sha256=002c80aac73c7a013032eba08afb84b0c2bd591b5c61ef5fc6bd5c7779a1684c (11 kernel-decided examples)"
+    },
+    "NORM|99720d5a635a331809eab5f61fdd9ded7e34eaec176c9a498a331cd11c709173": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=429CO0000000324_20180331_430CO0000000121 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/OriginDelegationTarget.lean sha256=ca1d1e40e6ab6389b8409a52985d4658a5dfae68054c0c33c8e6deff65fcb97e",
+      "independent_spec": "JapanTaxLaw/OriginDelegationTargetSpec.lean sha256=735c56f527c9179d0e6e16585d875775fcfd9f52b429437a659e3bf964248035 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46374304989: commit 3bd64008d771a73a09bd6c0004f43d81104aba8c, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [2, 4, 29, 150] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"150\": [\"百五十\"], \"2\": [\"二\"], \"29\": [\"二十九\"], \"4\": [\"四\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/429CO0000000324_20180331_430CO0000000121.law.json#LawBody[2]/MainProvision/MainProvision[0]/Article:1/Article#1/Paragraph#3/ParagraphSentence/Sentence#1 sha256=6c7bc7c349795ae73875b2f6b5cdf1eff0f9aba8aaa9aa650d8b2a63c7dcd3db (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/OriginDelegationTargetTests.lean sha256=bda7e400f67f671bfd4839894783ddc5f6619ed6fb7851c50d659bfbd22426e1 (12 kernel-decided examples)"
     },
     "NORM|99a7110b6918554069968b54ba9b4f6b8fea087e8f0f23d49ee42c34cff69cba": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

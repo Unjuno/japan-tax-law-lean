@@ -2033,6 +2033,9 @@ import JapanTaxLaw.OptionExercise12MTests
 import JapanTaxLaw.OrganizationChangeNetAssets
 import JapanTaxLaw.OrganizationChangeNetAssetsSpec
 import JapanTaxLaw.OrganizationChangeNetAssetsTests
+import JapanTaxLaw.OriginDelegationTarget
+import JapanTaxLaw.OriginDelegationTargetSpec
+import JapanTaxLaw.OriginDelegationTargetTests
 import JapanTaxLaw.OverseasMarketPriceCeiling
 import JapanTaxLaw.OverseasMarketPriceCeilingSpec
 import JapanTaxLaw.OverseasMarketPriceCeilingTests
