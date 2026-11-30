@@ -2240,6 +2240,9 @@ import JapanTaxLaw.RatioCapAtOneTests
 import JapanTaxLaw.RawMaterialRatio
 import JapanTaxLaw.RawMaterialRatioSpec
 import JapanTaxLaw.RawMaterialRatioTests
+import JapanTaxLaw.ReciprocityDiscountBondCredit
+import JapanTaxLaw.ReciprocityDiscountBondCreditSpec
+import JapanTaxLaw.ReciprocityDiscountBondCreditTests
 import JapanTaxLaw.ReadingSubstitutionMunicipal
 import JapanTaxLaw.ReadingSubstitutionMunicipalSpec
 import JapanTaxLaw.ReadingSubstitutionMunicipalTests
