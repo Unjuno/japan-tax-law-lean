@@ -154,6 +154,9 @@ import JapanTaxLaw.CapitalExceed100MTests
 import JapanTaxLaw.CapitalFiveBillionThreshold
 import JapanTaxLaw.CapitalFiveBillionThresholdSpec
 import JapanTaxLaw.CapitalFiveBillionThresholdTests
+import JapanTaxLaw.CapitalHundredMillionThreshold
+import JapanTaxLaw.CapitalHundredMillionThresholdSpec
+import JapanTaxLaw.CapitalHundredMillionThresholdTests
 import JapanTaxLaw.CapitalOneBillionExcess
 import JapanTaxLaw.CapitalOneBillionExcessSpec
 import JapanTaxLaw.CapitalOneBillionExcessTests
@@ -2996,6 +2999,3 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
-import JapanTaxLaw.CapitalHundredMillionThreshold
-import JapanTaxLaw.CapitalHundredMillionThresholdSpec
-import JapanTaxLaw.CapitalHundredMillionThresholdTests
