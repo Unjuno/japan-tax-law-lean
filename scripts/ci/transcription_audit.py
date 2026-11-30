@@ -6500,6 +6500,32 @@ def checks():
            "article", "第十四条の十六",
            ["定により徴収することができる金額は、第一号に掲げる金額から第二号に掲げる金額を控除した額をこえることができない。一前項の譲渡に係る財産の換価代金から同項に規"])
 
+    # Batch 411 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("相続税法 art. 19(1) 七以内 ↔ InheritanceTax19SevenInclusive.lean",
+           "325AC0000000073",
+           "article", "第十九条",
+           ["七年以内に当該相続に"])
+
+    yield ("相続税法 art. 66_2(2) 五以内 ↔ InheritanceTax66_2FiveInclusive.lean",
+           "325AC0000000073",
+           "article", "第六十六条の二",
+           ["ロ被相続人の相続の開始前五年以内において当該被相続人に係"])
+
+    yield ("地方税法 art. 609(3) 五十万を超える ↔ LocalTax609FiveHundredThousandStrict.lean",
+           "325AC0000000226",
+           "article", "第六百九条",
+           ["加算した金額。次項において「加算後累積納付税額」という。）が五十万円を超えるときは、前項に規定する不申告加算金額は、同項の規定にかかわら"])
+
+    yield ("地方税法 art. 73_14(7) 二以内 ↔ LocalTax73_14TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十三条の十四",
+           ["し、又は移転補償金に係る契約をした日から二年以内に、当該収用され、譲渡し、又は移転補償金"])
+
+    yield ("地方税法 art. 321_8(15) 十以内 ↔ LocalTax321_8TenInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百二十一条の八",
+           ["び次項において「被合併法人等」という。）の当該適格合併の日前十年以内に開始し、又は当該残余財産の確定の日の翌日前十年以内に開始し"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
