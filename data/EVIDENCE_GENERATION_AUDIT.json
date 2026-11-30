@@ -4973,6 +4973,17 @@
       "scoped_article_chars": 350,
       "spec_literals": []
     },
+    "InheritanceTaxArt1_3NonNationalException": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [],
+      "kernel_attested": true,
+      "kernel_decided_examples": 12,
+      "needles_scoped": true,
+      "scoped_article_chars": 2201,
+      "spec_literals": []
+    },
     "InheritanceTaxArt1_3TenYearResidence": {
       "adversarial_review": true,
       "boundary_examples_found": 6,
@@ -5095,6 +5106,50 @@
       "spec_literals": [
         3
       ]
+    },
+    "InheritanceTaxArt42NecessaryMattersDelegation": {
+      "adversarial_review": false,
+      "boundary_examples_found": 0,
+      "independent_spec": false,
+      "kanji_literals": [],
+      "kernel_attested": false,
+      "kernel_decided_examples": 4,
+      "needles_scoped": true,
+      "scoped_article_chars": 5842,
+      "spec_literals": []
+    },
+    "InheritanceTaxArt43CollectionRefundMattersDelegation": {
+      "adversarial_review": false,
+      "boundary_examples_found": 0,
+      "independent_spec": false,
+      "kanji_literals": [],
+      "kernel_attested": false,
+      "kernel_decided_examples": 4,
+      "needles_scoped": true,
+      "scoped_article_chars": 781,
+      "spec_literals": []
+    },
+    "InheritanceTaxArt46WithdrawalMattersDelegation": {
+      "adversarial_review": false,
+      "boundary_examples_found": 0,
+      "independent_spec": false,
+      "kanji_literals": [],
+      "kernel_attested": false,
+      "kernel_decided_examples": 4,
+      "needles_scoped": true,
+      "scoped_article_chars": 2270,
+      "spec_literals": []
+    },
+    "InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation": {
+      "adversarial_review": false,
+      "boundary_examples_found": 0,
+      "independent_spec": false,
+      "kanji_literals": [],
+      "kernel_attested": false,
+      "kernel_decided_examples": 4,
+      "needles_scoped": true,
+      "scoped_article_chars": 1274,
+      "spec_literals": []
     },
     "InheritanceTaxArt56And57Ref": {
       "adversarial_review": false,
@@ -23227,6 +23282,20 @@
         "derived_status": "FULLY_VERIFIED",
         "errors": [],
         "module": "CustomsDamageReduction",
+        "spec_kanji_in_原文": []
+      },
+      "NORM|875db4b3ee244ec39c6d1c082f2b31e0dd89d754e909fbb6bc89cdb596f5e2ca": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 12,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "InheritanceTaxArt1_3NonNationalException",
         "spec_kanji_in_原文": []
       },
       "NORM|87b1a3403b442fbf09c1d3bc4e541f1e88589596f4d4a4fab60fc387abf685e9": {
@@ -42135,6 +42204,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['輸入貨物が輸入の許可（関税法第七十三条第一項（輸', '当該貨物の変質若しくは損傷による価値の減少に基づ', 'その関税の額とその変質若しくは損傷後における性質']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
       "source_location": "data/raw/143AC0000000054_20260601_508AC0000000005.law.json#LawBody[1]/MainProvision/MainProvision[21]/Article:10/Article#10/Paragraph#1/ParagraphSentence/Sentence#1 sha256=924a01d3014fd93ea50c6588d5a7ed414becef2ca806918081a18a6ef986ae9c (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CustomsDamageReductionTests.lean sha256=38650226b07cada67dac2f879e1b23dfef2c99a51ddbe19c953190064405a1d3 (7 kernel-decided examples)"
+    },
+    "NORM|875db4b3ee244ec39c6d1c082f2b31e0dd89d754e909fbb6bc89cdb596f5e2ca": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=325AC0000000073_20260401_506AC0000000008 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt1_3NonNationalException.lean sha256=fb209382863ba85959edd799489ca3a3508cd857940577b0ac12bd97c6b0c807",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt1_3NonNationalExceptionSpec.lean sha256=a8d035782a9276cf13e9f521d9260a87ee6df91ef10f31853ac6f5ce9be79222 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46398155204: commit 8ac55633c, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['日本国籍を有しない個人（当該相続又は遺贈に係る被']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['日本国籍を有しない個人（当該相続又は遺贈に係る被']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:1_3/Article#1_3/Paragraph#1/Item#2/Subitem1#2/Subitem1Sentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/InheritanceTaxArt1_3NonNationalExceptionTests.lean sha256=7b08c39dec5926686d975a27e519f42ce275bc474996a2d7a466247a9d36402d (12 kernel-decided examples)"
     },
     "NORM|87b1a3403b442fbf09c1d3bc4e541f1e88589596f4d4a4fab60fc387abf685e9": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
