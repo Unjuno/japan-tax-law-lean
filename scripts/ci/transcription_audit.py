@@ -6526,6 +6526,32 @@ def checks():
            "article", "第三百二十一条の八",
            ["び次項において「被合併法人等」という。）の当該適格合併の日前十年以内に開始し、又は当該残余財産の確定の日の翌日前十年以内に開始し"])
 
+    # Batch 413 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("相続税法 art. 66_2(2) 三以上 ↔ InheritanceTax66_2ThreeInclusive.lean",
+           "325AC0000000073",
+           "article", "第六十六条の二",
+           ["を超える期間の合計が三年以上であること。"])
+
+    yield ("相続税法 art. 15(2) 二以上 ↔ InheritanceTax15TwoInclusive.lean",
+           "325AC0000000073",
+           "article", "第十五条",
+           ["養子の数が二人以上である場合二人"])
+
+    yield ("地方税法 art. 15_4(1) 二以上 ↔ LocalTax15_4TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第十五条の四",
+           ["を猶予するものとする。一二以上の道府県又は市町村におい"])
+
+    yield ("地方税法 art. 73_27_5(2) 二以内 ↔ LocalTax73_27_5TwoInclusive.lean",
+           "325AC0000000226",
+           "article", "第七十三条の二十七の五",
+           ["同条第二項中「当該取得の日から二年以内」とあるのは「建築施設の部分の"])
+
+    yield ("地方税法 art. 591(1) 三十万以下 ↔ LocalTax591ThreeHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第五百九十一条",
+           ["三十万円以下"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
