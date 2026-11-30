@@ -18137,6 +18137,32 @@
       "tests": "JapanTaxLaw/InheritanceTaxArt43CollectionRefundMattersDelegationTests.lean sha256=b31bdde18deedbc75aa843f87f5df5fb002afe480122d6232cbf5d13981f2a8f (kernel-checked delegation-gate checks)",
       "adversarial_review": "docs/ADVERSARIAL_InheritanceTaxArt43CollectionRefundMattersDelegation.md — NO FINDINGS with all 15 mandated checks independently reproduced from authoritative sources for both units (raw law JSON, INVENTORY, task queue, audit helper, #print axioms probe and full lean build). Verdict recorded before completion claim; human legal review remains pending."
     },
+    "NORM|901248df4238b682796d4e2f5a35803e753a34cd1425413b74dde1f384f134bd": {
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[5]/Article:46/Article#46/Paragraph#12/ParagraphSentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary concerning withdrawal of goods prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS inheritance tax law InheritanceTaxArt46WithdrawalMattersDelegation; 874/874 checks; whole-law file locator; needle unique; exact codepoints; law identity 325AC0000000073 Act",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt46WithdrawalMattersDelegationSpec.lean sha256=44ccb0c4d6b177dde2a94a1d9bacc48a3e7287802c540a3e56e80793e7847d8e (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt46WithdrawalMattersDelegation.lean sha256=f9e558944550c3b98e5c1a4714d5a48020c6ec719a47ea9e397332330b3c9f1a (相続税法 art.46(12) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_InheritanceTaxArt46WithdrawalMattersDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/InheritanceTaxArt46WithdrawalMattersDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/InheritanceTaxArt46WithdrawalMattersDelegationTests.lean sha256=ff8a5a4ba2e9b29bacc3565869429828910bce8ee9a0b12cec411e23007435e9 (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_InheritanceTaxArt46WithdrawalMattersDelegation.md — NO FINDINGS with all 15 mandated checks independently reproduced from authoritative sources for both units (raw law JSON, INVENTORY, task queue, audit helper, #print axioms probe and full lean build). Verdict recorded before completion claim; human legal review remains pending."
+    },
+    "NORM|c4f87f3069e0b3986f99376c992c3024ff63ce9bba02177b41dd4671b8b17fdc": {
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[5]/Article:48_2/Article#48_2/Paragraph#7/ParagraphSentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary concerning specified goods prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS inheritance tax law InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation; 874/874 checks; whole-law file locator; needle unique; exact codepoints; law identity 325AC0000000073 Act",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt48_2SpecifiedGoodsMattersDelegationSpec.lean sha256=96c71f9d8040a5784b1acd97d31f57693f560a3e46b314707950473060d532f4 (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean sha256=6daee18654914b608a38c7a4af7819817a0a43a79b660eddec3519eb5314276d (相続税法 art.48の2(7) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/InheritanceTaxArt48_2SpecifiedGoodsMattersDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/InheritanceTaxArt48_2SpecifiedGoodsMattersDelegationTests.lean sha256=b102de942f1a391cdec34251664d613d07496484df34787ac06249f79035d293 (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.md — NO FINDINGS with all 15 mandated checks independently reproduced from authoritative sources for both units (raw law JSON, INVENTORY, task queue, audit helper, #print axioms probe and full lean build). Verdict recorded before completion claim; human legal review remains pending."
+    },
     "NORM|ffe3633e23802cfb75bee10c0c2b9f68bdd090dcc8b7631e7a0537a210dd09c4": {
       "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[6]/Article:52/Article#52/Paragraph#6/ParagraphSentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7",
       "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary for calculating extension-related interest tax prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
