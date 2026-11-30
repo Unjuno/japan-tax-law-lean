@@ -11,6 +11,7 @@ never a completion gate or a semantic/legal claim.
 
 | law_id | stated article | needle hits | scoped positions | D |
 |---|---|---:|---:|---|
+| `334AC0000000147` | 第百条 | 2 | 2 | PASS |
 | `346AC0000000089` | 第七条 | 5 | 5 | PASS |
 | `507M60000008043` | 第二条 | 3 | 3 | PASS |
 | `504CO0000000372` | 第一条 | 3 | 3 | PASS |
