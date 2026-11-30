@@ -1052,6 +1052,18 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=3067,
 NOT_STARTED=288484. 364 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New content-bearing class from UNRESOLVED:
+`batch_decimal_multiplier_sharded_pipeline.py` parses decimal multipliers of the
+form 「〇・五」「〇・三七五」 into typed rationals (5/10, 375/1000) with positive
+denominator and proves `base * num / den` against an independent plain-pair spec
+universally. DIMENSION (base[unit] x multiplier[dimensionless] = same unit) and
+Nat domain are recorded. 2 tests added (including 〇・三七五 -> 375/1000).
+Three batches 100/100/34 verified, failed=0. A count using the frozen main ledger
+instead of the merged shard view was corrected — the merged loader is required.
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=3301,
+NOT_STARTED=288250. 366 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles

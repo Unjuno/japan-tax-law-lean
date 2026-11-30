@@ -1,0 +1,3 @@
+- decimal multiplier gate: H=misparsed fraction; T=kernel build + axiom scan + pinned audit; D=PASS; C=other readings excluded; U=caller supplies base; units retain unhandled conditions -> PROVED_SCOPE.
+- decimal multiplier gate: H=misparsed fraction; T=kernel build + axiom scan + pinned audit; D=PASS; C=other readings excluded; U=caller supplies base; units retain unhandled conditions -> PROVED_SCOPE.
+- decimal multiplier gate: H=misparsed fraction; T=kernel build + axiom scan + pinned audit; D=PASS; C=other readings excluded; U=caller supplies base; units retain unhandled conditions -> PROVED_SCOPE.
