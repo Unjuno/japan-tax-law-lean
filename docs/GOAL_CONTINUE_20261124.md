@@ -2261,6 +2261,31 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 413 is present uncommitted in the same worktree.
 
+### Ninety-second iteration (batch 413)
+
+An eighty-third delegated agent produced five units (`InheritanceTax66_2ThreeInclusive`,
+`InheritanceTax15TwoInclusive`, `LocalTax15_4TwoInclusive`,
+`73_27_5TwoInclusive`, `591ThreeHundredThousandInclusive`) with independent
+specs, kernel tests, scoped needles and batch-413 review; build 3213 jobs,
+transcription 1025/1025 with zero FAIL, invariants 17/17. Three fresh
+相続税法 units survived; near-duplicate score via the shared exact helper maxed
+at 0.8000 against 6583 modelled needles (threshold 0.85 unchanged).
+
+CI run `46363770101` on `8cba61ab11` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T92.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2185 NOT_STARTED=394664 evidence=2188
+after:  FULLY_VERIFIED=2199 NOT_STARTED=394650 evidence=2202
+delta:  FULLY_VERIFIED=+14 NOT_STARTED=-14  evidence=+14
+progress_ledger: COUNTED; NOT_STARTED delta -14; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 415 is present uncommitted in the same worktree.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
