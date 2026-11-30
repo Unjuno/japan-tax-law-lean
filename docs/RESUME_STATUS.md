@@ -8,13 +8,13 @@ completion claim. Branch `fix/normative-queue-v2`, PR #208 (unmerged).
 | measure | count |
 |---|---:|
 | target-version norm units | 268,107 |
-| `NOT_STARTED` | 153,302 |
-| `PARTIAL` (source position only) | 89,390 |
-| `FULLY_VERIFIED` | 23,722 (~8.85%) |
-| `BLOCKED` | 1,693 |
+| `NOT_STARTED` | 153,168 |
+| `PARTIAL` (source position only) | 89,258 |
+| `FULLY_VERIFIED` | 23,981 (~8.95%) |
+| `BLOCKED` | 1,700 |
 | units with unresolved conditions | 139,841 |
 | unresolved-condition instances | 162,447 |
-| independent adversarial axes (mechanical only) | 20,895 |
+| independent adversarial axes (mechanical only) | 21,154 |
 | H/T/D/C/U source records | 120,550 |
 | ordinances acquired (mechanically reviewed) | 1,310 / 1,794 snapshots (1,292 municipalities + 18 prefectures) |
 | official ordinance URLs discovered (discovery axis) | 1,449 (1,301 acquired, 7 unfetched, 137 fetch failed, 4 unusable) |
