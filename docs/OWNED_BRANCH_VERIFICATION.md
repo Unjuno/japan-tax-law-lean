@@ -1047,6 +1047,11 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=2791,
 NOT_STARTED=288760. 364 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Three further transitional batches (100/100/76) exhausted that class; failed=0.
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=3067,
+NOT_STARTED=288484. 364 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
