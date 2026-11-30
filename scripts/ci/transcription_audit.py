@@ -5698,6 +5698,11 @@ def checks():
 
     # InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
     yield ("inheritance tax law art.48-2(7) specified-goods matters delegation - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7279\u5b9a\u7269\u7d0d\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+    # law 337CO0000000227 art.17(1) — ForeignResidentBondCreditTenPercent.lean
+    yield ("租税特別措置法施行令 17(1)（百分の十）↔ ForeignResidentBondCreditTenPercent.lean",
+           "337CO0000000227", "article", "第十七条",
+           ['当該償還差益に対する源泉徴収による所得税の額に当該外国居住者等の当該割引債に係る所有期間割合を乗じて計算した金額から期間対応差益（当該割引債の償還差益に当該外国居住者等の当該割引債に係る所有期間割合を乗じて計算した金額をいう。）に百分の十の税率を乗じて計算した金額を控除した残額に相当する金額'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
