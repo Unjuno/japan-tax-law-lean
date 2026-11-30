@@ -5656,6 +5656,27 @@ def checks():
     yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
            "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
 
+    # 国税通則法 第六十六条第三項 — UnfiledReturnSurtaxArt66Para3.lean
+    # Norm unit NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644
+    # Needles are verbatim in the pinned 2026-11-01 revision; the first is
+    # verbatim-unique in the whole law. The three bracket needles and the
+    # percentages are the exact literals transcribed by the Lean model.
+    yield ("国税通則法 第六十六条第三項（無申告加算税・三百万円超）↔ UnfiledReturnSurtaxArt66Para3.lean",
+           "337AC0000000066", "article", "第六十六条",
+           ["加算後累積納付税額を次の各号に掲げる税額に区分してそれぞれの税額に当該各号に定める割合",
+            "五十万円以下の部分に相当する税額", "百分の十五の割合",
+            "五十万円を超え三百万円以下の部分に相当する税額", "百分の二十の割合",
+            "三百万円を超える部分に相当する税額", "百分の三十の割合"])
+
+
+    # 関税等不服審査会令 第五条 — CustomsBoardIPSubcommittee.lean
+    # Norm unit NORM|2275122ead484dd730f7ac8f3d999a090a2f30986d9bde70050439c6e998f44c
+    # Needle is verbatim-unique in the pinned ordinance.
+    yield ("関税等不服審査会令 第五条（関税・知的財産分科会の設置）↔ CustomsBoardIPSubcommittee.lean",
+           "412CO0000000277", "article", "第五条",
+           ["審査会に、関税・知的財産分科会（以下「分科会」という。）を置く。"])
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
