@@ -1,0 +1,10 @@
+import JapanTaxLaw.ApplyFwd89e675be4dSpec
+
+namespace JapanTaxLaw.ApplyFwd89e675be4d
+
+example : appliesAfterComm true true = true := rfl
+example : appliesAfterComm true false = false := rfl
+example : appliesAfterComm false true = false := rfl
+example : specAppliesAfter true true = appliesAfterComm true true := agree true true
+
+end JapanTaxLaw.ApplyFwd89e675be4d

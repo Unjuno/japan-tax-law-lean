@@ -998,6 +998,17 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=671,
 NOT_STARTED=290880. 360 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Fourth UNRESOLVED-pool class: `batch_apply_sharded_pipeline.py` handles
+「施行日以後に適用する」 forward-application clauses (620 candidates) with a
+temporal gate `reached && covered` and `no_retroactive_application`. Effective
+date and covered-fact substance remain NOT resolved; units retain unhandled
+conditions -> PROVED_SCOPE. 4 tests added. Six 100-unit batches (one initial +
+five in a background job that completed) verified=100 each, failed=0, into six
+shards; main ledger unchanged.
+Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=1271,
+NOT_STARTED=290280. 364 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
