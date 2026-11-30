@@ -1,6 +1,6 @@
 {
   "all_complete_claimable": true,
-  "checks": 6854,
+  "checks": 6859,
   "findings": [
     {
       "C": "a generic/template string may describe a different unit",
@@ -16314,6 +16314,61 @@
       "detail": "run=45463588568 attested_run=45463588568 conclusion=success job=True",
       "reference": "https://api.github.com/repos/Unjuno/japan-tax-law-lean/actions/runs/45463588568: commit 8816a8d163a7f4011c5889f76bc062a1",
       "unit_id": "NORM|305c24cda7ba384e979e79b3aac5a5a57190ebe0f13bb8f11ca7ab1cc0e9fb25"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "unit_id": "NORM|307b355ac1dde3fe173a21994c772a5fcdcfdd3e95ad49a572ee43dea45eff0d"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTariffArt9DietReport.lean",
+      "unit_id": "NORM|307b355ac1dde3fe173a21994c772a5fcdcfdd3e95ad49a572ee43dea45eff0d"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTariffArt9DietReportSpec.lean",
+      "unit_id": "NORM|307b355ac1dde3fe173a21994c772a5fcdcfdd3e95ad49a572ee43dea45eff0d"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTariffArt9DietReportTests.lean",
+      "unit_id": "NORM|307b355ac1dde3fe173a21994c772a5fcdcfdd3e95ad49a572ee43dea45eff0d"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "kernel_proof",
+      "detail": "run=46383635536 attested_run=46383635536 conclusion=lean_job_only job=True",
+      "reference": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46383635536: commit 5b0d8eaea, build/axiom job success, 3 modu",
+      "unit_id": "NORM|307b355ac1dde3fe173a21994c772a5fcdcfdd3e95ad49a572ee43dea45eff0d"
     },
     {
       "C": "a generic/template string may describe a different unit",
@@ -75397,9 +75452,9 @@
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
     }
   ],
-  "resolved": 6854,
+  "resolved": 6859,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
-  "units_checked": 1387,
+  "units_checked": 1388,
   "unresolved": 0
 }
