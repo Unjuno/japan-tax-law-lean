@@ -209,3 +209,5 @@ lake clean && lake build                                                # 再現
 関税定率法 附則 art.1 CustomsTariffSupplArt1Showa58EnforcementDate.lean（施行日 昭和58年4月1日=1983-04-01、ただし書各号 NOT MODELLED）
 
 関税定率法 附則 art.1 CustomsTariffSupplArt1Showa55EnforcementDate.lean（施行日 昭和55年4月1日=1980-04-01、ただし書各号 NOT MODELLED）
+
+石油臨時特別税に関する政令 附則 art.1 PetroleumTemporarySpecialTaxEnforcementDate.lean（施行日 平成3年4月1日=1991-04-01 — 他条・実体規定 NOT MODELLED）

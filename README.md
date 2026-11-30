@@ -1062,3 +1062,7 @@ JapanTaxLaw/CustomsTariffSupplArt1Showa56EnforcementDate.lean    # 関税定率�
 JapanTaxLaw/CustomsTariffSupplArt1Showa58EnforcementDate.lean    # 関税定率法 附則 art.1 昭和58年施行 1983-04-01 L4
 
 JapanTaxLaw/CustomsTariffSupplArt1Showa55EnforcementDate.lean    # 関税定率法 附則 art.1 昭和55年施行 1980-04-01 L4
+
+JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDate.lean    # 石油臨時特別税に関する政令 施行日1991-04-01（附則 art.1）L4
+JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDateTests.lean # 同上 退行テスト
