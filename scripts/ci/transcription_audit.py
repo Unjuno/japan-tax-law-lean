@@ -5676,6 +5676,11 @@ def checks():
            "412CO0000000277", "article", "第五条",
            ["審査会に、関税・知的財産分科会（以下「分科会」という。）を置く。"])
 
+    # law 325M50000040017 art.30 — ContractChangeLastIfTwice.lean
+    yield ("関税割当省令 30（変更二回以上→最後）↔ ContractChangeLastIfTwice.lean",
+           "325M50000040017", "article", "第三十条",
+           ['当該契約者の変更（当該契約に係る契約者の変更が二回以上行われた場合には、最後の契約者の変更）前の契約者の氏名又は名称及び住所若しくは居所又は本店若しくは主たる事務所の所在地'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
