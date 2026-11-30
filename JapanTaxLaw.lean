@@ -137,6 +137,7 @@ import JapanTaxLaw.ResidentialTransferSpecialTaxSpec
 import JapanTaxLaw.ResidentialTransferSpecialTaxTests
 
 import JapanTaxLaw.SpecialGiftRateDomination
+import JapanTaxLaw.GiftTaxCombinedRate
 
 import JapanTaxLaw.ListedDividendWithholding
 import JapanTaxLaw.ListedDividendWithholdingSpec
