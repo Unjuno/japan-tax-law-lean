@@ -17,7 +17,7 @@ completion claim. Branch `fix/normative-queue-v2`, PR #208 (unmerged).
 | independent adversarial axes (mechanical only) | 20,895 |
 | H/T/D/C/U source records | 120,550 |
 | ordinances acquired (mechanically reviewed) | 325 / 1,794 (18.11%) |
-| official ordinance URLs discovered (discovery axis) | 1,449 (1,051 still unfetched, 82 fetch failed, 2 unusable) |
+| official ordinance URLs discovered (discovery axis) | 1,449 (1,049 still unfetched, 82 fetch failed, 2 unusable) |
 | 附則 references with revision mapping | 0 / 87 |
 | human legal reviews | 0 |
 
@@ -51,7 +51,7 @@ confirm registered checks only; they never imply obligation completion.
 2. §2 remaining external inputs:
    - 1,469 ordinances not yet acquired; of these 345 lack a discovered official
      URL or candidate (294 + 41) and need another index (e.g. MIC/e-Stat);
-     1,051 have an official URL but are still unfetched;
+     1,049 have an official URL but are still unfetched;
    - authoritative amendment-law full text (0/87 mappings; the sole
      pin-feasible reference has three candidate amendment laws) — user chose
      to keep these BLOCKED/HISTORICAL;
