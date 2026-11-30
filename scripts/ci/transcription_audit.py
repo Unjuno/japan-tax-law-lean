@@ -6422,6 +6422,32 @@ def checks():
            "article", "第百四十四条の三十三",
            ["違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。一前条第"])
 
+    # Batch 405 - dependency-free single-literal threshold units; independent spec + kernel boundaries.
+    yield ("地方税法 art. 314_7(2) 三十以下 ↔ LocalTax314_7GiftReturnThirtyPercentInclusive.lean",
+           "325AC0000000226",
+           "article", "第三百十四条の七",
+           ["三十に相当する金額以下であること"])
+
+    yield ("地方税法 art. 161(1) 五十万以下 ↔ LocalTax161FalseReportFineInclusive.lean",
+           "325AC0000000226",
+           "article", "第百六十一条",
+           ["いて虚偽の申告又は報告をしたときは、その違反行為をした者は、一年以下の拘禁刑又は五十万円以下の罰金に処する。"])
+
+    yield ("地方税法 art. 536(4) 五十万以下 ↔ LocalTax536RebatePartialFiveHundredThousandInclusive.lean",
+           "325AC0000000226",
+           "article", "第五百三十六条",
+           ["割合を乗じて計算した金額の合計額を控除した金額とする。一五十万円以下"])
+
+    yield ("地方税法 art. 407(1) 二を経過しない ↔ LocalTax407TwoYearsNotElapsedStrict.lean",
+           "325AC0000000226",
+           "article", "第四百七条",
+           ["前号に規定する者を除くほか、拘禁刑以上の刑に処せられ、その執行を終わり、又は執行を受けることがなくなつてから二年を経過しない者"])
+
+    yield ("地方税法 art. 426(1) 二を経過しない ↔ LocalTax426TwoYearsNotElapsedStrict.lean",
+           "325AC0000000226",
+           "article", "第四百二十六条",
+           ["前号に規定する者を除くほか、拘禁刑以上の刑に処せられた者であつてその執行を終わつてから、又は執行を受けることがなくなつてから、二年を経過しない者"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
