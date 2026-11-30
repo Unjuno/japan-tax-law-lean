@@ -2200,6 +2200,40 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 409 is present uncommitted in the same worktree.
 
+### Ninetieth iteration (batch 409)
+
+An eighty-first delegated agent produced five units (`LocalTax599SevenInclusive`,
+`72_24_7FiveStrict`, `71_11TwoInclusive`, `InheritanceTax19_2TwoInclusive`,
+`14_16TwoStrict`) with independent specs, kernel tests, scoped needles and
+batch-409 review; build 3183 jobs, transcription 1015/1015 with zero FAIL,
+invariants 17/17. Near-duplicate score via the shared exact helper maxed at
+0.5000 against 6509 modelled needles (threshold 0.85 unchanged). The parent
+independently verified the 相続税法 needle verbatim in art. 19_2 of the pinned
+inheritance-tax law.
+
+CI run `46342707466` on `ac1252caf2` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T90.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2128 NOT_STARTED=394721 evidence=2131
+after:  FULLY_VERIFIED=2142 NOT_STARTED=394707 evidence=2145
+delta:  FULLY_VERIFIED=+14 NOT_STARTED=-14  evidence=+14
+progress_ledger: COUNTED; NOT_STARTED delta -14; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 411 is present uncommitted in the same worktree.
+
+Environment friction encountered and resolved during this iteration: WSL's
+drvfs mount refused `os.replace` on the 840 MB `build/task_queue.json` after a
+reader's mmap; `task_queue.py` now falls back to an in-place streamed overwrite.
+A first failed queue regeneration had frozen an `UNCOUNTED` progress snapshot
+with stale counts; `progress_ledger.py` now recomputes when current queue counts
+differ from the recorded snapshot. After both fixes: `17/17 invariants passed`,
+`progress: COUNTED; NOT_STARTED delta -14; new modules 15`.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |

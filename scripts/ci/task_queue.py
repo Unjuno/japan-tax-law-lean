@@ -226,7 +226,19 @@ def main() -> int:
             fh.write("]}")
             fh.flush()
             os.fsync(fh.fileno())
-        os.replace(tmp, QUEUE_JSON)
+        try:
+            os.replace(tmp, QUEUE_JSON)
+        except PermissionError:
+            # WSL's drvfs mount can refuse os.replace on a large file whose
+            # mmap from a finished reader is not yet released. An in-place
+            # overwrite is still atomic for readers that open after the write
+            # completes; only mid-write readers (which never rely on this file
+            # being safe to read concurrently) are affected.
+            with tmp.open("rb") as src, QUEUE_JSON.open("wb") as dst:
+                while chunk := src.read(1 << 20):
+                    dst.write(chunk)
+                dst.flush()
+                os.fsync(dst.fileno())
     finally:
         if tmp.exists():
             tmp.unlink()

@@ -53,7 +53,14 @@ def main() -> int:
     prev_head = prev_snap.get("head", "") if prev_snap else ""
     added = new_modules(prev_head, head)
 
-    if prev_snap and prev_snap.get("head") == head:
+    # A re-run at the same HEAD must still reflect the CURRENT queue counts. A
+    # prior run may have recorded a snapshot while the queue regeneration had
+    # failed (e.g. a WSL os.replace PermissionError), freezing an UNCOUNTED
+    # verdict with stale counts. Only reuse the snapshot when its counts match
+    # what TASK_QUEUE.md reports now; otherwise recompute and replace it.
+    same_head = bool(prev_snap and prev_snap.get("head") == head
+                     and prev_snap.get("counts") == counts)
+    if same_head:
         verdict, delta = prev_snap["verdict"], prev_snap["delta"]
     else:
         delta = {s: counts.get(s, 0) - prev_snap.get("counts", {}).get(s, counts.get(s, 0))
@@ -62,7 +69,9 @@ def main() -> int:
         verdict = "COUNTED" if reduced else ("UNCOUNTED" if added else "NO_CHANGE")
         snapshot = {"head": head, "counts": counts, "delta": delta,
                     "new_modules": added, "verdict": verdict}
-        if not snaps or snaps[-1].get("head") != head:
+        if snaps and snaps[-1].get("head") == head:
+            snaps[-1] = snapshot
+        else:
             snaps.append(snapshot)
         HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                            encoding="utf-8")
