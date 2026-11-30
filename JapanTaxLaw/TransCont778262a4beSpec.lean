@@ -1,0 +1,11 @@
+import JapanTaxLaw.TransCont778262a4be
+
+/-! Independent branch-form spec; agreement is universal over all Bool inputs. -/
+namespace JapanTaxLaw.TransCont778262a4be
+
+def specContinues (p o : Bool) : Bool := if p then o else false
+
+theorem agree (p o : Bool) : specContinues p o = continuesUnderOldRule p o := by
+  cases p <;> cases o <;> rfl
+
+end JapanTaxLaw.TransCont778262a4be

@@ -1015,6 +1015,14 @@ Queue: FULLY_VERIFIED=105301 unchanged (0 unbacked), PROVED_SCOPE=1691,
 NOT_STARTED=289860. 364 tests OK; lake build OK; 34 gates PASS / 0 FAIL / 0 SKIP.
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+Five further 100-unit transitional-guard batches (completed in a background
+job) added 500 units, failed=0. An inspected 「定めるところ」 slice (120 units)
+was found to be cross-references to calculations, not a clean semantic class,
+so no pipeline was added for it. Queue: FULLY_VERIFIED=105301 unchanged
+(0 unbacked), PROVED_SCOPE=2191, NOT_STARTED=289360. 364 tests OK; lake build OK;
+34 gates PASS / 0 FAIL / 0 SKIP.
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
