@@ -314,7 +314,7 @@ def spec_literals(spec_text: str) -> set[int]:
     """
     body = strip_comments(spec_text)
     cut = len(body)
-    for marker in ("example", "def agree"):
+    for marker in ("example", "theorem", "def agree", "lemma"):
         i = body.find(marker)
         if 0 <= i < cut:
             cut = i
