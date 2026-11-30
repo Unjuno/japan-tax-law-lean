@@ -2530,6 +2530,9 @@ import JapanTaxLaw.ShipRegistrationRateReduction4PerMilleTests
 import JapanTaxLaw.ShortMeasure180Days
 import JapanTaxLaw.ShortMeasure180DaysSpec
 import JapanTaxLaw.ShortMeasure180DaysTests
+import JapanTaxLaw.Showa59EarlyEnforcementRanges
+import JapanTaxLaw.Showa59EarlyEnforcementRangesSpec
+import JapanTaxLaw.Showa59EarlyEnforcementRangesTests
 import JapanTaxLaw.SignedAdjustmentAmount
 import JapanTaxLaw.SignedAdjustmentAmountSpec
 import JapanTaxLaw.SignedAdjustmentAmountTests
@@ -2972,6 +2975,3 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
-import JapanTaxLaw.Showa59EarlyEnforcementRanges
-import JapanTaxLaw.Showa59EarlyEnforcementRangesSpec
-import JapanTaxLaw.Showa59EarlyEnforcementRangesTests
