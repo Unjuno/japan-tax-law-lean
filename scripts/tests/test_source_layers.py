@@ -45,6 +45,20 @@ class LayerTests(unittest.TestCase):
         aux = {l["layer_id"] for l in self.reg["layers"] if l["auxiliary"]}
         self.assertEqual(aux, {"L3_TREATY", "L4_CIRCULAR", "L5_CASELAW"})
 
+    def test_acquisition_source_ids_are_unique(self):
+        """A duplicate source_id would double-count a versioned source.
+
+        A previously pinned treaty was re-acquired under the same source_id;
+        all byte/registry tests still passed and only the layer count was
+        inflated. Registry entries must identify a source once.
+        """
+        raw = json.loads((sl.REPO / "data" / "SOURCE_ACQUISITIONS.json").read_text(encoding="utf-8"))
+        ids = [e["source_id"] for e in raw["acquisitions"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for layer in self.reg["layers"]:
+            layer_ids = [e["source_id"] for e in sl.verified_acquisitions(layer["layer_id"])]
+            self.assertEqual(len(layer_ids), len(set(layer_ids)), layer["layer_id"])
+
     def test_treaty_acquisition_requires_matching_pinned_bytes(self):
         """A registry claim alone never counts as acquisition."""
         entries = sl.verified_acquisitions("L3_TREATY")
