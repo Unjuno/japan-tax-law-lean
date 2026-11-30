@@ -5703,6 +5703,11 @@ def checks():
 
     # InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
     yield ("inheritance tax law art.48-2(7) specified-goods matters delegation - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7279\u5b9a\u7269\u7d0d\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+    # law 341CO0000000005 art.12(3)(ii) — UncollectedGasWeightTax.lean
+    yield ("石油ガス税法施行令 12(3)二（領収不能重量×税率）↔ UncollectedGasWeightTax.lean",
+           "341CO0000000005", "article", "第十二条",
+           ['販売代金のうちに占める当該領収をすることができなくなつた販売代金の割合を販売代金の領収をすることができなくなつた課税石油ガスの重量に乗じて得た重量につき、当該課税石油ガスを石油ガスの充てん場から移出した日において適用された石油ガス税の税率により計算した金額'])
+
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
