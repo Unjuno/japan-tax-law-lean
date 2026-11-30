@@ -3,3 +3,5 @@
 - batch BulkShort70f91a3225f8: 300 short dispatch norms; gate scope only; shard=data\evidence_shards\long-dispatch-70f91a3225f8.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
 - batch BulkShortb38ef9dc7ee3: 300 short dispatch norms; gate scope only; shard=data\evidence_shards\long-dispatch-b38ef9dc7ee3.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
 - batch BulkShorte0619e94d6b4: 300 short dispatch norms; gate scope only; shard=data\evidence_shards\long-dispatch-e0619e94d6b4.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkShortdcda7bd737c2: 300 short dispatch norms; gate scope only; shard=data\evidence_shards\long-dispatch-dcda7bd737c2.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkShortca96bc959f14: 75 short dispatch norms; gate scope only; shard=data\evidence_shards\long-dispatch-ca96bc959f14.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
