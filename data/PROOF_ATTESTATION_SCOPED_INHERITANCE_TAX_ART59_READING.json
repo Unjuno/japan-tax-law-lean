@@ -1,0 +1,37 @@
+{
+  "commit": "da3edcd44300",
+  "jobs": {
+    "Build Lean project and check axioms": {
+      "conclusion": "success",
+      "job_url": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46308434974",
+      "required_steps": [
+        "Set up job",
+        "Run actions/checkout@v4",
+        "Install Lean toolchain",
+        "Build explicitly",
+        "No sorry/admit in adopted proofs",
+        "Axioms of key theorems",
+        "Reproducibility check 1 (clean build)",
+        "Reproducibility check 2 (clean build)",
+        "Post Run actions/checkout@v4",
+        "Complete job"
+      ]
+    }
+  },
+  "modules": {
+    "InheritanceTaxArt59SupplementaryReading.lean": {
+      "sha256": "d021b8b169176b572ad3b85fab85fd0565658ceff8d24d22f46bbfc037b540c0"
+    },
+    "InheritanceTaxArt59SupplementaryReadingSpec.lean": {
+      "sha256": "362b9475b82e2d07bd8baca87637fbf2a0a2b70de09d6f40d70bf952ece566fa"
+    },
+    "InheritanceTaxArt59SupplementaryReadingTests.lean": {
+      "sha256": "25938964887ff446848fa4ebadb2e424a3fb0a6132375efda63d94f5733e0564"
+    }
+  },
+  "note": "Scoped attestation: these modules were kernel-built successfully at commit da3edcd44 in workflow run 46308434974 (job 141489059807). Only the Lean job is attested; the semantic-audit job in that run failed and is NOT attested. scope=lean_job_only covers ONLY the Lean job.",
+  "run_conclusion": "lean_job_only",
+  "schema": 1,
+  "scope": "lean_job_only",
+  "workflow_run": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46308434974"
+}

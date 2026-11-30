@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 318
-- presence-facts-only complete: 318
-- NOT_STARTED: 318
+- articles with explicit pin: 322
+- presence-facts-only complete: 322
+- NOT_STARTED: 322
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
@@ -17,6 +17,9 @@ source positions. Human legal review is a separate axis and is pending.
 
 | law_id | article | module | presence | scoped | review | authoritative status |
 |---|---|---|---|---|---|---|
+| `346AC0000000089` | 第七条 | HalfTonPassengerCarClass | YES | YES | YES | NOT_STARTED |
+| `507M60000008043` | 第二条 | UnevenTaxRateClamp | YES | YES | YES | NOT_STARTED |
+| `504CO0000000372` | 第一条 | CarbonContentCeiling | YES | YES | YES | NOT_STARTED |
 | `504CO0000000372` | 第一条 | BoronContentInterval | YES | YES | YES | NOT_STARTED |
 | `407M50000200018` | 第一条 | PreparedRiceCerealMaterial | YES | YES | NO | NOT_STARTED |
 | `403M50000040054` | 第一条 | ElectronicTaxCollectionSystem | YES | YES | NO | NOT_STARTED |
@@ -335,3 +338,4 @@ source positions. Human legal review is a separate axis and is pending.
 | `417CO0000000289` | 第五条 | SeparateTariffApplication | YES | YES | NO | NOT_STARTED |
 | `337CO0000000135` | 第二十五条 | FirstDemandNoticeDate | YES | YES | NO | NOT_STARTED |
 | `347M50000008026` | 第一条 | AviationFuelGrantHalfFloor | YES | YES | NO | NOT_STARTED |
+| `325AC0000000073` | 59 | InheritanceTaxArt59SupplementaryReading | YES | NO | YES | NOT_STARTED |
