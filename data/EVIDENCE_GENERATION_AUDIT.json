@@ -429,7 +429,7 @@
     "BoronContentInterval": {
       "adversarial_review": true,
       "boundary_examples_found": 0,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [
         "七十九",
         "七百",
@@ -629,7 +629,7 @@
     "CarbonContentCeiling": {
       "adversarial_review": true,
       "boundary_examples_found": 0,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [
         "二十四"
       ],
@@ -1708,14 +1708,18 @@
     },
     "CustomsReducedGoodsExportWithinTwoYears": {
       "adversarial_review": false,
-      "boundary_examples_found": 0,
-      "independent_spec": false,
-      "kanji_literals": [],
-      "kernel_attested": false,
-      "kernel_decided_examples": 0,
+      "boundary_examples_found": 5,
+      "independent_spec": true,
+      "kanji_literals": [
+        "二"
+      ],
+      "kernel_attested": true,
+      "kernel_decided_examples": 17,
       "needles_scoped": true,
       "scoped_article_chars": 432,
-      "spec_literals": []
+      "spec_literals": [
+        2
+      ]
     },
     "CustomsReportPenaltyCeiling50k": {
       "adversarial_review": true,
@@ -3454,7 +3458,7 @@
     "FifthWheelGrossWeight": {
       "adversarial_review": true,
       "boundary_examples_found": 2,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [],
       "kernel_attested": true,
       "kernel_decided_examples": 11,
@@ -4111,7 +4115,7 @@
     "HalfTonPassengerCarClass": {
       "adversarial_review": true,
       "boundary_examples_found": 0,
-      "independent_spec": false,
+      "independent_spec": true,
       "kanji_literals": [
         "六"
       ],
