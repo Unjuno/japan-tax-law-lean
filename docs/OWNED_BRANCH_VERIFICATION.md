@@ -933,6 +933,22 @@ $ lake build → Build completed successfully (524 jobs)
 $ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
 $ python scripts/ci/completion_gate.py → all-complete=False
 
+New `batch_long_dispatch_sharded_pipeline.py`: long-form (121-1200 char)
+generalization of the kind-specific dispatch gates for dependency-ready
+CONDITION/REFERENCE/EXCEPTION/DELEGATION/DEEMING/READING units that the
+keyword-specific long pipelines leave uncovered (2160 candidates). Same honest
+gate semantics, independent specs and unresolved-content records. 2 tests added.
+Five 300-unit batches verified=300 each, failed=0, into five shards.
+$ python scripts/ci/task_queue.py
+normative-unit queue: 396854 units; NOT_STARTED=292009, PARTIAL=0,
+PROVED_SCOPE=0, FULLY_VERIFIED=104843, BLOCKED=2
+$ python scripts/ci/verify_queue_invariants.py → 12/12 PASS; FULLY_VERIFIED=104843 axes=11 unbacked=0
+$ python scripts/ci/check_evidence_artifacts.py → units=104843 missing=0
+$ python -m unittest discover -s scripts/tests -t . → 350 tests, OK
+$ lake build → Build completed successfully (524 jobs)
+$ python scripts/ci/run_python_gates.py → 34 PASS / 0 FAIL / 0 SKIP
+$ python scripts/ci/completion_gate.py → all-complete=False
+
 The 47th unit was promoted from PROVED_SCOPE after the adversarial
 needle-reuse finding was resolved by STRUCTURAL identity rather than text:
 `scripts/ci/resolve_gift_needle_ambiguity.py` re-extracted both pinned articles
