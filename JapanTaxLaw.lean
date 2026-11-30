@@ -2030,6 +2030,9 @@ import JapanTaxLaw.OptionExercise12MTests
 import JapanTaxLaw.OrganizationChangeNetAssets
 import JapanTaxLaw.OrganizationChangeNetAssetsSpec
 import JapanTaxLaw.OrganizationChangeNetAssetsTests
+import JapanTaxLaw.OriginDelegationTarget
+import JapanTaxLaw.OriginDelegationTargetSpec
+import JapanTaxLaw.OriginDelegationTargetTests
 import JapanTaxLaw.OverseasMarketPriceCeiling
 import JapanTaxLaw.OverseasMarketPriceCeilingSpec
 import JapanTaxLaw.OverseasMarketPriceCeilingTests
@@ -2990,6 +2993,3 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
-import JapanTaxLaw.OriginDelegationTarget
-import JapanTaxLaw.OriginDelegationTargetSpec
-import JapanTaxLaw.OriginDelegationTargetTests
