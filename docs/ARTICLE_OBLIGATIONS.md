@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 327
-- presence-facts-only complete: 327
-- NOT_STARTED: 327
+- articles with explicit pin: 328
+- presence-facts-only complete: 328
+- NOT_STARTED: 328
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
