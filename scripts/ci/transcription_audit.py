@@ -91,6 +91,8 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # SugarContentFloor40 — sugar
+    yield ("SugarContentFloor40 ↔ SugarContentFloor40.lean", "344M50000040016", "article", "第十条", ["全重量の百分の四十以上のしよ糖"])
     # ExamScoreThreshold45 — 沖縄復帰特別措置省令 art.15（試験成績45%下限）
     yield ("沖縄復帰特別措置省令 art.15（試験成績45%下限） ↔ ExamScoreThreshold45.lean", "347M50000040044", "article", "第十五条", ["総点数の百分の四十五以上"])
     # AuctionDepositFloor10 — 国税徴収法 art.100（公売保証金＝見積価額の10%以上）
