@@ -17,6 +17,7 @@ source positions. Human legal review is a separate axis and is pending.
 
 | law_id | article | module | presence | scoped | review | authoritative status |
 |---|---|---|---|---|---|---|
+| `347M50000040044` | 第十五条 | ExamScoreThreshold45 | YES | YES | YES | NOT_STARTED |
 | `334AC0000000147` | 第百条 | AuctionDepositFloor10 | YES | YES | YES | NOT_STARTED |
 | `346AC0000000089` | 第七条 | HalfTonPassengerCarClass | YES | YES | YES | NOT_STARTED |
 | `507M60000008043` | 第二条 | UnevenTaxRateClamp | YES | YES | YES | NOT_STARTED |

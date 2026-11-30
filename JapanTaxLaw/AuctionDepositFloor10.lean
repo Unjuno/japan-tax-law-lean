@@ -10,7 +10,7 @@ Pinned: law 334AC0000000147, raw snapshot pinned in INVENTORY, Article 100.
 Variables (Nat, unit 円):
   `estimate` = 見積価額, `deposit` = 公売保証金.
   `atLeastTenPercent estimate deposit := estimate <= 10 * deposit`
-  (equivalent to `deposit >= estimate / 10` without Nat division).
+  Equivalently `deposit >= ⌈estimate / 10⌉` (ceiling, not Nat floor division).
 
 Scope: ONLY the numeric floor. Valuation method, auction procedure and the
 other deposit modes are NOT MODELLED. No `sorry`, `admit`, `axiom`.
