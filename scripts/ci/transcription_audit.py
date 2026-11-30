@@ -5693,6 +5693,12 @@ def checks():
     # InheritanceTaxArt43CollectionRefundMattersDelegation.lean - InheritanceTaxArt43CollectionRefundMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
     yield ("inheritance tax law art.43 collection-refund matters delegation - InheritanceTaxArt43CollectionRefundMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u8ca1\u7523\u306e\u53ce\u7d0d\u53c8\u306f\u904e\u8aa4\u7d0d\u984d\u306e\u9084\u4ed8\u306b\u95a2\u3059\u308b\u624b\u7d9a\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # InheritanceTaxArt52ExtensionInterestDelegation.lean - InheritanceTaxArt52ExtensionInterestDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.52(6) extension-interest calculation delegation - InheritanceTaxArt52ExtensionInterestDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u5ef6\u7d0d\u306e\u8a31\u53ef\u3001\u5374\u4e0b\u3001\u53d6\u4e0b\u3052\u53c8\u306f\u53d6\u6d88\u3057\u306b\u4fc2\u308b\u5229\u5b50\u7a0e\u306e\u984d\u306e\u8a08\u7b97\u306b\u3064\u3044\u3066\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
+    # InheritanceTaxArt2TransitionalMeasuresDelegation.lean - InheritanceTaxArt2TransitionalMeasuresDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.2 supplementary transitional measures delegation - InheritanceTaxArt2TransitionalMeasuresDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u306e\u6cd5\u5f8b\u306e\u65bd\u884c\u306b\u95a2\u3057\u5fc5\u8981\u306a\u7d4c\u904e\u63aa\u7f6e\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
