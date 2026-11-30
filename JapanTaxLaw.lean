@@ -76,6 +76,9 @@ import JapanTaxLaw.ArrearsChargeRoundingTests
 import JapanTaxLaw.AtaCarnetReportPenaltyCeiling50k
 import JapanTaxLaw.AtaCarnetReportPenaltyCeiling50kSpec
 import JapanTaxLaw.AtaCarnetReportPenaltyCeiling50kTests
+import JapanTaxLaw.AuctionDepositFloor10
+import JapanTaxLaw.AuctionDepositFloor10Spec
+import JapanTaxLaw.AuctionDepositFloor10Tests
 import JapanTaxLaw.AuctionDepositValuation
 import JapanTaxLaw.AuctionDepositValuationSpec
 import JapanTaxLaw.AuctionDepositValuationTests

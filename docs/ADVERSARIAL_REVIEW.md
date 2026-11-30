@@ -16531,3 +16531,11 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 8  substitutions すべて、非対象不変、冪等、長さ保存、対象クリア、75/100 の 0/74/75/76 境界。D=PASS。
 - **C/U**: 発動条件、第十四条の実質計算、総務省令で定める率、他の調整額・他項は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+### AuctionDepositFloor10.lean — 国税徴収法 art.100（公売保証金の10%下限）— Batch EA18
+
+- **pin**: law `334AC0000000147`, article 第百条; needle「見積価額の百分の十以上の額」.
+- **独立再抽出**: 保証金 >= 見積価額 × 0.1 を整数化し `estimate <= 10 * deposit` で表現。独立仕様 `10 * estimate <= 100 * deposit` を、加法ではなく乗法の初等的キャンセル補題で照合（公理依存なし）。
+- **H/T/D**: 1000/100 成立、1000/99 不成立、100/10 成立、100/9 不成立、0/0 成立。D=PASS。
+- **C/U**: 見積価額の算定・公売手続・他の保証金方法は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
