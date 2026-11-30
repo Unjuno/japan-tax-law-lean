@@ -2748,6 +2748,9 @@ import JapanTaxLaw.TariffQuotaAmountTests
 import JapanTaxLaw.TariffQuotaSystemEnforcementDate
 import JapanTaxLaw.TariffQuotaSystemEnforcementDateSpec
 import JapanTaxLaw.TariffQuotaSystemEnforcementDateTests
+import JapanTaxLaw.TariffRateReadingScope
+import JapanTaxLaw.TariffRateReadingScopeSpec
+import JapanTaxLaw.TariffRateReadingScopeTests
 import JapanTaxLaw.TaxAccountantBalanceSheetUnits
 import JapanTaxLaw.TaxAccountantBalanceSheetUnitsSpec
 import JapanTaxLaw.TaxAccountantBalanceSheetUnitsTests
@@ -2987,6 +2990,3 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
-import JapanTaxLaw.TariffRateReadingScope
-import JapanTaxLaw.TariffRateReadingScopeSpec
-import JapanTaxLaw.TariffRateReadingScopeTests
