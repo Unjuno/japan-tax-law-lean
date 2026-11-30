@@ -2234,6 +2234,33 @@ with stale counts; `progress_ledger.py` now recomputes when current queue counts
 differ from the recorded snapshot. After both fixes: `17/17 invariants passed`,
 `progress: COUNTED; NOT_STARTED delta -14; new modules 15`.
 
+### Ninety-first iteration (batch 411)
+
+An eighty-second delegated agent produced five units (`InheritanceTax19SevenInclusive`,
+`InheritanceTax66_2FiveInclusive`, `LocalTax609FiveHundredThousandStrict`,
+`73_14TwoInclusive`, `321_8TenInclusive`) with independent specs, kernel tests,
+scoped needles and batch-411 review; build 3198 jobs, transcription 1020/1020
+with zero FAIL, invariants 17/17. Two fresh 相続税法 units survived; an art. 21_7
+candidate was mined then rejected because every clean window is a rate-table
+clause (百分の四十/千分) where the single-literal gate cannot pass. Near-duplicate
+score via the shared exact helper maxed at 0.5657 (threshold 0.85 unchanged).
+
+CI run `46354649967` on `20632f8b9b` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T91.json` binds 15 module hashes from committed
+blobs at that commit to that green run. Regeneration evidenced 43 distinct
+queue units (shared inheritance-tax needles), the largest single delta so far.
+
+```
+before: FULLY_VERIFIED=2142 NOT_STARTED=394707 evidence=2145
+after:  FULLY_VERIFIED=2185 NOT_STARTED=394664 evidence=2188
+delta:  FULLY_VERIFIED=+43 NOT_STARTED=-43  evidence=+43
+progress_ledger: COUNTED; NOT_STARTED delta -43; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. Module-scanning ledgers are excluded from this evidence commit
+because batch 413 is present uncommitted in the same worktree.
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
