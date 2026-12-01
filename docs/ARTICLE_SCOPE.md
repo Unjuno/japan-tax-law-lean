@@ -879,5 +879,5 @@ never a completion gate or a semantic/legal claim.
 | `337CO0000000135` | 第二十五条 | 3 | 3 | PASS |
 | `143AC0000000054` | (file-level) | 3 | 3 | PASS |
 | `347M50000008026` | 第一条 | 2 | 2 | PASS |
-| `404M50000008008` | 第三条 | 3 | 3 | PASS |
+| `507M60000040031` | 第五条 | 3 | 3 | PASS |
 | `325AC0000000073` | 59 | 3 | 3 | FAIL |
