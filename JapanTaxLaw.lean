@@ -2303,6 +2303,9 @@ import JapanTaxLaw.RateReading20To10Tests
 import JapanTaxLaw.RateReading20To25
 import JapanTaxLaw.RateReading20To25Spec
 import JapanTaxLaw.RateReading20To25Tests
+import JapanTaxLaw.RateTruncateTenPercent
+import JapanTaxLaw.RateTruncateTenPercentSpec
+import JapanTaxLaw.RateTruncateTenPercentTests
 import JapanTaxLaw.RatioCapAtOne
 import JapanTaxLaw.RatioCapAtOneSpec
 import JapanTaxLaw.RatioCapAtOneTests
@@ -3074,6 +3077,9 @@ import JapanTaxLaw.WeightInterval5M25MTests
 import JapanTaxLaw.WeightTaxTransfer
 import JapanTaxLaw.WeightTaxTransferSpec
 import JapanTaxLaw.WeightTaxTransferTests
+import JapanTaxLaw.WeldedJointAntidumpingRate
+import JapanTaxLaw.WeldedJointAntidumpingRateSpec
+import JapanTaxLaw.WeldedJointAntidumpingRateTests
 import JapanTaxLaw.WidowDependentIncomeCeiling5M
 import JapanTaxLaw.WidowDependentIncomeCeiling5MSpec
 import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
