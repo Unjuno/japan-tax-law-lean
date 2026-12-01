@@ -18214,6 +18214,32 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle in clause + all spec numerals in scoped article: ['その金額が二百万円を超える場合には、二百万円']; verbatim spellings found in scoped 原文 = {\"100\": [\"百\"], \"100000\": [], \"10000000\": [], \"110000\": [], \"130000\": [], \"150000\": [], \"2\": [\"二\"], \"2000000\": [\"二百万\"], \"220000\": [], \"24000000\": [], \"24500000\": [], \"25000000\": [], \"260000\": [], \"290000\": [], \"300000\": [], \"330000\": [], \"380000\": [], \"4\": [], \"430000\": [], \"5\": [], \"530000\": [], \"9000000\": [], \"9500000\": []}; statutory rate = none; needles scoped",
       "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:34/Article#34/Paragraph#1/Item#2/ItemSentence/Column#2/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/LocalIncomeTaxTests.lean sha256=017a1f256a089f692a0f6f7c5971879339d07ba26a588ff0ae0a6c3d01450104 (55 kernel-decided examples)"
+    },
+    "NORM|a14924ee5bcab876da76d67ebe858fae269f4c50816c3799260e3014f57e53c3": {
+      "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:72_49_12/Article#72_49_12/Paragraph#16/ParagraphSentence/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary for calculating individual business income are prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS local tax law LocalTaxArt72_49_12IndividualBusinessIncomeDelegation; all checks green at recording time (whole-law transcription audit); whole-law file locator; needle unique; exact codepoints; law identity 325AC0000000226 Act",
+      "independent_spec": "JapanTaxLaw/LocalTaxArt72_49_12IndividualBusinessIncomeDelegationSpec.lean sha256=6e446fc64f79b8063058a72910a3ac93afd96f427207871cbe27599dcea6165e (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/LocalTaxArt72_49_12IndividualBusinessIncomeDelegation.lean sha256=66f605bc44055ec9ccf43517ce74765fe6980eeab61f5297727b42e0ad4dad9e (地方税法 art.72の49の12(16) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_LocalTaxArt72_49_12IndividualBusinessIncomeDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/LocalTaxArt72_49_12IndividualBusinessIncomeDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/LocalTaxArt72_49_12IndividualBusinessIncomeDelegationTests.lean sha256=d2c38d92414c3c0e609d403af91006f0a906e5d14ddef43c8f31682c39e053fb (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_LocalTaxArt72_49_12IndividualBusinessIncomeDelegation.md — NO FINDINGS with all 15 mandated checks independently reproduced from authoritative sources for both units (raw law JSON, INVENTORY, task queue, audit helper, #print axioms probe and full lean build). Verdict recorded before completion claim; human legal review remains pending."
+    },
+    "NORM|1cc884a2e4a5e53de610fbe654442bcc0d09039b399d2c3aa5417cb7053c417e": {
+      "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:72_80_2/Article#72_80_2/Paragraph#6/ParagraphSentence/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary for applying this section to trustees of corporate-tax trusts are prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS local tax law LocalTaxArt72_80_2CorporateTrustApplicationDelegation; all checks green at recording time (whole-law transcription audit); whole-law file locator; needle unique; exact codepoints; law identity 325AC0000000226 Act",
+      "independent_spec": "JapanTaxLaw/LocalTaxArt72_80_2CorporateTrustApplicationDelegationSpec.lean sha256=82446842426ea26be421dd974d4f00484cb06db78365efaeb9af8acd97b97d72 (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/LocalTaxArt72_80_2CorporateTrustApplicationDelegation.lean sha256=a108fbeb64074f118bead10a7d7708f1d483669fb27b95bcadaa47f23e79cdac (地方税法 art.72の80の2(6) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_LocalTaxArt72_80_2CorporateTrustApplicationDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/LocalTaxArt72_80_2CorporateTrustApplicationDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/LocalTaxArt72_80_2CorporateTrustApplicationDelegationTests.lean sha256=cb983125e131ef2578a63c932335753f9afee8444234be9869157781ecef1d18 (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_LocalTaxArt72_80_2CorporateTrustApplicationDelegation.md — NO FINDINGS with all 15 mandated checks independently reproduced from authoritative sources for both units (raw law JSON, INVENTORY, task queue, audit helper, #print axioms probe and full lean build). Verdict recorded before completion claim; human legal review remains pending."
     }
   }
 }
