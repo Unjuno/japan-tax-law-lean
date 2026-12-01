@@ -743,6 +743,9 @@ import JapanTaxLaw.DeceasedUnder70Tests
 import JapanTaxLaw.DeemedCapitalGainsCost
 import JapanTaxLaw.DeemedCapitalGainsCostSpec
 import JapanTaxLaw.DeemedCapitalGainsCostTests
+import JapanTaxLaw.DefenseCorpPublicCapital100M
+import JapanTaxLaw.DefenseCorpPublicCapital100MSpec
+import JapanTaxLaw.DefenseCorpPublicCapital100MTests
 import JapanTaxLaw.DefenseCorpShortfallSum
 import JapanTaxLaw.DefenseCorpShortfallSumSpec
 import JapanTaxLaw.DefenseCorpShortfallSumTests
