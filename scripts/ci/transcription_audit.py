@@ -91,6 +91,12 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # SugarContentFloor40 — sugar
+    yield ("SugarContentFloor40 ↔ SugarContentFloor40.lean", "344M50000040016", "article", "第十条", ["全重量の百分の四十以上のしよ糖"])
+    # ExamScoreThreshold45 — 沖縄復帰特別措置省令 art.15（試験成績45%下限）
+    yield ("沖縄復帰特別措置省令 art.15（試験成績45%下限） ↔ ExamScoreThreshold45.lean", "347M50000040044", "article", "第十五条", ["総点数の百分の四十五以上"])
+    # AuctionDepositFloor10 — 国税徴収法 art.100（公売保証金＝見積価額の10%以上）
+    yield ("国税徴収法 art.100（公売保証金＝見積価額の10%以上） ↔ AuctionDepositFloor10.lean", "334AC0000000147", "article", "第百条", ["見積価額の百分の十以上の額"])
     # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
     yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
            "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
@@ -5607,6 +5613,11 @@ def checks():
     yield ("航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean",
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
+
+    # 防衛特別法人税省令 art.5(2)(1) — DefenseCorpPublicCapital100M.lean
+    yield ("防衛特別法人税省令 5(2)(1)（設立時資本一億円超）↔ DefenseCorpPublicCapital100M.lean",
+           "507M60000040031", "article", "第五条",
+           ['その設立の時における資本金の額又は出資金の額が一億円を超える法人（公益法人等（法人税法第二条第六号に規定する公益法人等をいう。次号及び第三号において同じ。）を除く。）'])
 
 
     # InheritanceTaxArt59SupplementaryReading — 相続税法 附則59(5) 読替え
