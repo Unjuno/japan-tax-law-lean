@@ -2893,6 +2893,9 @@ import JapanTaxLaw.TaxService15YearsTests
 import JapanTaxLaw.TaxableQuantityResidual
 import JapanTaxLaw.TaxableQuantityResidualSpec
 import JapanTaxLaw.TaxableQuantityResidualTests
+import JapanTaxLaw.TaxableSalesRatio80
+import JapanTaxLaw.TaxableSalesRatio80Spec
+import JapanTaxLaw.TaxableSalesRatio80Tests
 import JapanTaxLaw.TaxationPeriod
 import JapanTaxLaw.TaxationPeriodSpec
 import JapanTaxLaw.TaxationPeriodTests
