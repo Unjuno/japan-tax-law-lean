@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 218 | 327 | 66.67% |
+| laws with >=1 pinned literal check | 217 | 327 | 66.36% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 867 | n/a | n/a |
-| distinct article pins | 249 | 42584 | 0.58% |
+| pinned literal checks | 869 | n/a | n/a |
+| distinct article pins | 251 | 42584 | 0.59% |
 | pinned Lean modules (cross-law) | 1429 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1617 |
+| unpinned Lean modules (not counted as verified) | 1620 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -224,7 +224,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `347CO0000000167` 航空機燃料譲与税法施行令
 - `347M50000008013` 沖縄の復帰に伴う地方税法等の適用の特別措置等に関する省令
 - `347M50000008026` 航空機燃料譲与税法施行規則
-- `347M50000040023` 酒類用粗留アルコール等の関税割当制度に関する省令
 - `347M50000040042` 沖縄の復帰に伴う国税関係法令の適用の特別措置等に関する省令
 - `347M50000040044` 沖繩の復帰に伴う国税関係以外の大蔵省関係法令の適用の特別措置等に関する省令
 - `347M50010000033` 沖縄県の区域における製造用原料品の減免税割当制度に関する省令
