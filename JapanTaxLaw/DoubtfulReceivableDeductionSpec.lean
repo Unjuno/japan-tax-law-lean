@@ -4,7 +4,7 @@ import JapanTaxLaw.DoubtfulReceivableDeduction
 The only bridge is the universal kernel-checked omega theorem `agreeBookedAmount`. -/
 namespace JapanTaxLaw.DoubtfulReceivableDeduction
 
-@[reducible] def specBooked (receivable estimate : Nat) : Nat :=
+def specBooked (receivable estimate : Nat) : Nat :=
   if estimate <= receivable then receivable - estimate else 0
 
 theorem agreeBookedAmount (receivable estimate : Nat) :
