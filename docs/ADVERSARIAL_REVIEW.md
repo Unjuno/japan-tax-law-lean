@@ -16547,3 +16547,11 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **C/U**: 第十四条の60%/40%合格基準、7月単位の端数処理、年数加算・30年上限・試験手続は NOT MODELLED。本45%は合格線ではなく加算適格ゲート。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
 
+### SugarContentFloor40.lean — 関税定率法施行規則 art.10（しよ糖40%以上）— Batch EA20
+
+- **pin**: law `344M50000040016`, article 10; needle「全重量の百分の四十以上のしよ糖」.
+- **独立再抽出**: しよ糖重量 >= 全重量 × 0.40 を `40 * total <= 100 * sugar` で表現。独立仕様は既約分数 `2 * total <= 5 * sugar`。乗法キャンセル補題で照合（公理依存なし）。
+- **H/T/D**: 100/40 成立、100/39 不成立、200/80 成立、200/79 不成立、0/0 成立。D=PASS。
+- **C/U**: 税率区分・他の成分要件・測定方法は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
