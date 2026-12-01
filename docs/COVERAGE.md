@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 860 | n/a | n/a |
-| distinct article pins | 248 | 42584 | 0.58% |
-| pinned Lean modules (cross-law) | 1385 | n/a | n/a |
+| pinned literal checks | 871 | n/a | n/a |
+| distinct article pins | 252 | 42584 | 0.59% |
+| pinned Lean modules (cross-law) | 1442 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1559 |
+| unpinned Lean modules (not counted as verified) | 1646 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -140,7 +140,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `329AC0000000061` 関税法
 - `329AC0000000112` 日本国とアメリカ合衆国との間の相互防衛援助協定の実施に伴う関税法等の臨時特例に関する法律
 - `329AC0000000149` 日本国における国際連合の軍隊の地位に関する協定の実施に伴う所得税法等の臨時特例に関する法律
-- `329AC0000000188` 日本国における国際連合の軍隊の地位に関する協定の実施に伴う地方税法の臨時特例に関する法律
 - `329AC0000000194` 遺産、相続及び贈与に対する租税に関する二重課税の回避及び脱税の防止のための日本国とアメリカ合衆国との間の条約の実施に伴う相続税法の特例等に関する法律
 - `329CO0000000051` 国税収納金整理資金に関する法律施行令
 - `329CO0000000150` 関税法施行令
@@ -324,6 +323,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `507CO0000000095` 黒鉛電極に対して課する不当廉売関税に関する政令
 - `507CO0000000134` 防衛特別法人税に関する政令
 - `507M60000008043` 地方団体に対して交付すべき令和七年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令
+- `507M60000040031` 防衛特別法人税に関する省令
 - `508CO0000000224` ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令
 - `508CO0000000254` 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令
 - `508M60000008066` 地方団体に対して交付すべき令和八年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令
