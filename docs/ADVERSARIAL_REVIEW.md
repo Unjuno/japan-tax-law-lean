@@ -16555,3 +16555,10 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **C/U**: 税率区分・他の成分要件・測定方法は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
 
+### TaxableSalesRatio80.lean — 消費税法施行令 art.182の2（課税売上割合80%以上）— Batch EA23
+
+- **pin**: law `340CO0000000096`, article 182の2; needle「百分の八十以上」.
+- **独立再抽出**: 課税売上 >= 総売上 × 0.80 を `80 * total <= 100 * taxable` で表現。独立仕様 `4 * total <= 5 * taxable`。乗法キャンセル補題で照合（公理依存なし）。
+- **H/T/D**: 100/80 成立、100/79 不成立、200/160 成立、200/159 不成立、0/0 成立。D=PASS。
+- **C/U**: 適格年判定・資産関連控除・他の消費税規定は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
