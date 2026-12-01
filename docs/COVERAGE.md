@@ -64,13 +64,13 @@ and must never be merged into the 'laws in ledger' completion rate.
 |---|---:|---:|---:|
 | pinned literal checks | 870 | n/a | n/a |
 | distinct article pins | 252 | 42584 | 0.59% |
-| pinned Lean modules (cross-law) | 1430 | n/a | n/a |
+| pinned Lean modules (cross-law) | 1432 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1622 |
+| unpinned Lean modules (not counted as verified) | 1626 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -224,7 +224,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `347CO0000000167` 航空機燃料譲与税法施行令
 - `347M50000008013` 沖縄の復帰に伴う地方税法等の適用の特別措置等に関する省令
 - `347M50000008026` 航空機燃料譲与税法施行規則
-- `347M50000040023` 酒類用粗留アルコール等の関税割当制度に関する省令
 - `347M50000040042` 沖縄の復帰に伴う国税関係法令の適用の特別措置等に関する省令
 - `347M50000040044` 沖繩の復帰に伴う国税関係以外の大蔵省関係法令の適用の特別措置等に関する省令
 - `347M50010000033` 沖縄県の区域における製造用原料品の減免税割当制度に関する省令
@@ -324,6 +323,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `507CO0000000095` 黒鉛電極に対して課する不当廉売関税に関する政令
 - `507CO0000000134` 防衛特別法人税に関する政令
 - `507M60000008043` 地方団体に対して交付すべき令和七年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令
+- `507M60000040031` 防衛特別法人税に関する省令
 - `508CO0000000224` ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令
 - `508CO0000000254` 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令
 - `508M60000008066` 地方団体に対して交付すべき令和八年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令

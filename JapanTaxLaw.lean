@@ -371,6 +371,9 @@ import JapanTaxLaw.CourseHoursThresholdTests
 import JapanTaxLaw.CourseUnits31
 import JapanTaxLaw.CourseUnits31Spec
 import JapanTaxLaw.CourseUnits31Tests
+import JapanTaxLaw.CovidLocalTaxGrantThousandRounding
+import JapanTaxLaw.CovidLocalTaxGrantThousandRoundingSpec
+import JapanTaxLaw.CovidLocalTaxGrantThousandRoundingTests
 import JapanTaxLaw.CrossSection15mm
 import JapanTaxLaw.CrossSection15mmSpec
 import JapanTaxLaw.CrossSection15mmTests
@@ -740,6 +743,9 @@ import JapanTaxLaw.DeceasedUnder70Tests
 import JapanTaxLaw.DeemedCapitalGainsCost
 import JapanTaxLaw.DeemedCapitalGainsCostSpec
 import JapanTaxLaw.DeemedCapitalGainsCostTests
+import JapanTaxLaw.DefenseCorpPublicCapital100M
+import JapanTaxLaw.DefenseCorpPublicCapital100MSpec
+import JapanTaxLaw.DefenseCorpPublicCapital100MTests
 import JapanTaxLaw.DefenseCorpShortfallSum
 import JapanTaxLaw.DefenseCorpShortfallSumSpec
 import JapanTaxLaw.DefenseCorpShortfallSumTests
@@ -3050,3 +3056,6 @@ import JapanTaxLaw.WidowDependentIncomeCeiling5MTests
 import JapanTaxLaw.WirePitch165nm
 import JapanTaxLaw.WirePitch165nmSpec
 import JapanTaxLaw.WirePitch165nmTests
+import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15
+import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15Spec
+import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15Tests
