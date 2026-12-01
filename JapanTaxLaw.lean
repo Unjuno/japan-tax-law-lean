@@ -1071,6 +1071,9 @@ import JapanTaxLaw.FreeTradeZoneReadingTests
 import JapanTaxLaw.FreshCheeseCardQualification
 import JapanTaxLaw.FreshCheeseCardQualificationSpec
 import JapanTaxLaw.FreshCheeseCardQualificationTests
+import JapanTaxLaw.FukushimaCertifiedLandWindow1Y
+import JapanTaxLaw.FukushimaCertifiedLandWindow1YSpec
+import JapanTaxLaw.FukushimaCertifiedLandWindow1YTests
 import JapanTaxLaw.GasolineDeduction
 import JapanTaxLaw.GasolineDeductionSpec
 import JapanTaxLaw.GasolineDeductionTests
