@@ -2042,6 +2042,9 @@ import JapanTaxLaw.OkinawaEquip5MTests
 import JapanTaxLaw.OkinawaExamPass
 import JapanTaxLaw.OkinawaExamPassSpec
 import JapanTaxLaw.OkinawaExamPassTests
+import JapanTaxLaw.OkinawaFacilityCostExceeds50M
+import JapanTaxLaw.OkinawaFacilityCostExceeds50MSpec
+import JapanTaxLaw.OkinawaFacilityCostExceeds50MTests
 import JapanTaxLaw.OkinawaShochu1300kL
 import JapanTaxLaw.OkinawaShochu1300kLSpec
 import JapanTaxLaw.OkinawaShochu1300kLTests
