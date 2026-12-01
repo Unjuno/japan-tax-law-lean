@@ -314,7 +314,7 @@ def spec_literals(spec_text: str) -> set[int]:
     """
     body = strip_comments(spec_text)
     cut = len(body)
-    for marker in ("example", "def agree"):
+    for marker in ("example", "theorem", "def agree", "lemma"):
         i = body.find(marker)
         if 0 <= i < cut:
             cut = i
@@ -327,13 +327,14 @@ def spec_literals(spec_text: str) -> set[int]:
     return out
 
 
+ATTR = r"(?:@\[[^\]]*\]\s*)*"
 def impl_defs(impl_text: str) -> set[str]:
-    return set(re.findall(r"^\s*def\s+([A-Za-z]\w*)", strip_comments(impl_text), re.M))
+    return set(re.findall(r"^\s*" + ATTR + r"def\s+([A-Za-z]\w*)", strip_comments(impl_text), re.M))
 
 
 # Independent formulas appear as `specFoo`, `fooSpec`, `closedTax` or
 # `fooTax`. Agreement/grid helpers are excluded by independent_spec_ok.
-def_spec_re = re.compile(r"^\s*def\s+(?:spec\w+|\w+Spec|closed\w+|\w+Tax)\b", re.M)
+def_spec_re = re.compile(r"^\s*" + ATTR + r"def\s+(?:spec\w+|\w+Spec|closed\w+|\w+Tax)\b", re.M)
 
 
 def independent_spec_ok(spec_text: str, impl_text: str) -> bool:
@@ -348,10 +349,10 @@ def independent_spec_ok(spec_text: str, impl_text: str) -> bool:
     """
     body = strip_comments(spec_text)
     # Split into top-level declaration blocks.
-    blocks = re.split(r"(?=^\s*(?:def|example|theorem)\s)", body, flags=re.M)
+    blocks = re.split(r"(?=^\s*" + ATTR + r"(?:def|example|theorem)\s)", body, flags=re.M)
     independent = []
     for block in blocks:
-        m = re.match(r"\s*def\s+(\w+)", block)
+        m = re.match(r"\s*" + ATTR + r"def\s+(\w+)", block)
         if not m:
             continue
         name = m.group(1)
@@ -629,6 +630,15 @@ def build() -> dict:
     sub["laws"] = [l for l in inv.get("laws", []) if l.get("law_id") in law_ids]
     tasks = tq.build_tasks(sub)
 
+    # Index once by (law_id, article). The old inner scan was O(modules x units)
+    # (~1800 x 396k), making a ledger regeneration take tens of minutes and
+    # repeatedly losing atomic-landing races to concurrent commits. Same
+    # membership, sub-second lookup. (Directive §1/§5 measurement infrastructure.)
+    from collections import defaultdict
+    task_index = defaultdict(list)
+    for t in tasks:
+        task_index[(t.get("law_id"), t.get("article"))].append(t)
+
     units = {}
     detail = {}
     for base, info in modules.items():
@@ -678,9 +688,7 @@ def build() -> dict:
                 and n_examples >= 5 and boundary_examples >= 3):
             continue
 
-        for t in tasks:
-            if t.get("law_id") != info["law_id"] or t.get("article") != info["article"]:
-                continue
+        for t in task_index.get((info["law_id"], info["article"]), ()):
             pinned_uid = info.get("normative_id", "")
             if pinned_uid and t.get("normative_id") != pinned_uid:
                 continue

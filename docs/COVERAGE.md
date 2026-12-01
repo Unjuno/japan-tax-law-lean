@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 856 | n/a | n/a |
-| distinct article pins | 246 | 42584 | 0.58% |
-| pinned Lean modules (cross-law) | 1371 | n/a | n/a |
+| pinned literal checks | 871 | n/a | n/a |
+| distinct article pins | 252 | 42584 | 0.59% |
+| pinned Lean modules (cross-law) | 1434 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1531 |
+| unpinned Lean modules (not counted as verified) | 1630 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -305,7 +305,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `428CO0000000196` 水酸化カリウムに対して課する不当廉売関税に関する政令
 - `428M60000048005` 外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行規則
 - `429CO0000000234` 高重合度ポリエチレンテレフタレートに対して課する不当廉売関税に関する政令
-- `429CO0000000324` 炭素鋼製突合せ溶接式継手に対して課する不当廉売関税に関する政令
 - `429M60000008030` 都及び特別区の標準税収入額の算定方法に関する省令
 - `430AC0000000016` 国際観光旅客税法
 - `430M60000040039` 国際観光旅客税法施行規則
@@ -324,6 +323,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `507CO0000000095` 黒鉛電極に対して課する不当廉売関税に関する政令
 - `507CO0000000134` 防衛特別法人税に関する政令
 - `507M60000008043` 地方団体に対して交付すべき令和七年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令
+- `507M60000040031` 防衛特別法人税に関する省令
 - `508CO0000000224` ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令
 - `508CO0000000254` 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令
 - `508M60000008066` 地方団体に対して交付すべき令和八年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令
