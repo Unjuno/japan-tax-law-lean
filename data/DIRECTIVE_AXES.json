@@ -12,43 +12,43 @@
   "axis_totals": {
     "BOUNDARY_CHECKED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1409,
-      "remaining_units": 395445
+      "achieved_units": 1410,
+      "remaining_units": 395444
     },
     "NORMS_FORMALIZED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1409,
-      "remaining_units": 395445
+      "achieved_units": 1410,
+      "remaining_units": 395444
     },
     "NORM_DECOMPOSED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1408,
-      "remaining_units": 395446
+      "achieved_units": 1409,
+      "remaining_units": 395445
     },
     "SOURCE_ACQUIRED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1409,
-      "remaining_units": 395445
+      "achieved_units": 1410,
+      "remaining_units": 395444
     },
     "SOURCE_AUDITED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1409,
-      "remaining_units": 395445
+      "achieved_units": 1410,
+      "remaining_units": 395444
     },
     "SPEC_IMPL_CORRESPONDENCE": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1409,
-      "remaining_units": 395445
+      "achieved_units": 1410,
+      "remaining_units": 395444
     },
     "STRUCTURE_IDENTIFIED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1403,
-      "remaining_units": 395451
+      "achieved_units": 1404,
+      "remaining_units": 395450
     },
     "VERSION_PINNED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1409,
-      "remaining_units": 395445
+      "achieved_units": 1410,
+      "remaining_units": 395444
     }
   },
   "detail_note": "Only units with substantive committed evidence are expanded; all other units take the NOT_STARTED / LEGAL_REVIEW_PENDING defaults, reproducible by regenerating build/task_queue.json with scripts/ci/task_queue.py.",
@@ -8096,6 +8096,41 @@
         "rounding": []
       },
       "revision": "337AC0000000066_20261101_507AC0000000013",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
+    "NORM|246a67a42516a454e7df2f7fc108debef44b46afd4aef3c1dd5e5f0e08115c11": {
+      "article": "21_7",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "325AC0000000073",
+      "norm_details": {
+        "amounts": [
+          "六百万円",
+          "四百万円"
+        ],
+        "conditions": [
+          "以下",
+          "超え"
+        ],
+        "delegations": [],
+        "effects": [],
+        "enforcement_dates": [],
+        "exceptions": [],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "325AC0000000073_20260401_506AC0000000008",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
@@ -47597,8 +47632,8 @@
     "enforcement_dates"
   ],
   "norm_detail_counts": {
-    "amounts": 338,
-    "conditions": 1136,
+    "amounts": 339,
+    "conditions": 1137,
     "delegations": 222,
     "effects": 450,
     "enforcement_dates": 33,
@@ -47609,13 +47644,13 @@
   "note": "Eight technical axes are tracked separately; full technical evidence does NOT establish human legal review or whole-article coverage. COMPUTABLE_SLICE_ONLY units are never counted as whole-article norms.",
   "schema": "directive_axes/v1",
   "scope_counts": {
-    "COMPUTABLE_SLICE_ONLY": 1403,
+    "COMPUTABLE_SLICE_ONLY": 1404,
     "FULL_ARTICLE": 6
   },
   "technical_status_counts": {
     "BLOCKED": 2,
-    "FULLY_VERIFIED": 1409,
-    "NOT_STARTED": 395443,
+    "FULLY_VERIFIED": 1410,
+    "NOT_STARTED": 395442,
     "PARTIAL": 0,
     "PROVED_SCOPE": 0
   },
