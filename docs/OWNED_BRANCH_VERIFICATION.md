@@ -1577,6 +1577,42 @@ lake env lean gift_axioms.lean:
   spec_impl_basic_deduction_agree — each "does not depend on any axioms"
 ```
 
+## Dependency-ready CONDITION/REFERENCE shard pipelines (no frozen-ledger writes)
+
+Added two new guarded, SHARD-WRITING pipelines for the remaining
+dependency-ready classified (non-UNRESOLVED) pools, which earlier
+main-ledger-rewriting bulk pipelines could not serve without mutating the
+frozen ledger:
+
+- `scripts/ci/batch_condition_sharded_pipeline.py` (kind=CONDITION): two-branch
+  dispatch `cond && effect`, `requires_both`, independent `if c then e else
+  false`, exhaustive Bool boundaries; condition + effect caller-established NOT
+  resolved; review `docs/BATCH_CONDITION_SHARDED_REVIEW.md`.
+- `scripts/ci/batch_reference_sharded_pipeline.py` (kind=REFERENCE): reference
+  dispatch `target && referenced`, `requires_both`, independent `if t then r
+  else false`, exhaustive Bool boundaries; referenced provisions NOT resolved;
+  review `docs/BATCH_REFERENCE_SHARDED_REVIEW.md`.
+
+Both select only NOT_STARTED, no unhandled conditions, no parsed dependencies
+(law name + article + enforcement version), source snapshot present, not already
+evidenced, not skipped; exclude pure parenthetical titles; kernel build +
+`#print axioms` scan rejecting Classical.choice / Quot.sound / sorryAx;
+per-unit verbatim source audit against pinned e-Gov JSON; full 11-axis evidence;
+appended via `evidence_store.append_shard`, never rewriting
+`data/verification_evidence.json`. A strictness mismatch was diagnosed: the
+reused bulk keyword/length filters matched 0 remaining units; the new pipelines
+select on the already-classified kind instead. Two tests each added. Run
+serially (no concurrent evidence writers).
+
+One 200-unit CONDITION batch + one 200-unit REFERENCE batch: verified=200+200,
+failed=0. Queue: FULLY_VERIFIED 105301 -> 105701 (+400), NOT_STARTED=287493,
+PROVED_SCOPE=3658 unchanged, BLOCKED=2; 12/12 invariants, unbacked=0.
+Evidence artifacts units=109359 missing=0; independent decomposition
+33652/33652 exact, mismatch=0, skipped=0. `lake build` 524/524 OK;
+`unittest discover` 376 tests OK; 34 gates PASS / 0 FAIL / 0 SKIP; coverage
+ledger deterministic after one regeneration. `completion_gate`
+all-complete=False; human legal review 0/3438; no legal-correctness claim.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.

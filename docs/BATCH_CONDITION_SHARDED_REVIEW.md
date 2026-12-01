@@ -1,0 +1,1 @@
+- batch BulkCondSha9e995ecb786: 200 conditional norms; dispatch scope only; shard=condition-a9e995ecb786.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.

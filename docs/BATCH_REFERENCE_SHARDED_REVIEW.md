@@ -1,0 +1,1 @@
+- batch BulkRefSh40f41a682678: 200 reference norms; dispatch scope only; shard=reference-40f41a682678.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
