@@ -4991,6 +4991,23 @@
         4000000
       ]
     },
+    "InheritanceTaxArt21_7Bracket4M6M": {
+      "adversarial_review": true,
+      "boundary_examples_found": 5,
+      "independent_spec": true,
+      "kanji_literals": [
+        "六百万",
+        "四百万"
+      ],
+      "kernel_attested": true,
+      "kernel_decided_examples": 10,
+      "needles_scoped": true,
+      "scoped_article_chars": 253,
+      "spec_literals": [
+        4000000,
+        6000000
+      ]
+    },
     "InheritanceTaxArt25LumpSumPremiumCondition": {
       "adversarial_review": false,
       "boundary_examples_found": 0,
@@ -8525,6 +8542,21 @@
       "needles_scoped": true,
       "scoped_article_chars": 80,
       "spec_literals": []
+    },
+    "QuotaApplicationCopyCountTwo": {
+      "adversarial_review": true,
+      "boundary_examples_found": 4,
+      "independent_spec": true,
+      "kanji_literals": [
+        "二"
+      ],
+      "kernel_attested": false,
+      "kernel_decided_examples": 7,
+      "needles_scoped": true,
+      "scoped_article_chars": 96,
+      "spec_literals": [
+        2
+      ]
     },
     "QuotaCertificateValidityPeriod": {
       "adversarial_review": true,
@@ -14940,6 +14972,23 @@
         "module": "GeneralTaxActArt66Excess3M",
         "spec_kanji_in_原文": [
           "三百万"
+        ]
+      },
+      "NORM|246a67a42516a454e7df2f7fc108debef44b46afd4aef3c1dd5e5f0e08115c11": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 10,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "InheritanceTaxArt21_7Bracket4M6M",
+        "spec_kanji_in_原文": [
+          "六百万",
+          "四百万"
         ]
       },
       "NORM|24a2d3e059f79b083a894a280b4cc8a6c5453e8e6090d899a0371b931cf2b058": {
@@ -35636,6 +35685,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"3000000\": [\"三百万\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/337AC0000000066_20261101_507AC0000000013.law.json#LawBody[2]/MainProvision/MainProvision[5]/Article:66/Article#66/Paragraph#3/Item#3/ItemSentence/Column#1/Sentence#1 sha256=6f8b43e168652d228066cda3389a3bf6823900a9268e6bf97297cb6b25189dee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/GeneralTaxActArt66Excess3MTests.lean sha256=8733ee3843f363a2f334db25cf1ec23d3f077a52087193c7ec64feb5126e763e (12 kernel-decided examples)"
+    },
+    "NORM|246a67a42516a454e7df2f7fc108debef44b46afd4aef3c1dd5e5f0e08115c11": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 10 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=325AC0000000073_20260401_506AC0000000008 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/InheritanceTaxArt21_7Bracket4M6M.lean sha256=4ff5865902c127bd7a503b49152b297e417babca113ec3de7ae89121494db968",
+      "independent_spec": "JapanTaxLaw/InheritanceTaxArt21_7Bracket4M6MSpec.lean sha256=2a6b1cdbf04dee36e1fca4c99f180b520c143c248f6ccb414b4706f366b8a104 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46579012985: commit aeec3aae750dfcf8bab88fee9f78e537e29c75c1, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [4000000, 6000000] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"4000000\": [\"四百万\"], \"6000000\": [\"六百万\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[1]/Article:21_7/Article#21_7/Paragraph#1/TableStruct/Table/TableRow/TableColumn/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/InheritanceTaxArt21_7Bracket4M6MTests.lean sha256=04f3eda80640b876864bd0625baa9f383874ad2075d20ed902c6b431a63c344c (10 kernel-decided examples)"
     },
     "NORM|24a2d3e059f79b083a894a280b4cc8a6c5453e8e6090d899a0371b931cf2b058": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

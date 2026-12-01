@@ -1460,6 +1460,11 @@ def checks():
     yield ("地方税法 art.20の3(3)（補償は請求日から三十日以内）↔ LocalTaxArt20_3CompensationWithinThirtyDays.lean (deadlineDays 30)",
            "325AC0000000226", "article", "第二十条の三",
            ["前項の補償は、市町村の請求があつた日から、遅くとも、三十日以内にしなければならない。"])
+    # 相続税法 art.21の7 表 — InheritanceTaxArt21_7Bracket4M6M.lean
+    yield ("相続税法 art.21の7 表（四百万円を超え六百万円以下の金額）↔ InheritanceTaxArt21_7Bracket4M6M.lean",
+           "325AC0000000073", "table_cell", "第二十一条の七",
+           ["四百万円を超え六百万円以下の金額", "第二十一条の七"])
+
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
