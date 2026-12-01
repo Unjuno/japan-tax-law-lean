@@ -899,6 +899,9 @@ import JapanTaxLaw.DutyFreeLightOilOrderEnforcementDateTests
 import JapanTaxLaw.DutyFreeTransfer
 import JapanTaxLaw.DutyFreeTransferSpec
 import JapanTaxLaw.DutyFreeTransferTests
+import JapanTaxLaw.EastJapanQuakeKinshipDegreeThree
+import JapanTaxLaw.EastJapanQuakeKinshipDegreeThreeSpec
+import JapanTaxLaw.EastJapanQuakeKinshipDegreeThreeTests
 import JapanTaxLaw.ElderlySpouseDeduction
 import JapanTaxLaw.ElderlySpouseDeductionSpec
 import JapanTaxLaw.ElderlySpouseDeductionTests
@@ -1503,6 +1506,9 @@ import JapanTaxLaw.LandValueTaxBasicDeductionTests
 import JapanTaxLaw.LandValueTaxRate
 import JapanTaxLaw.LandValueTaxRateSpec
 import JapanTaxLaw.LandValueTaxRateTests
+import JapanTaxLaw.LandValueTaxRuleArt3_6_2TeachingHours680
+import JapanTaxLaw.LandValueTaxRuleArt3_6_2TeachingHours680Spec
+import JapanTaxLaw.LandValueTaxRuleArt3_6_2TeachingHours680Tests
 import JapanTaxLaw.LeaseholdLandShare
 import JapanTaxLaw.LeaseholdLandShareSpec
 import JapanTaxLaw.LeaseholdLandShareTests
@@ -2042,6 +2048,9 @@ import JapanTaxLaw.OkinawaEquip5MTests
 import JapanTaxLaw.OkinawaExamPass
 import JapanTaxLaw.OkinawaExamPassSpec
 import JapanTaxLaw.OkinawaExamPassTests
+import JapanTaxLaw.OkinawaFacilityCostExceeds50M
+import JapanTaxLaw.OkinawaFacilityCostExceeds50MSpec
+import JapanTaxLaw.OkinawaFacilityCostExceeds50MTests
 import JapanTaxLaw.OkinawaShochu1300kL
 import JapanTaxLaw.OkinawaShochu1300kLSpec
 import JapanTaxLaw.OkinawaShochu1300kLTests
