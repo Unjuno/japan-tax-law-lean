@@ -2303,6 +2303,9 @@ import JapanTaxLaw.RateReading20To10Tests
 import JapanTaxLaw.RateReading20To25
 import JapanTaxLaw.RateReading20To25Spec
 import JapanTaxLaw.RateReading20To25Tests
+import JapanTaxLaw.RateTruncateTenPercent
+import JapanTaxLaw.RateTruncateTenPercentSpec
+import JapanTaxLaw.RateTruncateTenPercentTests
 import JapanTaxLaw.RatioCapAtOne
 import JapanTaxLaw.RatioCapAtOneSpec
 import JapanTaxLaw.RatioCapAtOneTests
