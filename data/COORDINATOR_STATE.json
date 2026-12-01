@@ -2,6 +2,39 @@
   "assignment_packet": "build/coordinator_assignments.json",
   "assignments": [
     {
+      "article": "66",
+      "checklist": [
+        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
+        "implement the pinned clause as a separate Lean module",
+        "record pinned law id / revision / scoped article and exact needle in both headers",
+        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
+      ],
+      "claim_owner": "",
+      "dependencies": [],
+      "enforcement_date": "2026-11-01",
+      "law_id": "337AC0000000066",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "normative_id": "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644",
+      "remaining_axes": [
+        "source_location",
+        "decomposition_audit",
+        "source_correspondence_audit",
+        "independent_spec",
+        "implementation",
+        "kernel_proof",
+        "proof_scope",
+        "boundary_proof",
+        "cross_law_proof",
+        "tests",
+        "adversarial_review"
+      ],
+      "revision": "337AC0000000066_20261101_507AC0000000013",
+      "role": "FORMALIZE",
+      "scope": "FULL_ARTICLE",
+      "status": "NOT_STARTED",
+      "unhandled_conditions": []
+    },
+    {
       "article": "17",
       "checklist": [
         "write an independent spec FIRST (own spec* definitions, no implementation ids)",
@@ -369,41 +402,6 @@
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
       "unhandled_conditions": []
-    },
-    {
-      "article": "3",
-      "checklist": [
-        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
-        "implement the pinned clause as a separate Lean module",
-        "record pinned law id / revision / scoped article and exact needle in both headers",
-        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
-      ],
-      "claim_owner": "",
-      "dependencies": [],
-      "enforcement_date": "2025-04-01",
-      "law_id": "430M60000040039",
-      "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d",
-      "remaining_axes": [
-        "source_location",
-        "decomposition_audit",
-        "source_correspondence_audit",
-        "independent_spec",
-        "implementation",
-        "kernel_proof",
-        "proof_scope",
-        "boundary_proof",
-        "cross_law_proof",
-        "tests",
-        "adversarial_review"
-      ],
-      "revision": "430M60000040039_20250401_507M60000040024",
-      "role": "FORMALIZE",
-      "scope": "COMPUTABLE_SLICE_ONLY",
-      "status": "NOT_STARTED",
-      "unhandled_conditions": [
-        "イに掲げる数からロからニまでに掲げる数の合計数を控除した数"
-      ]
     }
   ],
   "blocked": [
@@ -608,7 +606,7 @@
       "reason": "BLOCKED_BY_DEPENDENCY"
     }
   ],
-  "blocked_total": 184,
+  "blocked_total": 181,
   "legal_review_is_not_a_completion_gate": true,
   "legal_review_is_not_a_filter": true,
   "loop": [
@@ -634,20 +632,21 @@
       "stage": "INSPECT",
       "status_counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1402,
-        "NOT_STARTED": 395450
+        "FULLY_VERIFIED": 1410,
+        "NOT_STARTED": 395442
       }
     },
     {
-      "selectable": 395450,
+      "selectable": 395442,
       "selected": 12,
-      "skipped_dependency_or_blocker": 184,
+      "skipped_dependency_or_blocker": 181,
       "stage": "SELECT"
     },
     {
       "assignments_by_role": {
         "CHALLENGE": [],
         "FORMALIZE": [
+          "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644",
           "NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68",
           "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
           "NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7",
@@ -658,8 +657,7 @@
           "NORM|aede3e35dc7ff67cbf5e8a9d57e84f68f7023b360f7edf6265c0f2c08b36cd78",
           "NORM|2c362fdc76cfac6ece5677bdc7ac897e0c1ac58cf8785cd0a3ab21c7cce183bf",
           "NORM|002a3c8c2e720b21e564754ec9a062aba7c45e506e32a4584866b889f66103f9",
-          "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0",
-          "NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d"
+          "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0"
         ],
         "PROVE": [],
         "VERIFY": []
