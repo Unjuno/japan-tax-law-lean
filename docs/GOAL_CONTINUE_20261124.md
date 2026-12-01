@@ -2447,6 +2447,57 @@ All five target ids carry `kernel_proof` citing the correct run. Legal review
 stays pending. Module-scanning ledgers are excluded from this evidence commit
 because batch 427 is present uncommitted in the same worktree.
 
+### Ninety-ninth iteration (batch 427)
+
+A ninetieth delegated agent produced five units (`LocalTax701_6FiveHundredThousandInclusive`,
+`701_20...`, `701_67...`, `708...`, `715...`) with independent specs, kernel
+tests, scoped needles and batch-427 review; build 3318 jobs, transcription
+1060/1060 with zero FAIL, invariants 17/17. Near-duplicate score vs modelled
+needles maxed at 0.8235 (threshold 0.85 unchanged). The parent verified all five
+identical needles are verbatim in their own distinct articles. 相続税法 was
+again confirmed exhausted, and the genuine single-literal penalty-threshold
+class in 地方税法 is fully drained.
+
+CI run `46450106545` on `e1b3f2fdf0` completed `success`;
+`data/PROOF_ATTESTATION_SCOPED_T99.json` binds 15 module hashes from committed
+blobs at that commit to that green run.
+
+```
+before: FULLY_VERIFIED=2229 NOT_STARTED=394620 evidence=2232
+after:  FULLY_VERIFIED=2234 NOT_STARTED=394615 evidence=2237
+delta:  FULLY_VERIFIED=+5 NOT_STARTED=-5  evidence=+5
+progress_ledger: COUNTED; NOT_STARTED delta -5; new modules 15
+```
+
+All five target ids carry `kernel_proof` citing the correct run. Legal review
+stays pending. All module-scanning ledgers are committed here; batch-429 has
+been discarded (see below).
+
+### Rejected batch-429 (ordinal cross-reference, not a quantity threshold)
+
+A ninety-first delegated agent produced five units whose numerals were
+**ordinals inside 「以下この項及び第N項/号」** cross-references, not statutory
+quantities. Independently verified raw contexts confirm, e.g. 「以下この項及び
+第三項において単に「調査」という」 (三 = paragraph 3), 「以下この号及び第七項
+において「保険金等」という」 (七 = item 7), 「以下この号及び第六号において
+「事務所等」という」 (六 = item 6). Modelling them as `amount <= N` would share
+a single misunderstanding between spec and implementation — exactly what
+Sponsor Directive §4 warns against. Although every mechanical gate passed, the
+batch was **rejected**: all 15 modules and its review doc were removed, the
+shared generated files restored, and no attestation bound. The agent's own
+caveat concurred and asked for this decision.
+
+A stronger mechanical guard was then prototyped
+(`standalone_occurrence` rejecting 第N項/号/条 ordinals). Testing it across the
+**entire** attested corpus showed it would drop **216 already-attested units**
+(old=2178 vs new=1962): the `第N<suffix>` pattern co-occurs with genuine
+quantities in real clauses, so a blanket rejection is unsound. The prototype
+was **reverted**; only the earlier `_in_decimal_run` fractional-digit guard
+remains. The ordinal-defect class is instead controlled by requiring explicit
+recorded raw-context proof in each mechanical review doc, and rejection when a
+numeral is *only* used as a cross-reference ordinal (no standalone quantity
+occurrence in the scoped clause).
+
 ## Independent status axes (never collapsed into one "COMPLETE")
 
 | axis | state for the new unit | why |
