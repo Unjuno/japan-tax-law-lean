@@ -612,11 +612,12 @@
   "loop": [
     "INSPECT",
     "SELECT",
+    "CLAIM",
     "FORMALIZE",
     "PROVE",
     "CHALLENGE",
     "VERIFY",
-    "COMMIT",
+    "INTEGRATE",
     "REPEAT"
   ],
   "one_blocked_unit_does_not_stop_others": true,
@@ -643,6 +644,11 @@
       "stage": "SELECT"
     },
     {
+      "action": "acquire durable atomic claim via scripts/ci/claims.py before editing",
+      "active_claims": 0,
+      "stage": "CLAIM"
+    },
+    {
       "assignments_by_role": {
         "CHALLENGE": [],
         "FORMALIZE": [
@@ -665,8 +671,8 @@
       "stage": "FORMALIZE/PROVE/CHALLENGE/VERIFY"
     },
     {
-      "action": "worker commits evidence-backed artifacts; Coordinator never self-certifies",
-      "stage": "COMMIT"
+      "action": "Integrator serially reconciles shared ledgers and merges only after CI",
+      "stage": "INTEGRATE"
     },
     {
       "action": "re-run after each evidence-backed commit",
