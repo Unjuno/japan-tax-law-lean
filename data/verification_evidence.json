@@ -1341,6 +1341,19 @@
       "source_location": "data/raw/332CO0000000043_20261101_507CO0000000127.law.json#LawBody[3]/MainProvision/MainProvision[1]/Article:25_13/Article#25_13/Paragraph#15/Item#1/ItemSentence/Sentence#1 sha256=d0ad21a838fd3d2a3b107a001b91a31ee00c267dc776bcd608b0ef018cf5494d (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/TrustPeriod20YTests.lean sha256=0e44b6c6067b162efce6f71b05af6c806cd79901f388f41f151a49ea8c99d1ab (11 kernel-decided examples)"
     },
+    "NORM|110c3232154ff172727f3230fbd0a0159e0ef243bef103dcec727bc4515d66a0": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=334AC0000000147_20260525_506AC0000000052 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AuctionDepositFloor10.lean sha256=1722316026913d0a6c246aa0ac56f0da72085907556b4f569fbcdcd5b73d8572",
+      "independent_spec": "JapanTaxLaw/AuctionDepositFloor10Spec.lean sha256=ed3bdb11919a4f692afc823dc6a19c9e2acb6bea7a4d1e3aadef04828fc089a3 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10, 100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"100\": [\"百\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/334AC0000000147_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:100/Article#100/Paragraph#6/Item#5/ItemSentence/Sentence#1 sha256=dcd70703bd50f9909cc08daab089e565dfdbb498748018d729751521e5f3d824 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AuctionDepositFloor10Tests.lean sha256=6f31f78aacba5eb0eff6e6b7ae621f92b9b16d89b4fdc495c86d0ae9f93719d0 (12 kernel-decided examples)"
+    },
     "NORM|11333f0ed4934710aa99ccadb5240110a9c885af611ee8432d7197777f763a1b": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 55 kernel-decided examples covering boundary inputs",
@@ -3512,6 +3525,19 @@
       "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:25/Article#25/Paragraph#1/Item#1/ItemSentence/Column#2/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/InheritanceAnnuityValuationTests.lean sha256=e3f8f7d8f3efb0a2c65fc274df6f4f04c33f46ac5b244ee51ff242cdecc23480 (5 kernel-decided examples)"
     },
+    "NORM|2ad837499d43e07044da7d0144dac693fe1cc45cec7f634d7285eb38832b160f": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=334AC0000000147_20260525_506AC0000000052 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AuctionDepositFloor10.lean sha256=1722316026913d0a6c246aa0ac56f0da72085907556b4f569fbcdcd5b73d8572",
+      "independent_spec": "JapanTaxLaw/AuctionDepositFloor10Spec.lean sha256=ed3bdb11919a4f692afc823dc6a19c9e2acb6bea7a4d1e3aadef04828fc089a3 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10, 100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"100\": [\"百\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/334AC0000000147_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:100/Article#100/Paragraph#3/ParagraphSentence/Sentence#2 sha256=dcd70703bd50f9909cc08daab089e565dfdbb498748018d729751521e5f3d824 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AuctionDepositFloor10Tests.lean sha256=6f31f78aacba5eb0eff6e6b7ae621f92b9b16d89b4fdc495c86d0ae9f93719d0 (12 kernel-decided examples)"
+    },
     "NORM|2ae538eccee2fa374a61282f27e844a7fd9ec5a6ad4cd91ae3085ab6f38d8a69": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs",
@@ -4474,6 +4500,19 @@
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:42_4/Article#42_4/Paragraph#1/Item#2/ItemSentence/Column#1/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CombinedRndExcessAtMost3Tests.lean sha256=3fdc3fae47a4ddd6d01dd0928f06d6336c6638f652f7fa3cc25572d0bb9f991a (6 kernel-decided examples)"
     },
+    "NORM|38c01bc71af1e8779fa60dd2eb8c51835d20ab549f424614bc6892a25388c0a4": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=334AC0000000147_20260525_506AC0000000052 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AuctionDepositFloor10.lean sha256=1722316026913d0a6c246aa0ac56f0da72085907556b4f569fbcdcd5b73d8572",
+      "independent_spec": "JapanTaxLaw/AuctionDepositFloor10Spec.lean sha256=ed3bdb11919a4f692afc823dc6a19c9e2acb6bea7a4d1e3aadef04828fc089a3 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10, 100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"100\": [\"百\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/334AC0000000147_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:100/Article#100/Paragraph#4/ParagraphSentence/Sentence#1 sha256=dcd70703bd50f9909cc08daab089e565dfdbb498748018d729751521e5f3d824 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AuctionDepositFloor10Tests.lean sha256=6f31f78aacba5eb0eff6e6b7ae621f92b9b16d89b4fdc495c86d0ae9f93719d0 (12 kernel-decided examples)"
+    },
     "NORM|393e09766dacb9511ce748549e6413f1cb5c14e7719d311cc9e524647c354651": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 9 kernel-decided examples covering boundary inputs",
@@ -5176,6 +5215,19 @@
       "source_location": "data/raw/507M60000008043_20250425_000000000000000.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:2/Article#2/Paragraph#1/Item#9/ItemSentence/Sentence#1 sha256=02d256b8f5b48afc01a886eebb88ed78eec7d84d4726a543088115ba8f32f60e (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/UnevenTaxRateClampTests.lean sha256=c7f600aba704793388a2dc6764ef7139336a112dca36492ac83595f8b8773e18 (9 kernel-decided examples)"
     },
+    "NORM|414be16a0354bebe048a90d70a5ddb15394bdf0d611c0e3b5ccf9f51c8aeb399": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=334AC0000000147_20260525_506AC0000000052 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AuctionDepositFloor10.lean sha256=1722316026913d0a6c246aa0ac56f0da72085907556b4f569fbcdcd5b73d8572",
+      "independent_spec": "JapanTaxLaw/AuctionDepositFloor10Spec.lean sha256=ed3bdb11919a4f692afc823dc6a19c9e2acb6bea7a4d1e3aadef04828fc089a3 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10, 100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"100\": [\"百\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/334AC0000000147_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:100/Article#100/Paragraph#6/Item#3/ItemSentence/Sentence#1 sha256=dcd70703bd50f9909cc08daab089e565dfdbb498748018d729751521e5f3d824 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AuctionDepositFloor10Tests.lean sha256=6f31f78aacba5eb0eff6e6b7ae621f92b9b16d89b4fdc495c86d0ae9f93719d0 (12 kernel-decided examples)"
+    },
     "NORM|41a218046795f36ff9100906aa9eeba39f745949c6c81a1fb190b5412e2e3092": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs",
@@ -5834,8 +5886,8 @@
       "implementation": "JapanTaxLaw/TaxResearchCouncilQuorum.lean sha256=08c66e8451431f23998e6bd857ee3c5b99b91c511cb97e8247ebfe57556ce092",
       "independent_spec": "JapanTaxLaw/TaxResearchCouncilQuorumSpec.lean sha256=c9c6d2983c0936649c41e0a9ae63dc3acaa613c956a9e077be220cbb4be852c8 (defines spec* without implementation constants)",
       "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46345789742: commit 334af6b78b53313052faf725ea467ac6583c8695, build/axiom job success, 3 module hashes re-verified",
-      "proof_scope": "basis=pinned needle in clause + all spec numerals in scoped article: ['調査会は、委員の三分の一以上が出席しなければ、会']; constants [2, 3] used by kernel-checked impl + independent spec",
-      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle in clause + all spec numerals in scoped article: ['調査会は、委員の三分の一以上が出席しなければ、会']; verbatim spellings found in scoped 原文 = {\"2\": [], \"3\": [\"三\"]}; statutory rate = none; needles scoped",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [3] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"3\": [\"三\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/425CO0000000025_20221202_504CO0000000367.law.json#LawBody[2]/MainProvision/MainProvision[6]/Article:7/Article#7/Paragraph#1/ParagraphSentence/Sentence#1 sha256=8c164ab067608887627e8a5aecbe9784331597dbf0def96e76d0058ffe7b13d5 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/TaxResearchCouncilQuorumTests.lean sha256=668c3cdecd4fa5e0181f1b0a144561dde2a774a888b81d767a61a2834dae1bf1 (17 kernel-decided examples)"
     },
@@ -6020,19 +6072,6 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle in clause + all spec numerals in scoped article: ['第二条']; verbatim spellings found in scoped 原文 = {\"19\": [], \"23\": []}; statutory rate = none; needles scoped",
       "source_location": "data/raw/340AC0000000033_20261001_507AC0000000070.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:2/Article#2/Paragraph#1/Item#17/ItemSentence/Column#2/Sentence#1 sha256=94c4a7ad83726cde60787967ed4e959585ad0af9279d25db9aa02264b3fe606b (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/IncomeTaxArt2DependentAge19To23Tests.lean sha256=26bca50d581fbf794db4b378cbb7b7cad8e7bc973a1c1b041771f5ee0e04fa09 (11 kernel-decided examples)"
-    },
-    "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644": {
-      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
-      "boundary_proof": "attested Tests module contains 28 kernel-decided examples covering boundary inputs",
-      "cross_law_proof": "unit dependencies=0; enforced revision=337AC0000000066_20261101_507AC0000000013 resolved from INVENTORY",
-      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
-      "implementation": "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3.lean sha256=0c07f381d49627a613cb0f7ddfae71971003a37dc82c4b2557a1536ed5c95e71",
-      "independent_spec": "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3Spec.lean sha256=a90121207a63a8311615550b4d1600c563242f7b3b33eda3707c0fab8ebfe1d7 (defines spec* without implementation constants)",
-      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46334133455: commit 5eb493f55ad2fa74293fa2dc9ec0b0d4cad709f8, build/axiom job success, 3 module hashes re-verified",
-      "proof_scope": "basis=pinned needle in clause + all spec numerals in scoped article: ['加算後累積納付税額を次の各号に掲げる税額に区分し']; constants [2, 3, 5, 10, 15, 20, 30, 100, 500000, 3000000] used by kernel-checked impl + independent spec",
-      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle in clause + all spec numerals in scoped article: ['加算後累積納付税額を次の各号に掲げる税額に区分し']; verbatim spellings found in scoped 原文 = {\"10\": [], \"100\": [\"百\"], \"15\": [], \"2\": [\"二\"], \"20\": [], \"3\": [\"三\"], \"30\": [], \"3000000\": [\"三百万\"], \"5\": [\"五\"], \"500000\": []}; statutory rate = 1/20; needles scoped",
-      "source_location": "data/raw/337AC0000000066_20261101_507AC0000000013.law.json#LawBody[2]/MainProvision/MainProvision[5]/Article:66/Article#66/Paragraph#3/ParagraphSentence/Sentence#1 sha256=6f8b43e168652d228066cda3389a3bf6823900a9268e6bf97297cb6b25189dee (verbatim unit text located in scoped article)",
-      "tests": "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3Tests.lean sha256=56da971d10563f02d7c108c0960ae271eb084841a34cfdad8967075e0f55b23c (28 kernel-decided examples)"
     },
     "NORM|4d12cdbb98871c622beb0af51a0c842419ce0e9f38fa30ea1bcfe29c29fa3538": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
@@ -6423,6 +6462,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"70\": [\"七十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/332M50000040015_20261101_507M60000040026.law.json#LawBody[4]/MainProvision/MainProvision[3]/Article:23_10/Article#23_10/Paragraph#32/Item#2/ItemSentence/Column#1/Sentence#1 sha256=2e5d3e585b99e15ffb030c8b6fa0dcc6ccf7cc9532924fa5b6438a68cc05767c (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/DeceasedUnder70Tests.lean sha256=7e0ff9d03663ad7a80a71e322a1fdf313eeb0c1a5a746e08d56f86e0e52cbabc (11 kernel-decided examples)"
+    },
+    "NORM|52113cba13e56ee089bb3dc44f6ad3ad8d0b5727547eccfed14dfdc303edd4bd": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=334AC0000000147_20260525_506AC0000000052 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AuctionDepositFloor10.lean sha256=1722316026913d0a6c246aa0ac56f0da72085907556b4f569fbcdcd5b73d8572",
+      "independent_spec": "JapanTaxLaw/AuctionDepositFloor10Spec.lean sha256=ed3bdb11919a4f692afc823dc6a19c9e2acb6bea7a4d1e3aadef04828fc089a3 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10, 100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"100\": [\"百\"]}; statutory rate = 1/10; needles scoped",
+      "source_location": "data/raw/334AC0000000147_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:100/Article#100/Paragraph#1/ParagraphSentence/Sentence#1 sha256=dcd70703bd50f9909cc08daab089e565dfdbb498748018d729751521e5f3d824 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AuctionDepositFloor10Tests.lean sha256=6f31f78aacba5eb0eff6e6b7ae621f92b9b16d89b4fdc495c86d0ae9f93719d0 (12 kernel-decided examples)"
     },
     "NORM|5214ad2eb0bd015e810cdcef24593d2b418b74752a21787dc3b3627288f930b6": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
@@ -8581,6 +8633,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle in clause + all spec numerals in scoped article: ['当該消されていない印紙の額面金額に相当する金額の']; verbatim spellings found in scoped 原文 = {\"10\": [], \"100\": [], \"1000\": [], \"3\": []}; statutory rate = none; needles scoped",
       "source_location": "data/raw/342AC0000000023_20261001_507AC0000000070.law.json#LawBody[3]/MainProvision/MainProvision[3]/Article:20/Article#20/Paragraph#3/ParagraphSentence/Sentence#1 sha256=263fcdcbc229a04485b175191cb18f248a9f3e756f3c55fa8e27206ecfc8d02f (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/StampDutyTests.lean sha256=c414e54743c91c84be0803f2cbc2e3fbb1f90251504986ad8ac646ddc871a604 (37 kernel-decided examples)"
+    },
+    "NORM|71cd09bbaed605c94443050c85d11aa384364ff42342ef5607968be462434407": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=334AC0000000147_20260525_506AC0000000052 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AuctionDepositFloor10.lean sha256=1722316026913d0a6c246aa0ac56f0da72085907556b4f569fbcdcd5b73d8572",
+      "independent_spec": "JapanTaxLaw/AuctionDepositFloor10Spec.lean sha256=ed3bdb11919a4f692afc823dc6a19c9e2acb6bea7a4d1e3aadef04828fc089a3 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10, 100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"100\": [\"百\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/334AC0000000147_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:100/Article#100/Paragraph#6/Item#4/ItemSentence/Sentence#1 sha256=dcd70703bd50f9909cc08daab089e565dfdbb498748018d729751521e5f3d824 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AuctionDepositFloor10Tests.lean sha256=6f31f78aacba5eb0eff6e6b7ae621f92b9b16d89b4fdc495c86d0ae9f93719d0 (12 kernel-decided examples)"
     },
     "NORM|71d24e4ac95e8acc94eb1df22b0e0f8a90d6f35f1024caf9a1c14fad754e7603": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
@@ -10988,17 +11053,17 @@
       "tests": "JapanTaxLaw/UnevenTaxRateClampTests.lean sha256=c7f600aba704793388a2dc6764ef7139336a112dca36492ac83595f8b8773e18 (9 kernel-decided examples)"
     },
     "NORM|926a979408404763d53009242e359b92c26e5b2abb2ebada6c8ca095f50419db": {
-      "adversarial_review": "docs/ADVERSARIAL_LOCAL_TAX_ARES_ROUNDING_180_3.md — independent agent recomputed pin sha256 (3dd29e0…e68d53, 12,181,725 bytes), located needle uniquely in Article 180 / Paragraph 3, refuted the circular-spec hypothesis (if-zero vs structural match), confirmed universal proof over all Nat and all four boundary theorems, and rejected both competing interpretations. NO CONCRETE FINDINGS; no fix required.",
-      "boundary_proof": "JapanTaxLaw/LocalTaxAresRoundingSpec.lean: no_fraction_is_zero (0), smallest_fraction_is_unit (1->100), largest_fraction_is_unit (99->100), deemed_fraction_bounded (universal over Nat)",
-      "cross_law_proof": "queue unit dependencies analyzed; this is a standalone deeming sub-rule of 地方税法 art.180(3); no cross-law constant claimed; art.180(1) base explicitly NOT MODELLED",
-      "decomposition_audit": "build/task_queue.json: kind=DEEMING, decomposed=true, exact span, unhandled_conditions=[], id unique",
-      "implementation": "JapanTaxLaw/LocalTaxAresRounding.lean sha256=5a02642479fa726e15435f7dbd88689d1852f102eb3484480565743088e6d7f0 (fractionUnitAres=100, deemedFraction r = if r=0 then 0 else 100; unit アール documented)",
-      "independent_spec": "JapanTaxLaw/LocalTaxAresRoundingSpec.lean sha256=392499af2691100321bbc812c4a4745f480dd258551ae615cdb07a879942e11b (specDeemed structural pattern match 0->0, succ->100; different form from if-on-zero)",
-      "kernel_proof": "LOCAL VERIFICATION (not CI-attested): lake build 575 jobs success; agree_ares_rounding is case analysis over all Nat; axiom probe propext for equivalence/boundedness, boundary theorems axiom-free, no sorryAx/Classical.choice",
-      "proof_scope": "docs/UNIT_LOCAL_TAX_ARES_ROUNDING_180_3.md (computable deeming-rounding slice; art.180(1) tax-base computation explicitly NOT MODELLED)",
-      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS 地方税法 art.180(3)（百アール未満の端数は百アールとみなす）; 175/175 checks passed; needle with terminal 。 unique in pinned file and in Article 第百八十条 / Paragraph 3",
-      "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:180/Article#180/Paragraph#3/ParagraphSentence/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53",
-      "tests": "JapanTaxLaw/LocalTaxAresRoundingTests.lean sha256=b20dada45d73e5d5d4699dbdd0b4d21922095f22cb14f51549b3826ee4deeea0 (6 kernel-decided boundary examples)"
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 10 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=325AC0000000226_20261101_508AC0000000002 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/LocalTaxAresRounding.lean sha256=5a02642479fa726e15435f7dbd88689d1852f102eb3484480565743088e6d7f0",
+      "independent_spec": "JapanTaxLaw/LocalTaxAresRoundingSpec.lean sha256=392499af2691100321bbc812c4a4745f480dd258551ae615cdb07a879942e11b (defines spec* without implementation constants)",
+      "kernel_proof": "https://api.github.com/repos/Unjuno/japan-tax-law-lean/actions/runs/45463588568: commit 8816a8d163a7f4011c5889f76bc062a1e8eec724, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"100\": [\"百\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:180/Article#180/Paragraph#3/ParagraphSentence/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/LocalTaxAresRoundingTests.lean sha256=b20dada45d73e5d5d4699dbdd0b4d21922095f22cb14f51549b3826ee4deeea0 (10 kernel-decided examples)"
     },
     "NORM|9276254c90c50ae6a6648fcfc5d1f983e48e0fe4b9d63171b8c7ad3fb41d4a6f": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
@@ -11571,6 +11636,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"60\": [\"六十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[0]/Article:22_6/Article#22_6/Paragraph#2/ParagraphSentence/Sentence#2 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/TaxErasureTotal60Tests.lean sha256=9db6c189f4c9c0e3c3c4cdae4a50ea26b83011a99c37074977c69488dac43d75 (11 kernel-decided examples)"
+    },
+    "NORM|9a7adfc6bc0dcea0dd8b7ddda213438a8cd645ed428da4207ed03979ad9555a8": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 14 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=344M50000040016_20260401_508M60000040016 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/SugarContentFloor40.lean sha256=6f105c10c9b70f9b75030dec32affa86b64b70f1f427874a8761d6c7c25a675b",
+      "independent_spec": "JapanTaxLaw/SugarContentFloor40Spec.lean sha256=c22f1401a6b8b396fbed8a2ffe0d4b30d2416278679392b18eb25b92e4000da5 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [2, 5] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"2\": [\"二\"], \"5\": [\"五\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/344M50000040016_20260401_508M60000040016.law.json#LawBody[2]/MainProvision/MainProvision[17]/Article:10/Article#10/Paragraph#1/ParagraphSentence/Sentence#1 sha256=5825565d009223317ef97c71d4218e2b148447a762fc020f5642887a5e75854f (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/SugarContentFloor40Tests.lean sha256=f3e33bba439f679ebd3b8b565efd1c7d32c88d38c6feb3a6a0bf55142845cc6a (14 kernel-decided examples)"
     },
     "NORM|9a9120b81cc470a3f4f6e9d84780e138319d8170c2b5dd9dbe5946a450045a4a": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
@@ -14562,6 +14640,19 @@
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:42_4/Article#42_4/Paragraph#3/Item#2/Subitem1#1/Subitem2#2/Subitem2Sentence/Column#2/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CombinedRndExcessOver4YearTests.lean sha256=7bc714726cc6c021a35787fabf01b2747df3fc1fde08bff919c9719868e1a6cc (6 kernel-decided examples)"
     },
+    "NORM|c9e73dd38d5c64d525ec2c7cf0b69f35a6c33022e71cc7555d0874a01500016d": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 14 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=344M50000040016_20260401_508M60000040016 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/SugarContentFloor40.lean sha256=6f105c10c9b70f9b75030dec32affa86b64b70f1f427874a8761d6c7c25a675b",
+      "independent_spec": "JapanTaxLaw/SugarContentFloor40Spec.lean sha256=c22f1401a6b8b396fbed8a2ffe0d4b30d2416278679392b18eb25b92e4000da5 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [2, 5] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"2\": [], \"5\": []}; statutory rate = 2/5; needles scoped",
+      "source_location": "data/raw/344M50000040016_20260401_508M60000040016.law.json#LawBody[2]/MainProvision/MainProvision[17]/Article:10/Article#10/Paragraph#1/Item#8/ItemSentence/Sentence#1 sha256=5825565d009223317ef97c71d4218e2b148447a762fc020f5642887a5e75854f (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/SugarContentFloor40Tests.lean sha256=f3e33bba439f679ebd3b8b565efd1c7d32c88d38c6feb3a6a0bf55142845cc6a (14 kernel-decided examples)"
+    },
     "NORM|c9f50f8c32945e7afb23b55a58273a933c49ac6687ec608c754727eab7902ab6": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs",
@@ -16251,6 +16342,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"2\": [\"二\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/326AC1000000237_20251001_505AC0000000053.law.json#LawBody[2]/MainProvision/MainProvision[2]/Article:25/Article#25/Paragraph#1/Item#2/ItemSentence/Sentence#1 sha256=46d956e2c48954577ec3479c5e8c83a2a2ff913860a2ba6b2eea327f3107916f (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/TaxAccountantMissingPeriod2YTests.lean sha256=57c711493910d3177efdbae7745cb3e9ee714cfda43d1d42f44843afb644cd7d (5 kernel-decided examples)"
+    },
+    "NORM|e2e4cc8629f66ee35e9fc29e3bfb100ca9b9683c58ac17bff4057e6a249bddb5": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=2; enforced revision=334AC0000000147_20260525_506AC0000000052 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AuctionDepositFloor10.lean sha256=1722316026913d0a6c246aa0ac56f0da72085907556b4f569fbcdcd5b73d8572",
+      "independent_spec": "JapanTaxLaw/AuctionDepositFloor10Spec.lean sha256=ed3bdb11919a4f692afc823dc6a19c9e2acb6bea7a4d1e3aadef04828fc089a3 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/45847300682: commit 59191df4c3c18b26ccd0fffd6cd784aaf1e50467, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10, 100] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"100\": [\"百\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/334AC0000000147_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:100/Article#100/Paragraph#5/ParagraphSentence/Sentence#2 sha256=dcd70703bd50f9909cc08daab089e565dfdbb498748018d729751521e5f3d824 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AuctionDepositFloor10Tests.lean sha256=6f31f78aacba5eb0eff6e6b7ae621f92b9b16d89b4fdc495c86d0ae9f93719d0 (12 kernel-decided examples)"
     },
     "NORM|e2f9be61f762e30034662c1e0c6ed1168299ce8a933cfcedfa6a9c04a39f2d9b": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
