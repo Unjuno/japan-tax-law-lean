@@ -17,9 +17,6 @@ source positions. Human legal review is a separate axis and is pending.
 
 | law_id | article | module | presence | scoped | review | authoritative status |
 |---|---|---|---|---|---|---|
-| `344M50000040016` | 第十条 | SugarContentFloor40 | YES | YES | YES | NOT_STARTED |
-| `347M50000040044` | 第十五条 | ExamScoreThreshold45 | YES | YES | YES | NOT_STARTED |
-| `334AC0000000147` | 第百条 | AuctionDepositFloor10 | YES | YES | YES | NOT_STARTED |
 | `346AC0000000089` | 第七条 | HalfTonPassengerCarClass | YES | YES | YES | NOT_STARTED |
 | `507M60000008043` | 第二条 | UnevenTaxRateClamp | YES | YES | YES | NOT_STARTED |
 | `504CO0000000372` | 第一条 | CarbonContentCeiling | YES | YES | YES | NOT_STARTED |
@@ -342,5 +339,8 @@ source positions. Human legal review is a separate axis and is pending.
 | `417CO0000000289` | 第五条 | SeparateTariffApplication | YES | YES | NO | NOT_STARTED |
 | `337CO0000000135` | 第二十五条 | FirstDemandNoticeDate | YES | YES | NO | NOT_STARTED |
 | `347M50000008026` | 第一条 | AviationFuelGrantHalfFloor | YES | YES | NO | NOT_STARTED |
-| `507M60000040031` | 第五条 | DefenseCorpPublicCapital100M | YES | YES | NO | NOT_STARTED |
 | `325AC0000000073` | 59 | InheritanceTaxArt59SupplementaryReading | YES | NO | YES | NOT_STARTED |
+| `344M50000040016` | 第十条 | SugarContentFloor40 | YES | YES | YES | NOT_STARTED |
+| `347M50000040044` | 第十五条 | ExamScoreThreshold45 | YES | YES | YES | NOT_STARTED |
+| `334AC0000000147` | 第百条 | AuctionDepositFloor10 | YES | YES | YES | NOT_STARTED |
+| `507M60000040031` | 第五条 | DefenseCorpPublicCapital100M | YES | YES | NO | NOT_STARTED |
