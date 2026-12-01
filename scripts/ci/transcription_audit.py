@@ -6734,6 +6734,33 @@ def checks():
            "article", "第七百十五条",
            ["は五十万円以下"])
 
+    # Batch 431 — 地方税法 single-literal threshold units (article + paragraph scoped).
+    # Non-empty exact pinned ArticleTitle + ascii article label; no modelled-name inference.
+    yield ("地方税法 art. 72_48_2(2) 二月以内 ↔ LocalTax72_48_2TwoMonthsWithin.lean (以内 inclusive, literal 2)",
+           "325AC0000000226",
+           "article", "第七十二条の四十八の二",
+           ["二月以内"])
+
+    yield ("地方税法 art. 59(6) 三十日以内 ↔ LocalTax59AppealWithin30Days.lean (以内 inclusive, literal 30)",
+           "325AC0000000226",
+           "article", "第五十九条",
+           ["三十日以内"])
+
+    yield ("地方税法 art. 76(2) 千二百円を超える ↔ LocalTax76GolfRateAbove1200Strict.lean (超え strict, literal 1200)",
+           "325AC0000000226",
+           "article", "第七十六条",
+           ["千二百円を超える"])
+
+    yield ("地方税法 art. 34(1)第五号 七万円を超える ↔ LocalTax34LifeInsuranceAbove70000Strict.lean (超え strict, literal 70000)",
+           "325AC0000000226",
+           "article", "第三十四条",
+           ["七万円を超える"])
+
+    yield ("地方税法 art. 154(1) 乗車定員が八十人を超えるもの ↔ LocalTax154SeatingAbove80Strict.lean (超え strict, literal 80)",
+           "325AC0000000226",
+           "article", "第百五十四条",
+           ["乗車定員が八十人を超えるもの"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
