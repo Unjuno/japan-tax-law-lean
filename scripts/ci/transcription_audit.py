@@ -91,6 +91,12 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # SugarContentFloor40 — sugar
+    yield ("SugarContentFloor40 ↔ SugarContentFloor40.lean", "344M50000040016", "article", "第十条", ["全重量の百分の四十以上のしよ糖"])
+    # ExamScoreThreshold45 — 沖縄復帰特別措置省令 art.15（試験成績45%下限）
+    yield ("沖縄復帰特別措置省令 art.15（試験成績45%下限） ↔ ExamScoreThreshold45.lean", "347M50000040044", "article", "第十五条", ["総点数の百分の四十五以上"])
+    # AuctionDepositFloor10 — 国税徴収法 art.100（公売保証金＝見積価額の10%以上）
+    yield ("国税徴収法 art.100（公売保証金＝見積価額の10%以上） ↔ AuctionDepositFloor10.lean", "334AC0000000147", "article", "第百条", ["見積価額の百分の十以上の額"])
     # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
     yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
            "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
@@ -1444,6 +1450,21 @@ def checks():
     yield ("相続税法 art.23（残存期間十年以下）↔ ResidualPeriodUpToTen.lean",
            "325AC0000000073", "file", None,
            ["残存期間が十年以下のもの", "第二十三条"])
+    # 関税定率法 art.18(3) — CustomsReducedGoodsExportWithinTwoYears.lean
+    # Norm unit NORM|463d855217ba10ebb8176a3ee6b99caea8e9f218d1b4507acdecb27201dbd2b0
+    yield ("関税定率法 art.18(3)（輸入許可の日から二年以内に輸出されない場合）↔ CustomsReducedGoodsExportWithinTwoYears.lean",
+           "143AC0000000054", "article", "第十八条",
+           ["第一項の規定により関税の軽減を受けた貨物がその輸入の許可の日から二年以内に輸出されないこととなつた場合においては、同項の規定により軽減を受けた関税を、直ちに徴収する。"])
+    # 地方税法 art.20の3(3) — LocalTaxArt20_3CompensationWithinThirtyDays.lean
+    # Norm unit NORM|a00cd1c414ad247a32874915eccbdc5aaf616c7fb4eb3c4971692345ba225d54
+    yield ("地方税法 art.20の3(3)（補償は請求日から三十日以内）↔ LocalTaxArt20_3CompensationWithinThirtyDays.lean (deadlineDays 30)",
+           "325AC0000000226", "article", "第二十条の三",
+           ["前項の補償は、市町村の請求があつた日から、遅くとも、三十日以内にしなければならない。"])
+    # 相続税法 art.21の7 表 — InheritanceTaxArt21_7Bracket4M6M.lean
+    yield ("相続税法 art.21の7 表（四百万円を超え六百万円以下の金額）↔ InheritanceTaxArt21_7Bracket4M6M.lean",
+           "325AC0000000073", "table_cell", "第二十一条の七",
+           ["四百万円を超え六百万円以下の金額", "第二十一条の七"])
+
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
@@ -5597,6 +5618,11 @@ def checks():
     yield ("航空機燃料譲与税法施行規則 1(2)（二分の一の下限）↔ AviationFuelGrantHalfFloor.lean",
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
+
+    # 防衛特別法人税省令 art.5(2)(1) — DefenseCorpPublicCapital100M.lean
+    yield ("防衛特別法人税省令 5(2)(1)（設立時資本一億円超）↔ DefenseCorpPublicCapital100M.lean",
+           "507M60000040031", "article", "第五条",
+           ['その設立の時における資本金の額又は出資金の額が一億円を超える法人（公益法人等（法人税法第二条第六号に規定する公益法人等をいう。次号及び第三号において同じ。）を除く。）'])
 
 
     # InheritanceTaxArt59SupplementaryReading — 相続税法 附則59(5) 読替え
