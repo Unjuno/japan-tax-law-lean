@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 327
-- presence-facts-only complete: 327
-- NOT_STARTED: 327
+- articles with explicit pin: 328
+- presence-facts-only complete: 328
+- NOT_STARTED: 328
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
@@ -105,6 +105,7 @@ source positions. Human legal review is a separate axis and is pending.
 | `342AC0000000035` | 第十七条 | ShipRegistrationRateReduction4PerMille | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第十八条 | CustomsReducedGoodsExportWithinTwoYears | YES | YES | NO | NOT_STARTED |
 | `325AC0000000226` | 第二十条の三 | LocalTaxArt20_3CompensationWithinThirtyDays | YES | YES | NO | NOT_STARTED |
+| `325AC0000000073` | 第二十一条の七 | InheritanceTaxArt21_7Bracket4M6M | YES | YES | NO | NOT_STARTED |
 | `330AC0000000104` | 第四条 | LocalGasolineTaxRate | YES | YES | NO | NOT_STARTED |
 | `332AC0000000055` | 第九条 | GasolineTaxRate | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第十四条 | CustomsSameContentLimit | YES | YES | NO | NOT_STARTED |
