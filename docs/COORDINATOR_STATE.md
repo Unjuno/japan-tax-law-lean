@@ -2,7 +2,7 @@
 
 Do not hand-edit. Regenerate with `python scripts/ci/coordinator.py`.
 
-Loop: INSPECT -> SELECT -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> COMMIT -> REPEAT
+Loop: INSPECT -> SELECT -> CLAIM -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> INTEGRATE -> REPEAT
 
 - queue units: 396854
 - statuses: BLOCKED=2, FULLY_VERIFIED=1411, NOT_STARTED=395441
