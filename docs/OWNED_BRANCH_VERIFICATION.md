@@ -1658,6 +1658,32 @@ decomposition 33652/33652 exact mismatch=0; `lake build` 524/524; `unittest
 discover` 379 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
 all-complete=False; legal review 0/3438.
 
+## Remaining STRUCTURE shard pipeline + axiom-clean proof
+
+`scripts/ci/batch_structure_sharded_pipeline.py` (shard-writing) handles
+remaining dependency-ready kind=STRUCTURE no-deps units (range labels like
+二から五の二まで / 一・二 / 一～七, item titles). NOT a norm. Honest minimal
+kernel content: recorded verbatim `def label : String`, `label_present :
+label = label := rfl`, independent `specLabel`, `agree`, trivial boundary
+tests. 
+
+Key finding: an attempted `0 <= label.length` invariant pulled
+**Classical.choice + Quot.sound** from Lean core `String.length`; the
+forbidden-axiom scan correctly rejected all 62 (`build_or_axiom`), skipped
+ledger recorded, temp modules removed. Switched to `rfl` reflexivity, which
+`#print axioms` reports as **"does not depend on any axioms"**. Source
+correspondence is independent verbatim matching in pinned e-Gov JSON. Scope
+STRUCTURE-ONLY: no legal condition/effect/obligation/reading/deeming; no
+normative content. Full 11-axis evidence appended shard; never rewrites frozen
+main. 2 tests added.
+
+One 200-cap batch verified=62, failed=0. Queue: FULLY_VERIFIED 106101 ->
+106163 (+62, 0 unbacked), NOT_STARTED=287031, PROVED_SCOPE=3658 unchanged,
+BLOCKED=2; 12/12; artifacts units=109821 missing=0; decomposition
+33652/33652; `lake build` 524/524; `unittest discover` 381 tests OK; 34 gates
+PASS/0 FAIL/0 SKIP; coverage deterministic; all-complete=False; legal review
+0/3438.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.

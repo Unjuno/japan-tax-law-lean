@@ -1,0 +1,3 @@
+- batch BulkStructSh1bd24438ac0f: 0 structure-only units; NO normative claim; T=kernel build + axiom scan + verbatim audit; D=PASS (structure scope only).
+- batch BulkStructShd3a7d9b2ac9c: 0 structure-only units; NO normative claim; T=kernel build + axiom scan + verbatim audit; D=PASS (structure scope only).
+- batch BulkStructSh1bd24438ac0f: 62 structure-only units; NO normative claim; T=kernel build + axiom scan + verbatim audit; D=PASS (structure scope only).
