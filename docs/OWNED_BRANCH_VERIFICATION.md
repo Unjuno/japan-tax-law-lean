@@ -1718,6 +1718,21 @@ missing=0; decomposition 33652/33652; `lake build` 524/524; `unittest discover`
 381 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
 all-complete=False; legal review 0/3438.
 
+## Remaining no-deps CONDITION/REFERENCE pools re-checked (+255)
+
+Earlier "exhausted" reading only covered strict sub-selects. Re-measured
+no-deps NOT_STARTED: CONDITION nonparen=73, REFERENCE nonparen=418 (plus
+EXCEPTION/DELEGATION/EFFECT/READING/DEEMING/PRESUMPTION no-deps remaining).
+My shard-writing `batch_condition_sharded_pipeline` (kind=CONDITION nonparen
+len>=4 no-deps) verified=55, failed=0; `batch_reference_sharded_pipeline`
+(kind=REFERENCE nonparen len>=4 no-deps) verified=200, failed=0; serial. Scope
+honestly structure-only (dispatch/reference gate; substance NOT resolved).
+Queue: FULLY_VERIFIED 106406 -> 106661 (+255, 0 unbacked), NOT_STARTED=286533,
+PROVED_SCOPE=3658 unchanged, BLOCKED=2; 12/12; artifacts units=110319
+missing=0; decomposition 33652/33652; `lake build` 524/524; `unittest discover`
+381 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
+all-complete=False; legal review 0/3438.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.
