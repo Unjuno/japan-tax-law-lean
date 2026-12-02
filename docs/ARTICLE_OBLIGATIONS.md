@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 327
-- presence-facts-only complete: 327
-- NOT_STARTED: 327
+- articles with explicit pin: 328
+- presence-facts-only complete: 328
+- NOT_STARTED: 328
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
@@ -344,3 +344,4 @@ source positions. Human legal review is a separate axis and is pending.
 | `347M50000040044` | 第十五条 | ExamScoreThreshold45 | YES | YES | YES | NOT_STARTED |
 | `334AC0000000147` | 第百条 | AuctionDepositFloor10 | YES | YES | YES | NOT_STARTED |
 | `507M60000040031` | 第五条 | DefenseCorpPublicCapital100M | YES | YES | NO | NOT_STARTED |
+| `325AC0000000073` | 第二十一条の七 | InheritanceTaxArt21_7Bracket4M6M | YES | YES | NO | NOT_STARTED |

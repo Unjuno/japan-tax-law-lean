@@ -5677,6 +5677,11 @@ def checks():
            "507M60000040031", "article", "第五条",
            ['その設立の時における資本金の額又は出資金の額が一億円を超える法人（公益法人等（法人税法第二条第六号に規定する公益法人等をいう。次号及び第三号において同じ。）を除く。）'])
 
+    # 相続税法 art.21の7 表 — InheritanceTaxArt21_7Bracket4M6M.lean
+    yield ("相続税法 art.21の7 表（四百万円を超え六百万円以下の金額）↔ InheritanceTaxArt21_7Bracket4M6M.lean",
+           "325AC0000000073", "table_cell", "第二十一条の七",
+           ["四百万円を超え六百万円以下の金額", "第二十一条の七"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
