@@ -11220,6 +11220,17 @@
         3
       ]
     },
+    "UnForcesFacilityDefinition": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [],
+      "kernel_attested": true,
+      "kernel_decided_examples": 15,
+      "needles_scoped": true,
+      "scoped_article_chars": 547,
+      "spec_literals": []
+    },
     "UnForcesLocalTaxEnforcementDateReiwa1": {
       "adversarial_review": true,
       "boundary_examples_found": 4,
@@ -17386,6 +17397,20 @@
         "derived_status": "FULLY_VERIFIED",
         "errors": [],
         "module": "TaxableQuantityResidual",
+        "spec_kanji_in_原文": []
+      },
+      "NORM|3f2a8da12d2428d8dec042c728a5413875a75031575be7ec79a612459ef44325": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 15,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "UnForcesFacilityDefinition",
         "spec_kanji_in_原文": []
       },
       "NORM|3f3ca07e56f7b79a41465de36d2ed3b7fa8973d07307f8cd13ee7ea9bb5cc883": {
@@ -37645,6 +37670,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['第一号に規定する課税標準たる数量からそれぞれ当該']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
       "source_location": "data/raw/328AC0000000006_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:30_2/Article#30_2/Paragraph#1/Item#3/ItemSentence/Sentence#1 sha256=01d87149a80f64fa70d8b6eafffead6341982d902c4d206630cbc3f91c781e70 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/TaxableQuantityResidualTests.lean sha256=1cb915bf3fe99342df7a97ed72878cb26f308a240a056588af66bc6079193ea4 (6 kernel-decided examples)"
+    },
+    "NORM|3f2a8da12d2428d8dec042c728a5413875a75031575be7ec79a612459ef44325": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 15 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=329AC0000000188_20260401_508AC0000000002 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/UnForcesFacilityDefinition.lean sha256=c54eba4f690e99cd65a240509d1ca4d8d567bc7e37af97d0bc30002cfef45dc8",
+      "independent_spec": "JapanTaxLaw/UnForcesFacilityDefinitionSpec.lean sha256=fecd0caf9b1052c8d8db6b2466903cc370d3f61e2b11ffd19986e1bece1687d8 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46520158792: commit de4db001c, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['派遣国の歳出外資金により国際連合の軍隊の使用する']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['派遣国の歳出外資金により国際連合の軍隊の使用する']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/329AC0000000188_20260401_508AC0000000002.law.json#LawBody[1]/MainProvision/MainProvision[1]/Article:2/Article#2/Paragraph#1/Item#6/ItemSentence/Column#2/Sentence#1 sha256=0b656810c359c5f15abac674f5dce950efb361000335fcc70ae8926b9ef71361 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/UnForcesFacilityDefinitionTests.lean sha256=e8533700779222a01904b960ad1a2dc1cc7f264f760c72f6b548423fd1c0a39b (15 kernel-decided examples)"
     },
     "NORM|3f3ca07e56f7b79a41465de36d2ed3b7fa8973d07307f8cd13ee7ea9bb5cc883": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
