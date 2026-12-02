@@ -1613,6 +1613,30 @@ Evidence artifacts units=109359 missing=0; independent decomposition
 ledger deterministic after one regeneration. `completion_gate`
 all-complete=False; human legal review 0/3438; no legal-correctness claim.
 
+## Short-form EXCEPTION shard pipeline (remaining dependency-ready pool)
+
+After EXCEPTION-long (121-600) was exhausted and a sharded CONDITION/REFERENCE
+round, a companion pipeline `scripts/ci/batch_exception_sharded_pipeline.py`
+was added for SHORT-form exclusion norms (<121 chars, kind=EXCEPTION). The
+existing short `batch_exception_bulk_pipeline` writes the FROZEN main ledger,
+restricts keywords to ただし/を除く/限り, and applies a bare-kanji-numeral
+filter (which matches 0 remaining no-deps units); the new sharded variant uses
+the full exclusion keyword set (ただし/を除く/を除き/を除いて/限り/除外/
+適用しない), no bare-numeral filter, excludes pure parenthetical titles, and
+appends shards. Modelled as set-difference `included && !excluded`,
+`exclusion_absorbs`, independent `if e then false else i`, exhaustive Bool
+boundaries; base inclusion + exclusion caller-established NOT resolved; no legal
+effect. Kernel build + axiom scan rejecting Classical.choice/Quot.sound/sorryAx;
+per-unit verbatim source audit; full 11-axis evidence; `append_shard`, never
+rewriting `data/verification_evidence.json`. 3 tests added.
+
+One 200-unit batch verified=200, failed=0, serial. Queue: FULLY_VERIFIED
+105701 -> 105901 (+200, 0 unbacked), NOT_STARTED=287293, PROVED_SCOPE=3658
+unchanged, BLOCKED=2; 12/12 invariants; artifacts units=109559 missing=0;
+decomposition 33652/33652 exact mismatch=0; `lake build` 524/524; `unittest
+discover` 379 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
+all-complete=False; legal review 0/3438.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.
