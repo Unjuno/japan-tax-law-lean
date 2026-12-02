@@ -13,17 +13,17 @@ obligations being complete. SKIP is never counted as PASS.
 - SKIP: 0
 - required gates SKIPped: 0
 - gate results commit: (none)
-- current HEAD commit: c9997f297ca84cb2882b0dcf4b02d8d6ec0d80f9
+- current HEAD commit: fcc55585c778faa5917cbb0c8fcfa9cfd65946f2
 - results bound to this commit: False
 - registered checks all green: False
 
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395465
+- NOT_STARTED: 395441
 - PARTIAL: 0
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1387
+- FULLY_VERIFIED: 1411
 - BLOCKED: 2
 - units with an open blocker: 2
 - units with unhandled conditions: 180150
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1387 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1387 | 396854 |
-| source-audited (原文 correspondence evidence) | 1387 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1411 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1411 | 396854 |
+| source-audited (原文 correspondence evidence) | 1411 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1387 |
-| boundary_proof | 1387 |
-| cross_law_proof | 1387 |
-| decomposition_audit | 1387 |
-| implementation | 1387 |
-| independent_spec | 1387 |
-| kernel_proof | 1387 |
-| proof_scope | 1387 |
-| source_correspondence_audit | 1387 |
-| source_location | 1387 |
-| tests | 1387 |
+| adversarial_review | 1411 |
+| boundary_proof | 1411 |
+| cross_law_proof | 1411 |
+| decomposition_audit | 1411 |
+| implementation | 1411 |
+| independent_spec | 1411 |
+| kernel_proof | 1411 |
+| proof_scope | 1411 |
+| source_correspondence_audit | 1411 |
+| source_location | 1411 |
+| tests | 1411 |
 
 ## Verdict
 

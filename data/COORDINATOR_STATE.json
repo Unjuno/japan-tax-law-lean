@@ -2,86 +2,7 @@
   "assignment_packet": "build/coordinator_assignments.json",
   "assignments": [
     {
-      "article": "5",
-      "checklist": [
-        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
-        "implement the pinned clause as a separate Lean module",
-        "record pinned law id / revision / scoped article and exact needle in both headers",
-        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
-      ],
-      "claim_owner": "",
-      "dependencies": [
-        {
-          "article": "第十四条",
-          "enforcement_version": "2026-11-02",
-          "law_id": "325AC0000000211",
-          "law_name": "地方交付税法",
-          "resolution": "resolved_by_name",
-          "sufficient": true,
-          "type": "law_article"
-        },
-        {
-          "article": "第十四条",
-          "enforcement_version": "2026-11-02",
-          "law_id": "325AC0000000211",
-          "law_name": "地方交付税法",
-          "resolution": "resolved_by_name",
-          "sufficient": true,
-          "type": "law_article"
-        },
-        {
-          "article": "第五条",
-          "enforcement_version": "2026-11-02",
-          "law_id": "325AC0000000211",
-          "law_name": "地方交付税法",
-          "resolution": "resolved_by_name",
-          "sufficient": true,
-          "type": "law_article"
-        },
-        {
-          "article": "第五条",
-          "enforcement_version": "2026-11-02",
-          "law_id": "325AC0000000211",
-          "law_name": "地方交付税法",
-          "resolution": "resolved_by_name",
-          "sufficient": true,
-          "type": "law_article"
-        },
-        {
-          "article": "第五条",
-          "enforcement_version": "2026-11-02",
-          "law_id": "325AC0000000211",
-          "law_name": "地方交付税法",
-          "resolution": "resolved_by_name",
-          "sufficient": true,
-          "type": "law_article"
-        }
-      ],
-      "enforcement_date": "2026-11-02",
-      "law_id": "325AC0000000211",
-      "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|e78f6d9b6656ad2f410587651d8ef5db4526ea90e926caa8f41a0816105f0bbf",
-      "remaining_axes": [
-        "source_location",
-        "decomposition_audit",
-        "source_correspondence_audit",
-        "independent_spec",
-        "implementation",
-        "kernel_proof",
-        "proof_scope",
-        "boundary_proof",
-        "cross_law_proof",
-        "tests",
-        "adversarial_review"
-      ],
-      "revision": "325AC0000000211_20261102_508AC0000000062",
-      "role": "FORMALIZE",
-      "scope": "FULL_ARTICLE",
-      "status": "NOT_STARTED",
-      "unhandled_conditions": []
-    },
-    {
-      "article": "2",
+      "article": "66",
       "checklist": [
         "write an independent spec FIRST (own spec* definitions, no implementation ids)",
         "implement the pinned clause as a separate Lean module",
@@ -90,10 +11,10 @@
       ],
       "claim_owner": "",
       "dependencies": [],
-      "enforcement_date": "2026-04-01",
-      "law_id": "329AC0000000188",
+      "enforcement_date": "2026-11-01",
+      "law_id": "337AC0000000066",
       "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|3f2a8da12d2428d8dec042c728a5413875a75031575be7ec79a612459ef44325",
+      "normative_id": "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644",
       "remaining_axes": [
         "source_location",
         "decomposition_audit",
@@ -107,7 +28,7 @@
         "tests",
         "adversarial_review"
       ],
-      "revision": "329AC0000000188_20260401_508AC0000000002",
+      "revision": "337AC0000000066_20261101_507AC0000000013",
       "role": "FORMALIZE",
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
@@ -448,6 +369,39 @@
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
       "unhandled_conditions": []
+    },
+    {
+      "article": "3",
+      "checklist": [
+        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
+        "implement the pinned clause as a separate Lean module",
+        "record pinned law id / revision / scoped article and exact needle in both headers",
+        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
+      ],
+      "claim_owner": "",
+      "dependencies": [],
+      "enforcement_date": "2018-03-31",
+      "law_id": "429CO0000000324",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "normative_id": "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0",
+      "remaining_axes": [
+        "source_location",
+        "decomposition_audit",
+        "source_correspondence_audit",
+        "independent_spec",
+        "implementation",
+        "kernel_proof",
+        "proof_scope",
+        "boundary_proof",
+        "cross_law_proof",
+        "tests",
+        "adversarial_review"
+      ],
+      "revision": "429CO0000000324_20180331_430CO0000000121",
+      "role": "FORMALIZE",
+      "scope": "FULL_ARTICLE",
+      "status": "NOT_STARTED",
+      "unhandled_conditions": []
     }
   ],
   "blocked": [
@@ -658,11 +612,12 @@
   "loop": [
     "INSPECT",
     "SELECT",
+    "CLAIM",
     "FORMALIZE",
     "PROVE",
     "CHALLENGE",
     "VERIFY",
-    "COMMIT",
+    "INTEGRATE",
     "REPEAT"
   ],
   "one_blocked_unit_does_not_stop_others": true,
@@ -678,22 +633,26 @@
       "stage": "INSPECT",
       "status_counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1387,
-        "NOT_STARTED": 395465
+        "FULLY_VERIFIED": 1411,
+        "NOT_STARTED": 395441
       }
     },
     {
-      "selectable": 395465,
+      "selectable": 395441,
       "selected": 12,
       "skipped_dependency_or_blocker": 181,
       "stage": "SELECT"
     },
     {
+      "action": "acquire durable atomic claim via scripts/ci/claims.py before editing",
+      "active_claims": 0,
+      "stage": "CLAIM"
+    },
+    {
       "assignments_by_role": {
         "CHALLENGE": [],
         "FORMALIZE": [
-          "NORM|e78f6d9b6656ad2f410587651d8ef5db4526ea90e926caa8f41a0816105f0bbf",
-          "NORM|3f2a8da12d2428d8dec042c728a5413875a75031575be7ec79a612459ef44325",
+          "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644",
           "NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68",
           "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
           "NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7",
@@ -703,7 +662,8 @@
           "NORM|8fe27993461f995a934830d4e49a6b502b64fad51f60c92499888031170e7d8d",
           "NORM|aede3e35dc7ff67cbf5e8a9d57e84f68f7023b360f7edf6265c0f2c08b36cd78",
           "NORM|2c362fdc76cfac6ece5677bdc7ac897e0c1ac58cf8785cd0a3ab21c7cce183bf",
-          "NORM|002a3c8c2e720b21e564754ec9a062aba7c45e506e32a4584866b889f66103f9"
+          "NORM|002a3c8c2e720b21e564754ec9a062aba7c45e506e32a4584866b889f66103f9",
+          "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0"
         ],
         "PROVE": [],
         "VERIFY": []
@@ -711,8 +671,8 @@
       "stage": "FORMALIZE/PROVE/CHALLENGE/VERIFY"
     },
     {
-      "action": "worker commits evidence-backed artifacts; Coordinator never self-certifies",
-      "stage": "COMMIT"
+      "action": "Integrator serially reconciles shared ledgers and merges only after CI",
+      "stage": "INTEGRATE"
     },
     {
       "action": "re-run after each evidence-backed commit",
