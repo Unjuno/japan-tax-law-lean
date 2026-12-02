@@ -1,11 +1,11 @@
 # Adversarial audit of the completion gate
 
-repo: `C:\Users\junny\AppData\Local\Temp\opencode\claimswt`
+repo: `C:\Users\junny\Desktop\japan-tax-law-lean-iter54`
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
-- evidence file: C:\Users\junny\AppData\Local\Temp\opencode\claimswt\data\verification_evidence.json
+- evidence file: C:\Users\junny\Desktop\japan-tax-law-lean-iter54\data\verification_evidence.json
 - durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1411, "NOT_STARTED": 2}
 
 | rule | must | H | T | D | C | U |
