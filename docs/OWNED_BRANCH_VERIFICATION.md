@@ -1637,6 +1637,27 @@ decomposition 33652/33652 exact mismatch=0; `lake build` 524/524; `unittest
 discover` 379 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
 all-complete=False; legal review 0/3438.
 
+## Reading/substitution sharded pipeline — kind-filter bug fixed
+
+`batch_reading_sharded_pipeline.py` filtered `kind != "DELEGATION"` although it
+models reading/substitution (読替え/準用) — so it could only match delegation
+units and always returned 0 on the kind=READING pool. Fixed to
+`kind != "READING"`. It selects no-deps non-paren units containing
+読み替え/読替え/準用/同じ。 (len 10-1200), kernel-proves `base && substitution`
+gate + `base_required`/`substitution_required`/`substitution_alone_insufficient`
++ independent `if b then s else false`, axiom scan rejecting
+Classical.choice/Quot.sound/sorryAx, per-unit verbatim audit, 11-axis evidence,
+appended shard. Scope honestly READING-SUBSTITUTION-ONLY: base provision and
+substituted text caller-established NOT resolved; substituted content NOT
+formalized.
+
+One 200-unit batch verified=200, failed=0, serial. Queue: FULLY_VERIFIED
+105901 -> 106101 (+200, 0 unbacked), NOT_STARTED=287093, PROVED_SCOPE=3658
+unchanged, BLOCKED=2; 12/12 invariants; artifacts units=109759 missing=0;
+decomposition 33652/33652 exact mismatch=0; `lake build` 524/524; `unittest
+discover` 379 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
+all-complete=False; legal review 0/3438.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.

@@ -119,7 +119,7 @@ def main() -> int:
         uid = t.get("id", "")
         if t.get("status") != "NOT_STARTED" or uid in existing:
             continue
-        if t.get("unhandled_conditions") or t.get("dependencies") or t.get("kind") != "DELEGATION":
+        if t.get("unhandled_conditions") or t.get("dependencies") or t.get("kind") != "READING":
             continue
         if not select(t.get("text", "")):
             continue
