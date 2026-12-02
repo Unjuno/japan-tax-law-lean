@@ -10776,7 +10776,7 @@
       "boundary_examples_found": 3,
       "independent_spec": true,
       "kanji_literals": [],
-      "kernel_attested": false,
+      "kernel_attested": true,
       "kernel_decided_examples": 8,
       "needles_scoped": true,
       "scoped_article_chars": 1280,
@@ -31695,6 +31695,20 @@
           "十五"
         ]
       },
+      "NORM|eeb5dcb6bb14e3f3317e72acebc60e8c634969ccd436e80e02bc176b1f711ca3": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 8,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "TaxCreditAmount1ExceedsAmount2",
+        "spec_kanji_in_原文": []
+      },
       "NORM|eeda4801461eb0ee1c71eae4dfca12de10d1c1fba3928a45106c64964d4ec306": {
         "checks": {
           "cross_law": true,
@@ -49175,6 +49189,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"], \"15\": [\"十五\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:23/Article#23/Paragraph#1/List/ListSentence/Column#1/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/ResidualPeriod10To15Tests.lean sha256=d52b1e8c99258157f401e30078fa60f0811b1647b9758e4454b73885066bc328 (7 kernel-decided examples)"
+    },
+    "NORM|eeb5dcb6bb14e3f3317e72acebc60e8c634969ccd436e80e02bc176b1f711ca3": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 8 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=422CO0000000067_20260731_508CO0000000101 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/TaxCreditAmount1ExceedsAmount2.lean sha256=86150a4417d9d607cc53df1dbd847403cefec8491d7c3314b22593b51f2f7018",
+      "independent_spec": "JapanTaxLaw/TaxCreditAmount1ExceedsAmount2Spec.lean sha256=311dc2973cd54a5e222129627e66398f27f408994edf08481cf8151537ce3c18 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/46933912943: commit 5ce5d32776c3c3df0ab2696838a21dc7a692cfae, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['措置法第五十九条の二第一項（同項第一号に掲げる金']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['措置法第五十九条の二第一項（同項第一号に掲げる金']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/422CO0000000067_20260731_508CO0000000101.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:2/Article#2/Paragraph#1/Item#5/ItemSentence/Sentence#1 sha256=f65f12ef02c90a8fc38d5ec5e2de04efeb2ffa5899ac71fdebf116731f2724ad (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/TaxCreditAmount1ExceedsAmount2Tests.lean sha256=72e956a19cbb76a2d2939002de6b67e3eba594929b42a0fd3c3331fc3e1d146d (8 kernel-decided examples)"
     },
     "NORM|eeda4801461eb0ee1c71eae4dfca12de10d1c1fba3928a45106c64964d4ec306": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
