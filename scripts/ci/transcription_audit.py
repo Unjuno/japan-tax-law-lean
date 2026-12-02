@@ -5682,6 +5682,13 @@ def checks():
            "325AC0000000073", "table_cell", "第二十一条の七",
            ["四百万円を超え六百万円以下の金額", "第二十一条の七"])
 
+    # CustomsTariffArt7InvestigationStartDeadline.lean — NORM|30ed71fa... (art.7(7))
+    # Distinct from art.7(31): deadline runs from the investigation start.
+    yield ("customs tariff art.7 investigation start deadline - CustomsTariffArt7InvestigationStartDeadline.lean",
+           "143AC0000000054",
+           "article", "第七条",
+           ["前項の調査は、当該調査を開始した日から一年以内に終了するものとする。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
