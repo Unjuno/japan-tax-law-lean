@@ -2579,7 +2579,7 @@ existing modelled module:
 No measurable ledger delta: FULLY_VERIFIED stayed 2234, NOT_STARTED stayed
 394615, evidence keys stayed 2237 (added 0 / removed 0 vs T99); T100 chain
 "merged 0 unit(s)". The new modules merely displaced existing verified modules
-on the same keys;  has no generator gate. Per the
+on the same keys; `not_already_modelled` has no generator gate. Per the
 reject-defective-batch rule (as with batch-429) and no-fabrication / measurable-
 delta requirements, batch-431 was reverted via revert commit restoring T99
 state; T100 attestation discarded (was uncommitted); no fabricated approval.
