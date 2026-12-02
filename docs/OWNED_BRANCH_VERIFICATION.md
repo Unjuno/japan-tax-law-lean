@@ -1733,6 +1733,19 @@ missing=0; decomposition 33652/33652; `lake build` 524/524; `unittest discover`
 381 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
 all-complete=False; legal review 0/3438.
 
+## Remaining short EXCEPTION pool re-checked (+200)
+
+`batch_short_dispatch_sharded_pipeline` does not cover kind=EXCEPTION. After
+CONDITION/REFERENCE, no-deps EXCEPTION nonparen=1689 remained matching
+（ただし/を除く/を除き/を除いて/限り/除外/適用しない len<121). One serial
+`batch_exception_sharded_pipeline` batch verified=200, failed=0. Queue:
+FULLY_VERIFIED 106661 -> 106861 (+200, 0 unbacked), NOT_STARTED=286333,
+PROVED_SCOPE=3658 unchanged, BLOCKED=2; 12/12; artifacts units=110519
+missing=0; decomposition 33652/33652; `lake build` 524/524; `unittest discover`
+381 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
+all-complete=False; legal review 0/3438. Short-exclusion gate only; base +
+exclusion NOT resolved.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.

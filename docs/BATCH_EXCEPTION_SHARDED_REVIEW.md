@@ -1,1 +1,2 @@
 - batch BulkExcSh19cebb06b5d9: 200 short exclusion norms; gate scope only; shard=exception-19cebb06b5d9.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkExcSh5ce102c9d120: 200 short exclusion norms; gate scope only; shard=exception-5ce102c9d120.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
