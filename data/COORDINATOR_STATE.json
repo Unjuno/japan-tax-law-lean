@@ -2,7 +2,7 @@
   "assignment_packet": "build/coordinator_assignments.json",
   "assignments": [
     {
-      "article": "2",
+      "article": "66",
       "checklist": [
         "write an independent spec FIRST (own spec* definitions, no implementation ids)",
         "implement the pinned clause as a separate Lean module",
@@ -11,10 +11,10 @@
       ],
       "claim_owner": "",
       "dependencies": [],
-      "enforcement_date": "2026-04-01",
-      "law_id": "329AC0000000188",
+      "enforcement_date": "2026-11-01",
+      "law_id": "337AC0000000066",
       "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|3f2a8da12d2428d8dec042c728a5413875a75031575be7ec79a612459ef44325",
+      "normative_id": "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644",
       "remaining_axes": [
         "source_location",
         "decomposition_audit",
@@ -28,7 +28,7 @@
         "tests",
         "adversarial_review"
       ],
-      "revision": "329AC0000000188_20260401_508AC0000000002",
+      "revision": "337AC0000000066_20261101_507AC0000000013",
       "role": "FORMALIZE",
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
@@ -612,11 +612,12 @@
   "loop": [
     "INSPECT",
     "SELECT",
+    "CLAIM",
     "FORMALIZE",
     "PROVE",
     "CHALLENGE",
     "VERIFY",
-    "COMMIT",
+    "INTEGRATE",
     "REPEAT"
   ],
   "one_blocked_unit_does_not_stop_others": true,
@@ -632,21 +633,26 @@
       "stage": "INSPECT",
       "status_counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1389,
-        "NOT_STARTED": 395463
+        "FULLY_VERIFIED": 1411,
+        "NOT_STARTED": 395441
       }
     },
     {
-      "selectable": 395463,
+      "selectable": 395441,
       "selected": 12,
       "skipped_dependency_or_blocker": 181,
       "stage": "SELECT"
     },
     {
+      "action": "acquire durable atomic claim via scripts/ci/claims.py before editing",
+      "active_claims": 0,
+      "stage": "CLAIM"
+    },
+    {
       "assignments_by_role": {
         "CHALLENGE": [],
         "FORMALIZE": [
-          "NORM|3f2a8da12d2428d8dec042c728a5413875a75031575be7ec79a612459ef44325",
+          "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644",
           "NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68",
           "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
           "NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7",
@@ -665,8 +671,8 @@
       "stage": "FORMALIZE/PROVE/CHALLENGE/VERIFY"
     },
     {
-      "action": "worker commits evidence-backed artifacts; Coordinator never self-certifies",
-      "stage": "COMMIT"
+      "action": "Integrator serially reconciles shared ledgers and merges only after CI",
+      "stage": "INTEGRATE"
     },
     {
       "action": "re-run after each evidence-backed commit",

@@ -16531,3 +16531,27 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **H/T/D**: 8  substitutions すべて、非対象不変、冪等、長さ保存、対象クリア、75/100 の 0/74/75/76 境界。D=PASS。
 - **C/U**: 発動条件、第十四条の実質計算、総務省令で定める率、他の調整額・他項は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+### AuctionDepositFloor10.lean — 国税徴収法 art.100（公売保証金の10%下限）— Batch EA18
+
+- **pin**: law `334AC0000000147`, article 第百条; needle「見積価額の百分の十以上の額」.
+- **独立再抽出**: 保証金 >= 見積価額 × 0.1 を整数化し `estimate <= 10 * deposit` で表現。独立仕様 `10 * estimate <= 100 * deposit` を、加法ではなく乗法の初等的キャンセル補題で照合（公理依存なし）。
+- **H/T/D**: 1000/100 成立、1000/99 不成立、100/10 成立、100/9 不成立、0/0 成立。D=PASS。
+- **C/U**: 見積価額の算定・公売手続・他の保証金方法は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+### ExamScoreThreshold45.lean — 沖縄復帰特別措置省令 art.15（経験年数加算の45%適格ゲート）— Batch EA19
+
+- **pin**: law `347M50000040044`, enforcement 1974-07-11, article 15; needle「総点数の百分の四十五以上」. Historical enforcement version is pinned separately.
+- **独立再抽出**: 得点 >= 総点数 × 0.45 を整数化し `45 * total <= 100 * score` で表現。独立仕様は既約分数 `9 * total <= 20 * score`。乗法キャンセル補題で照合（公理依存なし）。
+- **H/T/D**: 100/45 成立、100/44 不成立、200/90 成立、200/89 不成立、0/0 成立。D=PASS。
+- **C/U**: 第十四条の60%/40%合格基準、7月単位の端数処理、年数加算・30年上限・試験手続は NOT MODELLED。本45%は合格線ではなく加算適格ゲート。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
+### SugarContentFloor40.lean — 関税定率法施行規則 art.10（しよ糖40%以上）— Batch EA20
+
+- **pin**: law `344M50000040016`, article 10; needle「全重量の百分の四十以上のしよ糖」.
+- **独立再抽出**: しよ糖重量 >= 全重量 × 0.40 を `40 * total <= 100 * sugar` で表現。独立仕様は既約分数 `2 * total <= 5 * sugar`。乗法キャンセル補題で照合（公理依存なし）。
+- **H/T/D**: 100/40 成立、100/39 不成立、200/80 成立、200/79 不成立、0/0 成立。D=PASS。
+- **C/U**: 税率区分・他の成分要件・測定方法は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
+- **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
+
