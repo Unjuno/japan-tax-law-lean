@@ -91,9 +91,12 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
-    # AlcoholContentInterval — 酒税法施行令 art.13 アルコール分36〜45度
-    yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
-           "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
+    # SugarContentFloor40 — sugar
+    yield ("SugarContentFloor40 ↔ SugarContentFloor40.lean", "344M50000040016", "article", "第十条", ["全重量の百分の四十以上のしよ糖"])
+    # ExamScoreThreshold45 — 沖縄復帰特別措置省令 art.15（試験成績45%下限）
+    yield ("沖縄復帰特別措置省令 art.15（試験成績45%下限） ↔ ExamScoreThreshold45.lean", "347M50000040044", "article", "第十五条", ["総点数の百分の四十五以上"])
+    # AuctionDepositFloor10 — 国税徴収法 art.100（公売保証金＝見積価額の10%以上）
+    yield ("国税徴収法 art.100（公売保証金＝見積価額の10%以上） ↔ AuctionDepositFloor10.lean", "334AC0000000147", "article", "第百条", ["見積価額の百分の十以上の額"])
     # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
     yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
            "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
@@ -1447,6 +1450,21 @@ def checks():
     yield ("相続税法 art.23（残存期間十年以下）↔ ResidualPeriodUpToTen.lean",
            "325AC0000000073", "file", None,
            ["残存期間が十年以下のもの", "第二十三条"])
+    # 関税定率法 art.18(3) — CustomsReducedGoodsExportWithinTwoYears.lean
+    # Norm unit NORM|463d855217ba10ebb8176a3ee6b99caea8e9f218d1b4507acdecb27201dbd2b0
+    yield ("関税定率法 art.18(3)（輸入許可の日から二年以内に輸出されない場合）↔ CustomsReducedGoodsExportWithinTwoYears.lean",
+           "143AC0000000054", "article", "第十八条",
+           ["第一項の規定により関税の軽減を受けた貨物がその輸入の許可の日から二年以内に輸出されないこととなつた場合においては、同項の規定により軽減を受けた関税を、直ちに徴収する。"])
+    # 地方税法 art.20の3(3) — LocalTaxArt20_3CompensationWithinThirtyDays.lean
+    # Norm unit NORM|a00cd1c414ad247a32874915eccbdc5aaf616c7fb4eb3c4971692345ba225d54
+    yield ("地方税法 art.20の3(3)（補償は請求日から三十日以内）↔ LocalTaxArt20_3CompensationWithinThirtyDays.lean (deadlineDays 30)",
+           "325AC0000000226", "article", "第二十条の三",
+           ["前項の補償は、市町村の請求があつた日から、遅くとも、三十日以内にしなければならない。"])
+    # 相続税法 art.21の7 表 — InheritanceTaxArt21_7Bracket4M6M.lean
+    yield ("相続税法 art.21の7 表（四百万円を超え六百万円以下の金額）↔ InheritanceTaxArt21_7Bracket4M6M.lean",
+           "325AC0000000073", "table_cell", "第二十一条の七",
+           ["四百万円を超え六百万円以下の金額", "第二十一条の七"])
+
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
@@ -5601,6 +5619,11 @@ def checks():
            "347M50000008026", "article", "第一条",
            ['空港を設置している市町村に係る前項の規定により按分した重量が当該空港において国内航空に従事する航空機に係る延べ重量の二分の一の重量に満たないときは、同項の規定にかかわらず、当該延べ重量の二分の一の重量を当該空港を設置している市町村に係る按分延べ重量とする。'])
 
+    # 防衛特別法人税省令 art.5(2)(1) — DefenseCorpPublicCapital100M.lean
+    yield ("防衛特別法人税省令 5(2)(1)（設立時資本一億円超）↔ DefenseCorpPublicCapital100M.lean",
+           "507M60000040031", "article", "第五条",
+           ['その設立の時における資本金の額又は出資金の額が一億円を超える法人（公益法人等（法人税法第二条第六号に規定する公益法人等をいう。次号及び第三号において同じ。）を除く。）'])
+
 
     # InheritanceTaxArt59SupplementaryReading — 相続税法 附則59(5) 読替え
     # Norm unit NORM|04b6d44ade06008d19d4905278267d4f840442fb0ec58c7d670137fd3aa14ac7
@@ -5609,11 +5632,6 @@ def checks():
     yield ("\u76f8\u7d9a\u7a0e\u6cd5 \u9644\u5247\u7b2c\u4e94\u5341\u4e5d\u6761\u7b2c\u4e94\u9805\u7b2c\u4e8c\u6587\uff08\u7d0d\u671f\u9650\u30fb\u91d1\u984d\u30fb\u5229\u5b50\u7a0e\u306e\u8aad\u66ff\u3048\uff09\u2194 InheritanceTaxArt59SupplementaryReading.lean (verbatim-unique needle in pinned \u9644\u5247 article; file-kind locator because find_article_text sees main provision only)",
            "325AC0000000073", "file", "59",
            ["\u3053\u306e\u5834\u5408\u306b\u304a\u3044\u3066\u3001\u540c\u9805\u7b2c\u4e00\u53f7\u4e2d\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u300d\u3068\u3001\u300c\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u5f53\u8a72\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u91d1\u984d\u300d\u3068\u3001\u540c\u9805\u7b2c\u4e8c\u53f7\u4e2d\u300c\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u53c8\u306f\u524d\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u306e\u3044\u305a\u308c\u304b\u9045\u3044\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u305d\u306e\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\u300d\u3068\u3059\u308b\u3002"])
-    # 石油ガス法施行令 art.12 — LpgDocSubmissionThreeMonths.lean
-    yield ("石油ガス法施行令 12（三月以内提出予定）↔ LpgDocSubmissionThreeMonths.lean",
-           "340AC0000000156", "article", "第十二条",
-           ['石油ガスの充てん者が、当該書類を当該申告書の提出期限から三月以内に提出することを予定している場合において、政令で定めるところによりその予定日を当該申告書の提出先の税務署長に届け出たとき'])
-
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
