@@ -5,19 +5,19 @@ Do not hand-edit. Regenerate with `python scripts/ci/directive_axes.py`.
 Eight technical axes are tracked separately; full technical evidence does NOT establish human legal review or whole-article coverage. COMPUTABLE_SLICE_ONLY units are never counted as whole-article norms.
 
 - normative units: 396854
-- expanded units (with committed evidence): 1411
+- expanded units (with committed evidence): 1412
 - independent human legal review axis: `LEGAL_REVIEW_PENDING` (never auto-satisfied)
 
 | axis | achieved units | remaining units |
 |---|---:|---:|
-| SOURCE_ACQUIRED | 1411 | 395443 |
-| VERSION_PINNED | 1411 | 395443 |
-| STRUCTURE_IDENTIFIED | 1405 | 395449 |
-| NORM_DECOMPOSED | 1410 | 395444 |
-| NORMS_FORMALIZED | 1411 | 395443 |
-| SPEC_IMPL_CORRESPONDENCE | 1411 | 395443 |
-| BOUNDARY_CHECKED | 1411 | 395443 |
-| SOURCE_AUDITED | 1411 | 395443 |
+| SOURCE_ACQUIRED | 1412 | 395442 |
+| VERSION_PINNED | 1412 | 395442 |
+| STRUCTURE_IDENTIFIED | 1406 | 395448 |
+| NORM_DECOMPOSED | 1411 | 395443 |
+| NORMS_FORMALIZED | 1412 | 395442 |
+| SPEC_IMPL_CORRESPONDENCE | 1412 | 395442 |
+| BOUNDARY_CHECKED | 1412 | 395442 |
+| SOURCE_AUDITED | 1412 | 395442 |
 
 ## Normative detail categories recorded separately
 
@@ -27,9 +27,9 @@ rounding and enforcement dates are recorded in independent fields
 
 - conditions: 1138 units
 - exceptions: 249 units
-- effects: 450 units
+- effects: 451 units
 - delegations: 222 units
-- periods: 150 units
+- periods: 151 units
 - amounts: 339 units
 - rounding: 29 units
 - enforcement_dates: 33 units
