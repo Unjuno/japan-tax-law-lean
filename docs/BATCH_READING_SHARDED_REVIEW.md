@@ -1,2 +1,3 @@
 - batch BulkReadSh6940f32b2213: 223 delegation norms; authority gate only; shard=data\evidence_shards\reading-6940f32b2213.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
 - batch BulkReadSh13bd7abb1857: 200 delegation norms; authority gate only; shard=data\evidence_shards\reading-13bd7abb1857.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkReadSh12557363ae4c: 200 delegation norms; authority gate only; shard=data\evidence_shards\reading-12557363ae4c.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.

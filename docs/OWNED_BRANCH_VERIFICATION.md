@@ -1684,6 +1684,18 @@ BLOCKED=2; 12/12; artifacts units=109821 missing=0; decomposition
 PASS/0 FAIL/0 SKIP; coverage deterministic; all-complete=False; legal review
 0/3438.
 
+## Second reading/substitution batch (remaining kind=READING pool)
+
+`batch_reading_sharded_pipeline.py` still had ~50 remaining kind=READING no-deps
+units matching （読み替え/読替え/準用/同じ。 len 10-1200 non-paren） after the
+first 200. A second 200-cap batch verified=200, failed=0, serial; remaining pool
+was consumed. Queue: FULLY_VERIFIED 106163 -> 106363 (+200, 0 unbacked),
+NOT_STARTED=286831, PROVED_SCOPE=3658 unchanged, BLOCKED=2; 12/12;
+artifacts units=110021 missing=0; decomposition 33652/33652; `lake build`
+524/524; `unittest discover` 381 tests OK; 34 gates PASS/0 FAIL/0 SKIP;
+coverage deterministic; all-complete=False; legal review 0/3438. Scope remains
+READING-SUBSTITUTION-ONLY; substituted content NOT formalized; no legal effect.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.
