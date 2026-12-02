@@ -2564,3 +2564,27 @@ so it remains NOT_STARTED by design (see the status axes above).
    `make_scoped_attestation.py`; regenerate evidence, queue and progress
    ledgers; verify `FULLY_VERIFIED` rises and `NOT_STARTED` falls.
 5. Keep legal review pending until a human reviewer records it.
+
+## Rejected batch-431 (REVERTED) — no measurable delta; defective pre-validation
+On independent verification against pinned state, batch-431 (commit e9e89d33,
+since pushed) did NOT create 5 NEW dependency-free NOT_STARTED normative units.
+At T99 (24d7f8ac) all five claimed ids were already present in
+data/verification_evidence.json, each already implemented + CI-attested by an
+existing modelled module:
+- NORM|b58b55aa...bd216 (art72_48_2 二月以内) -> LocalTax72_48_2TwoPrefecturesCorrection
+- NORM|7387acc61b...3e00c (art59 三十日以内) -> LocalTax59DecisionWithin30Days
+- NORM|d034f7051...28e05a66 (art76 千二百円を超える) -> GolfRateCeiling1200
+- NORM|2a73e6bb0...5328970 (art34 七万円を超える) -> LocalTax34OldLifeInsurance70k
+- NORM|be5ebc7a4...03b0b (art154 八十人を超える) -> LocalTax154LoadOver8Tons
+No measurable ledger delta: FULLY_VERIFIED stayed 2234, NOT_STARTED stayed
+394615, evidence keys stayed 2237 (added 0 / removed 0 vs T99); T100 chain
+"merged 0 unit(s)". The new modules merely displaced existing verified modules
+on the same keys;  has no generator gate. Per the
+reject-defective-batch rule (as with batch-429) and no-fabrication / measurable-
+delta requirements, batch-431 was reverted via revert commit restoring T99
+state; T100 attestation discarded (was uncommitted); no fabricated approval.
+Killed a rogue leftover batch-433 python process (build/b433_*) and removed its
+untracked collision modules; pre-existing untracked scripts/ci/_bind_generic.py
+left untouched. Re-verified: 17/17 invariants, transcription 1060/1060, umbrella
+canonical 3315, no sorry/admit/Classical.choice, counts 2234/394615/3/2 of
+396854. LEGAL_REVIEW_PENDING; scoped-not-whole-article; technical != legal.
