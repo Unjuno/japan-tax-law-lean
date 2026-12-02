@@ -32,8 +32,8 @@ class CoordinatorTests(unittest.TestCase):
 
     def test_loop_order(self):
         self.assertEqual(list(self.mod.LOOP), [
-            "INSPECT", "SELECT", "FORMALIZE", "PROVE", "CHALLENGE", "VERIFY",
-            "COMMIT", "REPEAT"])
+            "INSPECT", "SELECT", "CLAIM", "FORMALIZE", "PROVE", "CHALLENGE",
+            "VERIFY", "INTEGRATE", "REPEAT"])
 
     def test_roles_are_distinct_stages(self):
         self.assertEqual(self.mod.ROLES, ("FORMALIZE", "PROVE", "CHALLENGE", "VERIFY"))
