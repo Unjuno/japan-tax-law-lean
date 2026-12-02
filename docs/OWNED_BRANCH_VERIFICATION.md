@@ -1706,6 +1706,18 @@ BLOCKED=2; 12/12; artifacts units=110056 missing=0; decomposition
 PASS/0 FAIL/0 SKIP; coverage deterministic; all-complete=False; legal review
 0/3438. Reading-substitution gate only; substituted content NOT resolved.
 
+## Period-content sharded pipeline re-check (+8)
+
+Re-checked remaining sharded kinds after reading/STRUCTURE exhaustion:
+short/long dispatch, effect, deeming, temporal, commencement all match 0;
+`batch_period_sharded_pipeline.py` had 8 remaining no-deps period units (2年/5年/
+6月/1年/3年/24月 gt/le). One serial batch verified=8, failed=0. Queue:
+FULLY_VERIFIED 106398 -> 106406 (+8, 0 unbacked), NOT_STARTED=286788,
+PROVED_SCOPE=3658 unchanged, BLOCKED=2; 12/12; artifacts units=110064
+missing=0; decomposition 33652/33652; `lake build` 524/524; `unittest discover`
+381 tests OK; 34 gates PASS/0 FAIL/0 SKIP; coverage deterministic;
+all-complete=False; legal review 0/3438.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.
