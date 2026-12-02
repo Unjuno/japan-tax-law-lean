@@ -14,12 +14,15 @@ Selection is deterministic and round-robin across laws for parallelism.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claims as claim_store  # noqa: E402
 import normative_core as core  # noqa: E402
 
 QUEUE = REPO / "build" / "task_queue.json"
@@ -173,21 +176,28 @@ def main() -> int:
             agent = a.split("=", 1)[1]
     n = int(args[0]) if args else 12
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
-    state = core.load_state(core.STATE_PATH)
-    claims = {uid: rec for uid, rec in state.get("units", {}).items() if rec.get("owner")}
+    # Durable atomic claims are authoritative. Legacy task_state owners remain a
+    # read-only fallback so older assignment packets keep working.
+    claims = claim_store.active_claims()
+    if not claims:
+        state = core.load_state(core.STATE_PATH)
+        claims = {uid: rec for uid, rec in state.get("units", {}).items() if rec.get("owner")}
     result = select_tasks(q.get("tasks", []), n, claims)
     if agent:
-        changed = False
+        base_sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO,
+                                  capture_output=True, text=True, check=True).stdout.strip()
+        deadline = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=2)).isoformat()
+        acquired, rejected = [], []
         for item in result.get("selected", []):
             uid = str(item.get("normative_id") or item.get("task_id") or "")
-            if not uid: continue
-            rec = state.setdefault("units", {}).setdefault(uid, core.default_state(uid))
-            if rec.get("owner") == agent: continue
-            rec["owner"] = agent
-            rec.setdefault("history", []).append({"event": "owner_claimed", "owner": agent})
-            changed = True
-        if changed: core.save_state(state, core.STATE_PATH)
+            if not uid:
+                continue
+            out = claim_store.acquire(uid, agent, "FORMALIZE", base_sha, deadline, [])
+            (acquired if out.get("ok") else rejected).append(
+                uid if out.get("ok") else {"normative_id": uid, "reason": out.get("reason")})
         result["owner_claimed_by"] = agent
+        result["claims_acquired"] = acquired
+        result["claims_rejected"] = rejected
     # Machine-readable output MUST be UTF-8. On Windows, sys.stdout defaults to
     # cp932; printing raw Japanese then corrupts the JSON for API/CI consumers.
     payload = json.dumps(result, ensure_ascii=False, indent=2)
