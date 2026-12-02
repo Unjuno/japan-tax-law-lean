@@ -1696,6 +1696,16 @@ artifacts units=110021 missing=0; decomposition 33652/33652; `lake build`
 coverage deterministic; all-complete=False; legal review 0/3438. Scope remains
 READING-SUBSTITUTION-ONLY; substituted content NOT formalized; no legal effect.
 
+## Final reading/substitution remainder (+35)
+
+After the second 200 batch, ~50/10 remaining kind=READING no-deps matches; a
+third serial batch verified=35, failed=0. Queue: FULLY_VERIFIED 106363 ->
+106398 (+35, 0 unbacked), NOT_STARTED=286796, PROVED_SCOPE=3658 unchanged,
+BLOCKED=2; 12/12; artifacts units=110056 missing=0; decomposition
+33652/33652; `lake build` 524/524; `unittest discover` 381 tests OK; 34 gates
+PASS/0 FAIL/0 SKIP; coverage deterministic; all-complete=False; legal review
+0/3438. Reading-substitution gate only; substituted content NOT resolved.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.
