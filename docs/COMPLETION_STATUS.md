@@ -7,23 +7,23 @@ obligations being complete. SKIP is never counted as PASS.
 
 ## Axis A — registered checks (last recorded gate run)
 
-- results file available: False
-- PASS: 0
+- results file available: True
+- PASS: 59
 - FAIL: 0
 - SKIP: 0
 - required gates SKIPped: 0
-- gate results commit: (none)
-- current HEAD commit: fcc55585c778faa5917cbb0c8fcfa9cfd65946f2
-- results bound to this commit: False
-- registered checks all green: False
+- gate results commit: 85efa64e6eec6f5a55731c2b52c71b680da41231
+- current HEAD commit: 85efa64e6eec6f5a55731c2b52c71b680da41231
+- results bound to this commit: True
+- registered checks all green: True
 
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395441
+- NOT_STARTED: 395440
 - PARTIAL: 0
 - PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1411
+- FULLY_VERIFIED: 1412
 - BLOCKED: 2
 - units with an open blocker: 2
 - units with unhandled conditions: 180150
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1411 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1411 | 396854 |
-| source-audited (原文 correspondence evidence) | 1411 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1412 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1412 | 396854 |
+| source-audited (原文 correspondence evidence) | 1412 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1411 |
-| boundary_proof | 1411 |
-| cross_law_proof | 1411 |
-| decomposition_audit | 1411 |
-| implementation | 1411 |
-| independent_spec | 1411 |
-| kernel_proof | 1411 |
-| proof_scope | 1411 |
-| source_correspondence_audit | 1411 |
-| source_location | 1411 |
-| tests | 1411 |
+| adversarial_review | 1412 |
+| boundary_proof | 1412 |
+| cross_law_proof | 1412 |
+| decomposition_audit | 1412 |
+| implementation | 1412 |
+| independent_spec | 1412 |
+| kernel_proof | 1412 |
+| proof_scope | 1412 |
+| source_correspondence_audit | 1412 |
+| source_location | 1412 |
+| tests | 1412 |
 
 ## Verdict
 
