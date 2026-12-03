@@ -1,6 +1,6 @@
 {
   "all_complete_claimable": true,
-  "checks": 6977,
+  "checks": 6985,
   "findings": [
     {
       "C": "a generic/template string may describe a different unit",
@@ -76748,11 +76748,99 @@
       "detail": "run=45463588568 attested_run=45463588568 conclusion=success job=True",
       "reference": "https://api.github.com/repos/Unjuno/japan-tax-law-lean/actions/runs/45463588568: commit 8816a8d163a7f4011c5889f76bc062a1",
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_PetroleumCoalTaxArt10_2ApplicationMattersDelegation.md — NO FINDINGS for this assigned unit: all 15 man",
+      "unit_id": "NORM|3fbceb7f17a0a84ee4f7266d32d523b8b573e0a6e94b732eb188db2ef8efe130"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/PetroleumCoalTaxArt10_2ApplicationMattersDelegation.lean",
+      "unit_id": "NORM|3fbceb7f17a0a84ee4f7266d32d523b8b573e0a6e94b732eb188db2ef8efe130"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/PetroleumCoalTaxArt10_2ApplicationMattersDelegationSpec.lean",
+      "unit_id": "NORM|3fbceb7f17a0a84ee4f7266d32d523b8b573e0a6e94b732eb188db2ef8efe130"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/PetroleumCoalTaxArt10_2ApplicationMattersDelegationTests.lean",
+      "unit_id": "NORM|3fbceb7f17a0a84ee4f7266d32d523b8b573e0a6e94b732eb188db2ef8efe130"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_PetroleumCoalTaxArt15ApplicationMattersDelegation.md — NO FINDINGS for this assigned unit: all 15 manda",
+      "unit_id": "NORM|5e1828b817bf67bb86d972f9acab0db3359cbacee12da918d33e119b6084be28"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/PetroleumCoalTaxArt15ApplicationMattersDelegation.lean",
+      "unit_id": "NORM|5e1828b817bf67bb86d972f9acab0db3359cbacee12da918d33e119b6084be28"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/PetroleumCoalTaxArt15ApplicationMattersDelegationSpec.lean",
+      "unit_id": "NORM|5e1828b817bf67bb86d972f9acab0db3359cbacee12da918d33e119b6084be28"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/PetroleumCoalTaxArt15ApplicationMattersDelegationTests.lean",
+      "unit_id": "NORM|5e1828b817bf67bb86d972f9acab0db3359cbacee12da918d33e119b6084be28"
     }
   ],
-  "resolved": 6977,
+  "resolved": 6985,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
-  "units_checked": 1413,
+  "units_checked": 1415,
   "unresolved": 0
 }
