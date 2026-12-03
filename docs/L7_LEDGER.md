@@ -59,7 +59,7 @@
 ## 5. クロスロー・ピン整合（L1↔L3）
 
 ```text
-cross_law: scanned 3103 Lean files; 1449 pinned modules consistent, 0 failed; 1654 unpinned (not counted as verified); unresolved unenforced laws: 508CO0000000106, 508M60000040027
+cross_law.gate failed
 ```
 
 ## 6. 検証境界（誠実な宣言）
