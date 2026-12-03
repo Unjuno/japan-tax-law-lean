@@ -5689,6 +5689,13 @@ def checks():
            "article", "第七条",
            ["前項の調査は、当該調査を開始した日から一年以内に終了するものとする。"])
 
+    # HighPolyethyleneTerephthalateAntidumpingSeparateTariff.lean
+    # NORM|002a3c8c... art.4(1): separate duties + appended table / treaty rate.
+    yield ("高重合度ポリエチレンテレフタレート不当廉売関税政令 art.4 - HighPolyethyleneTerephthalateAntidumpingSeparateTariff.lean",
+           "429CO0000000234",
+           "article", "第四条",
+           ["特定貨物又は暫定不当廉売関税賦課貨物に課する不当廉売関税及び法の別表の税率（条約中に関税について特別の規定があり当該特別の規定の適用がある場合にあっては、当該特別の規定による税率とする。）による関税については、それぞれ別個の関税として関税法（昭和二十九年法律第六十一号）第二章の規定を適用する。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
