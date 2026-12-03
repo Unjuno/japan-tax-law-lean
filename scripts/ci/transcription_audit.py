@@ -5695,6 +5695,13 @@ def checks():
     # PetroleumCoalTaxArt15ApplicationMattersDelegation.lean - PetroleumCoalTaxArt15ApplicationMattersDelegation (石油石炭税法 DELEGATION, law 353AC0000000025)
     yield ("petroleum and coal tax law art.15(6) application matters delegation - PetroleumCoalTaxArt15ApplicationMattersDelegation.lean", "353AC0000000025", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # HighPolyethyleneTerephthalateAntidumpingSeparateTariff.lean
+    # NORM|002a3c8c... art.4(1): separate duties + appended table / treaty rate.
+    yield ("高重合度ポリエチレンテレフタレート不当廉売関税政令 art.4 - HighPolyethyleneTerephthalateAntidumpingSeparateTariff.lean",
+           "429CO0000000234",
+           "article", "第四条",
+           ["特定貨物又は暫定不当廉売関税賦課貨物に課する不当廉売関税及び法の別表の税率（条約中に関税について特別の規定があり当該特別の規定の適用がある場合にあっては、当該特別の規定による税率とする。）による関税については、それぞれ別個の関税として関税法（昭和二十九年法律第六十一号）第二章の規定を適用する。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

@@ -8803,6 +8803,19 @@
       "source_location": "data/raw/143AC0000000054_20260601_508AC0000000005.law.json#LawBody[1]/MainProvision/MainProvision[17]/Article:8/Article#8/Paragraph#18/ParagraphSentence/Sentence#1 sha256=924a01d3014fd93ea50c6588d5a7ed414becef2ca806918081a18a6ef986ae9c (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CustomsTariffArt8ExtensionSixMonthsTests.lean sha256=96a1a461315dedba4c4abd05d45dd70aad5031ba54d38e773a8372b987a2aaf9 (8 kernel-decided examples)"
     },
+    "NORM|7391bde339c6ab7afd52eefdf7be89bb858a80e291799d9dedbb54766634894e": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 5 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=430CO0000000161_20190107_000000000000000 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/SelfExerciseNotPrevented.lean sha256=cd3f2cfebd05faca429c6d240afc081fc321630d578c584b4bdddde4e4aef4e9",
+      "independent_spec": "JapanTaxLaw/SelfExerciseNotPreventedSpec.lean sha256=e510f55c82021d5866c870dff247a38424827cd1953e5d2b5b4752382e5a6dc8 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/47097611106: commit 0cac1c5a2d55fca46d8a8de50848a9b5522efff9, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['ただし、国税通則法（昭和三十七年法律第六十六号）']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['ただし、国税通則法（昭和三十七年法律第六十六号）']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/430CO0000000161_20190107_000000000000000.law.json#LawBody[2]/MainProvision/MainProvision[7]/Article:8/Article#8/Paragraph#1/ParagraphSentence/Sentence#2 sha256=293bf05f58c2221ee51a9dddb76060f28d83f20285f6f88013cc613d28a43c7f (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/SelfExerciseNotPreventedTests.lean sha256=ae634995c1461ca700f40ea90b6f99a1c4d3296bc759784e6537a8113cf4099a (5 kernel-decided examples)"
+    },
     "NORM|73d5c75ef83e6b9a1c99a74d31835bff840a92e8813407f099b58a630c21ad9e": {
       "adversarial_review": "docs/ADVERSARIAL_CUSTOMS_TEMPORARY_MEASURE_PENALTY.md — independent agent: NO FINDINGS in the delivered unit across 7 critical checks. Verified sha256 5528f6f3…1938, needle count 1 at Article 16 ¶1 Sentence 1 (Num 16, Title 第十六条, Caption （罰則）), Act identity 関税暫定措置法/昭和三十五年法律第三十六号 with caption byte-exact and no forbidden transpositions, amounts 一年以下→12 months and 二百万円以下→2,000,000 all forms agree, article-kind locator len 160, successor-strict Prop spec distinct from Bool ≤ with universal axiom-free agree_within_limits (Nat.le_of_ble_eq_true/Nat.ble_eq_true_of_le/Nat.le_of_lt_succ), inductive Penalty alternative not cumulative, boundaries 12/13 and 2M/2,000,001 sound, English-only audit check name, byte fidelity (queue==Lean quote==doc quote==audit needle, U+6EDE=0), audit 232/232. Prompt typo 次に各号 (U+306B) vs authoritative 次の各号 (U+306E) noted as prompt error not author error. Provenance note: reviewer's raw-byte hash f574b14d… vs helper 69fa0b8f… is a CRLF/LF convention difference — the ledger checker (audit_evidence_references.py:78) uses LF-normalized hashes, so the helper value is correct; non-defect. No claim of legal correctness.",
       "boundary_proof": "JapanTaxLaw/CustomsTemporaryMeasurePenaltyTests.lean: imprisonment 12 ok/13 fails, fine 2,000,000 ok/2,000,001 fails, plus universal agree_within_limits",
