@@ -1,12 +1,12 @@
 # Adversarial audit of the completion gate
 
-repo: `C:\Users\junny\Desktop\japan-tax-law-lean-iter36`
+repo: `D:\CodexData\Temp\opencode\jtl-unit35`
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
-- evidence file: C:\Users\junny\Desktop\japan-tax-law-lean-iter36\data\verification_evidence.json
-- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1413, "NOT_STARTED": 2}
+- evidence file: D:\CodexData\Temp\opencode\jtl-unit35\data\verification_evidence.json
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1414, "NOT_STARTED": 2}
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|
