@@ -1,2 +1,0 @@
-import JapanTaxLaw.Heisei24Article2ParagraphScopeSpec
-#print axioms JapanTaxLaw.Heisei24Article2ParagraphScope.agree_scope
