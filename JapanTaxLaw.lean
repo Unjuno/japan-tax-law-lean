@@ -1113,6 +1113,7 @@ import JapanTaxLaw.GiftAddBackTests
 import JapanTaxLaw.GiftBasicDeductionUnit
 import JapanTaxLaw.GiftBasicDeductionUnitSpec
 import JapanTaxLaw.GiftBasicDeductionUnitTests
+import JapanTaxLaw.GiftDeductionCompositionCheck
 import JapanTaxLaw.GiftLand3000sqm
 import JapanTaxLaw.GiftLand3000sqmSpec
 import JapanTaxLaw.GiftLand3000sqmTests
