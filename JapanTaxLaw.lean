@@ -2596,6 +2596,9 @@ import JapanTaxLaw.SchoolExemptionRequirementsTests
 import JapanTaxLaw.SecrecyBreachPenaltyCeilings
 import JapanTaxLaw.SecrecyBreachPenaltyCeilingsSpec
 import JapanTaxLaw.SecrecyBreachPenaltyCeilingsTests
+import JapanTaxLaw.SelfExerciseNotPrevented
+import JapanTaxLaw.SelfExerciseNotPreventedSpec
+import JapanTaxLaw.SelfExerciseNotPreventedTests
 import JapanTaxLaw.Semiconductor210nm
 import JapanTaxLaw.Semiconductor210nmSpec
 import JapanTaxLaw.Semiconductor210nmTests
