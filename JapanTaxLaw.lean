@@ -2599,6 +2599,9 @@ import JapanTaxLaw.SchoolExemptionRequirementsTests
 import JapanTaxLaw.SecrecyBreachPenaltyCeilings
 import JapanTaxLaw.SecrecyBreachPenaltyCeilingsSpec
 import JapanTaxLaw.SecrecyBreachPenaltyCeilingsTests
+import JapanTaxLaw.SelfExerciseNotPrevented
+import JapanTaxLaw.SelfExerciseNotPreventedSpec
+import JapanTaxLaw.SelfExerciseNotPreventedTests
 import JapanTaxLaw.Semiconductor210nm
 import JapanTaxLaw.Semiconductor210nmSpec
 import JapanTaxLaw.Semiconductor210nmTests
@@ -2883,6 +2886,9 @@ import JapanTaxLaw.TaxBaseRoundingTests
 import JapanTaxLaw.TaxCollectionNextBid
 import JapanTaxLaw.TaxCollectionNextBidSpec
 import JapanTaxLaw.TaxCollectionNextBidTests
+import JapanTaxLaw.TaxCreditAmount1ExceedsAmount2
+import JapanTaxLaw.TaxCreditAmount1ExceedsAmount2Spec
+import JapanTaxLaw.TaxCreditAmount1ExceedsAmount2Tests
 import JapanTaxLaw.TaxCreditMonthCap12RoundUp
 import JapanTaxLaw.TaxCreditMonthCap12RoundUpSpec
 import JapanTaxLaw.TaxCreditMonthCap12RoundUpTests
