@@ -13,8 +13,8 @@ a needle match, file existence or theorem name is never completion.
 
 | status | units |
 |---|---:|
-| NOT_STARTED | 395433 |
+| NOT_STARTED | 395432 |
 | PARTIAL | 0 |
 | PROVED_SCOPE | 0 |
-| FULLY_VERIFIED | 1419 |
+| FULLY_VERIFIED | 1420 |
 | BLOCKED | 2 |
