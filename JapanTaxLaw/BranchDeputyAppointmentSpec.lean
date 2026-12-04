@@ -1,7 +1,11 @@
 import JapanTaxLaw.BranchDeputyAppointment
 
-/-
+/-!
 # BranchDeputyAppointmentSpec — independent spec for 国税不服審判所組織令 第二条
+
+Law 345CO0000000050, revision 345CO0000000050_20010106_412CO0000000307,
+art. 2.
+Normative ID: `NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7`.
 
 Sources (pinned): law 345CO0000000050,
 revision 345CO0000000050_20010106_412CO0000000307,
