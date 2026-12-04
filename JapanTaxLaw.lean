@@ -2186,6 +2186,9 @@ import JapanTaxLaw.PetroleumGasFineRangeTests
 import JapanTaxLaw.PetroleumGasRefundAmount
 import JapanTaxLaw.PetroleumGasRefundAmountSpec
 import JapanTaxLaw.PetroleumGasRefundAmountTests
+import JapanTaxLaw.PetroleumGasRefundSalesRatio
+import JapanTaxLaw.PetroleumGasRefundSalesRatioSpec
+import JapanTaxLaw.PetroleumGasRefundSalesRatioTests
 import JapanTaxLaw.PetroleumGasSenRate
 import JapanTaxLaw.PetroleumGasSenRateSpec
 import JapanTaxLaw.PetroleumGasSenRateTests
