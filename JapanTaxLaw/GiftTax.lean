@@ -84,10 +84,21 @@ def portionTaxGo (t : List GiftRateBand) (lo x : Money) : Money :=
 
 def giftPortionTax (x : Money) : Money := portionTaxGo giftRateTable 0 x
 
+/-- Taxable gift value remaining after a stated deduction. The law-specific
+    deduction amount is kept explicit so cross-law rules can supply the
+    applicable amount without changing the art. 21-5 base model. -/
+def giftTaxBaseAfterDeduction (deduction taxableGiftValue : Money) : Money :=
+  if taxableGiftValue ≤ deduction then 0 else taxableGiftValue - deduction
+
+/-- Apply the art. 21-7 general rate table after an explicitly supplied
+    deduction. -/
+def giftTaxAfterDeduction (deduction taxableGiftValue : Money) : Money :=
+  giftPortionTax (giftTaxBaseAfterDeduction deduction taxableGiftValue)
+
 /-- 贈与税 — art. 21-7 total. Inputs are taxable gift value (pre-deduction);
     the function applies art. 21-5's ¥600,000 basic deduction first. -/
 def giftTax (x : Money) : Money :=
-  giftPortionTax (if x ≤ giftBasicDeduction then 0 else x - giftBasicDeduction)
+  giftTaxAfterDeduction giftBasicDeduction x
 
 /-- Art. 21-5 leaves a zero tax when the gift is within the basic deduction. -/
 theorem giftTax_zero_below_deduction : giftTax 600_000 = 0 := by decide

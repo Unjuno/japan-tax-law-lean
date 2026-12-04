@@ -28,9 +28,19 @@ example : specialGiftEligible ⟨true, false⟩ = false := by decide
 example : specialGiftEligible ⟨false, true⟩ = false := by decide
 example : specialGiftEligible ⟨false, false⟩ = false := by decide
 
--- 非適格なら相続税法 art. 21-7 の計算にフォールバック
-example : specialGiftTax ⟨false, true⟩ 10_000_000 = giftTax 10_000_000 := by decide
-example : specialGiftTax ⟨true, false⟩ 10_000_000 = giftTax 10_000_000 := by decide
+-- 非適格でも租特法 art.70の2の4 の110万円控除後に一般税率表を適用する
+example : specialGiftTax ⟨false, true⟩ 10_000_000 =
+    generalGiftTaxAfterArt7024Deduction 10_000_000 := by decide
+example : specialGiftTax ⟨true, false⟩ 10_000_000 =
+    generalGiftTaxAfterArt7024Deduction 10_000_000 := by decide
+example : generalGiftTaxAfterArt7024Deduction 1_000_000 = 0 := by decide
+example : generalGiftTaxAfterArt7024Deduction 1_100_000 = 0 := by decide
+example : generalGiftTaxAfterArt7024Deduction 1_100_010 = 1 := by decide
+example : generalGiftTaxAfterArt7024Deduction 1_600_000 = 50_000 := by decide
+
+-- 100万円贈与は110万円控除後0円。21条の5単体のbase modelとは区別する。
+example : specialGiftTax ⟨false, true⟩ 1_000_000 = 0 := by decide
+example : giftTax 1_000_000 = 40_000 := by decide
 
 -- art. 70の2の4: 1,100,000円控除後の課税価格（600,000円ではない）
 example : specialGiftTax ⟨true, true⟩ 1_100_000 = 0 := by decide
