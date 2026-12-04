@@ -295,6 +295,9 @@ import JapanTaxLaw.ContainerSpecTests
 import JapanTaxLaw.ContinuingIncreaseAtLeast5
 import JapanTaxLaw.ContinuingIncreaseAtLeast5Spec
 import JapanTaxLaw.ContinuingIncreaseAtLeast5Tests
+import JapanTaxLaw.ContractChangeLastIfTwice
+import JapanTaxLaw.ContractChangeLastIfTwiceSpec
+import JapanTaxLaw.ContractChangeLastIfTwiceTests
 import JapanTaxLaw.CorpActor
 import JapanTaxLaw.CorpActorSpec
 import JapanTaxLaw.CorpActorTests
