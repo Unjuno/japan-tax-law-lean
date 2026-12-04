@@ -3024,6 +3024,9 @@ import JapanTaxLaw.TreatyAsset100MTests
 import JapanTaxLaw.TreatyAssetCeiling100K
 import JapanTaxLaw.TreatyAssetCeiling100KSpec
 import JapanTaxLaw.TreatyAssetCeiling100KTests
+import JapanTaxLaw.TreatyBenefitFilingTwoMonths
+import JapanTaxLaw.TreatyBenefitFilingTwoMonthsSpec
+import JapanTaxLaw.TreatyBenefitFilingTwoMonthsTests
 import JapanTaxLaw.TreatyDeduction
 import JapanTaxLaw.TreatyDeductionSpec
 import JapanTaxLaw.TreatyDeductionTests
