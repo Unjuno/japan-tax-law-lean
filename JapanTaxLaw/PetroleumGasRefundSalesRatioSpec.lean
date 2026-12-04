@@ -14,6 +14,6 @@ theorem agrees (uncollectedSales totalSales uncollectedWeight rate : Nat)
     (hTotalSales : 0 < totalSales) :
     specAmount uncollectedSales totalSales uncollectedWeight rate hTotalSales =
       amount uncollectedSales totalSales uncollectedWeight rate hTotalSales := by
-  simp [specAmount, amount, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+  simp [specAmount, amount, Nat.mul_left_comm, Nat.mul_comm]
 
 end JapanTaxLaw.PetroleumGasRefundSalesRatio

@@ -12,7 +12,9 @@ example : (amount 1 2 100 50 (by decide)).numerator = 5000 := by decide
 example : (amount 1 2 100 50 (by decide)).denominator = 2 := by decide
 example : (amount 2 2 100 50 (by decide)).numerator = 10000 := by decide
 example : (amount 2 2 100 50 (by decide)).denominator = 2 := by decide
-example : agrees 1 2 100 50 (by decide) := agrees 1 2 100 50 (by decide)
+example :
+    specAmount 1 2 100 50 (by decide) = amount 1 2 100 50 (by decide) :=
+  agrees 1 2 100 50 (by decide)
 example :
     (amount 1 2 100 50 (by decide)).numerator ≤ 100 * 50 * 2 :=
   bounded_by_full_weight 1 2 100 50 (by decide) (by decide)
