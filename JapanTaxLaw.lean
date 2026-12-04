@@ -61,6 +61,9 @@ import JapanTaxLaw.AntiDumpingRateTests
 import JapanTaxLaw.ApplicationChangeSameTreatment
 import JapanTaxLaw.ApplicationChangeSameTreatmentSpec
 import JapanTaxLaw.ApplicationChangeSameTreatmentTests
+import JapanTaxLaw.ApprovalDateRecorded
+import JapanTaxLaw.ApprovalDateRecordedSpec
+import JapanTaxLaw.ApprovalDateRecordedTests
 import JapanTaxLaw.ApprovalRevocationSameTreatment
 import JapanTaxLaw.ApprovalRevocationSameTreatmentSpec
 import JapanTaxLaw.ApprovalRevocationSameTreatmentTests
@@ -3104,6 +3107,3 @@ import JapanTaxLaw.WirePitch165nmTests
 import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15
 import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15Spec
 import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15Tests
-import JapanTaxLaw.ApprovalDateRecorded
-import JapanTaxLaw.ApprovalDateRecordedSpec
-import JapanTaxLaw.ApprovalDateRecordedTests
