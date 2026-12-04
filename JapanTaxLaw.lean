@@ -2635,6 +2635,9 @@ import JapanTaxLaw.ShareMajority50Tests
 import JapanTaxLaw.ShareRatioOverHalf
 import JapanTaxLaw.ShareRatioOverHalfSpec
 import JapanTaxLaw.ShareRatioOverHalfTests
+import JapanTaxLaw.ShareholderOfficerOverlapHalf
+import JapanTaxLaw.ShareholderOfficerOverlapHalfSpec
+import JapanTaxLaw.ShareholderOfficerOverlapHalfTests
 import JapanTaxLaw.ShareholdersUnder50
 import JapanTaxLaw.ShareholdersUnder50Spec
 import JapanTaxLaw.ShareholdersUnder50Tests
