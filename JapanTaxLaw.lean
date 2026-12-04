@@ -1922,6 +1922,9 @@ import JapanTaxLaw.LongTermGainSpecialMeasureTests
 import JapanTaxLaw.LowAlcoholDutySpecialRate
 import JapanTaxLaw.LowAlcoholDutySpecialRateSpec
 import JapanTaxLaw.LowAlcoholDutySpecialRateTests
+import JapanTaxLaw.LpgDocSubmissionThreeMonths
+import JapanTaxLaw.LpgDocSubmissionThreeMonthsSpec
+import JapanTaxLaw.LpgDocSubmissionThreeMonthsTests
 import JapanTaxLaw.MachineryCostExcess1M
 import JapanTaxLaw.MachineryCostExcess1MSpec
 import JapanTaxLaw.MachineryCostExcess1MTests
