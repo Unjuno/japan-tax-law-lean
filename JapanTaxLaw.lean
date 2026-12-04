@@ -2135,6 +2135,9 @@ import JapanTaxLaw.PassengerCapacityTests
 import JapanTaxLaw.PatentTransferRatio
 import JapanTaxLaw.PatentTransferRatioSpec
 import JapanTaxLaw.PatentTransferRatioTests
+import JapanTaxLaw.PaymentCapFiftyPercent
+import JapanTaxLaw.PaymentCapFiftyPercentSpec
+import JapanTaxLaw.PaymentCapFiftyPercentTests
 import JapanTaxLaw.PaymentCeiling
 import JapanTaxLaw.PaymentCeilingSpec
 import JapanTaxLaw.PaymentCeilingTests
