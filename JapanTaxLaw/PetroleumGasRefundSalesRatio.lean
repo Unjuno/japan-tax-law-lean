@@ -11,7 +11,7 @@ Source path: `LawBody[2]/MainProvision/MainProvision[12]/Article:12/Article#12/P
 Verbatim: 「販売代金のうちに占める当該領収をすることができなくなつた販売代金の割合を販売代金の領収をすることができなくなつた課税石油ガスの重量に乗じて得た重量につき、当該課税石油ガスを石油ガスの充てん場から移出した日において適用された石油ガス税の税率により計算した金額」
 
 The selected computable slice is the exact amount
-`uncollectedSales * uncollectedWeight * rate / totalSales` yen, represented
+`uncollectedSales * (uncollectedWeight * rate) / totalSales` yen, represented
 without rounding as a nonnegative rational. `totalSales > 0` is required. Sales
 and weight meanings, eligibility, date-specific rate, and any statutory rounding
 outside this sentence remain caller-established or unmodelled. This does not
@@ -19,29 +19,33 @@ claim that fractional yen is a payable final amount.
 -/
 namespace JapanTaxLaw.PetroleumGasRefundSalesRatio
 
-/-- Exact nonnegative rational with a positive denominator; no rounding policy is assumed. -/
-structure ExactAmount where
-  numerator : Nat
-  denominator : Nat
-  denominator_pos : 0 < denominator
+/-- Unreduced exact fraction `(numerator, denominator)`; consumers must retain
+the separate positive-denominator proof when interpreting it as a rational. -/
+abbrev ExactAmount := Nat × Nat
 
 /-- The sales-proportion-weighted weight, taxed at the caller-supplied rate. -/
 def amount (uncollectedSales totalSales uncollectedWeight rate : Nat)
-    (hTotalSales : 0 < totalSales) : ExactAmount :=
-  ⟨uncollectedSales * uncollectedWeight * rate, totalSales, hTotalSales⟩
+    (_hTotalSales : 0 < totalSales) : ExactAmount :=
+  ⟨uncollectedSales * (uncollectedWeight * rate), totalSales⟩
+
+/-- The caller's positive-sales precondition gives a positive exact denominator. -/
+theorem denominator_pos (uncollectedSales totalSales uncollectedWeight rate : Nat)
+    (hTotalSales : 0 < totalSales) :
+    (amount uncollectedSales totalSales uncollectedWeight rate hTotalSales).2 > 0 := by
+  change 0 < totalSales
+  exact hTotalSales
 
 /-- If uncollected sales do not exceed total sales, the exact result is at most
 the full uncollected-weight tax base, comparing rational values by cross multiplication. -/
 theorem bounded_by_full_weight (uncollectedSales totalSales uncollectedWeight rate : Nat)
     (hTotalSales : 0 < totalSales) (hSales : uncollectedSales ≤ totalSales) :
-    (amount uncollectedSales totalSales uncollectedWeight rate hTotalSales).numerator ≤
+    (amount uncollectedSales totalSales uncollectedWeight rate hTotalSales).1 ≤
       uncollectedWeight * rate * totalSales := by
-  change uncollectedSales * uncollectedWeight * rate ≤
+  change uncollectedSales * (uncollectedWeight * rate) ≤
     uncollectedWeight * rate * totalSales
   calc
-    uncollectedSales * uncollectedWeight * rate =
-        uncollectedSales * (uncollectedWeight * rate) := by rw [Nat.mul_assoc]
-    _ ≤ totalSales * (uncollectedWeight * rate) :=
+    uncollectedSales * (uncollectedWeight * rate) ≤
+        totalSales * (uncollectedWeight * rate) :=
       Nat.mul_le_mul_right _ hSales
     _ = uncollectedWeight * rate * totalSales :=
       Nat.mul_comm totalSales (uncollectedWeight * rate)

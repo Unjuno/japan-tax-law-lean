@@ -7,13 +7,15 @@ rate before attaching the common denominator. -/
 namespace JapanTaxLaw.PetroleumGasRefundSalesRatio
 
 def specAmount (uncollectedSales totalSales uncollectedWeight rate : Nat)
-    (hTotalSales : 0 < totalSales) : ExactAmount :=
-  ⟨uncollectedWeight * rate * uncollectedSales, totalSales, hTotalSales⟩
+    (_hTotalSales : 0 < totalSales) : ExactAmount :=
+  ⟨uncollectedSales * (rate * uncollectedWeight), totalSales⟩
 
 theorem agrees (uncollectedSales totalSales uncollectedWeight rate : Nat)
     (hTotalSales : 0 < totalSales) :
     specAmount uncollectedSales totalSales uncollectedWeight rate hTotalSales =
       amount uncollectedSales totalSales uncollectedWeight rate hTotalSales := by
-  simp [specAmount, amount, Nat.mul_left_comm, Nat.mul_comm]
+  apply Prod.ext
+  · exact congrArg (fun x => uncollectedSales * x) (Nat.mul_comm rate uncollectedWeight)
+  · rfl
 
 end JapanTaxLaw.PetroleumGasRefundSalesRatio
