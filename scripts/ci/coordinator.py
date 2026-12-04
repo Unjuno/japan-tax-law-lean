@@ -5,8 +5,8 @@ INSPECT -> SELECT -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> COMMIT -> REPE
 
 The Coordinator is deliberately DETERMINISTIC and clock-free. It reads the
 generated normative-unit projection and the durable state ledger, selects
-unfinished dependency-ready work, and emits one assignment packet per unit to
-a distinct role (formalizer / prover / independent challenger). It never edits a
+unfinished dependency-ready work, and emits one next-stage packet per unit.
+One agent handles the evidence stages sequentially. It never edits a
 Lean file and never completes a unit: only recorded, independently reproducible
 evidence can do that.
 
@@ -14,8 +14,8 @@ Invariants enforced here:
 
 * Human legal review is NOT a selection filter and NOT a completion gate. It is
   reported as a separate LEGAL_REVIEW_PENDING axis on every assignment.
-* A unit is assigned to at most one role at a time; claims/owners prevent two
-  agents from editing the same artifact in parallel.
+* A unit has one next evidence stage at a time; existing claims/owners prevent
+  duplicating work whose provenance has not been checked.
 * A blocked unit is reported, never allowed to stop the rest of the queue.
 * Dependencies are resolved by law + article + enforced revision (delegated to
   scripts/ci/task_selector.py and normative_core), never by a bare law id.
@@ -191,7 +191,7 @@ def render(data: dict) -> str:
         "",
         "Do not hand-edit. Regenerate with `python scripts/ci/coordinator.py`.",
         "",
-        "Loop: " + " -> ".join(data["loop"]),
+        "Single-agent loop (sequential evidence stages): " + " -> ".join(data["loop"]),
         "",
         f"- queue units: {sum(counts.values())}",
         "- statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())),
@@ -201,7 +201,7 @@ def render(data: dict) -> str:
         "- human legal review: LEGAL_REVIEW_PENDING, separate axis; never a filter "
         "or a formalization gate",
         "",
-        "| role | assigned unit ids |",
+        "| next evidence stage | selected unit ids |",
         "|---|---|",
     ]
     for role in ROLES:
@@ -210,12 +210,13 @@ def render(data: dict) -> str:
                      + (f" (+{len(ids) - 5})" if len(ids) > 5 else "") + " |")
     lines += [
         "",
-        "Role separation: the formalizer writes spec + implementation, the prover "
-        "writes kernel bridges/tests, and the challenger writes an independent "
-        "module-specific H/T/D/C/U review. One unit is assigned to one role at a "
-        "time; claims prevent parallel edits of the same artifact.",
+        "Evidence stages: formalize writes spec + implementation, prove writes "
+        "kernel bridges/tests, challenge records an independent module-specific "
+        "H/T/D/C/U review, and verify confirms reproducible evidence. One agent "
+        "performs these stages sequentially; an agent's own review is not independent. "
+        "The existing assignment table records only the next stage for each unit.",
         "",
-        "Machine-readable assignment packets: `build/coordinator_assignments.json`.",
+        "Machine-readable iteration packet: `build/coordinator_assignments.json`.",
         "",
     ]
     return "\n".join(lines)
