@@ -33,7 +33,11 @@ A unit record has the shape produced by `normative_core.default_state(uid)`:
    records a `source-changed` history event. A previously verified unit is not
    silently carried forward.
 4. Units that disappear from the projection are `RETIRED`, not deleted.
-5. `task_selector.select_tasks(tasks, n, claims)` skips owned/claimed units so
-   two agents never edit the same artifact in parallel.
+5. `task_selector.select_tasks(tasks, n, claims)` skips owned/claimed units.
+   The single operator uses this to avoid duplicating existing claimed work;
+   legacy owners and claims are preserved until their provenance is checked.
+   FORMALIZE, PROVE, CHALLENGE and VERIFY are sequential evidence stages, not
+   assignments to separate agents.
 
-The file is intentionally empty at baseline: no unit has recorded evidence yet.
+The initial baseline was empty. The current file is populated from recorded
+evidence; use the committed state and regenerated queue for current counts.

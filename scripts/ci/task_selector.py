@@ -2,7 +2,7 @@
 """Deterministic unfinished-obligation selector (Sponsor Directive §3/§4).
 
 Reads the persistent normative-unit queue and selects unfinished obligations for
-the Coordinator to assign to High4 subagents. Status comes from the evidence
+the single coordinator to select bounded units for sequential work. Status comes from the evidence
 ledger; a needle match, a file existing or a theorem name is never a reason to
 select or to skip. Human legal review is a separate axis, not a filter.
 
@@ -10,7 +10,7 @@ Dependency readiness is delegated to ``normative_core.dependency_readiness``:
 a dependency is satisfied only when the referenced law + article + enforced
 revision is itself at least PROVED_SCOPE. A bare 15-digit id is insufficient.
 
-Selection is deterministic and round-robin across laws for parallelism.
+Selection is deterministic and round-robin across laws for broad coverage.
 """
 from __future__ import annotations
 
@@ -85,7 +85,8 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
     """Pure, testable selection policy over normalized queue entries.
 
     `claims` maps a unit id to an owner (or an {"owner": ...} record). Claimed
-    units are never selected: two agents must not edit the same artifact.
+    units are never selected: an existing owner or claim marks work that may
+    already be in progress and must be reviewed before reuse.
 
     An unresolved bare-id dependency blocks BOTH the referencing unit and every
     unit of the referenced law. A 15-digit id alone does not identify an article
