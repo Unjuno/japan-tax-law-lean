@@ -1955,6 +1955,9 @@ import JapanTaxLaw.MergerGrantFiscalWindowTests
 import JapanTaxLaw.MergerMaxCapital
 import JapanTaxLaw.MergerMaxCapitalSpec
 import JapanTaxLaw.MergerMaxCapitalTests
+import JapanTaxLaw.MinisterOpinionThirtyDays
+import JapanTaxLaw.MinisterOpinionThirtyDaysSpec
+import JapanTaxLaw.MinisterOpinionThirtyDaysTests
 import JapanTaxLaw.MinisterialNecessityException
 import JapanTaxLaw.MinisterialNecessityExceptionSpec
 import JapanTaxLaw.MinisterialNecessityExceptionTests
