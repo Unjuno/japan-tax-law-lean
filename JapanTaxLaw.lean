@@ -978,6 +978,9 @@ import JapanTaxLaw.Excluded
 import JapanTaxLaw.ExcludedDutyFreeGoods
 import JapanTaxLaw.ExcludedDutyFreeGoodsSpec
 import JapanTaxLaw.ExcludedDutyFreeGoodsTests
+import JapanTaxLaw.ExpenseEffectOneYear
+import JapanTaxLaw.ExpenseEffectOneYearSpec
+import JapanTaxLaw.ExpenseEffectOneYearTests
 import JapanTaxLaw.ExplorationReserve
 import JapanTaxLaw.ExplorationReserveSpec
 import JapanTaxLaw.ExplorationReserveTests
