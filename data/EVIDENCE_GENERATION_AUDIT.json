@@ -148,7 +148,7 @@
       "boundary_examples_found": 3,
       "independent_spec": true,
       "kanji_literals": [],
-      "kernel_attested": false,
+      "kernel_attested": true,
       "kernel_decided_examples": 5,
       "needles_scoped": true,
       "scoped_article_chars": 660,
@@ -28234,6 +28234,20 @@
         "module": "DoubtfulReceivableDeduction",
         "spec_kanji_in_原文": []
       },
+      "NORM|c415e97a15612675904d8ac9742b17cdcdca829a1a8783572feb07516ecbbc4c": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 5,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "ApprovalDateRecorded",
+        "spec_kanji_in_原文": []
+      },
       "NORM|c4a952121652bade833517cbde7d19a5206233219d79097d0c40de4fa4d6d0f7": {
         "checks": {
           "cross_law": true,
@@ -46435,6 +46449,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['取立不能のおそれのある債権については、事業年度の']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
       "source_location": "data/raw/326M50000040055_20260901_506M60000040025.law.json#LawBody[3]/MainProvision/MainProvision[3]/Article:22_3/Article#22_3/Paragraph#6/ParagraphSentence/Sentence#1 sha256=79731fc38da1bf120231f6ffd7053986c1f2f2fa0c7bf573e7f0bbde09121354 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/DoubtfulReceivableDeductionTests.lean sha256=a5165ad83059aa588f553de724a9c0261677e19ca0ee2de81ae5b8219e51f7e2 (13 kernel-decided examples)"
+    },
+    "NORM|c415e97a15612675904d8ac9742b17cdcdca829a1a8783572feb07516ecbbc4c": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 5 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=430CO0000000161_20190107_000000000000000 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/ApprovalDateRecorded.lean sha256=fde71670676572b6291591e1085997376cb5ee2985c7f291d2246a713c414a98",
+      "independent_spec": "JapanTaxLaw/ApprovalDateRecordedSpec.lean sha256=d809a0067e101bcce4c73e1a8770a4d9ba255aa305fee0ba99cb24868d223651 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/47245420066: commit cd84b4a53802144fed5a2e352064430cbf33e3d2, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['当該納税地につき法第十三条第一項ただし書の承認を']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['当該納税地につき法第十三条第一項ただし書の承認を']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/430CO0000000161_20190107_000000000000000.law.json#LawBody[2]/MainProvision/MainProvision[5]/Article:6/Article#6/Paragraph#4/Item#2/ItemSentence/Sentence sha256=293bf05f58c2221ee51a9dddb76060f28d83f20285f6f88013cc613d28a43c7f (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/ApprovalDateRecordedTests.lean sha256=c8894d1e7f3d6a4fdf93eb20a5014b6a6f8d65a1ccd0b0a3170e0ec0c26435cd (5 kernel-decided examples)"
     },
     "NORM|c4a952121652bade833517cbde7d19a5206233219d79097d0c40de4fa4d6d0f7": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
