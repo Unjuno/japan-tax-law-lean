@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 330
-- presence-facts-only complete: 330
-- NOT_STARTED: 330
+- articles with explicit pin: 331
+- presence-facts-only complete: 331
+- NOT_STARTED: 331
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
@@ -24,6 +24,7 @@ source positions. Human legal review is a separate axis and is pending.
 | `407M50000200018` | 第一条 | PreparedRiceCerealMaterial | YES | YES | NO | NOT_STARTED |
 | `403M50000040054` | 第一条 | ElectronicTaxCollectionSystem | YES | YES | NO | NOT_STARTED |
 | `362CO0000000335` | 第三条 | ForeignCorpRedemptionTaxCredit | YES | YES | NO | NOT_STARTED |
+| `337CO0000000227` | 第十七条 | ForeignResidentRedemptionTaxRefundArt17Para1Item1 | YES | YES | NO | NOT_STARTED |
 | `329M50000002023` | 第八条の十三 | GolfCourseTaxGrantSevenTenths | YES | YES | NO | NOT_STARTED |
 | `332AC0000000077` | 第二条 | PortMunicipalityAllocationBase | YES | YES | NO | NOT_STARTED |
 | `422CO0000000221` | 第二条 | SpecialWardReading | YES | YES | NO | NOT_STARTED |
