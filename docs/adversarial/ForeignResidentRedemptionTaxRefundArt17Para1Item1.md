@@ -32,7 +32,7 @@ and not human legal review. `LEGAL_REVIEW_PENDING` remains in force.
 1. Not supported: both implementation and independent spec subtract the 10%-of-prorated-gain term from prorated withheld tax; the exact pinned wording audit passes.
 2. Not supported: the 10% term receives the ratio-adjusted gain in both definitions.
 3. The ratio is a caller input; its legal derivation and bounds are not established here.
-4. Not supported: the expression is over `Rat`; no denominator division or nonnegative clamp is present. Conversion to yen and statutory rounding remain unresolved.
+4. Not supported: the result is an exact signed numerator over `100 × ownership-ratio denominator`; the ratio type requires a positive denominator. No yen rounding or nonnegative clamp is present. Conversion to a yen-valued amount and statutory rounding remain unresolved.
 5. Not supported: the spec defines its own formula and bridge theorem; no implementation function occurs inside a `spec*` definition.
 6. Eligibility is not encoded. This formula-only slice does not decide who qualifies.
 
