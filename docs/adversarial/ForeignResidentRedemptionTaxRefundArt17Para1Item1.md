@@ -23,9 +23,10 @@ and not human legal review. `LEGAL_REVIEW_PENDING` remains in force.
 2. Build `JapanTaxLaw/ForeignResidentRedemptionTaxRefundArt17Para1Item1Tests.lean` with
    the project Lean toolchain. Examples cover full/half/zero ratios and a negative raw
    algebraic result; `implementation_agrees_with_spec` is universal over all inputs.
-3. Compare `ForeignCorpRedemptionTaxCredit.lean`: that separate law takes an input rate
-   and uses integer arithmetic; this clause fixes 10% and uses exact rationals because
-   rounding authority is outside the slice.
+3. The test module proves full- and half-period examples against
+   `ForeignCorpRedemptionTaxCredit.lean` at 10%. This is only a bounded comparison;
+   that separate law accepts arbitrary limit rates and uses integer truncation and
+   saturating subtraction, while this clause is stored as an exact fraction pair.
 
 ## D — preliminary decisions
 
