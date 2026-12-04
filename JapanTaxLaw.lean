@@ -295,6 +295,9 @@ import JapanTaxLaw.ContainerSpecTests
 import JapanTaxLaw.ContinuingIncreaseAtLeast5
 import JapanTaxLaw.ContinuingIncreaseAtLeast5Spec
 import JapanTaxLaw.ContinuingIncreaseAtLeast5Tests
+import JapanTaxLaw.CoopEstablishmentTwoThirds
+import JapanTaxLaw.CoopEstablishmentTwoThirdsSpec
+import JapanTaxLaw.CoopEstablishmentTwoThirdsTests
 import JapanTaxLaw.CorpActor
 import JapanTaxLaw.CorpActorSpec
 import JapanTaxLaw.CorpActorTests
