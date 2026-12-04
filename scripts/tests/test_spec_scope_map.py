@@ -25,6 +25,15 @@ class ScopeMapTests(unittest.TestCase):
         self.assertIn("4_5", scope["articles"])
         self.assertEqual(scope["law_ids"], ["340AC0000000033"])
 
+    def test_single_letter_ministry_law_ids_and_revisions_parsed(self):
+        scope = ssm.declared_scope(
+            "/-! Law 430M60000040039, revision "
+            "430M60000040039_20250401_507M60000040024, art. 3. -/"
+        )
+        self.assertEqual(scope["law_ids"], ["430M60000040039"])
+        self.assertEqual(scope["revisions"],
+                         ["430M60000040039_20250401_507M60000040024"])
+
     def test_unit_outside_declared_articles_rejected(self):
         scope = {"articles": ["21_7"], "law_ids": ["325AC0000000073"]}
         ok, reason = ssm.in_scope(
