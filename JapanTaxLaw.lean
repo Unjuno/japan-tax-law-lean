@@ -1691,6 +1691,9 @@ import JapanTaxLaw.LocalGrantBracket1000To5000Tests
 import JapanTaxLaw.LocalGrantRevenueBase
 import JapanTaxLaw.LocalGrantRevenueBaseSpec
 import JapanTaxLaw.LocalGrantRevenueBaseTests
+import JapanTaxLaw.LocalGrantReviewThirtyDays
+import JapanTaxLaw.LocalGrantReviewThirtyDaysSpec
+import JapanTaxLaw.LocalGrantReviewThirtyDaysTests
 import JapanTaxLaw.LocalGrantTaxRatio
 import JapanTaxLaw.LocalGrantTaxRatioSpec
 import JapanTaxLaw.LocalGrantTaxRatioTests
