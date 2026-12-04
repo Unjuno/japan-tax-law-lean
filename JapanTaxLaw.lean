@@ -2986,6 +2986,9 @@ import JapanTaxLaw.TonnageExpansionRatioCap
 import JapanTaxLaw.TonnageExpansionRatioCapSpec
 import JapanTaxLaw.TonnageExpansionRatioCapTests
 import JapanTaxLaw.TonnageTax
+import JapanTaxLaw.TonnageTaxFilingDeadlineFiveDays
+import JapanTaxLaw.TonnageTaxFilingDeadlineFiveDaysSpec
+import JapanTaxLaw.TonnageTaxFilingDeadlineFiveDaysTests
 import JapanTaxLaw.TonnageTaxPenalty
 import JapanTaxLaw.TonnageTaxPenaltySpec
 import JapanTaxLaw.TonnageTaxPenaltyTests
