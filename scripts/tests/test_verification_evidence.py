@@ -57,6 +57,24 @@ class NumeralTests(unittest.TestCase):
         """
         self.assertEqual(ve.spec_literals(text), {2_900_000, 12})
 
+    def test_spec_literals_include_reconstructed_statutory_boundaries(self):
+        text = """
+        def specFirstCap : Nat := 5 * 10 * 10 * 10 * 10 * 10
+        def specSecondCap : Nat := 3 * 100 * 10 * 10 * 10 * 10
+        example : specFirstCap = 500000 := by decide
+        theorem spec_caps_verified : True := by trivial
+        """
+        self.assertEqual(ve.spec_literals(text), {3, 5, 10, 100, 500_000, 3_000_000})
+        unsupported = "def specCap (n : Nat) : Nat := n * 10"
+        self.assertEqual(ve.spec_literals(unsupported), {10})
+
+    def test_correspondence_spelling_audit_uses_declared_scope(self):
+        clause = "加算後累積納付税額を各号に区分する。"
+        scoped = clause + " 五十万円以下、百分の十五の割合。"
+        basis = "pinned needle in clause + all spec numerals in scoped article: clause anchor"
+        self.assertEqual(ve.correspondence_source_text(basis, clause, scoped), scoped)
+        self.assertEqual(ve.correspondence_source_text("spec numerals in clause", clause, scoped), clause)
+
     def test_independent_spec_accepts_both_naming_conventions(self):
         impl = "def full : Nat := 2_900_000\n"
         prefix = "def specFull : Nat := 2_900_000\n"

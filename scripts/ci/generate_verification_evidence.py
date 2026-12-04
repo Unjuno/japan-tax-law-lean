@@ -24,6 +24,7 @@ Regenerate with `python scripts/ci/generate_verification_evidence.py`.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.util
 import json
@@ -211,6 +212,13 @@ def clause_correspondence(lits: set[int], text: str, needles: list[str],
     return bool(needle_hits), "pinned needle(s) in clause: %s" % [n[:24] for n in needle_hits[:3]]
 
 
+def correspondence_source_text(basis: str, clause: str, scoped: str) -> str:
+    """Return the exact text range named by a correspondence result."""
+    if "all spec numerals in scoped article" in basis:
+        return scoped
+    return clause
+
+
 def blob_sha(path: Path) -> str:
     """Hash committed blob bytes: normalise CRLF so git filters do not matter."""
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
@@ -324,6 +332,40 @@ def spec_literals(spec_text: str) -> set[int]:
         v = int(m.group(0).replace("_", ""))
         if v > 1:  # 0/1 are structural, not statutory amounts
             out.add(v)
+    # Some independent specs deliberately reconstruct a statutory boundary
+    # from kanji place values (e.g. 3 * 100 * 10 * 10 * 10 * 10) instead
+    # of copying the implementation's decimal literal. Keep those definitions independent,
+    # while also exposing their evaluated boundary to the boundary-evidence
+    # checker. Only evaluate closed Nat expressions in explicitly named
+    # boundary definitions; never execute or partially interpret Lean code.
+    def eval_nat(node):
+        if isinstance(node, ast.Expression):
+            return eval_nat(node.body)
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            return node.value
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+            left, right = eval_nat(node.left), eval_nat(node.right)
+            if left is None or right is None:
+                return None
+            if isinstance(node.op, ast.Add):
+                return left + right
+            if isinstance(node.op, ast.Sub):
+                return max(left - right, 0)  # Lean Nat subtraction saturates.
+            if isinstance(node.op, ast.Mult):
+                return left * right
+            return left // right
+        return None
+
+    for m in re.finditer(
+            r"^\s*def\s+spec\w*(?:Cap|Threshold|Boundary)\w*\s*(?:\([^\n]*\))?\s*:\s*Nat\s*:=\s*([^\n]+)",
+            body, re.M):
+        expr = m.group(1).strip().replace("_", "")
+        try:
+            value = eval_nat(ast.parse(expr, mode="eval"))
+        except (SyntaxError, ZeroDivisionError):
+            value = None
+        if isinstance(value, int) and value > 1:
+            out.add(value)
     return out
 
 
@@ -727,7 +769,9 @@ def build() -> dict:
                     "scripts/ci/generate_verification_evidence.py: basis=%s; verbatim spellings found in scoped 原文 = %s; "
                     "statutory rate = %s; needles scoped" % (
                         clause_basis,
-                        json.dumps(matched_spellings(lits, text), ensure_ascii=False, sort_keys=True),
+                        json.dumps(matched_spellings(
+                            lits, correspondence_source_text(clause_basis, text, scoped)),
+                            ensure_ascii=False, sort_keys=True),
                         str(parse_statutory_rate(text)) if parse_statutory_rate(text) is not None else "none")),
                 "independent_spec": "JapanTaxLaw/%sSpec.lean sha256=%s (defines spec* without implementation constants)" % (base, h_spec),
                 "implementation": "JapanTaxLaw/%s.lean sha256=%s" % (base, h_impl),
