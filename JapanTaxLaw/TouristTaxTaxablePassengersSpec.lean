@@ -1,6 +1,12 @@
 import JapanTaxLaw.TouristTaxTaxablePassengers
 
-/-
+/-! # TouristTaxTaxablePassengersSpec
+
+Law 430M60000040039, revision 430M60000040039_20250401_507M60000040024,
+art. 3(1)(2) ホ.
+
+Normative ID: `NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d`.
+
 # TouristTaxTaxablePassengersSpec — 独立定式
 
 The spec does NOT reuse the implementation's grouped subtraction. It applies

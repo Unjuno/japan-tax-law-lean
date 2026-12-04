@@ -41,8 +41,14 @@ ARTICLE_DECL = re.compile(
     r"((?:の\s*[0-9０-９一二三四五六七八九十百千〇零]+)*)",
     re.IGNORECASE,
 )
-LAW_ID_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10})\b")
-REVISION_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10}_\d{8}_[0-9]{3}[A-Z]{2}[0-9]{10})\b")
+# e-Gov ids are 15 characters: Acts/orders with a two-letter prefix have
+# 10 trailing digits (e.g. 337AC...), while many ministerial ordinances have
+# a one-letter prefix and 11 trailing digits (e.g. 430M...).
+LAW_ID_TOKEN = r"(?:[0-9]{3}[A-Z]{2}[0-9]{10}|[0-9]{3}[A-Z][0-9]{11})"
+LAW_ID_DECL = re.compile(rf"\b({LAW_ID_TOKEN})\b")
+REVISION_DECL = re.compile(
+    rf"\b({LAW_ID_TOKEN}_\d{{8}}_{LAW_ID_TOKEN})\b"
+)
 
 
 def article_key(label: str) -> str:
