@@ -35,8 +35,10 @@ COMPUTE_MARKERS = ("円", "百分", "割合", "税率", "控除", "千分", "乗
 def source_unit_error(task: dict) -> str:
     """Reject article summaries and unresolved spans at the work/claim boundary."""
     uid = str(task.get("normative_id") or task.get("id") or "")
+    queue_id = str(task.get("id") or task.get("task_id") or "")
     unit_id = str(task.get("unit_id") or "")
-    if not re.fullmatch(r"NORM\|[0-9a-f]{64}", uid) or unit_id != uid:
+    if (not re.fullmatch(r"NORM\|[0-9a-f]{64}", uid)
+            or queue_id != uid or unit_id != uid):
         return "SOURCE_UNIT_ID_MISMATCH"
     digest = str(task.get("source_sha256") or "")
     if (not task.get("source_file") or not task.get("source_path")
