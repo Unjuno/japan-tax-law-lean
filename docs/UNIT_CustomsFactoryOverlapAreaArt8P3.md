@@ -18,7 +18,11 @@ The pinned sentence explicitly says to aggregate the two factory floor areas and
 subtract their duplicated region when one is included in the aggregate. The Lean
 implementation is the direct expression; its independent specification adds the
 non-duplicated tariff area. Kernel-checked examples cover zero, partial, and full
-overlap.
+overlap. The generic `source_correspondence.py` gate is amount-only: for this
+non-monetary unit it locates the source clause but reports FAIL because it
+requires at least one `円` amount. The dedicated transcription audit passed the
+exact pinned sentence; the amount-only result is recorded as not applicable to
+this unit, not as a passing amount check.
 
 ## D — Result
 
