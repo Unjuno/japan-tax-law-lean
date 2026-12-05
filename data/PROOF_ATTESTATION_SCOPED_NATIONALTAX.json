@@ -1,0 +1,26 @@
+{
+  "commit": "c1079827cb333c4e03ec630d32d1d238de2cf3b8",
+  "jobs": {
+    "Build Lean project and check axioms": {
+      "conclusion": "success",
+      "job_url": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/47489770704"
+    }
+  },
+  "modules": {
+    "NationalTaxAppealsBranchDirectory.lean": {
+      "sha256": "b68efd3d3fe815254718a8aea94cdda01bc4ac89301725a7f57da4971e62032c"
+    },
+    "NationalTaxAppealsBranchDirectorySpec.lean": {
+      "sha256": "6502d11540ed0484df4466e05332699727f25926dbb3f718004d1e39f086c169"
+    },
+    "NationalTaxAppealsBranchDirectoryTests.lean": {
+      "sha256": "679ebf62de5063a8c7c39abef1457115fc270f4168d7d820f6ca17b0d6729e7a"
+    }
+  },
+  "note": "Additional scoped attestation: NATIONALTAX kernel-built at CI-green c1079827cb33.",
+  "run_conclusion": "success",
+  "schema": 1,
+  "scope": "lean_job_only",
+  "tool": "scripts/ci/make_scoped_attestation.py",
+  "workflow_run": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/47489770704"
+}
