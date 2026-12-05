@@ -1,6 +1,9 @@
 import JapanTaxLaw.FifthWheelGrossWeight
 
-/-! Independent spec: explicit case split on whether the fifth-wheel load is
+/-! 自動車重量税法施行令, art. 5 (346CO0000000275),
+revision 346CO0000000275_20230101_504CO0000000195.
+
+Independent spec: explicit case split on whether the fifth-wheel load is
 deductible, written before the towing weight is added. The bridge is a
 constructive case analysis on `fifthWheel <= recorded`. -/
 namespace JapanTaxLaw.FifthWheelGrossWeight
