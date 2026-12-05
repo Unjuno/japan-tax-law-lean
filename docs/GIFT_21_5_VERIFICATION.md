@@ -45,9 +45,9 @@ U: legal interpretation requires human review.
 
 | artifact | file | SHA-256 |
 |---|---|---|
-| implementation | `JapanTaxLaw/GiftTax.lean` | `d6143c80188db2c66ffb397a3b84f38dd53c64e7333862141205a9e0fb9435fd` |
-| independent spec | `JapanTaxLaw/GiftTaxSpec.lean` | `453d34aa1fb94ddd81fc9cb27978b695836998c4cbd60cf3c4c7196daf32fb4f` |
-| tests | `JapanTaxLaw/GiftTaxTests.lean` | `725c5b29a5cb14f99245c2f37a386cab37151754ca2c5390c61ab849f157a839` |
+| implementation | `JapanTaxLaw/GiftTax.lean` | `f54746f92abe7a52287f25eef3d4ea9c53e78952c50c23d407222791403314cd` |
+| independent spec | `JapanTaxLaw/GiftTaxSpec.lean` | `5d893fa4bc46b1f2b20c2fc13b0e44444ff19705682ab9b5e5a3f7e0059537ce` |
+| tests | `JapanTaxLaw/GiftTaxTests.lean` | `61da8d8efd62e5faedd9fe95fab833e7bc41d583b34738c8de6bc7b499c86f11` |
 
 Commands and exact output:
 

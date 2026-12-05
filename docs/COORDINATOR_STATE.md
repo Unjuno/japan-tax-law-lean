@@ -5,7 +5,7 @@ Do not hand-edit. Regenerate with `python scripts/ci/coordinator.py`.
 Single-agent loop (sequential evidence stages): INSPECT -> SELECT -> CLAIM -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> INTEGRATE -> REPEAT
 
 - queue units: 396854
-- statuses: BLOCKED=2, FULLY_VERIFIED=1418, NOT_STARTED=395433, PARTIAL=1
+- statuses: BLOCKED=2, FULLY_VERIFIED=1419, NOT_STARTED=395433
 - selected this iteration: 12
 - blocked by dependency/blocker: 184 (reported, not stopping the queue)
 - human legal review: LEGAL_REVIEW_PENDING, separate axis; never a filter or a formalization gate
