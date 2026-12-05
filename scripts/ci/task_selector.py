@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +30,19 @@ QUEUE = REPO / "build" / "task_queue.json"
 
 COMPUTE_MARKERS = ("円", "百分", "割合", "税率", "控除", "千分", "乗じ", "除し",
                    "以上", "以下", "超え")
+
+
+def source_unit_error(task: dict) -> str:
+    """Reject article summaries and unresolved spans at the work/claim boundary."""
+    uid = str(task.get("normative_id") or task.get("id") or "")
+    unit_id = str(task.get("unit_id") or "")
+    if not re.fullmatch(r"NORM\|[0-9a-f]{64}", uid) or unit_id != uid:
+        return "SOURCE_UNIT_ID_MISMATCH"
+    digest = str(task.get("source_sha256") or "")
+    if (not task.get("source_file") or not task.get("source_path")
+            or not task.get("text") or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+        return "MISSING_SOURCE_UNIT_IDENTITY"
+    return ""
 
 
 def normalize_task(t: dict) -> dict:
@@ -94,6 +108,12 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
     """
     claims = claims or {}
     norm = [normalize_task(t) for t in tasks]
+    rejected = [
+        {"id": t["id"], "reason": source_unit_error(t),
+         "source_path": t.get("source_path", "")}
+        for t in norm if source_unit_error(t)
+    ]
+    eligible = [t for t in norm if not source_unit_error(t)]
 
     def is_unresolved_id_hint(d: dict) -> bool:
         typ = str(d.get("type", "")).upper()
@@ -104,10 +124,10 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
 
     blocked_laws = {
         str(d.get("law_id"))
-        for t in norm for d in t.get("dependencies", [])
+        for t in eligible for d in t.get("dependencies", [])
         if is_unresolved_id_hint(d) and d.get("law_id")
     }
-    for t in norm:
+    for t in eligible:
         reasons = []
         if any(is_unresolved_id_hint(d) for d in t.get("dependencies", [])):
             reasons.append("BLOCKED_BY_UNRESOLVED_BARE_ID_DEPENDENCY")
@@ -124,9 +144,9 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
             claim = claims[cid]
             t["owner"] = claim.get("owner", "") if isinstance(claim, dict) else str(claim)
 
-    effective_claims = {str(t["id"]): t["owner"] for t in norm if t.get("owner")}
+    effective_claims = {str(t["id"]): t["owner"] for t in eligible if t.get("owner")}
     effective_claims.update({str(k): v for k, v in claims.items()})
-    ordered = round_robin(norm)
+    ordered = round_robin(eligible)
     result = core.select_tasks(ordered, n, effective_claims)
     by_id = {t["id"]: t for t in ordered}
     selected = []
@@ -135,6 +155,7 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
         selected.append({
             "task_id": item["id"],
             "normative_id": item["id"],
+            "unit_id": t.get("unit_id", ""),
             "law_id": item.get("law_id", ""),
             "law_title": t.get("law_title", ""),
             "revision": t.get("revision", ""),
@@ -143,7 +164,18 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
             "article_title": t.get("article_title", ""),
             "norm_type": t.get("kind", t.get("norm_kind", "")),
             "source_file": t.get("source_file", ""),
+            "source_sha256": t.get("source_sha256", ""),
             "source_path": t.get("source_path", ""),
+            "text": t.get("text", ""),
+            "kind": t.get("kind", t.get("norm_type", t.get("norm_kind", ""))),
+            "provision": t.get("provision", ""),
+            "provision_no": t.get("provision_no", ""),
+            "paragraph": t.get("paragraph", ""),
+            "item": t.get("item", ""),
+            "subitem": t.get("subitem", ""),
+            "table": t.get("table", ""),
+            "row": t.get("row", ""),
+            "cell": t.get("cell", ""),
             "norm_fragment": t.get("norm_fragment", ""),
             "dependencies": t.get("dependencies", []),
             "unhandled_conditions": t.get("unhandled_conditions", []),
@@ -153,7 +185,7 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
             "legal_review": t.get("legal_review", core.LEGAL_REVIEW_PENDING),
             "scope": t.get("scope", ""),
         })
-    selectable = [t for t in norm if t["status"] in (core.STATUS_NOT_STARTED,
+    selectable = [t for t in eligible if t["status"] in (core.STATUS_NOT_STARTED,
                                                      core.STATUS_PARTIAL,
                                                      core.STATUS_PROVED_SCOPE)]
     return {
@@ -166,6 +198,7 @@ def select_tasks(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
         "blocked": result.get("blocked", []),
         "selected_count": len(selected),
         "selected": selected,
+        "rejected": rejected,
     }
 
 
@@ -193,7 +226,19 @@ def main() -> int:
             uid = str(item.get("normative_id") or item.get("task_id") or "")
             if not uid:
                 continue
-            out = claim_store.acquire(uid, agent, "FORMALIZE", base_sha, deadline, [])
+            reason = source_unit_error(item) or (
+                "UNHANDLED_CONDITIONS" if item.get("unhandled_conditions") else "")
+            if reason:
+                result.setdefault("claims_rejected", []).append({
+                    "normative_id": uid,
+                    "reason": reason,
+                })
+                continue
+            role = ("FORMALIZE" if item.get("status") in
+                    (core.STATUS_NOT_STARTED, core.STATUS_PARTIAL)
+                    else "CHALLENGE" if item.get("status") == core.STATUS_PROVED_SCOPE
+                    else "VERIFY")
+            out = claim_store.acquire(uid, agent, role, base_sha, deadline, [])
             (acquired if out.get("ok") else rejected).append(
                 uid if out.get("ok") else {"normative_id": uid, "reason": out.get("reason")})
         result["owner_claimed_by"] = agent

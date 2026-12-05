@@ -87,6 +87,9 @@ class DependencyTests(unittest.TestCase):
 def _unit(uid="u", status=None, deps=None, blockers=None, unhandled=None, evidence=None):
     u = {
         "id": uid, "law_id": "L", "article": "A1", "enforcement_date": "2026-04-01",
+        "normative_id": uid, "unit_id": uid, "source_file": "data/raw/L.json",
+        "source_sha256": "a" * 64, "source_path": "MainProvision/Article#1/Sentence#1",
+        "text": "対象となる規定。",
         "status": status or core.STATUS_NOT_STARTED, "dependencies": deps or [],
         "blockers": blockers or [], "unhandled_conditions": unhandled or [],
         "evidence": evidence or {}, "owner": "",
@@ -135,19 +138,19 @@ class StatusTests(unittest.TestCase):
 class SelectorTests(unittest.TestCase):
     def test_bare_id_dependency_does_not_satisfy_readiness(self):
         tasks = [
-            _unit("a", deps=[{"type": "law_id", "law_id": "L2",
+            _unit("NORM|" + "a" * 64, deps=[{"type": "law_id", "law_id": "L2",
                               "resolution": "unresolved_underdetermined", "sufficient": False}]),
-            _unit("b", deps=[]),
+            _unit("NORM|" + "b" * 64, deps=[]),
         ]
         report = task_selector.select_tasks(tasks, 10)
         ids = [s["normative_id"] for s in report["selected"]]
-        self.assertNotIn("a", ids)  # referencing unit must not be selectable
+        self.assertNotIn("NORM|" + "a" * 64, ids)  # referencing unit must not be selectable
 
     def test_ready_unit_is_selected_and_claimed_is_skipped(self):
-        tasks = [_unit("a"), _unit("b")]
-        report = task_selector.select_tasks(tasks, 10, {"a": "ALICE"})
+        tasks = [_unit("NORM|" + "a" * 64), _unit("NORM|" + "b" * 64)]
+        report = task_selector.select_tasks(tasks, 10, {"NORM|" + "a" * 64: "ALICE"})
         ids = [s["normative_id"] for s in report["selected"]]
-        self.assertEqual(ids, ["b"])
+        self.assertEqual(ids, ["NORM|" + "b" * 64])
 
 
 if __name__ == "__main__":

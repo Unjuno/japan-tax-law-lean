@@ -25,15 +25,18 @@ class TestOwnerPersistence(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             queue = tmp / "task_queue.json"
-            state = tmp / "task_state.json"
             unit = {
                 "id": "NORM|" + "a" * 64,
                 "normative_id": "NORM|" + "a" * 64,
                 "law_id": "143AC0000000054",
                 "article": "7",
                 "kind": "EXCEPTION",
+                "unit_id": "NORM|" + "a" * 64,
                 "status": core.STATUS_NOT_STARTED,
                 "text": "六月以内に限り延長することができる",
+                "source_file": "data/raw/test.json",
+                "source_sha256": "b" * 64,
+                "source_path": "MainProvision/Article#7/Paragraph#1/Sentence#1",
                 "dependencies": [],
                 "unhandled_conditions": [],
                 "obligations": [],
@@ -42,18 +45,19 @@ class TestOwnerPersistence(unittest.TestCase):
             }
             queue.write_text(json.dumps({"tasks": [unit]}), encoding="utf-8")
             selector_core = sys.modules["normative_core"]
-            old_q, old_s, old_argv = sel.QUEUE, selector_core.STATE_PATH, sys.argv
+            old_q, old_argv = sel.QUEUE, sys.argv
+            old_ledger = sel.claim_store.LEDGER
+            sel.claim_store.LEDGER = tmp / "CLAIMS.json"
             try:
                 sel.QUEUE = queue
-                selector_core.STATE_PATH = state
                 sys.argv = ["task_selector.py", "1", "--agent=VERIFY_UNIT"]
                 sel.main()
             finally:
-                sel.QUEUE, selector_core.STATE_PATH, sys.argv = old_q, old_s, old_argv
-            data = json.loads(state.read_text(encoding="utf-8"))
-            rec = data["units"][unit["normative_id"]]
-            self.assertEqual(rec["owner"], "VERIFY_UNIT")
-            self.assertTrue(rec.get("history"))
+                sel.QUEUE, sys.argv = old_q, old_argv
+                sel.claim_store.LEDGER = old_ledger
+            claims = json.loads((tmp / "CLAIMS.json").read_text(encoding="utf-8"))
+            self.assertIn(unit["normative_id"], claims["claims"])
+            self.assertEqual(claims["claims"][unit["normative_id"]]["owner"], "VERIFY_UNIT")
 
 
 if __name__ == "__main__":
