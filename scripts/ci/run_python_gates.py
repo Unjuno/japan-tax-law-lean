@@ -82,6 +82,7 @@ GATES = [
     ("Candidate H/T/D/C/U ledger gate (Sponsor Directive §5)", ["python", "scripts/ci/candidate_htdcu.py"], ["scripts/ci/candidate_htdcu.py", "docs/CANDIDATE_HTDCU.md"]),
     ("Progress ledger gate (Directive §5: count reductions, not models)", ["python", "scripts/ci/progress_ledger.py"], ["scripts/ci/progress_ledger.py", "docs/PROGRESS_DELTA.md", "data/PROGRESS_HISTORY.json"]),
     ("L1 transcription audit (pinned raw to model literals)", ["python", "scripts/ci/transcription_audit.py"], ["scripts/ci/transcription_audit.py"]),
+    ("Calendar-year gift-tax composition source audit", ["python", "scripts/ci/source_audit_calendar_year_gift_tax.py"], ["scripts/ci/source_audit_calendar_year_gift_tax.py", "data/INVENTORY.json", "data/raw/325AC0000000073_20260401_506AC0000000008.law.json", "data/raw/332AC0000000026_20261101_507AC0000000013.law.json"]),
     ("Run audit and verify hashes", ["python", "-m", "scripts.law_audit.audit", "--out", "build"], ["scripts/law_audit/audit.py"]),
     ("Generate audit report", ["python", "-m", "scripts.law_audit.report"], ["scripts/law_audit/report.py"]),
 ]
@@ -121,6 +122,7 @@ REQUIRED_GATES = {
     "Article verification obligations gate (Objective §4)",
     "Article-scoped fidelity diagnostic (Sponsor Directive §4)",
     "L1 transcription audit (pinned raw to model literals)",
+    "Calendar-year gift-tax composition source audit",
 }
 
 # All five verification states are distinct and must be represented.  A scoped
