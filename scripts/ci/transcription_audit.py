@@ -5720,6 +5720,12 @@ def checks():
            "article", "第一条",
            ["国税不服審判所の支部（以下「支部」という。）の名称、位置及び管轄区域は、別表のとおりとする。"])
 
+    # GasolineTaxArt14_2ApplicationMattersDelegation.lean - GasolineTaxArt14_2ApplicationMattersDelegation (揮発油税法 DELEGATION, law 332AC0000000055)
+    yield ("gasoline tax law art.14-2(6) application matters delegation - GasolineTaxArt14_2ApplicationMattersDelegation.lean", "332AC0000000055", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7b2c\u4e00\u9805\u53c8\u306f\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
+    # CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation (関税暫定措置法 DELEGATION, law 335AC0000000036)
+    yield ("customs temporary measures law art.7-7(11) application matters delegation - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean", "335AC0000000036", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

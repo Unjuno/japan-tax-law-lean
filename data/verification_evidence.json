@@ -18487,6 +18487,32 @@
       "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
       "tests": "JapanTaxLaw/TobaccoTaxArt47ConversionMattersDelegationTests.lean sha256=7a6dd74476d859f074306862c8a713b5036e54aa7812cd4b3e581de8da7a2749 (kernel-checked delegation-gate checks)",
       "adversarial_review": "docs/ADVERSARIAL_TobaccoTaxArt47ConversionMattersDelegation.md — FINDINGS (1 concrete defect F1, comment-only): audit #-comment mislabeled the law as another petroleum statute while law id is 359AC0000000072 (たばこ税法); check name/id/literal/result correct. FIXED in this PR by correcting the comment to たばこ税法. All other mandated checks PASS independently reproduced (raw SHA, tag-walk needle once, INVENTORY, axiom-free six theorems, 881/881, full build); placeholder confirmed at review time replaced by this honest verdict. Human legal review pending."
+    },
+    "NORM|0e632ffa3264f370461651a946b170d4b5671e28d0ea18f20b50688520d7d916": {
+      "source_location": "data/raw/332AC0000000055_20260525_506AC0000000052.law.json#LawBody[3]/MainProvision/MainProvision[3]/Article:14_2/Article#14_2/Paragraph#6/ParagraphSentence/Sentence#1 sha256=e5e7d4286963a6424652cc86c75341a6c64d972e4e3e7ef22670ddcf2801de9a",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary for applying paragraphs 1-2 are prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS gasoline tax law GasolineTaxArt14_2ApplicationMattersDelegation; all checks green at recording time (whole-law transcription audit 884/884); whole-law file locator; needle unique; exact codepoints; law identity 332AC0000000055 Act",
+      "independent_spec": "JapanTaxLaw/GasolineTaxArt14_2ApplicationMattersDelegationSpec.lean sha256=f33cdb97a12f8d0a8c5e75586223d56a1dee2bd6e103a66ded446c275563b24f (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/GasolineTaxArt14_2ApplicationMattersDelegation.lean sha256=52f5e2c008f0b3d4e52adc6597d62a023ce37554c192beb71dc218af5f64d317 (揮発油税法 art.14の2(6) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_GasolineTaxArt14_2ApplicationMattersDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/GasolineTaxArt14_2ApplicationMattersDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/GasolineTaxArt14_2ApplicationMattersDelegationTests.lean sha256=4afc51dfec99588d4c50708f53bc400ca79e0782066f3f3b13d46b9b0eb41a0a (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_GasolineTaxArt14_2ApplicationMattersDelegation.md — NO FINDINGS (independent adversarial review: raw SHA-256 recomputed match, tag-walk needle exactly once codepoint-exact, INVENTORY header match, audit comment law name correct, 3 theorems axiom-free, transcription audit 884/884; placeholder confirmed at review time replaced by this honest verdict. Human legal review pending.)"
+    },
+    "NORM|f68227a1a4ae041000100564ec124aa58986a08514f931a9b63932895d248f73": {
+      "source_location": "data/raw/335AC0000000036_20260401_508AC0000000005.law.json#LawBody[1]/MainProvision/MainProvision[9]/Article:7_7/Article#7_7/Paragraph#11/ParagraphSentence/Sentence#1 sha256=5528f6f312c8afd280b926f766916a70b1683f071046ad88677370641291e938",
+      "decomposition_audit": "build/task_queue.json: kind=DELEGATION (matters necessary for applying these provisions are prescribed by cabinet order), decomposed=true, exact span, unhandled_conditions=[], id unique",
+      "source_correspondence_audit": "scripts/ci/transcription_audit.py: PASS customs temporary measures law CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation; all checks green at recording time (whole-law transcription audit 884/884); whole-law file locator; needle unique; exact codepoints; law identity 335AC0000000036 Act",
+      "independent_spec": "JapanTaxLaw/CustomsTemporaryMeasureArt7_7ApplicationMattersDelegationSpec.lean sha256=ee076ddba1b09dc4a46c409e3b72db873ceee6d0cc36f2c4b0e8d10a9687a226 (SpecInScope Prop equality, representationally distinct; agreement by cases; 3 axiom-free theorems)",
+      "implementation": "JapanTaxLaw/CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean sha256=348805770c24b19b8f8d7a070aeb90426a18154ff965f07df77b58a846b0e603 (関税暫定措置法 art.7の7(11) DELEGATION: Bool designation gate, 2 boundary theorems; cabinet-order content NOT MODELLED)",
+      "kernel_proof": "LOCAL VERIFICATION: full lake build success; 3 unit theorems axiom-free via #print axioms; no sorryAx/Classical.choice/propext",
+      "proof_scope": "docs/UNIT_CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.md (computable designation-gate slice of one DELEGATION norm unit)",
+      "boundary_proof": "JapanTaxLaw/CustomsTemporaryMeasureArt7_7ApplicationMattersDelegationTests.lean: designated in scope, undesignated out, Prop-spec equivalence (axiom-free)",
+      "cross_law_proof": "queue unit has no dependencies; no cross-law constant introduced",
+      "tests": "JapanTaxLaw/CustomsTemporaryMeasureArt7_7ApplicationMattersDelegationTests.lean sha256=99e067559d9cba2d561af04d6785a27f4492a4b45be13f53c53c6569259b3544 (kernel-checked delegation-gate checks)",
+      "adversarial_review": "docs/ADVERSARIAL_CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.md — NO FINDINGS (independent adversarial review: raw SHA-256 recomputed match, tag-walk needle exactly once codepoint-exact, INVENTORY header match, audit comment law name correct, 3 theorems axiom-free, transcription audit 884/884; placeholder confirmed at review time replaced by this honest verdict. Human legal review pending.)"
     }
   }
 }
