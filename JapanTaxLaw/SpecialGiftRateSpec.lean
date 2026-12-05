@@ -1,4 +1,5 @@
 import JapanTaxLaw.SpecialGiftRate
+import JapanTaxLaw.GiftTaxSpec
 
 /-!
 # SpecialGiftRate spec — independent statement of 租税特別措置法 art. 70の2の5(1)
@@ -27,6 +28,11 @@ Independent restatement of:
 from the statutory text itself.
 
 Scope boundaries identical to the implementation (see SpecialGiftRate.lean).
+
+Art. 70の2の4(1) independently applies a ¥1,100,000 deduction to gifts in
+its post-2001 time scope, whether the special art. 70の2の5 rate conditions
+hold or not. For the ineligible branch the independent calculation below uses
+the art. 21-7 general table after that deduction.
 -/
 
 namespace JapanTaxLaw
@@ -75,5 +81,24 @@ def agreeSpecialGiftRatePoints : Bool :=
     specialGiftPortionTax x == specSpecialGiftPortionTaxDirect x
 
 example : agreeSpecialGiftRatePoints = true := by decide
+
+/-- Independent general-rate specification after art. 70の2の4's deduction. -/
+def specGeneralGiftTaxAfterArt7024Deduction (x : Money) : Money :=
+  specGiftPortion (if x ≤ 1_100_000 then 0 else x - 1_100_000)
+
+example : specGeneralGiftTaxAfterArt7024Deduction 1_000_000 = 0 := by decide
+example : specGeneralGiftTaxAfterArt7024Deduction 1_100_000 = 0 := by decide
+example : specGeneralGiftTaxAfterArt7024Deduction 1_100_010 = 1 := by decide
+example : specGeneralGiftTaxAfterArt7024Deduction 1_600_000 = 50_000 := by decide
+
+/-- The ineligible branch agrees with an independent direct-rate restatement
+    after the cross-law deduction at representative boundaries. -/
+def agreeGeneralGiftTaxAfterArt7024Deduction : Bool :=
+  [0, 600_000, 1_000_000, 1_100_000, 1_100_010, 1_600_000,
+   3_600_000, 6_600_000, 10_600_000, 31_100_000].all fun x =>
+    generalGiftTaxAfterArt7024Deduction x ==
+      specGeneralGiftTaxAfterArt7024Deduction x
+
+example : agreeGeneralGiftTaxAfterArt7024Deduction = true := by decide
 
 end JapanTaxLaw

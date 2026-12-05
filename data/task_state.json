@@ -5382,6 +5382,16 @@
           "event": "status_changed",
           "from": "NOT_STARTED",
           "to": "FULLY_VERIFIED"
+        },
+        {
+          "event": "status_changed",
+          "from": "FULLY_VERIFIED",
+          "to": "PARTIAL"
+        },
+        {
+          "event": "status_changed",
+          "from": "PARTIAL",
+          "to": "FULLY_VERIFIED"
         }
       ],
       "legal_review": "LEGAL_REVIEW_PENDING",
@@ -18096,12 +18106,17 @@
           "event": "status_changed",
           "from": "FULLY_VERIFIED",
           "to": "NOT_STARTED"
+        },
+        {
+          "event": "status_changed",
+          "from": "NOT_STARTED",
+          "to": "FULLY_VERIFIED"
         }
       ],
       "legal_review": "LEGAL_REVIEW_PENDING",
       "owner": "",
       "source_digest": "6f8b43e168652d228066cda3389a3bf6823900a9268e6bf97297cb6b25189dee",
-      "status": "NOT_STARTED",
+      "status": "FULLY_VERIFIED",
       "unhandled_conditions": [],
       "unit_id": "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644"
     },

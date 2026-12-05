@@ -16555,3 +16555,22 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **C/U**: 税率区分・他の成分要件・測定方法は NOT MODELLED。人間レビュー `LEGAL_REVIEW_PENDING`。
 - **判定**: BY-DESIGN。CONFIRMED 0 / UNRESOLVED 1。
 
+
+## Gift-tax cross-law follow-up — 2026-12-04
+
+The prior C-1 wording above is retained as historical evidence, but its stated
+model path is stale against current main `3df4bd022b6e3e5b3657befc4583ba35d592b0fd`:
+`specialGiftTax` applies the ¥1,100,000 art. 70の2の4 deduction to eligible
+special-rate gifts. A separate current-main gap remains in the ineligible
+branch: it falls back to `giftTax` (¥600,000 art. 21の5 base), although pinned
+art. 70の2の4(1) applies the ¥1,100,000 deduction to gifts acquired on or after
+2001-01-01 without limiting that deduction to special-rate-eligible gifts.
+
+The post-2015 model slice therefore has a source/model discrepancy in its
+ineligible branch (for example, a ¥1,000,000 gift gives ¥40,000 through the old
+fallback instead of ¥0 after art. 70の2の4). This is a model-scope defect
+candidate, not a defect in the statute. The source coordinates, pin hashes,
+H/T/D/C/U assessment, and proposed scoped correction are recorded in
+`docs/GIFT_TAX_ART70_2_4_CROSS_LAW_20261204.md`. The correction is under PR
+review and its Lean CI is pending; do not treat it as merged or proven until the
+current PR head's required gates pass. Human legal review remains pending.

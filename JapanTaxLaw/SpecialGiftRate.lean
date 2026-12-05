@@ -47,8 +47,10 @@ vs 相続税法 art. 21-7 (`GiftTax.lean`):
 Cross-law facts verified here (claims about the **models**, never about the real
 legal semantics; Pin ↔ 原文一致 is the trust boundary):
 
-1. `special_gift_zero_below_deduction` — the special computation applies after
-   the same ¥600,000 basic deduction (art. 21-5); at ¥0 base the special tax is ¥0.
+1. The eligible special-rate and ineligible general-rate computations both
+   apply the ¥1,100,000 deduction from art. 70の2の4 in this module's time scope.
+   The standalone art. 21-5 model's ¥600,000 deduction is superseded for that
+   scope; at or below ¥600,000 both computations necessarily yield zero.
 2. `special_eq_general_le_2m` — for a taxable base ≤ ¥2,000,000 both tables
    compute the same tax (both are flat 10% on that band).
 3. Both tables share the 55% top rate (kernel-verified via `portionTaxGo`/`decide`).
@@ -71,8 +73,9 @@ Out of scope:
   fact groups and the mixed tax decision tree — not modelled.
 * art. 70の2の5(4) — 確定申告手続・明細書添付; art. 70の2の5(5) — 相続時精算課税適用者への読替え;
   art. 70の2の5(6) — 政令委任. All out of scope.
-* The caller supplies the post-deduction taxable base; art. 70の2の5柱書の "前条の規定による控除後"
-  は租税特別措置法前条(art. 70の2の4)を指す。The interplay with art. 70の2の4 is **not** modelled.
+* The year-of-gift conditions are caller-established. This current-law slice
+  uses the post-2001 deduction from art. 70の2の4 for both the special-rate and
+  general-rate branches; the historical cutoff itself is not an input.
 
 Pinned evidence in doc-comments only; all theorems here only claim properties of the models.
 -/
@@ -139,16 +142,22 @@ def specialGiftEligible (f : SpecialGiftFacts) : Bool :=
     租税特別措置法 art. 70の2の4(1) — 「課税価格から百十万円を控除する」。
     相続税法 art. 21-5 の六十万円控除（`giftBasicDeduction`）ではなく、
     本特例では 1,100,000 円を控除する（原文 pinned 確認 2026-11-18）。
-    Ineligible inputs fall back to the general art. 21-7 computation. -/
+    Ineligible inputs use the general art. 21-7 rates after this deduction. -/
 def specialGiftBasicDeduction : Money := 1_100_000
 
 theorem specialGiftBasicDeduction_eq : specialGiftBasicDeduction = 1_100_000 := rfl
 
+/-- General-rate gift tax after the art. 70の2の4 deduction, which applies to
+    this module's post-2001 time scope whether or not the special-rate gates
+    hold. The standalone art. 21-5 model remains giftTax. -/
+def generalGiftTaxAfterArt7024Deduction (x : Money) : Money :=
+  giftTaxAfterDeduction specialGiftBasicDeduction x
+
 def specialGiftTax (f : SpecialGiftFacts) (x : Money) : Money :=
   if f.isFromLinealAscendant && f.recipientIsAdultOnGiftYearJan1 then
-    specialGiftPortionTax (if x ≤ specialGiftBasicDeduction then 0 else x - specialGiftBasicDeduction)
+    specialGiftPortionTax (giftTaxBaseAfterDeduction specialGiftBasicDeduction x)
   else
-    giftTax x
+    generalGiftTaxAfterArt7024Deduction x
 
 -- ==== L3/L4 helpers (local; same style as PhaseECorpRates) ====
 
@@ -227,12 +236,18 @@ theorem special_eq_general_le_2m (h : x ≤ 2_000_000) :
 theorem special_gift_zero_below_deduction :
     specialGiftTax ⟨true, true⟩ 600_000 = 0 := by decide
 
+/-- The art. 70の2の4 deduction also applies on the general-rate branch. -/
+theorem general_gift_zero_below_art7024_deduction :
+    generalGiftTaxAfterArt7024Deduction 1_100_000 = 0 := by decide
+
 -- ==== kernel-decided smoke checks ====
 
 -- 柱書要件: ¥0 gift, eligible → ¥0 tax
 example : specialGiftTax ⟨true, true⟩ 0 = 0 := by decide
-example : specialGiftTax ⟨false, true⟩ 50_000_000 = giftTax 50_000_000 := by decide
-example : specialGiftTax ⟨true, false⟩ 50_000_000 = giftTax 50_000_000 := by decide
+example : specialGiftTax ⟨false, true⟩ 50_000_000 =
+    generalGiftTaxAfterArt7024Deduction 50_000_000 := by decide
+example : specialGiftTax ⟨true, false⟩ 50_000_000 =
+    generalGiftTaxAfterArt7024Deduction 50_000_000 := by decide
 -- art. 70の2の5(1): 課税価格 ¥2,000,000 → 10% = ¥200,000（一般と同値: 最初の帯）
 example : specialGiftPortionTax 2_000_000 = 200_000 := by decide
 -- 特別表の刻み
