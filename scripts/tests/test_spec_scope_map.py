@@ -49,6 +49,34 @@ class ScopeMapTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(reason, "EXPLICIT_SCOPE_MATCH")
 
+    def test_exact_normative_id_declaration_parsed(self):
+        uid = "NORM|" + "a" * 64
+        scope = ssm.declared_scope(
+            "/-! Source law 325AC0000000073 art. 21-7.\n"
+            f"Exact normative ID: `{uid}`.\n-/"
+        )
+        self.assertEqual(scope["exact_normative_ids"], [uid])
+
+    def test_exact_normative_scope_rejects_other_unit_in_same_article(self):
+        scope = {"articles": ["21_7"], "law_ids": ["325AC0000000073"],
+                 "exact_normative_ids": ["NORM|" + "a" * 64]}
+        ok, reason = ssm.in_scope(
+            {"law_id": "325AC0000000073", "article": "21_7",
+             "normative_id": "NORM|" + "b" * 64,
+             "unhandled_conditions": []}, scope)
+        self.assertFalse(ok)
+        self.assertEqual(reason, "NORMATIVE_ID_NOT_DECLARED")
+
+    def test_exact_normative_scope_accepts_declared_unit(self):
+        uid = "NORM|" + "a" * 64
+        scope = {"articles": ["21_7"], "law_ids": ["325AC0000000073"],
+                 "exact_normative_ids": [uid]}
+        ok, reason = ssm.in_scope(
+            {"law_id": "325AC0000000073", "article": "21_7",
+             "normative_id": uid, "unhandled_conditions": []}, scope)
+        self.assertTrue(ok)
+        self.assertEqual(reason, "EXPLICIT_SCOPE_MATCH")
+
     def test_committed_map_exists_and_has_decisions(self):
         data = json.loads((REPO / "data" / "SPEC_SCOPE_MAP.json").read_text(encoding="utf-8"))
         self.assertGreater(len(data["modules"]), 0)

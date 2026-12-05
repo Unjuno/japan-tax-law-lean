@@ -1251,6 +1251,9 @@ import JapanTaxLaw.IncomeTaxSpouseIncomeCeiling10MTests
 import JapanTaxLaw.IncomeWithholdingRates
 import JapanTaxLaw.IncomeWithholdingRatesSpec
 import JapanTaxLaw.IncomeWithholdingRatesTests
+import JapanTaxLaw.IndirectShareRatioArt39_2
+import JapanTaxLaw.IndirectShareRatioArt39_2Spec
+import JapanTaxLaw.IndirectShareRatioArt39_2Tests
 import JapanTaxLaw.IndividualIncomeTax
 import JapanTaxLaw.IndividualIncomeTaxSpec
 import JapanTaxLaw.IndividualIncomeTaxTests

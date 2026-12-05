@@ -8,9 +8,10 @@ with an explicit, auditable declaration:
 
   Each attested Lean Spec module declares, in its leading doc-comment, the
   statutory articles it restates (e.g. "art. 21-7", "第26条", "Art. 89(1)").
-  A unit is in scope only if its law id matches the pinned source declared in
-  the spec and its article key is one of those declared articles. Every
-  rejected unit is recorded with H/T/D/C/U so the decision is reviewable.
+  A narrowly scoped spec may additionally declare exact normative ids with
+  `Exact normative ID: NORM|...`; then other units in the same article are not
+  inferred to be covered. Every rejected unit is recorded so the scope boundary
+  remains auditable.
 
 The map is generated from committed spec sources, not from the evidence
 ledger it gates.
@@ -43,6 +44,10 @@ ARTICLE_DECL = re.compile(
 )
 LAW_ID_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10})\b")
 REVISION_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10}_\d{8}_[0-9]{3}[A-Z]{2}[0-9]{10})\b")
+EXACT_NORM_ID_DECL = re.compile(
+    r"\bExact\s+normative\s+ID\s*:\s*`?(NORM\|[0-9a-f]{64})`?\b",
+    re.IGNORECASE,
+)
 
 
 def article_key(label: str) -> str:
@@ -73,15 +78,19 @@ def declared_scope(spec_source: str) -> dict:
             raw = m.group(2) + "".join("の" + b for b in branches)
         articles.add(article_key(raw))
     rev_ids = REVISION_DECL.findall(header)
+    exact_norm_ids = sorted(set(EXACT_NORM_ID_DECL.findall(header)))
     law_ids = set(LAW_ID_DECL.findall(header))
     for rid in rev_ids:
         law_ids.add(rid.split("_")[0])
-    return {
+    scope = {
         "articles": sorted(articles),
         "law_ids": sorted(law_ids),
         "revisions": sorted(set(rev_ids)),
         "header_chars": len(header),
     }
+    if exact_norm_ids:
+        scope["exact_normative_ids"] = exact_norm_ids
+    return scope
 
 
 def in_scope(unit: dict, scope: dict) -> tuple[bool, str]:
@@ -94,6 +103,9 @@ def in_scope(unit: dict, scope: dict) -> tuple[bool, str]:
     key = article_key(unit.get("article", ""))
     if key not in scope["articles"]:
         return False, f"ARTICLE_NOT_DECLARED:{key}"
+    exact_norm_ids = scope.get("exact_normative_ids", [])
+    if exact_norm_ids and unit.get("normative_id") not in exact_norm_ids:
+        return False, "NORMATIVE_ID_NOT_DECLARED"
     if unit.get("unhandled_conditions"):
         return False, "UNIT_HAS_UNRESOLVED_CONDITIONS"
     return True, "EXPLICIT_SCOPE_MATCH"
