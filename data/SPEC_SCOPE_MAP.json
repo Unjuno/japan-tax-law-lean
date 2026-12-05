@@ -30251,15 +30251,15 @@
         "kind": "STRUCTURE",
         "law_id": "322CO0000000109",
         "normative_id": "NORM|2b9ccd8acf491d63d407ff6bf4c7d9ec6df1ad292f66611eb1c87f3c0470e0b8",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "NORMATIVE_ID_NOT_DECLARED"
       },
       {
         "article": "3",
-        "in_scope": false,
+        "in_scope": true,
         "kind": "CONDITION",
         "law_id": "322CO0000000109",
         "normative_id": "NORM|368f77444888dd8e28bda37fa5deb1bae1d03502d1f8c036d2975e32fd768f5e",
-        "reason": "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
+        "reason": "EXPLICIT_NORMATIVE_ID_MATCH"
       }
     ],
     "CombinedRndExcessAtMost3": [
@@ -525350,9 +525350,17 @@
       "spec_file": "JapanTaxLaw/CombinableRecordItemsTwoSpec.lean"
     },
     "CombinedRegistrationRequest": {
-      "articles": [],
-      "header_chars": 0,
-      "law_ids": [],
+      "articles": [
+        "3",
+        "三"
+      ],
+      "header_chars": 840,
+      "law_ids": [
+        "322CO0000000109"
+      ],
+      "normative_ids": [
+        "NORM|368f77444888dd8e28bda37fa5deb1bae1d03502d1f8c036d2975e32fd768f5e"
+      ],
       "revisions": [],
       "spec_file": "JapanTaxLaw/CombinedRegistrationRequestSpec.lean"
     },

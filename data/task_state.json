@@ -13787,13 +13787,13 @@
     },
     "NORM|368f77444888dd8e28bda37fa5deb1bae1d03502d1f8c036d2975e32fd768f5e": {
       "artifacts": {
-        "adversarial_review": "",
-        "implementation": "",
-        "kernel_proof": "",
-        "source_audit": "",
-        "source_pin": "",
-        "spec": "",
-        "tests": ""
+        "adversarial_review": "docs/adversarial/reviews-batch-22.md",
+        "implementation": "JapanTaxLaw/CombinedRegistrationRequest.lean",
+        "kernel_proof": "existing module attestation; refresh after changed spec hash",
+        "source_audit": "scripts/ci/source_audit_combined_registration_request.py",
+        "source_pin": "data/TRANSCRIPTION_PINS/CombinedRegistrationRequest.json",
+        "spec": "JapanTaxLaw/CombinedRegistrationRequestSpec.lean",
+        "tests": "JapanTaxLaw/CombinedRegistrationRequestTests.lean"
       },
       "blockers": [],
       "evidence": {
@@ -13819,10 +13819,14 @@
           "event": "status_changed",
           "from": "FULLY_VERIFIED",
           "to": "NOT_STARTED"
+        },
+        {
+          "base_sha": "e006f373a1332d276b92e4e4a950fe4c3c684071",
+          "event": "evidence_scope_repair_started"
         }
       ],
       "legal_review": "LEGAL_REVIEW_PENDING",
-      "owner": "",
+      "owner": "codex",
       "source_digest": "9ff39f03e58b315d04fbb65246dd5a4e64cf8c6a428eae84c53bb49c530816ec",
       "status": "NOT_STARTED",
       "unhandled_conditions": [],
