@@ -125,8 +125,26 @@ def run_once(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
     # The queue status is a stable, evidence-derived projection already.
     selected = selector.select_tasks(tasks, n, claims)
     assignments = []
+    rejected_assignments = [
+        {"normative_id": r.get("id", ""), "reason": r.get("reason", ""),
+         "source_path": r.get("source_path", "")}
+        for r in selected.get("rejected", [])
+    ]
     for item in selected["selected"]:
         uid = item["normative_id"]
+        source_uid = str(item.get("unit_id") or "")
+        source_path = str(item.get("source_path") or "")
+        source_text = str(item.get("text") or "")
+        source_sha = str(item.get("source_sha256") or "")
+        reason = selector.source_unit_error(item)
+        if not reason and item.get("unhandled_conditions"):
+            reason = "UNHANDLED_CONDITIONS"
+        if reason:
+            rejected_assignments.append({
+                "normative_id": uid, "reason": reason,
+                "source_path": source_path,
+            })
+            continue
         status = str(item.get("status", core.STATUS_NOT_STARTED))
         remaining = list(AXES) if status in (core.STATUS_NOT_STARTED,
                                             core.STATUS_PARTIAL) else []
@@ -134,10 +152,24 @@ def run_once(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
                 else "CHALLENGE" if status == core.STATUS_PROVED_SCOPE else "VERIFY")
         assignments.append({
             "normative_id": uid,
+            "unit_id": source_uid,
             "law_id": item.get("law_id", ""),
             "article": item.get("article", ""),
+            "paragraph": item.get("paragraph", ""),
+            "item": item.get("item", ""),
+            "subitem": item.get("subitem", ""),
+            "provision": item.get("provision", ""),
+            "provision_no": item.get("provision_no", ""),
+            "table": item.get("table", ""),
+            "row": item.get("row", ""),
+            "cell": item.get("cell", ""),
             "revision": item.get("revision", ""),
             "enforcement_date": item.get("enforcement_date", ""),
+            "source_file": item.get("source_file", ""),
+            "source_sha256": source_sha,
+            "source_path": source_path,
+            "text": source_text,
+            "norm_type": item.get("kind", ""),
             "role": role,
             "status": item.get("status", ""),
             "remaining_axes": remaining,
@@ -174,6 +206,7 @@ def run_once(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
         "one_blocked_unit_does_not_stop_others": True,
         "stages": stages,
         "assignments": assignments,
+        "rejected_assignments": rejected_assignments,
         "blocked": selected["blocked"][:50],
         "blocked_total": len(selected["blocked"]),
         # Normalize separators: a Windows-authored committed state must equal

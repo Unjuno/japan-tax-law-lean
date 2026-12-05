@@ -22,9 +22,13 @@ def unit(uid, text, status="NOT_STARTED"):
     return {
         "id": uid,
         "normative_id": uid,
+        "unit_id": uid,
         "law_id": "340AC0000000033",
         "status": status,
         "text": text,
+        "source_file": "data/raw/test.json",
+        "source_sha256": "a" * 64,
+        "source_path": "MainProvision/Article#1/Paragraph#1/Sentence#1",
         "owner": "",
         "blockers": [],
         "dependencies": [],
