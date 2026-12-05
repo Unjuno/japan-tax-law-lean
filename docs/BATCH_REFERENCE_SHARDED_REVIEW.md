@@ -1,2 +1,3 @@
 - batch BulkRefSh40f41a682678: 200 reference norms; dispatch scope only; shard=reference-40f41a682678.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
 - batch BulkRefSh47d607a549a2: 200 reference norms; dispatch scope only; shard=reference-47d607a549a2.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.
+- batch BulkRefShc270302316d6: 112 reference norms; dispatch scope only; shard=reference-c270302316d6.json; T=one kernel build + batch axiom scan + per-unit source audit; D=PASS.

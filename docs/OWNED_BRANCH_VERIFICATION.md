@@ -1746,6 +1746,20 @@ missing=0; decomposition 33652/33652; `lake build` 524/524; `unittest discover`
 all-complete=False; legal review 0/3438. Short-exclusion gate only; base +
 exclusion NOT resolved.
 
+## EXCEPTION + REFERENCE continuation (+312)
+
+Serial batches: `batch_exception_sharded_pipeline` verified=200 failed=0
+(remaining no-deps EXCEPTION nonparen 1489->1289 after batch);
+`batch_reference_sharded_pipeline` verified=112 failed=0 (remaining REFERENCE
+nonparen are 106 fragments of len 2-3 like 同条/同法/、同法, excluded by
+len>=4 guard; honest to leave). Dry re-checks: reading/condition/effect/
+deeming all 0 under strict selects. Queue: FULLY_VERIFIED 106861 -> 107173
+(+312, 0 unbacked), NOT_STARTED=286021, PROVED_SCOPE=3658 unchanged,
+BLOCKED=2; 12/12; artifacts units=110831 missing=0; decomposition
+33652/33652; `lake build` 524/524; `unittest discover` 381 tests OK; 34 gates
+PASS/0 FAIL/0 SKIP; coverage deterministic; all-complete=False; legal review
+0/3438. Gates structure-only; substance NOT resolved.
+
 ## Not claimed
 
 - Whole-tax-law completion, legal correctness, or human legal review.
