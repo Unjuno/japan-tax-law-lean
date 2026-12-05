@@ -1517,6 +1517,11 @@ def checks():
            "article", "第八条の二",
            ["前項の調査は、第四項の調査が終了する日までに終了するものとする。"])
 
+    # CustomsFactoryOverlapAreaArt8P3.lean — NORM|017e72f... (factory overlap area arithmetic)
+    yield ("税関関係手数料令 art.8(3)(1)イ（工場延べ面積から重複区域を控除）↔ CustomsFactoryOverlapAreaArt8P3.lean",
+           "329CO0000000164", "article", "第八条",
+           ["当該暫定措置法の承認を受けた工場の延べ面積と当該定率法の承認を受けた工場の延べ面積とを合算した面積（当該暫定措置法の承認を受けた工場の延べ面積及び当該定率法の承認を受けた工場の延べ面積に重複する区域の面積が含まれている場合には、当該合算した面積から当該重複する区域の面積を控除した面積）"])
+
     # 関税定率法 art.7(15) — CustomsReadingSubstitution.lean (一年内 → 一年内において速やかに 読替え)
     # Norm unit NORM|fc34952b4102c0a6697423e84c629c0eea802fb72c83594cac7374694c7ac66f
     yield ("関税定率法 art.7(15)（第七項本文中「一年以内に」を「一年以内において速やかに」と読み替える）↔ CustomsReadingSubstitution.lean (readingSubstitution)",
