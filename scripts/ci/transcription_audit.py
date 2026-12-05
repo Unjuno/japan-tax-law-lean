@@ -5702,6 +5702,10 @@ def checks():
            "article", "第四条",
            ["特定貨物又は暫定不当廉売関税賦課貨物に課する不当廉売関税及び法の別表の税率（条約中に関税について特別の規定があり当該特別の規定の適用がある場合にあっては、当該特別の規定による税率とする。）による関税については、それぞれ別個の関税として関税法（昭和二十九年法律第六十一号）第二章の規定を適用する。"])
 
+    # SteelCertificateAttachment.lean — 特定国等証明書発給省令 art.1(2)
+    yield ("特定国等証明書発給省令 art.1(2)（鋼帯証明書添付）↔ SteelCertificateAttachment.lean",
+           "508M60000400060", "article", "第一条", ["前項の申請書には、申請を行う者の輸入しようとする貨物が、ニッケル系ステンレス冷延鋼帯及び冷延鋼板であって、その生産に際して特定国等において熱延鋼帯について冷間圧延をする工程を経て製造されていないものである旨を証する書面を添付しなければならない。"])
+
     # AlcoholTaxArt28_2ApplicationMattersDelegation.lean - AlcoholTaxArt28_2ApplicationMattersDelegation (酒税法 DELEGATION, law 328AC0000000006)
     yield ("alcohol tax law art.28-2(6) application matters delegation - AlcoholTaxArt28_2ApplicationMattersDelegation.lean", "328AC0000000006", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7b2c\u4e00\u9805\u53c8\u306f\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
