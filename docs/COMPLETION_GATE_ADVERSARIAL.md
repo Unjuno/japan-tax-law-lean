@@ -6,7 +6,7 @@ verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
 - evidence file: D:\CodexData\Temp\opencode\iso32\data\verification_evidence.json
-- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1414, "NOT_STARTED": 2}
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1415, "NOT_STARTED": 2}
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|
