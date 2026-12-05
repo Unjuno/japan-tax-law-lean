@@ -1,9 +1,9 @@
 import JapanTaxLaw.TaxFinance
 
 /-
-# FifthWheelGrossWeight — 登録免許税法施行規則 art.5(1)（牽引自動車の車両総重量）
+# FifthWheelGrossWeight — 自動車重量税法施行令 art.5(1)（牽引自動車の車両総重量）
 
-Pinned: law 346CO0000000275, revision 346CO0000000275_20230101_504CO0000000195,
+Pinned: 自動車重量税法施行令, law 346CO0000000275, revision 346CO0000000275_20230101_504CO0000000195,
 raw `data/raw/346CO0000000275_20230101_504CO0000000195.law.json`, Article 5 §1.
 
 原文逐語: 「当該牽けん引自動車にあつてはその自動車検査証に記録される車両総重量から第五輪荷重を控除し牽けん引重量を加えた重量とし」
