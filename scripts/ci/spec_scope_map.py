@@ -6,11 +6,13 @@ particular clause: an empty numeral set accepts every clause, and a numeral
 can appear in an unmodelled paragraph. This module replaces that shortcut
 with an explicit, auditable declaration:
 
-  Each attested Lean Spec module declares, in its leading doc-comment, the
-  statutory articles it restates (e.g. "art. 21-7", "第26条", "Art. 89(1)").
-  A unit is in scope only if its law id matches the pinned source declared in
-  the spec and its article key is one of those declared articles. Every
-  rejected unit is recorded with H/T/D/C/U so the decision is reviewable.
+  Each attested Lean Spec module declares, in its leading doc-comment, either
+  exact normative unit IDs or the statutory articles it restates (e.g.
+  "art. 21-7", "第26条", "Art. 89(1)"). Exact IDs take precedence over
+  article declarations so a spec for one clause cannot attest sibling clauses.
+  A unit is in scope only if its law id matches the pinned source, it matches
+  the explicit declaration, and it has no unhandled conditions. Every rejected
+  unit is recorded with H/T/D/C/U so the decision is reviewable.
 
 The map is generated from committed spec sources, not from the evidence
 ledger it gates.
@@ -43,6 +45,11 @@ ARTICLE_DECL = re.compile(
 )
 LAW_ID_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10})\b")
 REVISION_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10}_\d{8}_[0-9]{3}[A-Z]{2}[0-9]{10})\b")
+NORMATIVE_ID = re.compile(r"\bNORM\|[0-9a-f]{64}\b")
+NORMATIVE_ID_DECL = re.compile(
+    r"^\s*normative unit(?:s| ids?)?\s*:\s*(.*?)\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
 
 
 def article_key(label: str) -> str:
@@ -76,26 +83,49 @@ def declared_scope(spec_source: str) -> dict:
     law_ids = set(LAW_ID_DECL.findall(header))
     for rid in rev_ids:
         law_ids.add(rid.split("_")[0])
-    return {
+    unit_decls = NORMATIVE_ID_DECL.findall(header)
+    normative_ids = sorted({
+        unit_id
+        for decl in unit_decls
+        for unit_id in NORMATIVE_ID.findall(decl)
+    })
+    scope = {
         "articles": sorted(articles),
         "law_ids": sorted(law_ids),
         "revisions": sorted(set(rev_ids)),
         "header_chars": len(header),
     }
+    if normative_ids:
+        scope["normative_ids"] = normative_ids
+    if unit_decls and any(not NORMATIVE_ID.search(decl) for decl in unit_decls):
+        scope["invalid_normative_id_declaration"] = True
+    return scope
 
 
 def in_scope(unit: dict, scope: dict) -> tuple[bool, str]:
     """Decide whether a unit is explicitly in a module's declared scope."""
-    if not scope.get("articles"):
+    if scope.get("invalid_normative_id_declaration"):
+        return False, "INVALID_NORMATIVE_ID_DECLARATION"
+    normative_ids = scope.get("normative_ids", [])
+    if not normative_ids and not scope.get("articles"):
         return False, "NO_ARTICLE_DECLARATION_IN_SPEC_HEADER"
     law_id = str(unit.get("law_id", ""))
+    if normative_ids and not scope.get("law_ids"):
+        return False, "NO_LAW_ID_DECLARATION_IN_SPEC_HEADER"
     if scope.get("law_ids") and law_id not in scope["law_ids"]:
         return False, "LAW_ID_NOT_DECLARED_IN_SPEC_HEADER"
-    key = article_key(unit.get("article", ""))
-    if key not in scope["articles"]:
-        return False, f"ARTICLE_NOT_DECLARED:{key}"
+    if normative_ids:
+        unit_id = str(unit.get("normative_id", unit.get("id", "")))
+        if unit_id not in normative_ids:
+            return False, "NORMATIVE_ID_NOT_DECLARED"
+    else:
+        key = article_key(unit.get("article", ""))
+        if key not in scope["articles"]:
+            return False, f"ARTICLE_NOT_DECLARED:{key}"
     if unit.get("unhandled_conditions"):
         return False, "UNIT_HAS_UNRESOLVED_CONDITIONS"
+    if normative_ids:
+        return True, "EXPLICIT_NORMATIVE_ID_MATCH"
     return True, "EXPLICIT_SCOPE_MATCH"
 
 
@@ -126,13 +156,13 @@ def build(modules: list[str], units_by_module: dict[str, list[dict]]) -> dict:
         decisions[base] = rows
     return {
         "tool": "scripts/ci/spec_scope_map.py",
-        "schema": 1,
-        "rule": "unit verified only if law+article are declared in the spec doc-comment",
+        "schema": 2,
+        "rule": "exact normative IDs, when declared, take precedence over law+article declarations in the spec doc-comment",
         "modules": out,
         "decisions": decisions,
         "findings": [
             finding("S1", "literal containment can verify unmodelled clauses",
-                    "parse spec doc-comment article declarations; require explicit match",
+                    "parse exact normative ID declarations first; otherwise require explicit law+article declaration",
                     "ENFORCED", "the spec body might model more than its header says",
                     "header declarations are agent-written, not machine-proved"),
             finding("S2", "empty numeral set makes matching vacuous",
@@ -141,6 +171,19 @@ def build(modules: list[str], units_by_module: dict[str, list[dict]]) -> dict:
                     "literal-based attestation cannot cover boolean-only models"),
         ],
     }
+
+
+def group_tasks_by_module(modules: dict[str, dict], tasks: list[dict]) -> dict[str, list[dict]]:
+    """Index queue tasks once instead of rescanning the full queue per module."""
+    tasks_by_scope: dict[tuple[object, object], list[dict]] = {}
+    for task in tasks:
+        key = (task.get("law_id"), task.get("article"))
+        tasks_by_scope.setdefault(key, []).append(task)
+    grouped: dict[str, list[dict]] = {}
+    for base, info in modules.items():
+        key = (info["law_id"], info["article"])
+        grouped[base] = tasks_by_scope.get(key, [])
+    return grouped
 
 
 def main() -> int:
@@ -156,11 +199,7 @@ def main() -> int:
     sub["laws"] = [l for l in inv.get("laws", []) if l.get("law_id") in {v["law_id"] for v in modules.values()}]
     import task_queue as tq
     tasks = tq.build_tasks(sub)
-    units_by_module: dict[str, list[dict]] = {}
-    for base, info in modules.items():
-        for t in tasks:
-            if t.get("law_id") == info["law_id"] and t.get("article") == info["article"]:
-                units_by_module.setdefault(base, []).append(t)
+    units_by_module = group_tasks_by_module(modules, tasks)
     payload = build(list(modules), units_by_module)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     in_scope = sum(1 for rows in payload["decisions"].values() for r in rows if r["in_scope"])

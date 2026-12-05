@@ -42,6 +42,7 @@ import task_queue as tq  # noqa: E402
 REPO = HERE.parents[1]
 ATTESTATION = REPO / "data" / "PROOF_ATTESTATION.json"
 INVENTORY = REPO / "data" / "INVENTORY.json"
+SPEC_SCOPE_MAP = REPO / "data" / "SPEC_SCOPE_MAP.json"
 REVIEW = REPO / "docs" / "ADVERSARIAL_REVIEW.md"
 AUDIT = HERE / "transcription_audit.py"
 OUT = REPO / "data" / "verification_evidence.json"
@@ -230,6 +231,33 @@ def canonical_modules() -> dict:
     except ValueError:
         return {}
     return data.get("canonical_modules", {})
+
+
+def scope_map_allows(scope_map: dict, module: str, unit: dict) -> tuple[bool, str]:
+    """Fail closed unless schema-2 explicitly puts this exact unit in scope.
+
+    Evidence generation used to walk every unit in an article whenever the
+    module's numerals and source needles happened to match. The explicit scope
+    map is now an input to completion evidence: a missing, stale, or rejected
+    decision can never become a FULLY_VERIFIED attestation.
+    """
+    if scope_map.get("schema") != 2:
+        return False, "SPEC_SCOPE_MAP_SCHEMA_UNSUPPORTED"
+    rows = scope_map.get("decisions", {}).get(module)
+    if not isinstance(rows, list):
+        return False, "MODULE_MISSING_FROM_SPEC_SCOPE_MAP"
+    matches = [row for row in rows
+               if isinstance(row, dict)
+               and row.get("normative_id") == unit.get("normative_id")]
+    if len(matches) != 1:
+        return False, "UNIT_MISSING_OR_AMBIGUOUS_IN_SPEC_SCOPE_MAP"
+    row = matches[0]
+    coordinates = ("law_id", "article", "kind")
+    if any(str(row.get(key, "")) != str(unit.get(key, "")) for key in coordinates):
+        return False, "SPEC_SCOPE_MAP_COORDINATE_MISMATCH"
+    if not row.get("in_scope"):
+        return False, str(row.get("reason") or "UNIT_OUTSIDE_DECLARED_SPEC_SCOPE")
+    return True, str(row.get("reason") or "EXPLICIT_SPEC_SCOPE_MATCH")
 
 
 def attestation_sources() -> list[dict]:
@@ -620,6 +648,11 @@ def build() -> dict:
     att = load_attestation()
     sources = attestation_sources()
     canonical = canonical_modules()
+    if not SPEC_SCOPE_MAP.exists():
+        raise ValueError("explicit spec-scope map is required before generating evidence")
+    scope_map = json.loads(SPEC_SCOPE_MAP.read_text(encoding="utf-8"))
+    if scope_map.get("schema") != 2:
+        raise ValueError("schema-2 SPEC_SCOPE_MAP.json must be regenerated before evidence")
     review_text = REVIEW.read_text(encoding="utf-8") if REVIEW.exists() else ""
     modules = checks_by_module()
     inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
@@ -689,6 +722,9 @@ def build() -> dict:
             continue
 
         for t in task_index.get((info["law_id"], info["article"]), ()):
+            allowed, _scope_reason = scope_map_allows(scope_map, base, t)
+            if not allowed:
+                continue
             pinned_uid = info.get("normative_id", "")
             if pinned_uid and t.get("normative_id") != pinned_uid:
                 continue

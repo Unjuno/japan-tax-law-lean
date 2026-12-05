@@ -5,14 +5,14 @@ Do not hand-edit. Regenerate with `python scripts/ci/coordinator.py`.
 Loop: INSPECT -> SELECT -> CLAIM -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> INTEGRATE -> REPEAT
 
 - queue units: 396854
-- statuses: BLOCKED=2, FULLY_VERIFIED=1420, NOT_STARTED=395432
+- statuses: BLOCKED=2, FULLY_VERIFIED=624, NOT_STARTED=396228
 - selected this iteration: 12
-- blocked by dependency/blocker: 181 (reported, not stopping the queue)
+- blocked by dependency/blocker: 49 (reported, not stopping the queue)
 - human legal review: LEGAL_REVIEW_PENDING, separate axis; never a filter or a formalization gate
 
 | role | assigned unit ids |
 |---|---|
-| FORMALIZE | NORM|4d079f4f8f01db3312c, NORM|2da7e4fb2bc943689c2, NORM|fe2d863b549f87eb767, NORM|35a13101d938c5a9c05, NORM|a11280c637a5ae6f1fc (+7) |
+| FORMALIZE | NORM|368f77444888dd8e28b, NORM|91349ec2d835e0fe4fd, NORM|c3dacd3db5c9f63fae7, NORM|1db69bb3bef2d77f925, NORM|02d0463a61ade7ffe89 (+7) |
 | PROVE | — |
 | CHALLENGE | — |
 | VERIFY | — |

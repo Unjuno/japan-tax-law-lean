@@ -148,6 +148,51 @@ class AdversarialReviewTests(unittest.TestCase):
 
 
 class AttestationTests(unittest.TestCase):
+    def test_evidence_requires_exact_in_scope_map_decision(self):
+        uid = "NORM|" + "a" * 64
+        unit = {"normative_id": uid, "law_id": "325AC0000000073",
+                "article": "21_7", "kind": "EFFECT"}
+        scope_map = {"schema": 2, "decisions": {"RateUnit": [{
+            "normative_id": uid, "law_id": "325AC0000000073",
+            "article": "21_7", "kind": "EFFECT", "in_scope": True,
+            "reason": "EXPLICIT_NORMATIVE_ID_MATCH",
+        }]}}
+        self.assertEqual(ve.scope_map_allows(scope_map, "RateUnit", unit),
+                         (True, "EXPLICIT_NORMATIVE_ID_MATCH"))
+
+    def test_evidence_rejects_out_of_scope_sibling_even_same_article(self):
+        allowed = "NORM|" + "a" * 64
+        sibling = "NORM|" + "b" * 64
+        unit = {"normative_id": sibling, "law_id": "325AC0000000073",
+                "article": "21_7", "kind": "EFFECT"}
+        scope_map = {"schema": 2, "decisions": {"RateUnit": [{
+            "normative_id": allowed, "law_id": "325AC0000000073",
+            "article": "21_7", "kind": "EFFECT", "in_scope": True,
+        }, {
+            "normative_id": sibling, "law_id": "325AC0000000073",
+            "article": "21_7", "kind": "EFFECT", "in_scope": False,
+            "reason": "NORMATIVE_ID_NOT_DECLARED",
+        }]}}
+        ok, reason = ve.scope_map_allows(scope_map, "RateUnit", unit)
+        self.assertFalse(ok)
+        self.assertEqual(reason, "NORMATIVE_ID_NOT_DECLARED")
+
+    def test_evidence_rejects_missing_or_stale_scope_decisions(self):
+        uid = "NORM|" + "a" * 64
+        unit = {"normative_id": uid, "law_id": "325AC0000000073",
+                "article": "21_7", "kind": "EFFECT"}
+        self.assertFalse(ve.scope_map_allows(
+            {"schema": 2, "decisions": {}}, "RateUnit", unit)[0])
+        stale = {"schema": 2, "decisions": {"RateUnit": [{
+            "normative_id": uid, "law_id": "325AC0000000073",
+            "article": "99", "kind": "EFFECT", "in_scope": True,
+        }]}}
+        self.assertEqual(ve.scope_map_allows(stale, "RateUnit", unit),
+                         (False, "SPEC_SCOPE_MAP_COORDINATE_MISMATCH"))
+        self.assertEqual(ve.scope_map_allows(
+            {"schema": 1, "decisions": {"RateUnit": []}}, "RateUnit", unit),
+            (False, "SPEC_SCOPE_MAP_SCHEMA_UNSUPPORTED"))
+
     def test_missing_module_hash_is_rejected(self):
         att = {
             "jobs": {"Build Lean project and check axioms": {"conclusion": "success"}},
