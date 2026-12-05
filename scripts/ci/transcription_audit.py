@@ -5708,6 +5708,12 @@ def checks():
     # AlcoholTaxArt39ApplicationMattersDelegation.lean - AlcoholTaxArt39ApplicationMattersDelegation (酒税法 DELEGATION, law 328AC0000000006)
     yield ("alcohol tax law art.39(26) application matters delegation - AlcoholTaxArt39ApplicationMattersDelegation.lean", "328AC0000000006", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # TobaccoTaxArt12_2ApplicationMattersDelegation.lean - TobaccoTaxArt12_2ApplicationMattersDelegation (たばこ税法 DELEGATION, law 359AC0000000072)
+    yield ("tobacco tax law art.12-2(6) application matters delegation - TobaccoTaxArt12_2ApplicationMattersDelegation.lean", "359AC0000000072", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7b2c\u4e00\u9805\u53c8\u306f\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
+    # TobaccoTaxArt47ConversionMattersDelegation.lean - TobaccoTaxArt47ConversionMattersDelegation (たばこ税法 DELEGATION, law 359AC0000000072)
+    yield ("tobacco tax law art.47(5) manufactured-tobacco count conversion matters delegation - TobaccoTaxArt47ConversionMattersDelegation.lean", "359AC0000000072", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306b\u898f\u5b9a\u3059\u308b\u88fd\u9020\u305f\u3070\u3053\u306e\u672c\u6570\u306e\u63db\u7b97\u65b9\u6cd5\u306b\u3064\u3044\u3066\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+
     # NationalTaxAppealsBranchDirectory.lean — NORM|a11280c... art.1 appended table.
     yield ("国税不服審判所組織規則 art.1 - NationalTaxAppealsBranchDirectory.lean",
            "345M50000040017",
