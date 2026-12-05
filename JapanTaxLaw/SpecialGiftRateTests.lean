@@ -28,9 +28,23 @@ example : specialGiftEligible ⟨true, false⟩ = false := by decide
 example : specialGiftEligible ⟨false, true⟩ = false := by decide
 example : specialGiftEligible ⟨false, false⟩ = false := by decide
 
--- 非適格なら相続税法 art. 21-7 の計算にフォールバック
-example : specialGiftTax ⟨false, true⟩ 10_000_000 = giftTax 10_000_000 := by decide
-example : specialGiftTax ⟨true, false⟩ 10_000_000 = giftTax 10_000_000 := by decide
+-- 非適格なら一般税率だが、70条の2の4の110万円控除は同じく適用
+example : specialGiftTax ⟨false, true⟩ 10_000_000 = generalCalendarYearGiftTax 10_000_000 := by decide
+example : specialGiftTax ⟨true, false⟩ 10_000_000 = generalCalendarYearGiftTax 10_000_000 := by decide
+
+-- 年間の課税価格100万円・他の贈与なし: 適格性を問わず110万円控除で税額0。
+-- 旧分岐は非適格者に21条の5の60万円のみ適用し、4万円を誤計算していた。
+example : specialGiftTax ⟨false, true⟩ 1_000_000 = 0 := by decide
+example : specialGiftTax ⟨true, false⟩ 1_000_000 = 0 := by decide
+example : specialGiftTax ⟨true, true⟩ 1_000_000 = 0 := by decide
+example : specialGiftTax ⟨false, true⟩ 1_100_001 = 0 := by decide
+example : specialGiftTax ⟨false, true⟩ 1_100_010 = 1 := by decide
+example : specialGiftTax ⟨false, true⟩ 1_600_000 = 50_000 := by decide
+
+-- 110万円控除後に一般税率・特例税率が分岐する点も回帰確認
+example : generalCalendarYearGiftTax 5_100_000 = 550_000 := by decide
+example : specialGiftTax ⟨false, true⟩ 5_100_000 = 550_000 := by decide
+example : specialGiftTax ⟨true, true⟩ 5_100_000 = 500_000 := by decide
 
 -- art. 70の2の4: 1,100,000円控除後の課税価格（600,000円ではない）
 example : specialGiftTax ⟨true, true⟩ 1_100_000 = 0 := by decide

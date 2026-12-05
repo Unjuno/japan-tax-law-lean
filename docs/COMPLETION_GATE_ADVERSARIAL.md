@@ -1,12 +1,12 @@
 # Adversarial audit of the completion gate
 
-repo: `D:\CodexData\Temp\unit-invstart`
+repo: `/tmp/japan-tax-gift-integration`
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
-- evidence file: D:\CodexData\Temp\unit-invstart\data\verification_evidence.json
-- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1420, "NOT_STARTED": 2}
+- evidence file: /tmp/japan-tax-gift-integration/data/verification_evidence.json
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1422, "NOT_STARTED": 2}
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|

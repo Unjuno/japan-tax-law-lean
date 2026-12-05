@@ -160,6 +160,7 @@ import JapanTaxLaw.BusinessTaxCollectionCostRate5Tests
 import JapanTaxLaw.CabinetOrderLocalTaxOneYenRounding
 import JapanTaxLaw.CabinetOrderLocalTaxOneYenRoundingSpec
 import JapanTaxLaw.CabinetOrderLocalTaxOneYenRoundingTests
+import JapanTaxLaw.CalendarYearGiftTaxRegressionSpec
 import JapanTaxLaw.CapitalExceed100M
 import JapanTaxLaw.CapitalExceed100MSpec
 import JapanTaxLaw.CapitalExceed100MTests
