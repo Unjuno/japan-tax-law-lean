@@ -5702,6 +5702,12 @@ def checks():
            "article", "第四条",
            ["特定貨物又は暫定不当廉売関税賦課貨物に課する不当廉売関税及び法の別表の税率（条約中に関税について特別の規定があり当該特別の規定の適用がある場合にあっては、当該特別の規定による税率とする。）による関税については、それぞれ別個の関税として関税法（昭和二十九年法律第六十一号）第二章の規定を適用する。"])
 
+    # NationalTaxAppealsBranchDirectory.lean — NORM|a11280c... art.1 appended table.
+    yield ("国税不服審判所組織規則 art.1 - NationalTaxAppealsBranchDirectory.lean",
+           "345M50000040017",
+           "article", "第一条",
+           ["国税不服審判所の支部（以下「支部」という。）の名称、位置及び管轄区域は、別表のとおりとする。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
