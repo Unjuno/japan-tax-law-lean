@@ -416,6 +416,9 @@ import JapanTaxLaw.CustomsExcessPortion3MTests
 import JapanTaxLaw.CustomsExchangeRate
 import JapanTaxLaw.CustomsExchangeRateSpec
 import JapanTaxLaw.CustomsExchangeRateTests
+import JapanTaxLaw.CustomsFactoryOverlapAreaArt8P3
+import JapanTaxLaw.CustomsFactoryOverlapAreaArt8P3Spec
+import JapanTaxLaw.CustomsFactoryOverlapAreaArt8P3Tests
 import JapanTaxLaw.CustomsFee129000
 import JapanTaxLaw.CustomsFee129000Spec
 import JapanTaxLaw.CustomsFee129000Tests
