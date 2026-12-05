@@ -34,6 +34,14 @@ class ScopeMapTests(unittest.TestCase):
         self.assertEqual(scope["normative_ids"], [unit_id])
         self.assertEqual(scope["law_ids"], ["340AC0000000033"])
 
+    def test_ministerial_ordinance_law_id_and_revision_parsed(self):
+        law_id = "345M50000040017"
+        revision = "345M50000040017_20260710_508M60000040048"
+        scope = ssm.declared_scope(
+            f"/-!\nLaw id: `{law_id}`\nRevision: `{revision}`\n-/")
+        self.assertEqual(scope["law_ids"], [law_id])
+        self.assertEqual(scope["revisions"], [revision])
+
     def test_normative_id_match_scopes_exact_unit(self):
         unit_id = "NORM|" + "a" * 64
         scope = {"normative_ids": [unit_id], "law_ids": ["325AC0000000073"]}

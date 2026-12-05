@@ -43,8 +43,12 @@ ARTICLE_DECL = re.compile(
     r"((?:の\s*[0-9０-９一二三四五六七八九十百千〇零]+)*)",
     re.IGNORECASE,
 )
-LAW_ID_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10})\b")
-REVISION_DECL = re.compile(r"\b([0-9]{3}[A-Z]{2}[0-9]{10}_\d{8}_[0-9]{3}[A-Z]{2}[0-9]{10})\b")
+# e-Gov law IDs use either a two-letter type plus ten digits (e.g.
+# 325AC0000000073) or a one-letter type plus eleven digits (e.g.
+# 345M50000040017 for a ministerial ordinance). Keep both forms exact.
+LAW_ID_PATTERN = r"(?:[0-9]{3}[A-Z]{2}[0-9]{10}|[0-9]{3}[A-Z][0-9]{11})"
+LAW_ID_DECL = re.compile(rf"\b({LAW_ID_PATTERN})\b")
+REVISION_DECL = re.compile(rf"\b({LAW_ID_PATTERN}_\d{{8}}_{LAW_ID_PATTERN})\b")
 NORMATIVE_ID = re.compile(r"\bNORM\|[0-9a-f]{64}\b")
 NORMATIVE_ID_DECL = re.compile(
     r"^\s*normative unit(?:s| ids?)?\s*:\s*(.*?)\s*$",
