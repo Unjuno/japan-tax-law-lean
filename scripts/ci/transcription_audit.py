@@ -5726,6 +5726,12 @@ def checks():
     # CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation (関税暫定措置法 DELEGATION, law 335AC0000000036)
     yield ("customs temporary measures law art.7-7(11) application matters delegation - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean", "335AC0000000036", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # ConsumptionTaxReformFairTransfer.lean — NORM|aede3e... art.7(1)(i)(v)
+    yield ("消費税法改正 art.7(1)(i)(v) - ConsumptionTaxReformFairTransfer.lean",
+           "424AC0000000068",
+           "article", "第七条",
+           ["消費税率が段階的に引き上げられることも踏まえ、消費税（地方消費税を含む。以下ホからトまで及びヌにおいて同じ。）の円滑かつ適正な転嫁に支障が生ずることのないよう、事業者の実態を十分に把握し、次に定める取組を含め、より徹底した対策を講ずる。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

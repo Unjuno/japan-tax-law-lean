@@ -1,6 +1,6 @@
 {
   "all_complete_claimable": true,
-  "checks": 7008,
+  "checks": 7024,
   "findings": [
     {
       "C": "a generic/template string may describe a different unit",
@@ -4863,6 +4863,50 @@
       "detail": "run=45463588568 attested_run=45463588568 conclusion=success job=True",
       "reference": "https://api.github.com/repos/Unjuno/japan-tax-law-lean/actions/runs/45463588568: commit 8816a8d163a7f4011c5889f76bc062a1",
       "unit_id": "NORM|0e5be451823bb6bf7710133b0d96ba39fe9ba3d5e8befbbfa46bafbc89aeda20"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_GasolineTaxArt14_2ApplicationMattersDelegation.md — NO FINDINGS (independent adversarial review: raw SH",
+      "unit_id": "NORM|0e632ffa3264f370461651a946b170d4b5671e28d0ea18f20b50688520d7d916"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/GasolineTaxArt14_2ApplicationMattersDelegation.lean",
+      "unit_id": "NORM|0e632ffa3264f370461651a946b170d4b5671e28d0ea18f20b50688520d7d916"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/GasolineTaxArt14_2ApplicationMattersDelegationSpec.lean",
+      "unit_id": "NORM|0e632ffa3264f370461651a946b170d4b5671e28d0ea18f20b50688520d7d916"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/GasolineTaxArt14_2ApplicationMattersDelegationTests.lean",
+      "unit_id": "NORM|0e632ffa3264f370461651a946b170d4b5671e28d0ea18f20b50688520d7d916"
     },
     {
       "C": "a generic/template string may describe a different unit",
@@ -20956,6 +21000,50 @@
       "detail": "run=45463588568 attested_run=45463588568 conclusion=success job=True",
       "reference": "https://api.github.com/repos/Unjuno/japan-tax-law-lean/actions/runs/45463588568: commit 8816a8d163a7f4011c5889f76bc062a1",
       "unit_id": "NORM|3e60d5a7ac649c322afdc86e1a20a28371c134930413ac631274ae33c403dd63"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_TobaccoTaxArt12_2ApplicationMattersDelegation.md — FINDINGS (1 concrete defect F1, comment-only): audit",
+      "unit_id": "NORM|3e8efbf14aba17f155a6c0df08f72bfd03e566a2a7ce3bc9ca1c79c2d988a1a0"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/TobaccoTaxArt12_2ApplicationMattersDelegation.lean",
+      "unit_id": "NORM|3e8efbf14aba17f155a6c0df08f72bfd03e566a2a7ce3bc9ca1c79c2d988a1a0"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/TobaccoTaxArt12_2ApplicationMattersDelegationSpec.lean",
+      "unit_id": "NORM|3e8efbf14aba17f155a6c0df08f72bfd03e566a2a7ce3bc9ca1c79c2d988a1a0"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/TobaccoTaxArt12_2ApplicationMattersDelegationTests.lean",
+      "unit_id": "NORM|3e8efbf14aba17f155a6c0df08f72bfd03e566a2a7ce3bc9ca1c79c2d988a1a0"
     },
     {
       "C": "a generic/template string may describe a different unit",
@@ -52238,6 +52326,50 @@
       "U": "resolution checks artifact identity only, not legal correctness",
       "axis": "adversarial_review",
       "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_TobaccoTaxArt47ConversionMattersDelegation.md — FINDINGS (1 concrete defect F1, comment-only): audit #-",
+      "unit_id": "NORM|a6e2e678a51d6f0b1012f41e83f1f6cb440f569db34cedf5d6a573d37feb5ae5"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/TobaccoTaxArt47ConversionMattersDelegation.lean",
+      "unit_id": "NORM|a6e2e678a51d6f0b1012f41e83f1f6cb440f569db34cedf5d6a573d37feb5ae5"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/TobaccoTaxArt47ConversionMattersDelegationSpec.lean",
+      "unit_id": "NORM|a6e2e678a51d6f0b1012f41e83f1f6cb440f569db34cedf5d6a573d37feb5ae5"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/TobaccoTaxArt47ConversionMattersDelegationTests.lean",
+      "unit_id": "NORM|a6e2e678a51d6f0b1012f41e83f1f6cb440f569db34cedf5d6a573d37feb5ae5"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
       "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "unit_id": "NORM|a6f4734a2ed76068aa49d9d2195b82c9bb3ca905eede82a8321e1fae5fe94b83"
     },
@@ -74491,6 +74623,50 @@
       "U": "resolution checks artifact identity only, not legal correctness",
       "axis": "adversarial_review",
       "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.md — NO FINDINGS (independent adversarial rev",
+      "unit_id": "NORM|f68227a1a4ae041000100564ec124aa58986a08514f931a9b63932895d248f73"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean",
+      "unit_id": "NORM|f68227a1a4ae041000100564ec124aa58986a08514f931a9b63932895d248f73"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTemporaryMeasureArt7_7ApplicationMattersDelegationSpec.lean",
+      "unit_id": "NORM|f68227a1a4ae041000100564ec124aa58986a08514f931a9b63932895d248f73"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/CustomsTemporaryMeasureArt7_7ApplicationMattersDelegationTests.lean",
+      "unit_id": "NORM|f68227a1a4ae041000100564ec124aa58986a08514f931a9b63932895d248f73"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
       "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "unit_id": "NORM|f68289a0ad457178ebc418c4595a43652a810f12665d1b5668da1646aad050d6"
     },
@@ -77091,9 +77267,9 @@
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
     }
   ],
-  "resolved": 7008,
+  "resolved": 7024,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
-  "units_checked": 1420,
+  "units_checked": 1424,
   "unresolved": 0
 }
