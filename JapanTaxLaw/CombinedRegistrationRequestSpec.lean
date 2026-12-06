@@ -1,6 +1,6 @@
 import JapanTaxLaw.CombinedRegistrationRequest
 
-/-
+/-!
 # CombinedRegistrationRequestSpec — independent spec for 昭和二十二年政令第百九号 第三条
 
 Pinned source:
@@ -8,6 +8,7 @@ Pinned source:
   Revision: 322CO0000000109_19470627_000000000000000
   Raw snapshot: data/raw/322CO0000000109_19470627_000000000000000.law.json
   Statutory article: 第三条 (art. 3)
+Normative unit: NORM|368f77444888dd8e28bda37fa5deb1bae1d03502d1f8c036d2975e32fd768f5e
 
 原文逐語:
   「前二条の場合において同一の登記所の管轄内に在る二箇以上の不動産につき登記を嘱託するには、登記原因又は登記の目的が同一でなくても、同一の嘱託書でその登記を嘱託することができる。」
