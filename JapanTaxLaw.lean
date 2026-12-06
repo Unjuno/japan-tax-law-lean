@@ -2850,6 +2850,9 @@ import JapanTaxLaw.StatutoryModel
 import JapanTaxLaw.Stay183Days
 import JapanTaxLaw.Stay183DaysSpec
 import JapanTaxLaw.Stay183DaysTests
+import JapanTaxLaw.SteelJointImportDocumentDuty
+import JapanTaxLaw.SteelJointImportDocumentDutySpec
+import JapanTaxLaw.SteelJointImportDocumentDutyTests
 import JapanTaxLaw.SubstituteMemberResidualTerm
 import JapanTaxLaw.SubstituteMemberResidualTermSpec
 import JapanTaxLaw.SubstituteMemberResidualTermTests
