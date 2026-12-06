@@ -6,7 +6,7 @@ A whole-text numeric match is NOT article-level verification. This is a
 source-fidelity diagnostic (D=PASS means needle in stated article only),
 never a completion gate or a semantic/legal claim.
 
-- checks with article/table-cell scoped needles: 885
+- checks with article/table-cell scoped needles: 886
 - checks with no scoped unit: 0
 
 | law_id | stated article | needle hits | scoped positions | D |
@@ -892,6 +892,7 @@ never a completion gate or a semantic/legal claim.
 | `328AC0000000006` | (file-level) | 2 | 2 | PASS |
 | `359AC0000000072` | (file-level) | 2 | 2 | PASS |
 | `359AC0000000072` | (file-level) | 2 | 2 | PASS |
+| `345CO0000000050` | 第二条 | 2 | 2 | PASS |
 | `345M50000040017` | 第一条 | 2 | 2 | PASS |
 | `332AC0000000055` | (file-level) | 2 | 2 | PASS |
 | `335AC0000000036` | (file-level) | 2 | 2 | PASS |

@@ -5714,6 +5714,12 @@ def checks():
     # TobaccoTaxArt47ConversionMattersDelegation.lean - TobaccoTaxArt47ConversionMattersDelegation (たばこ税法 DELEGATION, law 359AC0000000072)
     yield ("tobacco tax law art.47(5) manufactured-tobacco count conversion matters delegation - TobaccoTaxArt47ConversionMattersDelegation.lean", "359AC0000000072", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306b\u898f\u5b9a\u3059\u308b\u88fd\u9020\u305f\u3070\u3053\u306e\u672c\u6570\u306e\u63db\u7b97\u65b9\u6cd5\u306b\u3064\u3044\u3066\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # NationalTaxAppealsBranchDeputyAppointmentDelegation.lean — NORM|35a131... art.2
+    yield ("国税不服審判所組織令 art.2 - NationalTaxAppealsBranchDeputyAppointmentDelegation.lean",
+           "345CO0000000050",
+           "article", "第二条",
+           ["国税不服審判所の支部（以下「支部」という。）のうち財務省令で定めるものに、次席国税審判官各一人を置き、国税審判官をもつてこれに充てる。"])
+
     # NationalTaxAppealsBranchDirectory.lean — NORM|a11280c... art.1 appended table.
     yield ("国税不服審判所組織規則 art.1 - NationalTaxAppealsBranchDirectory.lean",
            "345M50000040017",
