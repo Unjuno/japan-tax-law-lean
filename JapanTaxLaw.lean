@@ -2850,6 +2850,9 @@ import JapanTaxLaw.StatutoryModel
 import JapanTaxLaw.Stay183Days
 import JapanTaxLaw.Stay183DaysSpec
 import JapanTaxLaw.Stay183DaysTests
+import JapanTaxLaw.SteelJointImportDocumentDuty
+import JapanTaxLaw.SteelJointImportDocumentDutySpec
+import JapanTaxLaw.SteelJointImportDocumentDutyTests
 import JapanTaxLaw.SubstituteMemberResidualTerm
 import JapanTaxLaw.SubstituteMemberResidualTermSpec
 import JapanTaxLaw.SubstituteMemberResidualTermTests
@@ -3113,9 +3116,6 @@ import JapanTaxLaw.WeightTaxTransferTests
 import JapanTaxLaw.WeldedJointAntidumpingRate
 import JapanTaxLaw.WeldedJointAntidumpingRateSpec
 import JapanTaxLaw.WeldedJointAntidumpingRateTests
-import JapanTaxLaw.SteelJointImportDocumentDuty
-import JapanTaxLaw.SteelJointImportDocumentDutySpec
-import JapanTaxLaw.SteelJointImportDocumentDutyTests
 import JapanTaxLaw.WidowDependentIncomeCeiling5M
 import JapanTaxLaw.WidowDependentIncomeCeiling5MSpec
 import JapanTaxLaw.WidowDependentIncomeCeiling5MTests

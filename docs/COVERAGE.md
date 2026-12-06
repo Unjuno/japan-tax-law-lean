@@ -35,10 +35,10 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 
 | axis | count |
 |---|---:|
-| references extracted | 476500 |
-| internal references checked | 63234 |
-| external references NOT bound to the ledger | 175186 |
-| references classified unsupported | 250043 |
+| references extracted | n/a |
+| internal references checked | n/a |
+| external references NOT bound to the ledger | n/a |
+| references classified unsupported | n/a |
 
 external_unverified references are NOT verified and are NOT silently counted
 as covered scope.
@@ -47,12 +47,12 @@ as covered scope.
 
 | axis | count |
 |---|---:|
-| official national law-list entries | 9001 |
-| unmatched reference names from pinned snapshots | 7524 |
-| related statutes resolved to official law ids, NOT in ledger | 380 |
-| reference names aliased to laws already in ledger | 0 |
-| unresolved reference names (uncertainty retained) | 7053 |
-| related statutes ACQUIRED in separate layer (not in ledger) | 4 |
+| official national law-list entries | n/a |
+| unmatched reference names from pinned snapshots | n/a |
+| related statutes resolved to official law ids, NOT in ledger | n/a |
+| reference names aliased to laws already in ledger | n/a |
+| unresolved reference names (uncertainty retained) | n/a |
+| related statutes ACQUIRED in separate layer (not in ledger) | 0 |
 
 Discovered law ids are NOT added to INVENTORY, NOT acquired, NOT parsed,
 NOT formalised and NOT reviewed. They are a separate discovery denominator
@@ -64,19 +64,19 @@ and must never be merged into the 'laws in ledger' completion rate.
 |---|---:|---:|---:|
 | pinned literal checks | 879 | n/a | n/a |
 | distinct article pins | 253 | 42584 | 0.59% |
-| pinned Lean modules (cross-law) | 1457 | n/a | n/a |
+| pinned Lean modules (cross-law) | 1459 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1667 |
-| L7 candidates awaiting human legal review | 3438 |
+| unpinned Lean modules (not counted as verified) | 1668 |
+| L7 candidates awaiting human legal review | 0 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
-| external references NOT bound to the ledger | 175186 |
-| related statutes discovered but not acquired (Objective §2) | 380 |
-| related statutes acquired but not parsed/modelled/reviewed | 4 |
+| external references NOT bound to the ledger | n/a |
+| related statutes discovered but not acquired (Objective §2) | n/a |
+| related statutes acquired but not parsed/modelled/reviewed | 0 |
 
 An unpinned module, an unreviewed candidate, an unbound reference and an
 unenforced law are NOT counted as verified or completed. verified-anomaly = 0
@@ -87,7 +87,7 @@ evidence of absence of defects.
 
 | axis | count |
 |---|---:|
-| adversarial review sessions recorded | 145 |
+| adversarial review sessions recorded | 0 |
 
 These are machine-based independent cross-checks by a separate review
 agent, NOT human legal review and NOT a count of fully reviewed articles.
@@ -96,9 +96,9 @@ agent, NOT human legal review and NOT a count of fully reviewed articles.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| candidates with recorded reviewer | 0 | 3438 | 0.00% |
+| candidates with recorded reviewer | 0 | 0 | n/a |
 | candidates with recorded review_date | 0 | n/a | n/a |
-| candidates with H/T/D/C/U complete | 3438 | 3438 | 100.00% |
+| candidates with H/T/D/C/U complete | 0 | 0 | n/a |
 
 H/T/D/C/U are review-protocol records (falsifiable hypothesis,
 reproduction test, decision, competing interpretation, uncertainty).
