@@ -119,7 +119,12 @@ def main() -> int:
     if OUT.exists() and OUT.read_text(encoding="utf-8") == text:
         print("law status ledger matches committed state (deterministic)")
         return 0
-    OUT.write_text(text, encoding="utf-8")
+    # Preserve the generated file's established line ending style. Without
+    # this, regenerating a CRLF ledger on Linux rewrites every row and makes
+    # the deterministic check fail despite identical content.
+    old = OUT.read_bytes() if OUT.exists() else b""
+    newline = "\r\n" if b"\r\n" in old else "\n"
+    OUT.write_text(text, encoding="utf-8", newline=newline)
     print("wrote", OUT)
     return 1
 
