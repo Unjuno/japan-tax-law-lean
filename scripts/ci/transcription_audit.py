@@ -5708,6 +5708,12 @@ def checks():
     # AlcoholTaxArt39ApplicationMattersDelegation.lean - AlcoholTaxArt39ApplicationMattersDelegation (酒税法 DELEGATION, law 328AC0000000006)
     yield ("alcohol tax law art.39(26) application matters delegation - AlcoholTaxArt39ApplicationMattersDelegation.lean", "328AC0000000006", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
+    # SteelJointImportDocumentDuty — exact normative-unit source correspondence.
+    yield ("炭素鋼溶接継手不当廉売関税政令 3(3)（輸入者の提出書類）↔ SteelJointImportDocumentDuty.lean", "429CO0000000324", "article", "第三条", ["大韓民国を原産地とする炭素鋼製突合せ溶接式継手又は保税工場若しくは総合保税地域において行われた大韓民国を原産地とする炭素鋼製突合せ溶接式継手を原料の一部とする製造による製品である外国貨物を輸入しようとする者は、当該炭素鋼製突合せ溶接式継手の生産者の作成した当該炭素鋼製突合せ溶接式継手の生産を証する書類その他税率の適用のために必要な書類を税関長に提出しなければならない。"])
+
+    # TreatyMemberJointCertification — exact normative-unit source correspondence.
+    yield ("租税条約認定省令 2(4)（構成員による通知事項を含む申請）↔ TreatyMemberJointCertification.lean", "416M60000040025", "article", "第二条", ["相手国団体所得、第三国団体所得又は特定所得（以下この項において「相手国団体所得等」という。）の支払を受ける第二項第三号ハに規定する相手国団体、同項第四号ハに規定する第三国団体又は同項第五号ハに規定する相手国団体（以下この項において「相手国団体等」という。）の構成員（以下この項において「相手国団体等構成員」という。）がその支払を受ける当該相手国団体所得等に係る相手国団体等の他の全ての構成員から、当該他の全ての構成員が支払を受ける当該相手国団体等に係る相手国団体所得等につき当該他の全ての構成員が提出する第一項に規定する申請書（以下この項において「構成員認定申請書」という。）に記載すべき第二項第三号から第五号までに規定する事項の通知を受けた場合には、当該相手国団体等構成員は、その支払を受ける当該相手国団体所得等につき当該相手国団体等構成員に係る同項第三号から第五号までに掲げる事項のほか、当該通知を受けた事項を併せて記載した構成員認定申請書を第一項の規定に基づき提出することができる。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
