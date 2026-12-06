@@ -2,39 +2,6 @@
   "assignment_packet": "build/coordinator_assignments.json",
   "assignments": [
     {
-      "article": "3",
-      "checklist": [
-        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
-        "implement the pinned clause as a separate Lean module",
-        "record pinned law id / revision / scoped article and exact needle in both headers",
-        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
-      ],
-      "claim_owner": "",
-      "dependencies": [],
-      "enforcement_date": "1947-06-27",
-      "law_id": "322CO0000000109",
-      "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|368f77444888dd8e28bda37fa5deb1bae1d03502d1f8c036d2975e32fd768f5e",
-      "remaining_axes": [
-        "source_location",
-        "decomposition_audit",
-        "source_correspondence_audit",
-        "independent_spec",
-        "implementation",
-        "kernel_proof",
-        "proof_scope",
-        "boundary_proof",
-        "cross_law_proof",
-        "tests",
-        "adversarial_review"
-      ],
-      "revision": "322CO0000000109_19470627_000000000000000",
-      "role": "FORMALIZE",
-      "scope": "FULL_ARTICLE",
-      "status": "NOT_STARTED",
-      "unhandled_conditions": []
-    },
-    {
       "article": "14",
       "checklist": [
         "write an independent spec FIRST (own spec* definitions, no implementation ids)",
@@ -396,6 +363,41 @@
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
       "unhandled_conditions": []
+    },
+    {
+      "article": "17",
+      "checklist": [
+        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
+        "implement the pinned clause as a separate Lean module",
+        "record pinned law id / revision / scoped article and exact needle in both headers",
+        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
+      ],
+      "claim_owner": "",
+      "dependencies": [],
+      "enforcement_date": "2026-04-01",
+      "law_id": "337CO0000000227",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "normative_id": "NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68",
+      "remaining_axes": [
+        "source_location",
+        "decomposition_audit",
+        "source_correspondence_audit",
+        "independent_spec",
+        "implementation",
+        "kernel_proof",
+        "proof_scope",
+        "boundary_proof",
+        "cross_law_proof",
+        "tests",
+        "adversarial_review"
+      ],
+      "revision": "337CO0000000227_20260401_508CO0000000083",
+      "role": "FORMALIZE",
+      "scope": "COMPUTABLE_SLICE_ONLY",
+      "status": "NOT_STARTED",
+      "unhandled_conditions": [
+        "当該償還差益に対する源泉徴収による所得税の額に当該外国居住者等の当該割引債に係る所有期間割合を乗じて計算した金額から期間対応差益（当該割引債の償還差益に当該外国居住者等の当該割引債に係る所有期間割合を乗じて計算した金額をいう。）に百分の十の税率を乗じて計算した金額を控除した残額に相当する金額"
+      ]
     }
   ],
   "blocked": [
@@ -594,9 +596,13 @@
     {
       "id": "NORM|14f4e753c519ac33707f15a513462d5919b99d8778aab77237fc2131c73b7982",
       "reason": "BLOCKED_BY_DEPENDENCY"
+    },
+    {
+      "id": "NORM|4d0a133fda7d8a33bd581e0028f1a541a477208fb650192ceca4a480701598e9",
+      "reason": "BLOCKED_BY_DEPENDENCY"
     }
   ],
-  "blocked_total": 49,
+  "blocked_total": 52,
   "legal_review_is_not_a_completion_gate": true,
   "legal_review_is_not_a_filter": true,
   "loop": [
@@ -630,7 +636,7 @@
     {
       "selectable": 396228,
       "selected": 12,
-      "skipped_dependency_or_blocker": 49,
+      "skipped_dependency_or_blocker": 52,
       "stage": "SELECT"
     },
     {
@@ -642,7 +648,6 @@
       "assignments_by_role": {
         "CHALLENGE": [],
         "FORMALIZE": [
-          "NORM|368f77444888dd8e28bda37fa5deb1bae1d03502d1f8c036d2975e32fd768f5e",
           "NORM|91349ec2d835e0fe4fdd63ea17f15c1ce9a98c22d91c36f03bea07410596f64e",
           "NORM|c3dacd3db5c9f63fae773108a4cdda6eb8f5260a13360ced3417a28b7a17ed35",
           "NORM|1db69bb3bef2d77f92573dc1ea87c88c11703d6916e8958a068fe79368cd8c19",
@@ -653,7 +658,8 @@
           "NORM|4321f29ae147d27887bcaf248279dd510a570c0b1d2274bdbf895bdba749050b",
           "NORM|2f886a909310a1f78cd7bd2e372a1664fea11ee5a4b06a02f77527939e87f273",
           "NORM|0b733f32ad62ee9eb38946a83a200c9e305427d46b05ce7cae8d298ad38bc24b",
-          "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644"
+          "NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644",
+          "NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68"
         ],
         "PROVE": [],
         "VERIFY": []
