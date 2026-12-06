@@ -1,12 +1,12 @@
 # Adversarial audit of the completion gate
 
-repo: `/tmp/japan-tax-cert-attachment-scoped`
+repo: `/tmp/japan-tax-doubtful-receivable`
 
 verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
-- evidence file: /tmp/japan-tax-cert-attachment-scoped/data/verification_evidence.json
-- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 624, "NOT_STARTED": 798}
+- evidence file: /tmp/japan-tax-doubtful-receivable/data/verification_evidence.json
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 626, "NOT_STARTED": 797}
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|
