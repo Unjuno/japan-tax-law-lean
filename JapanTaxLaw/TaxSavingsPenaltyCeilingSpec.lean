@@ -4,9 +4,9 @@ import JapanTaxLaw.TaxSavingsPenaltyCeiling
 # TaxSavingsPenaltyCeilingSpec — independent spec for 納税貯蓄組合法 第14条第1項
 
 Pinned source: `data/raw/326AC1000000145_20211122_503AC0000000046.law.json`
-Law id: `326AC1000000145`
-Revision: `326AC1000000145_20211122_503AC0000000046`
-Source SHA-256: `FC6C4CA152291C10C1218A62303A879195BFBBE95A056D0E264EE0315BBC4E2B`
+Law id: 326AC1000000145
+Revision: 326AC1000000145_20211122_503AC0000000046
+Raw snapshot sha256: FC6C4CA152291C10C1218A62303A879195BFBBE95A056D0E264EE0315BBC4E2B
 Statutory article: 第14条（第1項）
 Normative unit: NORM|91349ec2d835e0fe4fdd63ea17f15c1ce9a98c22d91c36f03bea07410596f64e
 Source sentence (Paragraph 1): 次の各号のいずれかに該当する者は、十万円以下の過料に処する。
