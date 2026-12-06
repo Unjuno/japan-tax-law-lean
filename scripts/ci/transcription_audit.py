@@ -5720,6 +5720,12 @@ def checks():
            "article", "第一条",
            ["国税不服審判所の支部（以下「支部」という。）の名称、位置及び管轄区域は、別表のとおりとする。"])
 
+    # ConsumptionTaxReformFairTransfer.lean — NORM|aede3e... art.7(1)(i)(v)
+    yield ("消費税法改正 art.7(1)(i)(v) - ConsumptionTaxReformFairTransfer.lean",
+           "424AC0000000068",
+           "article", "第七条",
+           ["消費税率が段階的に引き上げられることも踏まえ、消費税（地方消費税を含む。以下ホからトまで及びヌにおいて同じ。）の円滑かつ適正な転嫁に支障が生ずることのないよう、事業者の実態を十分に把握し、次に定める取組を含め、より徹底した対策を講ずる。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [
