@@ -31,7 +31,7 @@ Norm kind: **CONDITION** (penalty ceiling; inclusive 「以下」).
 ## Model and proof scope
 
 - Implementation: `JapanTaxLaw/TaxSavingsPenaltyCeiling.lean` — `penaltyCeilingYen=100_000`, `withinPenaltyCeiling a := a ≤ penaltyCeilingYen`.
-- Independent spec: `specWithinPenaltyCeiling a := a - penaltyCeilingYen = 0` (truncated subtraction) — different from `≤`; `agree_penalty_ceiling` universal over all amounts.
+- Independent spec: `specWithinPenaltyCeiling a := a - specPenaltyCeilingYen = 0`; the spec declares `specPenaltyCeilingYen := 100_000` independently (truncated subtraction) — different from `≤`; `agree_penalty_ceiling` universal over all amounts.
 - Boundary theorems: `at_ceiling`, `one_over_fails`, `penalty_monotone`.
 - Build: `lake build` → full build success (602 jobs); axiom profile `propext` + 3 axiom-free; no `sorryAx`/`Classical.choice`.
 

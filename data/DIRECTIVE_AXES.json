@@ -12,43 +12,43 @@
   "axis_totals": {
     "BOUNDARY_CHECKED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 626,
-      "remaining_units": 396228
+      "achieved_units": 627,
+      "remaining_units": 396227
     },
     "NORMS_FORMALIZED": {
+      "achieved_is_not_completion": true,
+      "achieved_units": 627,
+      "remaining_units": 396227
+    },
+    "NORM_DECOMPOSED": {
       "achieved_is_not_completion": true,
       "achieved_units": 626,
       "remaining_units": 396228
     },
-    "NORM_DECOMPOSED": {
+    "SOURCE_ACQUIRED": {
+      "achieved_is_not_completion": true,
+      "achieved_units": 627,
+      "remaining_units": 396227
+    },
+    "SOURCE_AUDITED": {
+      "achieved_is_not_completion": true,
+      "achieved_units": 627,
+      "remaining_units": 396227
+    },
+    "SPEC_IMPL_CORRESPONDENCE": {
+      "achieved_is_not_completion": true,
+      "achieved_units": 627,
+      "remaining_units": 396227
+    },
+    "STRUCTURE_IDENTIFIED": {
       "achieved_is_not_completion": true,
       "achieved_units": 625,
       "remaining_units": 396229
     },
-    "SOURCE_ACQUIRED": {
-      "achieved_is_not_completion": true,
-      "achieved_units": 626,
-      "remaining_units": 396228
-    },
-    "SOURCE_AUDITED": {
-      "achieved_is_not_completion": true,
-      "achieved_units": 626,
-      "remaining_units": 396228
-    },
-    "SPEC_IMPL_CORRESPONDENCE": {
-      "achieved_is_not_completion": true,
-      "achieved_units": 626,
-      "remaining_units": 396228
-    },
-    "STRUCTURE_IDENTIFIED": {
-      "achieved_is_not_completion": true,
-      "achieved_units": 624,
-      "remaining_units": 396230
-    },
     "VERSION_PINNED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 626,
-      "remaining_units": 396228
+      "achieved_units": 627,
+      "remaining_units": 396227
     }
   },
   "detail_note": "Only units with substantive committed evidence are expanded; all other units take the NOT_STARTED / LEGAL_REVIEW_PENDING defaults, reproducible by regenerating build/task_queue.json with scripts/ci/task_queue.py.",
@@ -12944,6 +12944,41 @@
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
+    "NORM|91349ec2d835e0fe4fdd63ea17f15c1ce9a98c22d91c36f03bea07410596f64e": {
+      "article": "14",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "326AC1000000145",
+      "norm_details": {
+        "amounts": [
+          "十万円"
+        ],
+        "conditions": [
+          "に該当",
+          "該当する",
+          "以下"
+        ],
+        "delegations": [],
+        "effects": [],
+        "enforcement_dates": [],
+        "exceptions": [],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "326AC1000000145_20211122_503AC0000000046",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
     "NORM|91683f9f17eecafc2d091b5c1da401a5c9893060c86ee0c577009cd895e7698d": {
       "article": "42_4",
       "axes": {
@@ -21380,8 +21415,8 @@
     "enforcement_dates"
   ],
   "norm_detail_counts": {
-    "amounts": 155,
-    "conditions": 504,
+    "amounts": 156,
+    "conditions": 505,
     "delegations": 91,
     "effects": 219,
     "enforcement_dates": 11,
@@ -21392,13 +21427,13 @@
   "note": "Eight technical axes are tracked separately; full technical evidence does NOT establish human legal review or whole-article coverage. COMPUTABLE_SLICE_ONLY units are never counted as whole-article norms.",
   "schema": "directive_axes/v1",
   "scope_counts": {
-    "COMPUTABLE_SLICE_ONLY": 624,
+    "COMPUTABLE_SLICE_ONLY": 625,
     "FULL_ARTICLE": 2
   },
   "technical_status_counts": {
     "BLOCKED": 2,
-    "FULLY_VERIFIED": 626,
-    "NOT_STARTED": 396226,
+    "FULLY_VERIFIED": 627,
+    "NOT_STARTED": 396225,
     "PARTIAL": 0,
     "PROVED_SCOPE": 0
   },
