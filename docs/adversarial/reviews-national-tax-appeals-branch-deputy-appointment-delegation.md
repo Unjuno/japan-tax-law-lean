@@ -1,0 +1,13 @@
+# Adversarial source-correspondence — NationalTaxAppealsBranchDeputyAppointmentDelegation
+
+## Unit
+`NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7`; `国税不服審判所組織令` `345CO0000000050` art.2; revision `345CO0000000050_20010106_412CO0000000307`; source `data/raw/345CO0000000050_20010106_412CO0000000307.law.json`; raw SHA-256 `1084c2d40d7dd4535dfdd548819a261dfcf33d50952ab927b2b5db95345cc6da`.
+
+Verbatim target: `国税不服審判所の支部（以下「支部」という。）のうち財務省令で定めるものに、次席国税審判官各一人を置き、国税審判官をもつてこれに充てる。`
+
+## H/T/D/C/U
+- **H (hypothesis / risk):** automated numeral matching might miss semantic fidelity; `source_correspondence.py` expects `X円` amounts; `verbatim_located=true`, `amounts_in_source=[]`, `missing_in_spec=[]`, `missing_in_impl=[]`, `D=FAIL` only for `bool(amounts)`, no `SKIP`. `財務省令で定める` designation and ordinance contents are not proved; `NORM|35a` does not incorporate `財務省令`. `各一人` is `deputyCount=1`, not an office count for every branch. `国税審判官` filling is not individual eligibility. No appended table in article 2.
+- **T (tests / transcription):** kernel `lake build ...Tests` success; `spec_agreement`; `designated_one_national_tax_judge`; `no_ordinance_designation`; `zero_deputies`; `two_deputies`; `not_filled_with_national_tax_judge`; `transcription_audit.py` `886/886`; `check_no_sorry.py`; `source_correspondence.py`; `cross_law.py`; `cross_law_proof` no listed cross-law dependency; no `SKIP` as `PASS`.
+- **D (decision / scope):** `PROVED_SCOPE`/scoped `FULLY` only if all generated evidence axes are recorded by `generate_verification_evidence.py` after `ITER N CHANGED 0` + green PR + separate `PROOF_ATTESTATION_SCOPED_NationalTaxAppealsBranchDeputyAppointmentDelegation.json`. `D=FAIL` from numeral-only `source_correspondence.py` is not hidden; `source_correspondence_audit` uses this independent source-reading + transcription evidence; no legal correctness; no `SKIP`.
+- **C (conditions / conflicts):** requires `ordinanceDesignated=true`, `deputyCount=1`, `filledWithNationalTaxJudge=true`; `false` cases `no_ordinance_designation`, `zero_deputies`, `two_deputies`, `not_filled_with_national_tax_judge`; no `Classical.choice`, `propext`, `Quot.sound`, `sorry`, `admit`, `sorryAx`; independent spec not derived from implementation; not circular.
+- **U (unresolved / unhandled):** `LEGAL_REVIEW_PENDING`; `human=0`; no reviewer/approval; `UNRESOLVED` source notes preserved; `unhandled_conditions=[]` for this unit but `unhandled=180150` overall unchanged; ordinance contents, which branches are designated, judge eligibility, cross-law `財務省令` not modeled; not `technical-all-complete`; not `legal`.
