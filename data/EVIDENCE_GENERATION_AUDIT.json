@@ -18457,6 +18457,20 @@
           "百万"
         ]
       },
+      "NORM|c3dacd3db5c9f63fae773108a4cdda6eb8f5260a13360ced3417a28b7a17ed35": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 13,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "DoubtfulReceivableDeduction",
+        "spec_kanji_in_原文": []
+      },
       "NORM|c5d9fe8f0dd97b8018bc94a7309b4dacd6dbd20190253f5bfd5640071ea8c7d6": {
         "checks": {
           "cross_law": true,
@@ -25785,6 +25799,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"1000000\": [\"百万\"], \"2000000\": [\"二百万\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/347CO0000000151_20251231_507CO0000000426.law.json#LawBody[3]/MainProvision/MainProvision[1]/Article:19/Article#19/Paragraph#1/Item#3/TableStruct/Table/TableRow/TableColumn/Sentence#1 sha256=8c5521ffb74068dc5b6872a3748b53a6eec38afc3637ece878eb0ca9da74a437 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/OkinawaArt19Bracket1M2MTests.lean sha256=051af7a7bacb0be0cf2e876cb7a2fe5e3aceec766938b06b938c33e96406acba (14 kernel-decided examples)"
+    },
+    "NORM|c3dacd3db5c9f63fae773108a4cdda6eb8f5260a13360ced3417a28b7a17ed35": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 13 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=326M50000040055_20260901_506M60000040025 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/DoubtfulReceivableDeduction.lean sha256=f68ce58321b0a5a216d256b3c7a1624f9d6b31eeb308f019c7d6950300f00f95",
+      "independent_spec": "JapanTaxLaw/DoubtfulReceivableDeductionSpec.lean sha256=62bacd429add9fff29e1bfe63876a825d9729fc402af048fae743fa9fca60cbe (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/47596890949: commit bc7ee8b2256438f968f16743860aa573123f8706, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['取立不能のおそれのある債権については、事業年度の']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['取立不能のおそれのある債権については、事業年度の']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/326M50000040055_20260901_506M60000040025.law.json#LawBody[3]/MainProvision/MainProvision[3]/Article:22_3/Article#22_3/Paragraph#6/ParagraphSentence/Sentence#1 sha256=79731fc38da1bf120231f6ffd7053986c1f2f2fa0c7bf573e7f0bbde09121354 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/DoubtfulReceivableDeductionTests.lean sha256=a5165ad83059aa588f553de724a9c0261677e19ca0ee2de81ae5b8219e51f7e2 (13 kernel-decided examples)"
     },
     "NORM|c5d9fe8f0dd97b8018bc94a7309b4dacd6dbd20190253f5bfd5640071ea8c7d6": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
