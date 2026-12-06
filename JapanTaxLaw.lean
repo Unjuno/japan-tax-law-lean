@@ -3036,6 +3036,9 @@ import JapanTaxLaw.TreatyAssetCeiling100KTests
 import JapanTaxLaw.TreatyDeduction
 import JapanTaxLaw.TreatyDeductionSpec
 import JapanTaxLaw.TreatyDeductionTests
+import JapanTaxLaw.TreatyMemberJointCertification
+import JapanTaxLaw.TreatyMemberJointCertificationSpec
+import JapanTaxLaw.TreatyMemberJointCertificationTests
 import JapanTaxLaw.TreatyReportFiveYearRetention
 import JapanTaxLaw.TreatyReportFiveYearRetentionSpec
 import JapanTaxLaw.TreatyReportFiveYearRetentionTests

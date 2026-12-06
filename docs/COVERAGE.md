@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 218 | 327 | 66.67% |
+| laws with >=1 pinned literal check | 220 | 327 | 67.28% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 879 | n/a | n/a |
-| distinct article pins | 253 | 42584 | 0.59% |
-| pinned Lean modules (cross-law) | 1459 | n/a | n/a |
+| pinned literal checks | 881 | n/a | n/a |
+| distinct article pins | 255 | 42584 | 0.60% |
+| pinned Lean modules (cross-law) | 1461 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1668 |
+| unpinned Lean modules (not counted as verified) | 1669 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -278,6 +278,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `415M60000008069` 収入印紙及び自動車重量税印紙の売りさばきに関する省令
 - `415M60000040007` 税関関係法令に係る情報通信技術を活用した行政の推進等に関する省令
 - `415M60000040071` 国税関係法令に係る情報通信技術を活用した行政の推進等に関する省令
+- `416M60000040025` 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律に基づく租税条約に基づく認定に関する省令
 - `417CO0000000289` 玉軸受等に対して課する報復関税に関する政令
 - `417M60000200012` 経済連携協定に基づく農林水産省の所掌事務に係る物資の関税割当制度に関する省令
 - `418M60000008099` 納税証明書、住民票等の写し等又は印鑑登録証明書の交付の請求の受付及び引渡しの業務の公共サービス実施民間事業者における実施に関する省令
@@ -305,6 +306,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `428CO0000000196` 水酸化カリウムに対して課する不当廉売関税に関する政令
 - `428M60000048005` 外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行規則
 - `429CO0000000234` 高重合度ポリエチレンテレフタレートに対して課する不当廉売関税に関する政令
+- `429CO0000000324` 炭素鋼製突合せ溶接式継手に対して課する不当廉売関税に関する政令
 - `429M60000008030` 都及び特別区の標準税収入額の算定方法に関する省令
 - `430AC0000000016` 国際観光旅客税法
 - `430M60000040039` 国際観光旅客税法施行規則
