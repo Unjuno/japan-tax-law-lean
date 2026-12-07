@@ -35,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import claims as claim_store  # noqa: E402
 import normative_core as core  # noqa: E402
 import task_selector as selector  # noqa: E402
 
@@ -45,8 +46,8 @@ ASSIGNMENTS = REPO / "build" / "coordinator_assignments.json"
 OUT_JSON = REPO / "data" / "COORDINATOR_STATE.json"
 OUT_MD = REPO / "docs" / "COORDINATOR_STATE.md"
 
-LOOP = ("INSPECT", "SELECT", "FORMALIZE", "PROVE", "CHALLENGE", "VERIFY",
-        "COMMIT", "REPEAT")
+LOOP = ("INSPECT", "SELECT", "CLAIM", "FORMALIZE", "PROVE", "CHALLENGE",
+        "VERIFY", "INTEGRATE", "REPEAT")
 ROLES = ("FORMALIZE", "PROVE", "CHALLENGE", "VERIFY")
 AXES = core.EVIDENCE_AXES
 
@@ -154,10 +155,13 @@ def run_once(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
         {"stage": "SELECT", "selected": len(assignments),
          "selectable": selected["selectable"],
          "skipped_dependency_or_blocker": selected["skipped_dependency_or_blocker"]},
+        {"stage": "CLAIM", "action": (
+            "acquire durable atomic claim via scripts/ci/claims.py before editing"),
+         "active_claims": len(claims)},
         {"stage": "FORMALIZE/PROVE/CHALLENGE/VERIFY",
          "assignments_by_role": by_role},
-        {"stage": "COMMIT", "action": (
-            "worker commits evidence-backed artifacts; Coordinator never self-certifies")},
+        {"stage": "INTEGRATE", "action": (
+            "Integrator serially reconciles shared ledgers and merges only after CI")},
         {"stage": "REPEAT", "action": "re-run after each evidence-backed commit"},
     ]
     return {
@@ -179,8 +183,9 @@ def run_once(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
 
 
 def render(data: dict) -> str:
-    counts = data["stages"][0]["status_counts"]
-    by_role = data["stages"][2]["assignments_by_role"]
+    stages = {s["stage"]: s for s in data["stages"]}
+    counts = stages["INSPECT"]["status_counts"]
+    by_role = stages["FORMALIZE/PROVE/CHALLENGE/VERIFY"]["assignments_by_role"]
     lines = [
         "# Coordinator state (machine-generated)",
         "",
@@ -190,7 +195,7 @@ def render(data: dict) -> str:
         "",
         f"- queue units: {sum(counts.values())}",
         "- statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())),
-        f"- selected this iteration: {data['stages'][1]['selected']}",
+        f"- selected this iteration: {stages['SELECT']['selected']}",
         f"- blocked by dependency/blocker: {data['blocked_total']} "
         "(reported, not stopping the queue)",
         "- human legal review: LEGAL_REVIEW_PENDING, separate axis; never a filter "
@@ -228,8 +233,14 @@ def main() -> int:
         print("use --once to run one coordinator iteration, or --check for drift")
         return 2
     tasks = _load(QUEUE, {"tasks": []}).get("tasks", [])
-    # A committed state file must never depend on an uncommitted claims file.
-    claims = _load(Path(args.claims), {}) if (args.claims and args.once) else {}
+    # --check is the deterministic regeneration gate and deliberately does not
+    # depend on clock-sensitive claims. --once loads durable atomic claims first,
+    # then an explicit legacy packet if supplied.
+    claims = {}
+    if args.once:
+        claims = dict(claim_store.active_claims())
+        if args.claims:
+            claims.update(_load(Path(args.claims), {}))
     data = run_once(tasks, args.n, claims)
     if args.check:
         blob = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
@@ -265,7 +276,9 @@ def main() -> int:
     print(json.dumps({
         "queue_units": len(tasks),
         "selected": len(data["assignments"]),
-        "by_role": {r: len(v) for r, v in data["stages"][2]["assignments_by_role"].items()},
+        "by_role": {r: len(v) for r, v in
+                    next(s for s in data["stages"]
+                         if s["stage"] == "FORMALIZE/PROVE/CHALLENGE/VERIFY")["assignments_by_role"].items()},
         "blocked_total": data["blocked_total"],
         "packet": data["assignment_packet"],
     }, ensure_ascii=False))
