@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 227
+- with >=1 pinned literal check (semantic model): 228
 - with recorded human legal review: 0
 
 ## All laws
@@ -245,7 +245,7 @@ a completion flag.
 | `418M60000008099` | 納税証明書、住民票等の写し等又は印鑑登録証明書の交付の請求の受付及び引渡しの業務の公共サ | 418M60000008099_20240401_505M60000008106 | CurrentEnforced | YES | ok | 8 | YES (1) | NO |
 | `419M60000040051` | 輸入品に対する内国消費税の徴収等に関する法律施行規則 | 419M60000040051_20231001_505M60000040038 | CurrentEnforced | YES | ok | 12 | NO (0) | NO |
 | `419M60000040054` | 郵政民営化に関する法人税及び相続税に係る課税の特例に関する省令 | 419M60000040054_20121001_424M60000040059 | CurrentEnforced | YES | ok | 4 | NO (0) | NO |
-| `420CO0000000164` | 所得税法等の一部を改正する法律附則第百十九条の二の規定による経過措置を定める政令 | 420CO0000000164_20090401_421CO0000000107 | CurrentEnforced | YES | ok | 19 | NO (0) | NO |
+| `420CO0000000164` | 所得税法等の一部を改正する法律附則第百十九条の二の規定による経過措置を定める政令 | 420CO0000000164_20090401_421CO0000000107 | CurrentEnforced | YES | ok | 19 | YES (1) | NO |
 | `420CO0000000196` | 電解二酸化マンガンに対して課する不当廉売関税に関する政令 | 420CO0000000196_20240301_506CO0000000039 | CurrentEnforced | YES | ok | 13 | YES (1) | NO |
 | `420M60000040041` | 電解二酸化マンガンに対して課する不当廉売関税に関する政令第一条第一項第一号に規定する電気 | 420M60000040041_20140306_426M60000040009 | CurrentEnforced | YES | ok | 4 | NO (0) | NO |
 | `420M60000400040` | 電解二酸化マンガンに対して課する不当廉売関税に関する政令第一条第一項第一号に規定する電気 | 420M60000400040_20240301_506M60000400008 | CurrentEnforced | YES | ok | 14 | NO (0) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 541
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 542
