@@ -1075,3 +1075,7 @@ JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDateTests.lean # 同上 退行�
 JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDate.lean    # 石油臨時特別税に関する政令 施行日1991-04-01（附則 art.1）L4
 JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDateSpec.lean # 同上 独立定式
 JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDateTests.lean # 同上 退行テスト
+
+JapanTaxLaw/TaxSpecialMeasuresTransparencyOrderEnforcementDate.lean    # 租税特別措置の適用状況の透明化等に関する法律施行令 施行日2010-04-01（附則 art.1）L4
+JapanTaxLaw/TaxSpecialMeasuresTransparencyOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxSpecialMeasuresTransparencyOrderEnforcementDateTests.lean # 施行日 smokeテスト

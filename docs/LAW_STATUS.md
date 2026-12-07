@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 223
+- with >=1 pinned literal check (semantic model): 224
 - with recorded human legal review: 0
 
 ## All laws
@@ -259,7 +259,7 @@ a completion flag.
 | `421M60000040060` | 株式会社地域経済活性化支援機構が取得した不動産権利等の移転登記等の登録免許税の免税を受け | 421M60000040060_20141014_426M60000040082 | CurrentEnforced | YES | ok | 4 | NO (0) | NO |
 | `422AC0000000008` | 租税特別措置の適用状況の透明化等に関する法律 | 422AC0000000008_20260401_507AC0000000013 | CurrentEnforced | YES | ok | 32 | NO (0) | NO |
 | `422CO0000000060` | たばこ税法の一部改正に伴う関係政令の整備に関する政令 | 422CO0000000060_20101001_000000000000000 | CurrentEnforced | YES | ok | 2 | NO (0) | NO |
-| `422CO0000000067` | 租税特別措置の適用状況の透明化等に関する法律施行令 | 422CO0000000067_20260731_508CO0000000101 | CurrentEnforced | YES | ok | 38 | NO (0) | NO |
+| `422CO0000000067` | 租税特別措置の適用状況の透明化等に関する法律施行令 | 422CO0000000067_20260731_508CO0000000101 | CurrentEnforced | YES | ok | 38 | YES (1) | NO |
 | `422M60000040022` | 租税特別措置の適用状況の透明化等に関する法律施行規則 | 422M60000040022_20260731_508M60000040041 | CurrentEnforced | YES | ok | 79 | YES (1) | NO |
 | `422AC1000000049` | 平成二十二年四月以降において発生が確認された口蹄疫に起因して生じた事態に対処するための手 | 422AC1000000049_20101029_000000000000000 | CurrentEnforced | YES | ok | 3 | NO (0) | NO |
 | `422AC1000000050` | 平成二十二年四月以降において発生が確認された口蹄疫に起因して生じた事態に対処するための手 | 422AC1000000050_20110701_423AC0000000016 | CurrentEnforced | YES | ok | 6 | YES (1) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 537
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 538
