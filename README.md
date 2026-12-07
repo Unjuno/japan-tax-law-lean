@@ -1079,3 +1079,7 @@ JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDateTests.lean # 同上 退�
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrderEnforcementDate.lean    # 租税特別措置の適用状況の透明化等に関する法律施行令 施行日2010-04-01（附則 art.1）L4
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/EpaTariffQuotaCabinetOrderEnforcementDate.lean    # 経済連携協定に基づく関税割当制度に関する政令 施行日2006-04-01（附則 art.1）L4
+JapanTaxLaw/EpaTariffQuotaCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/EpaTariffQuotaCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト

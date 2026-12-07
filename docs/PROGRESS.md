@@ -216,3 +216,5 @@ lake clean && lake build                                                # 再現
 石油臨時特別税に関する政令 附則 art.1 PetroleumTemporarySpecialTaxEnforcementDate.lean（施行日 平成3年4月1日=1991-04-01 — 他条・実体規定 NOT MODELLED）
 
 租税特別措置の適用状況の透明化等に関する法律施行令 附則 art.1 TaxSpecialMeasuresTransparencyOrderEnforcementDate.lean（施行日 平成22年4月1日=2010-04-01 — 他条・実体規定 NOT MODELLED）
+
+経済連携協定に基づく関税割当制度に関する政令 附則 art.1 EpaTariffQuotaCabinetOrderEnforcementDate.lean（施行日 平成18年4月1日=2006-04-01 — 他条・実体規定 NOT MODELLED）
