@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 221
+- with >=1 pinned literal check (semantic model): 222
 - with recorded human legal review: 0
 
 ## All laws
@@ -238,7 +238,7 @@ a completion flag.
 | `416M60000040025` | 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律に基づく租税条約 | 416M60000040025_20250401_507M60000040034 | CurrentEnforced | YES | ok | 20 | NO (0) | NO |
 | `417CO0000000035` | 経済連携協定に基づく関税割当制度に関する政令 | 417CO0000000035_20220401_504CO0000000135 | CurrentEnforced | YES | ok | 29 | NO (0) | NO |
 | `417M60000200012` | 経済連携協定に基づく農林水産省の所掌事務に係る物資の関税割当制度に関する省令 | 417M60000200012_20260401_507M60000200056 | CurrentEnforced | YES | ok | 21 | YES (1) | NO |
-| `417M60000400008` | 経済連携協定に基づく経済産業省の所掌事務に係る物資の関税割当制度に関する省令 | 417M60000400008_20220523_504M60000400049 | CurrentEnforced | YES | ok | 15 | NO (0) | NO |
+| `417M60000400008` | 経済連携協定に基づく経済産業省の所掌事務に係る物資の関税割当制度に関する省令 | 417M60000400008_20220523_504M60000400049 | CurrentEnforced | YES | ok | 15 | YES (1) | NO |
 | `417CO0000000289` | 玉軸受等に対して課する報復関税に関する政令 | 417CO0000000289_20130901_425CO0000000238 | CurrentEnforced | YES | ok | 17 | YES (1) | NO |
 | `417M60000040063` | 玉軸受等に対して課する報復関税に関する政令に規定する原産地の意義に関する省令 | 417M60000040063_20130901_425M60000040050 | CurrentEnforced | YES | ok | 7 | NO (0) | NO |
 | `418M60000400006` | 関税法第六十九条の四第一項の規定による経済産業大臣に対する意見の求めに係る申請手続等に関 | 418M60000400006_20201228_502M60000400092 | CurrentEnforced | YES | ok | 19 | YES (1) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 535
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 536
