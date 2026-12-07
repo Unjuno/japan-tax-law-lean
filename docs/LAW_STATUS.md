@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 225
+- with >=1 pinned literal check (semantic model): 226
 - with recorded human legal review: 0
 
 ## All laws
@@ -198,7 +198,7 @@ a completion flag.
 | `406AC0000000108` | 所得税法及び消費税法の一部を改正する法律の施行等による租税収入の減少を補うための平成六年 | 406AC0000000108_20070401_419AC0000000023 | CurrentEnforced | YES | ok | 7 | YES (1) | NO |
 | `406CO0000000415` | 相殺関税に関する政令 | 406CO0000000415_20171008_428CO0000000240 | CurrentEnforced | YES | ok | 24 | YES (1) | NO |
 | `406CO0000000416` | 不当廉売関税等に関する政令 | 406CO0000000416_20260401_508CO0000000085 | CurrentEnforced | YES | ok | 39 | NO (0) | NO |
-| `406CO0000000417` | 緊急関税等に関する政令 | 406CO0000000417_20090401_421CO0000000110 | CurrentEnforced | YES | ok | 18 | NO (0) | NO |
+| `406CO0000000417` | 緊急関税等に関する政令 | 406CO0000000417_20090401_421CO0000000110 | CurrentEnforced | YES | ok | 18 | YES (1) | NO |
 | `406CO0000000418` | 報復関税等に関する政令 | 406CO0000000418_20010106_412CO0000000307 | CurrentEnforced | YES | ok | 4 | YES (1) | NO |
 | `407AC0000000011` | 阪神・淡路大震災の被災者等に係る国税関係法律の臨時特例に関する法律 | 407AC0000000011_20200401_502AC0000000008 | CurrentEnforced | YES | ok | 128 | YES (1) | NO |
 | `407CO0000000029` | 阪神・淡路大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行令 | 407CO0000000029_20110101_422CO0000000058 | CurrentEnforced | YES | ok | 95 | YES (1) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 539
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 540

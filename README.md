@@ -1083,3 +1083,7 @@ JapanTaxLaw/TaxSpecialMeasuresTransparencyOrderEnforcementDateTests.lean # 施�
 JapanTaxLaw/EpaTariffQuotaCabinetOrderEnforcementDate.lean    # 経済連携協定に基づく関税割当制度に関する政令 施行日2006-04-01（附則 art.1）L4
 JapanTaxLaw/EpaTariffQuotaCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/EpaTariffQuotaCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/EmergencyTariffCabinetOrderEnforcementDate.lean    # 緊急関税等に関する政令 施行日2001-01-06（附則 art.1）L4
+JapanTaxLaw/EmergencyTariffCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/EmergencyTariffCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
