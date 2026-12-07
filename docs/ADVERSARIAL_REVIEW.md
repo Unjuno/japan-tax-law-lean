@@ -16878,3 +16878,90 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **二段 read-then-write**: 書き込み直前に再読込し、広義レビュー件数 `145`（`^## .*review`）、Batch EM / EL の存在、Batch EN の不在、既存ファイル SHA-256 `2a2371f796c079a6bc33510778cbf15cc3a1363aca2fdc5699a13147a1082d2d`（2,009,472 bytes）を確認してから本セクションのみを末尾追記。追記後の再読込で広義件数 **146（Previous +1）**、追記前バイト列が変更されていないこと（プレフィクス一致）、および既存セクション（Batch EM / EL / EK / EJ / EI / EH / EG / EF / EE / ED / EC / EB / EA / DZ / DY / DX / DW / DV / DU / DT / Batch G review を含む）の保持を検証した。
 - commit / push / merge / ブランチ切替は一切行わず、Lean モジュール・`data/*` は読み取り専用。書き換えたのは `docs/ADVERSARIAL_REVIEW.md` のみ。監査用一時ファイル（抽出・検証 probe・axioms probe・audit 出力）はすべて削除済み。
 - 追記内容（本セクション）の SHA-256 を最終報告で提示する。
+
+
+## Batch EQ review (2026-12-07) — 水源地域対策特別措置法第十三条の固定資産税の不均一課税に伴う措置が適用される場合等を定める省令 附則 art.1（施行日 平成29年4月1日 = 2017-04-01）/ `WaterSourceRegionFixedAssetTaxEnforcementDate.lean`（cycle-153 の1モデル、機械的独立照合・反例探索）
+
+### EQ-1. pinned 原文の直接独立抽出と照合
+
+- 対象スナップショット `data/raw/407M50000008013_20190401_431M60000008044.law.json`（UTF-8 JSON を Python `json.load` で直接パースし、形式化担当の補助ファイルに依存せず独立抽出）。
+- `law_info.law_id = 407M50000008013`、`law_info.law_type = MinisterialOrdinance`、`law_info.law_num = 平成七年自治省令第十三号`、`revision_info.law_revision_id = 407M50000008013_20190401_431M60000008044`、`revision_info.law_title = 水源地域対策特別措置法第十三条の固定資産税の不均一課税に伴う措置が適用される場合等を定める省令`、`law_info.promulgation_date = 1995-03-29` を確認。
+- `law_full_text` の `LawBody` 子は 18 要素、`children[3]`〜`children[17]` が 15 の `SupplProvision`（附　則）。平成29年4月1日の条は **`children[15]`**（13 番目の附則、`AmendLawNum = 平成二九年三月三一日総務省令第二八号`）の `Article`（`Num=1`、Caption `（施行期日）`）に位置する。
+- 当該 `Article` の原文逐語（独立抽出）:
+  - `ArticleTitle`: `第一条`
+  - `ParagraphSentence/Sentence[0]`: `この省令は、平成二十九年四月一日から施行する。`
+  - ただし書・各号は**存在しない**（単一文で完結）。
+- Impl の原文逐語 `「第一条 この省令は、平成二十九年四月一日から施行する。」` は `ArticleTitle` + `Sentence[0]` と照合一致。
+- 元号換算: `1988 + 29 = 2017`、`1989 + 29 - 1 = 2017` を独立再計算し一致。`heiseiToSeireki 29 = 2017`、`enforcementDate = (2017,4,1)`、`enforcementKey = 20170401`、`inForce(d) = dateKey(d) >= 20170401` を確認。
+
+### EQ-2. needle 2 本の照合
+
+- `scripts/ci/transcription_audit.py` の cycle-153 エントリ（`WaterSourceRegionFixedAssetTaxEnforcementDate.lean` / `407M50000008013` / `file` / `None`）を確認。
+- needle は次の 2 本。監査と同じ空白正規化 `re.sub(r"[\s　]+", "", s)` で pinned 原文の平坦化テキストに対し独立照合:
+  1. `第一条この省令は、平成二十九年四月一日から施行する` — **FOUND**、U+3000 = 0
+  2. `この省令は、平成二十九年四月一日から施行する` — **FOUND**、U+3000 = 0
+- **2/2 FOUND**、U+3000 = 0 を確認。needle 1 は `ArticleTitle` + `Sentence[0]` の正規化連結、needle 2 は `Sentence[0]` の正規化文字列で、双方とも当該附則 art.1 に由来する（他条からの流用ではない）。
+- 補足: 当該 pinned JSON 全体の U+3000 は 15 個（附則 label `附　則` 等に由来）だが、needle 文字列自体には含まれない。
+
+### EQ-3. 反例探索と 2015〜2019 全範囲スイープ
+
+- 独立実装（`inForce`: `dateKey = y*10000+m*100+d`、`>= 20170401` / `specInForce`: `y>2017 || (y==2017 && m>4) || (y==2017 && m==4 && d>=1)`) で照合:
+  | 日付 | inForce | specInForce | 一致 |
+  |---|---|---|---|
+  | (2017,3,31) | false | false | ✓ |
+  | (2017,4,1) | true | true | ✓ |
+  | (2017,4,2) | true | true | ✓ |
+- 2015〜2019（年 5 × 月 12 × 日 31 = **1,860** 組み合わせ）で **MISMATCH 0**。Spec の `agreeWaterSourceRegionFixedAssetTaxEnforcementDate = true` も `by decide` で確認。
+- cycle-152（2017-04-01 / たばこ税法改正経過措置政令）由来の定数残存なし: 施行日は同一（2017-04-01）だが、法令 id `427CO0000000156 → 407M50000008013`、種別 `CabinetOrder → MinisterialOrdinance`、題名・原文 `この政令は → この省令は` は正しく更新。3 モジュール内に `427CO` / `たばこ` / `2016-01-01` / `20160101` は **すべて 0 件**。
+
+### EQ-4. `#print axioms`
+
+- 一時プローブ `eq_axiom_probe.lean` で 3 モジュールを import し、8 宣言（`heiseiToSeireki` / `enforcementDate` / `dateKey` / `enforcementKey` / `inForce` / `specDate` / `specInForce` / `agreeWaterSourceRegionFixedAssetTaxEnforcementDate`）に `#print axioms` を適用。
+- 結果 **8/8 が `'... does not depend on any axioms'`**。`Classical.choice` / `sorryAx` / `Quot.sound` / **`propext`** への依存は **いずれも 0 件**。`lake env lean` は exit 0。プローブはリポジトリ外の temp にあり、コミット対象外。
+
+### EQ-5. doc-comment ピン値検査
+
+| doc-comment 項目 | pinned 値 | 判定 |
+|---|---|---|
+| `Law id: 407M50000008013`（Impl） | `law_info.law_id` と一致 | OK |
+| `Revision: 407M50000008013_20190401_431M60000008044` | `revision_info.law_revision_id` と一致 | OK |
+| `Raw snapshot: data/raw/407M50000008013_20190401_431M60000008044.law.json` | 実ファイルが存在 | OK |
+
+- **Scope 行**: `附則の他条（経過措置等）・省令の実体規定（固定資産税の不均一課税の適用要件等）は NOT MODELLED` — cycle-152 の「政令／たばこ税法の経過措置」由来の表現は**なし**。
+- **Spec / Tests**: `law 407M50000008013, revision ...`、月境界 `>4`/`==4`、日境界 `>=1` — cycle-152 の残存なし（施行日が同一であるため数値自体は一致するのが正しい）。
+- **README / PROGRESS / aggregator**: `README.md`・`docs/PROGRESS.md` に cycle-153 行を、`JapanTaxLaw.lean`（generate_umbrella 生成、3,151 imports）に 3 import を確認。
+- **transcription_audit.py**: cycle-153 エントリが存在し、監査本体は exit 0・**888/888 checks passed** を確認。
+
+### EQ-6. CONFIRMED / BY-DESIGN / UNRESOLVED の分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0（欠陥なし）** |
+| **BY-DESIGN** | **9** |
+| **UNRESOLVED** | **3** |
+
+> CONFIRMED = 0 の根拠: pinned 原文との逐語一致、元号換算、needle 2/2、3 反例、1,860 組み合わせの全範囲一致、cycle-152 からの法令・種別・題名更新、8/8 axioms 依存 0、doc-comment ピン値、cycle-152 残存 0 — いずれも矛盾を検出せず。
+
+#### BY-DESIGN（9 件：設計・範囲上の制約）
+
+- **B-1 附則他条と実体規定**: 15 の SupplProvision（各改正の施行期日・経過措置）及び本則（固定資産税の不均一課税の適用要件等）は Scope 外。
+- **B-2 `dateKey` = YYYYMMDD 数値比較**: 「施行日**以降**」を単調な整数キーで表現。不正日の意味は保証しないが、1,860 組み合わせの有効範囲では独立 Spec と一致。
+- **B-3 元号ベース定数 `1988`**: `1989+29-1 = 1988+29` の同値性を確認。
+- **B-4 doc-comment の引用形式**: `ArticleTitle` + `Sentence[0]` を連結引用。needle は監査の空白正規化に従い U+3000 = 0。
+- **B-5 独立 Spec と Impl の比較手法**: 成分比較と数値キー比較は実装が異なるが全範囲で一致。
+- **B-6 cycle-152 → cycle-153 の更新**: 法令 id・種別（政令→省令）・題名・原文動詞を更新。施行日数値（2017-04-01）は両サイクルで同一であり残存ではない。
+- **B-7 needle 2 本の構成**: 1 本目は `第一条` 付き、2 本目は `第一条` なしの文。双方 FOUND で対象条を二重に固定。
+- **B-8 README / PROGRESS / aggregator / audit は行単位でサイクル同期**: cycle-152 行は残るが cycle-153 行への混入なし。
+- **B-9 transcription audit は全チェック通過**: cycle-153 エントリ登録済みで 888/888 passed（exit 0）。
+
+#### UNRESOLVED（3 件：pinned 原文のみでは判断不能）
+
+- **U-1 実体規定の内容**: 固定資産税の不均一課税の適用要件等（本則）は未形式化。当レビューでは真偽を判定しない → **LEGAL_REVIEW_PENDING**。
+- **U-2 過去の附則の適用関係**: 15 の SupplProvision には各改正ごとの施行期日（平成9年・平成11年等）が含まれるが、本モデルは現行リビジョンの附則 art.1 のみを扱い、改正履歴の適用関係は pinned テキストだけでは確定しない。
+- **U-3 レビューの限界**: 本レビューは pinned 原文・機械的照合・反例・axioms・メタデータのチェックであり、**人間の法律専門家による法的レビューではない**。最終的な法的判断・適用判定には専門家レビューを要する。
+
+### EQ-7. 書き込み・検証・後始末
+
+- **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `148`（`^## .*review`）、Batch EP の存在、Batch EQ の不在、ファイル SHA-256 `babf626d4f5181f55c7d6728581b8caaf12ea821994bdf4a882782ddc3e3925c`（2,063,582 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
+- **検証**: `lake build` 3154 jobs 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、`verify_merged_artifacts` 3270 intact、article-scope 888/0、axioms 8/8 依存なし（本節 EQ-3/EQ-4）。
+- **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
