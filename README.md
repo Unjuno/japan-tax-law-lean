@@ -1069,3 +1069,6 @@ JapanTaxLaw/TobaccoTaxTransitionEnforcementDateTests.lean # 同上 退行テス�
 JapanTaxLaw/WaterSourceRegionFixedAssetTaxEnforcementDate.lean    # 水源地域対策特別措置法第十三条の固定資産税の不均一課税に伴う措置が適用される場合等を定める省令 施行日2017-04-01（附則 art.1）L4
 JapanTaxLaw/WaterSourceRegionFixedAssetTaxEnforcementDateSpec.lean # 同上 独立定式
 JapanTaxLaw/WaterSourceRegionFixedAssetTaxEnforcementDateTests.lean # 同上 退行テスト
+JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDate.lean    # 経済連携協定に基づく経済産業省の所掌事務に係る物資の関税割当制度に関する省令 施行日2012-02-27（附則 art.1）L4
+JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDateTests.lean # 同上 退行テスト
