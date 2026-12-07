@@ -214,3 +214,5 @@ lake clean && lake build                                                # 再現
 水源地域対策特別措置法第十三条の固定資産税の不均一課税に伴う措置が適用される場合等を定める省令 附則 art.1 WaterSourceRegionFixedAssetTaxEnforcementDate.lean（施行日 平成29年4月1日=2017-04-01 — 他条・実体規定 NOT MODELLED）
 経済連携協定に基づく経済産業省の所掌事務に係る物資の関税割当制度に関する省令 附則 art.1 EpaTariffQuotaCertificateEnforcementDate.lean（施行日 平成24年2月27日=2012-02-27 — 他条・実体規定 NOT MODELLED）
 石油臨時特別税に関する政令 附則 art.1 PetroleumTemporarySpecialTaxEnforcementDate.lean（施行日 平成3年4月1日=1991-04-01 — 他条・実体規定 NOT MODELLED）
+
+租税特別措置の適用状況の透明化等に関する法律施行令 附則 art.1 TaxSpecialMeasuresTransparencyOrderEnforcementDate.lean（施行日 平成22年4月1日=2010-04-01 — 他条・実体規定 NOT MODELLED）
