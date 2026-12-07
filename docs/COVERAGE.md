@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 227 | 327 | 69.42% |
+| laws with >=1 pinned literal check | 228 | 327 | 69.72% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 894 | n/a | n/a |
+| pinned literal checks | 895 | n/a | n/a |
 | distinct article pins | 255 | 42584 | 0.60% |
-| pinned Lean modules (cross-law) | 1471 | n/a | n/a |
+| pinned Lean modules (cross-law) | 1472 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1698 |
+| unpinned Lean modules (not counted as verified) | 1700 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -87,7 +87,7 @@ evidence of absence of defects.
 
 | axis | count |
 |---|---:|
-| adversarial review sessions recorded | 155 |
+| adversarial review sessions recorded | 156 |
 
 These are machine-based independent cross-checks by a separate review
 agent, NOT human legal review and NOT a count of fully reviewed articles.
@@ -289,6 +289,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `418M60000008099` 納税証明書、住民票等の写し等又は印鑑登録証明書の交付の請求の受付及び引渡しの業務の公共サービス実施民間事業者における実施に関する省令
 - `418M60000400006` 関税法第六十九条の四第一項の規定による経済産業大臣に対する意見の求めに係る申請手続等に関する規則
 - `420AC0000000084` 地方税等減収補てん臨時交付金に関する法律
+- `420CO0000000164` 所得税法等の一部を改正する法律附則第百十九条の二の規定による経過措置を定める政令
 - `420CO0000000196` 電解二酸化マンガンに対して課する不当廉売関税に関する政令
 - `420M60000008116` 地方税等減収補てん臨時交付金に関する省令
 - `422AC1000000050` 平成二十二年四月以降において発生が確認された口蹄疫に起因して生じた事態に対処するための手当金等についての所得税及び法人税の臨時特例に関する法律

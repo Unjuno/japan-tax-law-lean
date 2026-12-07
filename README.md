@@ -1091,3 +1091,7 @@ JapanTaxLaw/EmergencyTariffCabinetOrderEnforcementDateTests.lean # 施行日 smo
 JapanTaxLaw/PetroleumCoalTaxEnforcementOrderEnforcementDate.lean    # 石油石炭税法施行令 施行日1997-04-01（附則 art.1）L4
 JapanTaxLaw/PetroleumCoalTaxEnforcementOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/PetroleumCoalTaxEnforcementOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDate.lean    # 所得税法等の一部を改正する法律附則第百十九条の二の規定による経過措置を定める政令 施行日2009-04-01（附則 art.1）L4
+JapanTaxLaw/IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト

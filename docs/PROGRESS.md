@@ -222,3 +222,5 @@ lake clean && lake build                                                # 再現
 緊急関税等に関する政令 附則 art.1 EmergencyTariffCabinetOrderEnforcementDate.lean（施行日 平成13年1月6日=2001-01-06 — 他条・実体規定 NOT MODELLED）
 
 石油石炭税法施行令 附則 art.1 PetroleumCoalTaxEnforcementOrderEnforcementDate.lean（施行日 平成9年4月1日=1997-04-01 — 他条・実体規定 NOT MODELLED）
+
+所得税法等の一部を改正する法律附則第百十九条の二の規定による経過措置を定める政令 附則 art.1 IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDate.lean（施行日 平成21年4月1日=2009-04-01 — 他条・実体規定 NOT MODELLED）
