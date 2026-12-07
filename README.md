@@ -1072,3 +1072,6 @@ JapanTaxLaw/WaterSourceRegionFixedAssetTaxEnforcementDateTests.lean # 同上 退
 JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDate.lean    # 経済連携協定に基づく経済産業省の所掌事務に係る物資の関税割当制度に関する省令 施行日2012-02-27（附則 art.1）L4
 JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDateSpec.lean # 同上 独立定式
 JapanTaxLaw/EpaTariffQuotaCertificateEnforcementDateTests.lean # 同上 退行テスト
+JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDate.lean    # 石油臨時特別税に関する政令 施行日1991-04-01（附則 art.1）L4
+JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/PetroleumTemporarySpecialTaxEnforcementDateTests.lean # 同上 退行テスト
