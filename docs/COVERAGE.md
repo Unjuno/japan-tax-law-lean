@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 219 | 327 | 66.97% |
+| laws with >=1 pinned literal check | 218 | 327 | 66.67% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 886 | n/a | n/a |
-| distinct article pins | 255 | 42584 | 0.60% |
-| pinned Lean modules (cross-law) | 1463 | n/a | n/a |
+| pinned literal checks | 875 | n/a | n/a |
+| distinct article pins | 251 | 42584 | 0.59% |
+| pinned Lean modules (cross-law) | 1464 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1682 |
+| unpinned Lean modules (not counted as verified) | 1684 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -87,7 +87,7 @@ evidence of absence of defects.
 
 | axis | count |
 |---|---:|
-| adversarial review sessions recorded | 145 |
+| adversarial review sessions recorded | 148 |
 
 These are machine-based independent cross-checks by a separate review
 agent, NOT human legal review and NOT a count of fully reviewed articles.
@@ -294,7 +294,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `423AC0000000118` 東日本大震災からの復興に関し地方公共団体が実施する防災のための施策に必要な財源の確保に係る地方税の臨時特例に関する法律
 - `423CO0000000112` 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行令
 - `423M60000008168` 所得税法等の一部を改正する法律附則第九十六条の規定による改正前の東日本大震災復興特別区域法第四十三条の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令
-- `424AC0000000068` 社会保障の安定財源の確保等を図る税制の抜本的な改革を行うための消費税法の一部を改正する等の法律
 - `424CO0000000016` 復興特別所得税に関する政令
 - `424CO0000000017` 復興特別法人税に関する政令
 - `424M60000040007` 復興特別法人税に関する省令
@@ -303,6 +302,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `426CO0000000139` 地方法人税法施行令
 - `426CO0000000415` トルエンジイソシアナートに対して課する不当廉売関税に関する政令
 - `426M60000040022` 地方法人税法施行規則
+- `427CO0000000156` たばこ税法の一部改正に伴う経過措置に関する政令
 - `428CO0000000196` 水酸化カリウムに対して課する不当廉売関税に関する政令
 - `428M60000048005` 外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行規則
 - `429CO0000000234` 高重合度ポリエチレンテレフタレートに対して課する不当廉売関税に関する政令
@@ -324,7 +324,6 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `507CO0000000095` 黒鉛電極に対して課する不当廉売関税に関する政令
 - `507CO0000000134` 防衛特別法人税に関する政令
 - `507M60000008043` 地方団体に対して交付すべき令和七年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令
-- `507M60000040031` 防衛特別法人税に関する省令
 - `508CO0000000224` ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令
 - `508CO0000000254` 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令
 - `508M60000008066` 地方団体に対して交付すべき令和八年度分の震災復興特別交付税の額の算定方法、決定時期及び決定額並びに交付時期及び交付額等の特例に関する省令

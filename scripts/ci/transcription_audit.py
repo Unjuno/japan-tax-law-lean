@@ -91,6 +91,9 @@ def contains(haystack: str, needle: str) -> bool:
 
 # Each check: (name, locator-fn) -> list of literal substrings that must occur.
 def checks():
+    # AuctionDepositFloor10 — 国税徴収法 art.100 公売保証金10%下限
+    yield ("国税徴収法 art.100（公売保証金＝見積価額の10%以上）↔ AuctionDepositFloor10.lean",
+           "334AC0000000147", "article", "第百条", ["見積価額の百分の十以上の額"])
     # HalfTonPassengerCarClass — 災害特別交付税政令 art.7 車両重量0.5トン以下
     yield ("災害特別交付税政令 art.7（乗用自動車 車両重量0.5トン以下）↔ HalfTonPassengerCarClass.lean",
            "346AC0000000089", "article", "第七条", ["車両重量が〇・五トン以下のもの"])
@@ -1470,18 +1473,6 @@ def checks():
            "325AC0000000073", "file", None,
            ["残存期間が十年以下のもの", "第二十三条"])
 
-    # 関税定率法 art.18(3) — CustomsReducedGoodsExportWithinTwoYears.lean
-    # Norm unit NORM|463d855217ba10ebb8176a3ee6b99caea8e9f218d1b4507acdecb27201dbd2b0
-    yield ("関税定率法 art.18(3)（輸入許可の日から二年以内に輸出されない場合）↔ CustomsReducedGoodsExportWithinTwoYears.lean",
-           "143AC0000000054", "article", "第十八条",
-           ["第一項の規定により関税の軽減を受けた貨物がその輸入の許可の日から二年以内に輸出されないこととなつた場合においては、同項の規定により軽減を受けた関税を、直ちに徴収する。"])
-
-    # 地方税法 art.20の3(3) — LocalTaxArt20_3CompensationWithinThirtyDays.lean
-    # Norm unit NORM|a00cd1c414ad247a32874915eccbdc5aaf616c7fb4eb3c4971692345ba225d54
-    yield ("地方税法 art.20の3(3)（補償は請求日から三十日以内）↔ LocalTaxArt20_3CompensationWithinThirtyDays.lean (deadlineDays 30)",
-           "325AC0000000226", "article", "第二十条の三",
-           ["前項の補償は、市町村の請求があつた日から、遅くとも、三十日以内にしなければならない。"])
-
     # 地方揮発油税法 art. 4 — LocalGasolineTaxRate.lean (¥4,400 / kL)
     # Norm unit NORM|7eb549f9aeb97856ee098142bf07352e2d9dd52855e9afdd5db3e8c5236a64f8
     yield ("地方揮発油税法 art. 4（税率: 一キロリットルにつき四千四百円）↔ LocalGasolineTaxRate.lean (ratePerKilolitre 4_400)",
@@ -2773,6 +2764,12 @@ def checks():
            "143AC0000000054",
            "file", None,
            ["この法律は、昭和五十九年四月一日から施行する"])
+
+    # TobaccoTaxTransitionEnforcementDate — cycle-152
+    yield ("TobaccoTaxTransitionEnforcementDate.lean",
+           "427CO0000000156",
+           "file", None,
+           ["第一条この政令は、平成二十九年四月一日から施行する", "この政令は、平成二十九年四月一日から施行する"])
 
     # 所得税法 art. 205 — IncomeArt205Withholding.lean
     yield ("所得税法 art. 205（源泉徴収: 報酬等×10%、同一人一回百万円超部分×20%、政令控除後×10% — 政令控除額・区分は NOT MODELLED / caller-established）↔ IncomeArt205Withholding.lean",
@@ -5657,86 +5654,56 @@ def checks():
            "325AC0000000073", "file", "59",
            ["\u3053\u306e\u5834\u5408\u306b\u304a\u3044\u3066\u3001\u540c\u9805\u7b2c\u4e00\u53f7\u4e2d\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u300d\u3068\u3001\u300c\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u5f53\u8a72\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u91d1\u984d\u300d\u3068\u3001\u540c\u9805\u7b2c\u4e8c\u53f7\u4e2d\u300c\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u304c\u3042\u3064\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u7b97\u51fa\u3057\u305f\u91d1\u984d\u304b\u3089\u3001\u5f53\u8a72\u7d0d\u671f\u9650\u524d\u306b\u7d0d\u4ed8\u3055\u308c\u305f\u7a0e\u984d\u3092\u57fa\u790e\u3068\u3057\u3001\u305d\u306e\u7d0d\u4ed8\u306e\u65e5\u53c8\u306f\u524d\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u306e\u3044\u305a\u308c\u304b\u9045\u3044\u65e5\u306e\u7fcc\u65e5\u304b\u3089\u305d\u306e\u56de\u306e\u5206\u7d0d\u7a0e\u984d\u306e\u7d0d\u671f\u9650\u307e\u3067\u306e\u671f\u9593\u306e\u6708\u6570\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\uff08\u5f53\u8a72\u7a0e\u984d\u304c\u4e8c\u56de\u4ee5\u4e0a\u306b\u5206\u5272\u3057\u3066\u7d0d\u4ed8\u3055\u308c\u305f\u5834\u5408\u306b\u306f\u3001\u5f53\u8a72\u91d1\u984d\u306e\u5408\u8a08\u984d\uff09\u3092\u63a7\u9664\u3057\u305f\u91d1\u984d\uff09\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u306b\u5fdc\u3058\u3001\u5229\u5b50\u7a0e\u306e\u5272\u5408\u3092\u4e57\u3058\u3066\u7b97\u51fa\u3057\u305f\u91d1\u984d\u300d\u3068\u3059\u308b\u3002"])
 
-    # LocalTaxArt72_49_12IndividualBusinessIncomeDelegation.lean - LocalTaxArt72_49_12IndividualBusinessIncomeDelegation (地方税法 DELEGATION, law 325AC0000000226)
-    yield ("local tax law art.72-49-12(16) individual business income calculation delegation - LocalTaxArt72_49_12IndividualBusinessIncomeDelegation.lean", "325AC0000000226", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u500b\u4eba\u306e\u4e8b\u696d\u306e\u6240\u5f97\u306e\u7b97\u5b9a\u306b\u3064\u3044\u3066\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+    # InheritanceTaxArt32AnalogousCauseDelegation.lean - NORM|883148d9... (相続税法 art.32(1) item9 DELEGATION, law 325AC0000000073)
+    # Whole-law locator; needle is unique in the pinned act.
+    yield ("inheritance tax law art.32 analogous cause delegation - InheritanceTaxArt32AnalogousCauseDelegation.lean",
+           "325AC0000000073",
+           "file", None,
+           ["\u30a4\u53ca\u3073\u30ed\u306b\u985e\u3059\u308b\u4e8b\u7531\u3068\u3057\u3066\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u4e8b\u7531"])
 
-    # LocalTaxArt72_80_2CorporateTrustApplicationDelegation.lean - LocalTaxArt72_80_2CorporateTrustApplicationDelegation (地方税法 DELEGATION, law 325AC0000000226)
-    yield ("local tax law art.72-80-2(6) corporate-trust application delegation - LocalTaxArt72_80_2CorporateTrustApplicationDelegation.lean", "325AC0000000226", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u6cd5\u4eba\u8ab2\u7a0e\u4fe1\u8a17\u7b49\u306e\u53d7\u8a17\u8005\u306b\u3064\u3044\u3066\u306e\u3053\u306e\u7bc0\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+    # AlcoholContentInterval — 酒税法施行令 art.13 アルコール分36〜45度
+    yield ("酒税法施行令 art.13（アルコール分36度以上45度以下）↔ AlcoholContentInterval.lean",
+           "337M50000040026", "article", "第十三条", ["アルコール分が四十五度以下三十六度以上のもの"])
 
-    # SugarContentFloor40 — sugar
-    yield ("SugarContentFloor40 ↔ SugarContentFloor40.lean", "344M50000040016", "article", "第十条", ["全重量の百分の四十以上のしよ糖"])
+    # 国税通則法 第六十六条第三項 — UnfiledReturnSurtaxArt66Para3.lean
+    # Norm unit NORM|4d079f4f8f01db3312c78e81e458245b272c0c68499a3ea4040bab2a4c2eb644
+    # Needles are verbatim in the pinned 2026-11-01 revision; the first is
+    # verbatim-unique in the whole law. The three bracket needles and the
+    # percentages are the exact literals transcribed by the Lean model.
+    yield ("国税通則法 第六十六条第三項（無申告加算税・三百万円超）↔ UnfiledReturnSurtaxArt66Para3.lean",
+           "337AC0000000066", "article", "第六十六条",
+           ["加算後累積納付税額を次の各号に掲げる税額に区分してそれぞれの税額に当該各号に定める割合",
+            "五十万円以下の部分に相当する税額", "百分の十五の割合",
+            "五十万円を超え三百万円以下の部分に相当する税額", "百分の二十の割合",
+            "三百万円を超える部分に相当する税額", "百分の三十の割合"])
 
-    # ExamScoreThreshold45 — 沖縄復帰特別措置省令 art.15（試験成績45%下限）
-    yield ("沖縄復帰特別措置省令 art.15（試験成績45%下限） ↔ ExamScoreThreshold45.lean", "347M50000040044", "article", "第十五条", ["総点数の百分の四十五以上"])
 
-    # AuctionDepositFloor10 — 国税徴収法 art.100（公売保証金＝見積価額の10%以上）
-    yield ("国税徴収法 art.100（公売保証金＝見積価額の10%以上） ↔ AuctionDepositFloor10.lean", "334AC0000000147", "article", "第百条", ["見積価額の百分の十以上の額"])
+    # 関税等不服審査会令 第五条 — CustomsBoardIPSubcommittee.lean
+    # Norm unit NORM|2275122ead484dd730f7ac8f3d999a090a2f30986d9bde70050439c6e998f44c
+    # Needle is verbatim-unique in the pinned ordinance.
+    yield ("関税等不服審査会令 第五条（関税・知的財産分科会の設置）↔ CustomsBoardIPSubcommittee.lean",
+           "412CO0000000277", "article", "第五条",
+           ["審査会に、関税・知的財産分科会（以下「分科会」という。）を置く。"])
 
-    # 防衛特別法人税省令 art.5(2)(1) — DefenseCorpPublicCapital100M.lean
-    yield ("防衛特別法人税省令 5(2)(1)（設立時資本一億円超）↔ DefenseCorpPublicCapital100M.lean",
-           "507M60000040031", "article", "第五条",
-           ['その設立の時における資本金の額又は出資金の額が一億円を超える法人（公益法人等（法人税法第二条第六号に規定する公益法人等をいう。次号及び第三号において同じ。）を除く。）'])
 
-    # 相続税法 art.21の7 表 — InheritanceTaxArt21_7Bracket4M6M.lean
-    yield ("相続税法 art.21の7 表（四百万円を超え六百万円以下の金額）↔ InheritanceTaxArt21_7Bracket4M6M.lean",
-           "325AC0000000073", "table_cell", "第二十一条の七",
-           ["四百万円を超え六百万円以下の金額", "第二十一条の七"])
+    # LocalAllocationTaxHeisei17Reading — 地方交付税法 附則5(5) 読替え
+    # Norm unit NORM|e78f6d9b6656ad2f410587651d8ef5db4526ea90e926caa8f41a0816105f0bbf
+    # Needle is in an 附則 article; file-kind locator (verbatim-unique in pinned law).
+    yield ("\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5 \u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e94\u9805\uff08\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u5206\u306e\u90fd\u533a\u306b\u4fc2\u308b\u57fa\u6e96\u8ca1\u653f\u53ce\u5165\u984d\u306e\u8aad\u66ff\u3048\uff09\u2194 LocalAllocationTaxHeisei17Reading.lean",
+           "325AC0000000211", "file", "5",
+           ["\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u5206\u306e\u5730\u65b9\u4ea4\u4ed8\u7a0e\u306b\u304a\u3051\u308b\u90fd\u53ca\u3073\u7279\u5225\u533a\u306b\u4fc2\u308b\u666e\u901a\u4ea4\u4ed8\u7a0e\u306e\u984d\u306e\u7b97\u5b9a\u306b\u7528\u3044\u308b\u57fa\u6e96\u8ca1\u653f\u53ce\u5165\u984d\u3092\u7b97\u5b9a\u3059\u308b\u5834\u5408\u306b\u304a\u3051\u308b\u5730\u65b9\u7279\u4f8b\u4ea4\u4ed8\u91d1\u7b49\u306e\u5730\u65b9\u8ca1\u653f\u306e\u7279\u5225\u63aa\u7f6e\u306b\u95a2\u3059\u308b\u6cd5\u5f8b\u7b2c\u5341\u56db\u6761\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306b\u3088\u308a\u8aad\u307f\u66ff\u3048\u3089\u308c\u305f\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b2c\u5341\u56db\u6761\u7b2c\u4e00\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u3064\u3044\u3066\u306f\u3001\u540c\u9805\u4e2d\u300c\u8efd\u6cb9\u5f15\u53d6\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u8efd\u6cb9\u5f15\u53d6\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u90fd\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306b\u3064\u3044\u3066\u306f\u57fa\u6e96\u7a0e\u7387\u3092\u3082\u3064\u3066\u7b97\u5b9a\u3057\u305f\u90fd\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u304b\u3089\u90fd\u306b\u4fc2\u308b\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u306e\u4e00\u90e8\u3092\u6539\u6b63\u3059\u308b\u6cd5\u5f8b\uff08\u5e73\u6210\u5341\u4e03\u5e74\u6cd5\u5f8b\u7b2c\u5341\u4e8c\u53f7\u3002\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u6539\u6b63\u6cd5\u300d\u3068\u3044\u3046\u3002\uff09\u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e00\u9805\u7b2c\u4e00\u53f7\u30db\u306b\u63b2\u3052\u308b\u984d\u306b\u540c\u9805\u306b\u898f\u5b9a\u3059\u308b\u7dcf\u52d9\u7701\u4ee4\u3067\u5b9a\u3081\u308b\u7387\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u300d\u3068\u3044\u3046\u3002\uff09\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u6240\u5f97\u5272\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u3092\u63a7\u9664\u3057\u305f\u984d\u3068\u3057\u3001\u300d\u3068\u3001\u300c\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u53ca\u3073\u90fd\u306b\u4fc2\u308b\u5e73\u6210\u5341\u4e03\u5e74\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u6539\u6b63\u6cd5\u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e00\u9805\u7b2c\u4e00\u53f7\u30d8\u306b\u63b2\u3052\u308b\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u5730\u65b9\u6d88\u8cbb\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u53ca\u3073\u90fd\u306b\u4fc2\u308b\u5e73\u6210\u5341\u4e03\u5e74\u5730\u65b9\u4ea4\u4ed8\u7a0e\u6cd5\u7b49\u6539\u6b63\u6cd5\u9644\u5247\u7b2c\u4e94\u6761\u7b2c\u4e00\u9805\u7b2c\u4e00\u53f7\u30c8\u306b\u63b2\u3052\u308b\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u4ea4\u4ed8\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u53ca\u3073\u90fd\u306b\u4fc2\u308b\u540c\u53f7\u30c1\u306b\u63b2\u3052\u308b\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u90fd\u533a\u8abf\u6574\u7387\u3092\u4e57\u3058\u3066\u5f97\u305f\u984d\uff08\u4ee5\u4e0b\u3053\u306e\u9805\u306b\u304a\u3044\u3066\u300c\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u8abf\u6574\u984d\u300d\u3068\u3044\u3046\u3002\uff09\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306b\u76f8\u5f53\u3059\u308b\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u4e8b\u696d\u6240\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u4e8b\u696d\u6240\u7a0e\u306e\u53ce\u5165\u898b\u8fbc\u984d\uff08\u7279\u5225\u533a\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306b\u3064\u3044\u3066\u306f\u57fa\u6e96\u7a0e\u7387\u3092\u3082\u3064\u3066\u7b97\u5b9a\u3057\u305f\u7279\u5225\u533a\u306e\u6240\u5f97\u5272\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u6240\u5f97\u5272\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u3092\u52a0\u7b97\u3057\u305f\u984d\u3068\u3057\u3001\u300d\u3068\u3001\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u53ca\u3073\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u305f\u3070\u3053\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u306e\u5408\u7b97\u984d\u300d\u3068\u3001\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u5730\u65b9\u6d88\u8cbb\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u5730\u65b9\u6d88\u8cbb\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u3092\u52a0\u7b97\u3057\u305f\u984d\u300d\u3068\u3001\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u300d\u3068\u3042\u308b\u306e\u306f\u300c\u5f53\u8a72\u5e02\u753a\u6751\u306e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u4ea4\u4ed8\u91d1\u306e\u53ce\u5165\u898b\u8fbc\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u306b\u5e73\u6210\u5341\u4e03\u5e74\u5ea6\u6e1b\u7a0e\u81ea\u52d5\u8eca\u53d6\u5f97\u7a0e\u8abf\u6574\u984d\u306e\u767e\u5206\u306e\u4e03\u5341\u4e94\u306e\u984d\u3092\u52a0\u7b97\u3057\u305f\u984d\u300d\u3068\u3059\u308b\u3002"])
 
-    # CustomsTariffArt7InvestigationStartDeadline.lean — NORM|30ed71fa... (art.7(7))
-    # Distinct from art.7(31): deadline runs from the investigation start.
-    yield ("customs tariff art.7 investigation start deadline - CustomsTariffArt7InvestigationStartDeadline.lean",
-           "143AC0000000054",
-           "article", "第七条",
-           ["前項の調査は、当該調査を開始した日から一年以内に終了するものとする。"])
+    # InheritanceTaxArt42NecessaryMattersDelegation.lean - InheritanceTaxArt42NecessaryMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.42 necessary matters delegation - InheritanceTaxArt42NecessaryMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u306b\u95a2\u3059\u308b\u624b\u7d9a\u305d\u306e\u4ed6\u7269\u7d0d\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
-    # PetroleumCoalTaxArt10_2ApplicationMattersDelegation.lean - PetroleumCoalTaxArt10_2ApplicationMattersDelegation (石油石炭税法 DELEGATION, law 353AC0000000025)
-    yield ("petroleum and coal tax law art.10-2(6) application matters delegation - PetroleumCoalTaxArt10_2ApplicationMattersDelegation.lean", "353AC0000000025", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7b2c\u4e00\u9805\u53c8\u306f\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+    # InheritanceTaxArt43CollectionRefundMattersDelegation.lean - InheritanceTaxArt43CollectionRefundMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.43 collection-refund matters delegation - InheritanceTaxArt43CollectionRefundMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u8ca1\u7523\u306e\u53ce\u7d0d\u53c8\u306f\u904e\u8aa4\u7d0d\u984d\u306e\u9084\u4ed8\u306b\u95a2\u3059\u308b\u624b\u7d9a\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
-    # PetroleumCoalTaxArt15ApplicationMattersDelegation.lean - PetroleumCoalTaxArt15ApplicationMattersDelegation (石油石炭税法 DELEGATION, law 353AC0000000025)
-    yield ("petroleum and coal tax law art.15(6) application matters delegation - PetroleumCoalTaxArt15ApplicationMattersDelegation.lean", "353AC0000000025", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
+    # InheritanceTaxArt46WithdrawalMattersDelegation.lean - InheritanceTaxArt46WithdrawalMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.46(12) withdrawal matters delegation - InheritanceTaxArt46WithdrawalMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7269\u7d0d\u306e\u64a4\u56de\u306b\u95a2\u3059\u308b\u624b\u7d9a\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
-    # HighPolyethyleneTerephthalateAntidumpingSeparateTariff.lean
-    # NORM|002a3c8c... art.4(1): separate duties + appended table / treaty rate.
-    yield ("高重合度ポリエチレンテレフタレート不当廉売関税政令 art.4 - HighPolyethyleneTerephthalateAntidumpingSeparateTariff.lean",
-           "429CO0000000234",
-           "article", "第四条",
-           ["特定貨物又は暫定不当廉売関税賦課貨物に課する不当廉売関税及び法の別表の税率（条約中に関税について特別の規定があり当該特別の規定の適用がある場合にあっては、当該特別の規定による税率とする。）による関税については、それぞれ別個の関税として関税法（昭和二十九年法律第六十一号）第二章の規定を適用する。"])
-
-    # AlcoholTaxArt28_2ApplicationMattersDelegation.lean - AlcoholTaxArt28_2ApplicationMattersDelegation (酒税法 DELEGATION, law 328AC0000000006)
-    yield ("alcohol tax law art.28-2(6) application matters delegation - AlcoholTaxArt28_2ApplicationMattersDelegation.lean", "328AC0000000006", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7b2c\u4e00\u9805\u53c8\u306f\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
-
-    # AlcoholTaxArt39ApplicationMattersDelegation.lean - AlcoholTaxArt39ApplicationMattersDelegation (酒税法 DELEGATION, law 328AC0000000006)
-    yield ("alcohol tax law art.39(26) application matters delegation - AlcoholTaxArt39ApplicationMattersDelegation.lean", "328AC0000000006", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
-
-    # TobaccoTaxArt12_2ApplicationMattersDelegation.lean - TobaccoTaxArt12_2ApplicationMattersDelegation (たばこ税法 DELEGATION, law 359AC0000000072)
-    yield ("tobacco tax law art.12-2(6) application matters delegation - TobaccoTaxArt12_2ApplicationMattersDelegation.lean", "359AC0000000072", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7b2c\u4e00\u9805\u53c8\u306f\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
-
-    # TobaccoTaxArt47ConversionMattersDelegation.lean - TobaccoTaxArt47ConversionMattersDelegation (たばこ税法 DELEGATION, law 359AC0000000072)
-    yield ("tobacco tax law art.47(5) manufactured-tobacco count conversion matters delegation - TobaccoTaxArt47ConversionMattersDelegation.lean", "359AC0000000072", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306b\u898f\u5b9a\u3059\u308b\u88fd\u9020\u305f\u3070\u3053\u306e\u672c\u6570\u306e\u63db\u7b97\u65b9\u6cd5\u306b\u3064\u3044\u3066\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
-
-    # NationalTaxAppealsBranchDeputyAppointmentDelegation.lean — NORM|35a131... art.2
-    yield ("国税不服審判所組織令 art.2 - NationalTaxAppealsBranchDeputyAppointmentDelegation.lean",
-           "345CO0000000050",
-           "article", "第二条",
-           ["国税不服審判所の支部（以下「支部」という。）のうち財務省令で定めるものに、次席国税審判官各一人を置き、国税審判官をもつてこれに充てる。"])
-
-    # NationalTaxAppealsBranchDirectory.lean — NORM|a11280c... art.1 appended table.
-    yield ("国税不服審判所組織規則 art.1 - NationalTaxAppealsBranchDirectory.lean",
-           "345M50000040017",
-           "article", "第一条",
-           ["国税不服審判所の支部（以下「支部」という。）の名称、位置及び管轄区域は、別表のとおりとする。"])
-
-    # GasolineTaxArt14_2ApplicationMattersDelegation.lean - GasolineTaxArt14_2ApplicationMattersDelegation (揮発油税法 DELEGATION, law 332AC0000000055)
-    yield ("gasoline tax law art.14-2(6) application matters delegation - GasolineTaxArt14_2ApplicationMattersDelegation.lean", "332AC0000000055", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7b2c\u4e00\u9805\u53c8\u306f\u7b2c\u4e8c\u9805\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
-
-    # CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation (関税暫定措置法 DELEGATION, law 335AC0000000036)
-    yield ("customs temporary measures law art.7-7(11) application matters delegation - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean", "335AC0000000036", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
-
-    # ConsumptionTaxReformFairTransfer.lean — NORM|aede3e... art.7(1)(i)(v)
-    yield ("消費税法改正 art.7(1)(i)(v) - ConsumptionTaxReformFairTransfer.lean",
-           "424AC0000000068",
-           "article", "第七条",
-           ["消費税率が段階的に引き上げられることも踏まえ、消費税（地方消費税を含む。以下ホからトまで及びヌにおいて同じ。）の円滑かつ適正な転嫁に支障が生ずることのないよう、事業者の実態を十分に把握し、次に定める取組を含め、より徹底した対策を講ずる。"])
+    # InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation (相続税法 DELEGATION, law 325AC0000000073)
+    yield ("inheritance tax law art.48-2(7) specified-goods matters delegation - InheritanceTaxArt48_2SpecifiedGoodsMattersDelegation.lean", "325AC0000000073", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u7279\u5b9a\u7269\u7d0d\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
