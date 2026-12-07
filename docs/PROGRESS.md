@@ -220,3 +220,5 @@ lake clean && lake build                                                # 再現
 経済連携協定に基づく関税割当制度に関する政令 附則 art.1 EpaTariffQuotaCabinetOrderEnforcementDate.lean（施行日 平成18年4月1日=2006-04-01 — 他条・実体規定 NOT MODELLED）
 
 緊急関税等に関する政令 附則 art.1 EmergencyTariffCabinetOrderEnforcementDate.lean（施行日 平成13年1月6日=2001-01-06 — 他条・実体規定 NOT MODELLED）
+
+石油石炭税法施行令 附則 art.1 PetroleumCoalTaxEnforcementOrderEnforcementDate.lean（施行日 平成9年4月1日=1997-04-01 — 他条・実体規定 NOT MODELLED）

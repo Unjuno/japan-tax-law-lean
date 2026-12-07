@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 226
+- with >=1 pinned literal check (semantic model): 227
 - with recorded human legal review: 0
 
 ## All laws
@@ -172,7 +172,7 @@ a completion flag.
 | `352AC0000000035` | 昭和五十一年分所得税の特別減税の実施のための財政処理の特別措置に関する法律 | 352AC0000000035_19770504_000000000000000 | CurrentEnforced | YES | ok | 3 | YES (1) | NO |
 | `352M50000040032` | 国税局課税部等の統括国税調査官等の所掌に属する事務の範囲を定める省令 | 352M50000040032_20220710_504M60000040044 | CurrentEnforced | YES | ok | 36 | YES (2) | NO |
 | `353AC0000000025` | 石油石炭税法 | 353AC0000000025_20260525_506AC0000000052 | CurrentEnforced | YES | ok | 90 | YES (4) | NO |
-| `353CO0000000132` | 石油石炭税法施行令 | 353CO0000000132_20250401_507CO0000000006 | CurrentEnforced | YES | ok | 47 | NO (0) | NO |
+| `353CO0000000132` | 石油石炭税法施行令 | 353CO0000000132_20250401_507CO0000000006 | CurrentEnforced | YES | ok | 47 | YES (1) | NO |
 | `359AC0000000072` | たばこ税法 | 359AC0000000072_20260525_506AC0000000052 | CurrentEnforced | YES | ok | 114 | YES (4) | NO |
 | `360CO0000000005` | たばこ税法施行令 | 360CO0000000005_20250401_507CO0000000006 | CurrentEnforced | YES | ok | 51 | YES (1) | NO |
 | `360M50000040001` | たばこ税法施行規則 | 360M50000040001_20240401_506M60000040021 | CurrentEnforced | YES | ok | 12 | NO (0) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 540
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 541

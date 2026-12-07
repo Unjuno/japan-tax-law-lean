@@ -1087,3 +1087,7 @@ JapanTaxLaw/EpaTariffQuotaCabinetOrderEnforcementDateTests.lean # 施行日 smok
 JapanTaxLaw/EmergencyTariffCabinetOrderEnforcementDate.lean    # 緊急関税等に関する政令 施行日2001-01-06（附則 art.1）L4
 JapanTaxLaw/EmergencyTariffCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/EmergencyTariffCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/PetroleumCoalTaxEnforcementOrderEnforcementDate.lean    # 石油石炭税法施行令 施行日1997-04-01（附則 art.1）L4
+JapanTaxLaw/PetroleumCoalTaxEnforcementOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/PetroleumCoalTaxEnforcementOrderEnforcementDateTests.lean # 施行日 smokeテスト
