@@ -312,7 +312,8 @@ def spec_literals(spec_text: str) -> set[int]:
     test scaffolding, not the statutory formula, and requiring their literals
     to occur in 原文 would be both unsound and impossible.
     """
-    body = strip_comments(spec_text)
+    full_body = strip_comments(spec_text)
+    body = full_body
     cut = len(body)
     for marker in ("example", "theorem", "def agree", "lemma"):
         i = body.find(marker)
@@ -324,6 +325,18 @@ def spec_literals(spec_text: str) -> set[int]:
         v = int(m.group(0).replace("_", ""))
         if v > 1:  # 0/1 are structural, not statutory amounts
             out.add(v)
+    # Some independently derived thresholds are defined arithmetically from
+    # kanji components (for example 5 × 10 × 10^4) so the formula remains
+    # source-faithful. A dedicated `spec_caps_verified` theorem then proves
+    # their exact yen values. Include only those theorem-signature results in
+    # the literal set: they are proved canonical boundary aliases, unlike
+    # example grids or arbitrary numbers in proofs.
+    for theorem in re.finditer(
+            r"(?m)^[ \t]*theorem\s+spec_[\w]*(?:caps|thresholds?)[\w]*_verified\s*"
+            r"[^:]*:\s*(.*?)\s*:=\s*by", full_body):
+        statement = theorem.group(1)
+        for _name, value in re.findall(r"\b(spec[A-Z]\w*)\s*=\s*([\d_]+)", statement):
+            out.add(int(value.replace("_", "")))
     return out
 
 

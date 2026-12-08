@@ -57,6 +57,27 @@ class NumeralTests(unittest.TestCase):
         """
         self.assertEqual(ve.spec_literals(text), {2_900_000, 12})
 
+    def test_proven_spec_cap_values_count_as_canonical_boundaries(self):
+        spec = """
+        def specFirstCap : Nat := 5 * 10 * 10 * 10 * 10 * 10
+        def specSecondCap : Nat := 3 * 100 * 10 * 10 * 10 * 10
+        theorem spec_caps_verified :
+            specFirstCap = 500000 ∧ specSecondCap = 3000000 := by decide
+        example : f 499999 = false := by decide
+        """
+        literals = ve.spec_literals(spec)
+        self.assertEqual(literals, {3, 5, 10, 100, 500_000, 3_000_000})
+        tests = """
+        example : applies 2999999 = false := by decide
+        example : applies 3000000 = false := by decide
+        example : applies 3000001 = true := by decide
+        example : applies 499999 = false := by decide
+        example : applies 500000 = true := by decide
+        example : applies 500001 = true := by decide
+        """
+        cats = ve.boundary_evidence_categories(tests, literals)
+        self.assertTrue({"threshold_below", "threshold_at", "threshold_above"} <= cats)
+
     def test_independent_spec_accepts_both_naming_conventions(self):
         impl = "def full : Nat := 2_900_000\n"
         prefix = "def specFull : Nat := 2_900_000\n"
