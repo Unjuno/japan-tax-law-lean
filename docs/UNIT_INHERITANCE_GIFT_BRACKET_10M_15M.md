@@ -56,11 +56,15 @@ The corrected implementation, spec and tests are bound by
 successful GitHub Actions run 48011346519 at commit
 `bbb948dc9999e70639b2037635c8311e47c6f07d` (full workflow: Lean build,
 reproducibility checks, and Python audit gates). The attestation records the
-exact committed hashes. The evidence generator and queue still need to be
-regenerated with this scoped attestation present before assigning this unit a
-verification-state count. Human legal review remains pending. This bracket is
-only a model slice; no status is claimed for the full gift-tax calculation,
-Article 21-7, or Japanese tax law generally.
+exact committed hashes. A module-specific H/T/D/C/U review is also recorded at
+`docs/adversarial/reviews-gift-tax-bracket-10m-15m.md`, which the current
+evidence generator recognizes. Evidence and queue ledgers have been regenerated;
+this exact slice is `FULLY_VERIFIED` on the technical axis. Human legal review
+remains `LEGAL_REVIEW_PENDING`. Current machine queue counts are 396,854
+normative units: 1,442 `FULLY_VERIFIED`, 395,410 `NOT_STARTED`, 2 `BLOCKED`, and
+none `PARTIAL` or `PROVED_SCOPE`. These figures do not mean the national legal-
+review goal is complete. This is only one bracket, not a whole article or full
+gift-tax computation.
 
 ## Evidence-pipeline adversarial correction (2026-12-08)
 
@@ -68,8 +72,8 @@ The evidence generator exposed two deficiencies in the prior proof package:
 the earlier spec reused implementation boundary constants, and the test module
 did not contain numeric examples for the bounds. The spec now declares its own
 two boundary constants, and tests kernel-decide both bounds and adjacent values
-directly. The independent-review file is also available at the module-specific
-filename the evidence generator recognizes. The corrected spec/test hashes now
-have a commit-bound attestation from the successful workflow run recorded above;
-regenerate evidence and queue status before counting this unit. Human legal
+directly. The module-specific H/T/D/C/U review is recorded under
+`docs/adversarial/`, which the current generator recognizes. The corrected
+spec/test hashes have a commit-bound attestation from the successful workflow
+run recorded above; evidence and queue status have been regenerated. Human legal
 review remains pending.

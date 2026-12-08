@@ -50,6 +50,5 @@ Human legal review remains pending.
 H/T/D/C/U: H = independent spec and boundary coverage must be separately
 established; T = evidence-generator module diagnostic; D = initial diagnostic
 found both missing, subsequent diagnostic passes both; C = this validates
-technical evidence only, not statutory legal correctness; U = regenerate
-verification evidence/queue with the scoped attestation and complete human legal
-review.
+technical evidence only, not statutory legal correctness; U = technical evidence
+and queue are regenerated, but human legal review remains pending.
