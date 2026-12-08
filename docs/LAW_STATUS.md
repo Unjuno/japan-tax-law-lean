@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 239
+- with >=1 pinned literal check (semantic model): 240
 - with recorded human legal review: 0
 
 ## All laws
@@ -103,7 +103,7 @@ a completion flag.
 | `337CO0000000227` | 外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行令 | 337CO0000000227_20260401_508CO0000000083 | CurrentEnforced | YES | ok | 122 | YES (3) | NO |
 | `337M50000008017` | 普通交付税に関する省令 | 337M50000008017_20260724_508M60000008092 | CurrentEnforced | YES | ok | 244 | YES (2) | NO |
 | `338CO0000000122` | 外貨公債の発行に関する法律に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の | 338CO0000000122_20171001_429CO0000000106 | CurrentEnforced | YES | ok | 9 | YES (1) | NO |
-| `338CO0000000275` | 明治三十二年発行の英貨公債を償還する等のため発行する外貨公債に関する特別措置法に基づく外 | 338CO0000000275_20171001_429CO0000000106 | CurrentEnforced | YES | ok | 8 | NO (0) | NO |
+| `338CO0000000275` | 明治三十二年発行の英貨公債を償還する等のため発行する外貨公債に関する特別措置法に基づく外 | 338CO0000000275_20171001_429CO0000000106 | CurrentEnforced | YES | ok | 8 | YES (1) | NO |
 | `339AC0000000101` | 自家用自動車の一時輸入に関する通関条約の実施に伴う関税法等の特例に関する法律 | 339AC0000000101_20010106_411AC0000000160 | CurrentEnforced | YES | ok | 21 | YES (1) | NO |
 | `339CO0000000182` | 自家用自動車の一時輸入に関する通関条約の実施に伴う関税法等の特例に関する法律施行令 | 339CO0000000182_20030401_415CO0000000142 | CurrentEnforced | YES | ok | 16 | YES (1) | NO |
 | `340AC0000000033` | 所得税法 | 340AC0000000033_20261001_507AC0000000070 | CurrentEnforced | YES | ok | 1323 | YES (31) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 553
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 554
