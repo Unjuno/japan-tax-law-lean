@@ -4,15 +4,15 @@ import JapanTaxLaw.GiftLand3000sqm
 
 namespace JapanTaxLaw.GiftLand3000sqmSpec
 
-def specWithin (areaSqM : Nat) : Bool :=
+def specWithin (areaSqM : Rat) : Bool :=
   decide (¬ areaSqM < 3000)
 
-def agree (areaSqM : Nat) : Prop :=
+def agree (areaSqM : Rat) : Prop :=
   specWithin areaSqM = JapanTaxLaw.GiftLand3000sqm.hasGiftLandAtLeast3000SqM areaSqM
 
-theorem agree_thm (areaSqM : Nat) : agree areaSqM := by
+theorem agree_thm (areaSqM : Rat) : agree areaSqM := by
   unfold agree specWithin JapanTaxLaw.GiftLand3000sqm.hasGiftLandAtLeast3000SqM
   unfold JapanTaxLaw.GiftLand3000sqm.giftLandFloorSqM
-  simp
+  simp [Rat.not_lt]
 
 end JapanTaxLaw.GiftLand3000sqmSpec

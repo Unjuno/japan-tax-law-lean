@@ -17,9 +17,9 @@ Scoped claim: only the 敷地の面積 三千平方メートル以上 threshold;
 namespace JapanTaxLaw.GiftLand3000sqm
 
 -- The input is explicitly measured in square metres.
-def giftLandFloorSqM : Nat := 3000
+def giftLandFloorSqM : Rat := 3000
 
-def hasGiftLandAtLeast3000SqM (areaSqM : Nat) : Bool :=
+def hasGiftLandAtLeast3000SqM (areaSqM : Rat) : Bool :=
   decide (giftLandFloorSqM <= areaSqM)
 
 theorem threshold_value : giftLandFloorSqM = 3000 := rfl

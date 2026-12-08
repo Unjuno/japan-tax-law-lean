@@ -92,23 +92,26 @@ def audit() -> list[tuple[str, bool]]:
          len(articles) == 1 and article_text.count(QUOTE) == 1
          and whole_text.count(QUOTE) == 1),
         ("model uses an explicitly square-metre 3,000 threshold",
-         "giftLandFloorSqM : Nat := 3000" in impl
-         and "areaSqM : Nat" in impl
+         "giftLandFloorSqM : Rat := 3000" in impl
+         and "areaSqM : Rat" in impl
          and "giftLandFloorSqM <= areaSqM" in impl
          and "giftLandFloorSqM = 3000" in impl
          and "3000000" not in impl),
         ("independent specification uses 3,000 square metres and proves universal agreement",
-         "specWithin (areaSqM : Nat)" in spec
+         "specWithin (areaSqM : Rat)" in spec
          and "¬ areaSqM < 3000" in spec
-         and "agree_thm (areaSqM : Nat)" in spec
+         and "agree_thm (areaSqM : Rat)" in spec
          and "hasGiftLandAtLeast3000SqM areaSqM" in spec
          and "sorry" not in spec and "axiom " not in spec),
-        ("kernel examples cover 2,999, 3,000 and 3,001 square metres",
+        ("kernel examples cover whole and fractional square-metre boundaries",
          all(s in tests for s in (
              "hasGiftLandAtLeast3000SqM 2999 = false",
+             "hasGiftLandAtLeast3000SqM ((299999 : Rat) / 100) = false",
              "hasGiftLandAtLeast3000SqM 3000 = true",
+             "hasGiftLandAtLeast3000SqM ((300001 : Rat) / 100) = true",
              "hasGiftLandAtLeast3000SqM 3001 = true",
-             "agree 2999", "agree 3000", "agree 3001"))),
+             "agree ((299999 : Rat) / 100)", "agree 3000",
+             "agree ((300001 : Rat) / 100)"))),
         ("unit note records source, units and pending human legal review",
          SOURCE_PATH in doc and NORMATIVE_ID in doc
          and "square metres" in doc and "LEGAL_REVIEW_PENDING" in doc),

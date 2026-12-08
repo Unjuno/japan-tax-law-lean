@@ -11,6 +11,6 @@
 
 ## Model and validation
 
-The bounded model represents areaSqM ≥ 3000. Its independent specification uses the complementary form ¬ areaSqM < 3000; the kernel proves equivalence for all natural-number inputs. Tests cover 2,999, 3,000 and 3,001 square metres. An earlier model used 3,000,000 without defining a compatible area unit; that scale mismatch is corrected here.
+The bounded model represents areaSqM ≥ 3000 with exact rational square-metre inputs, so fractional areas are covered without rounding. Its independent specification uses the complementary form ¬ areaSqM < 3000; the kernel proves equivalence for all rational inputs. Tests cover 2,999, 2,999.99, 3,000, 3,000.01 and 3,001 square metres. An earlier model used 3,000,000 without defining a compatible area unit; that scale mismatch is corrected here.
 
 The exact-source audit binds the current e-Gov snapshot, normative unit, source path, implementation, specification, boundary examples and review record. Other conditions for the broader tax treatment remain outside this model. LEGAL_REVIEW_PENDING; this machine review is not human legal advice.
