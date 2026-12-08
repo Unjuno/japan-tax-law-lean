@@ -11,6 +11,27 @@ def specDirectoryIsAppendedTable (directory appendedTable : List String) : Bool 
 /-- Independent appended-table source. -/
 def specAppendedTableSource : String := "別表"
 
+structure SpecDirectoryEntry where
+  name : String
+  location : String
+  jurisdiction : String
+  deriving DecidableEq, Repr
+
+def specDirectoryEntries : List SpecDirectoryEntry := [
+  ⟨"札幌国税不服審判所", "札幌市", "北海道"⟩,
+  ⟨"仙台国税不服審判所", "仙台市", "青森県　岩手県　宮城県　秋田県　山形県　福島県"⟩,
+  ⟨"関東信越国税不服審判所", "さいたま市", "茨城県　栃木県　群馬県　埼玉県　新潟県　長野県"⟩,
+  ⟨"東京国税不服審判所", "東京都", "千葉県　東京都　神奈川県　山梨県"⟩,
+  ⟨"金沢国税不服審判所", "金沢市", "富山県　石川県　福井県"⟩,
+  ⟨"名古屋国税不服審判所", "名古屋市", "岐阜県　静岡県　愛知県　三重県"⟩,
+  ⟨"大阪国税不服審判所", "大阪市", "滋賀県　京都府　大阪府　兵庫県　奈良県　和歌山県"⟩,
+  ⟨"広島国税不服審判所", "広島市", "鳥取県　島根県　岡山県　広島県　山口県"⟩,
+  ⟨"高松国税不服審判所", "高松市", "徳島県　香川県　愛媛県　高知県"⟩,
+  ⟨"福岡国税不服審判所", "福岡市", "福岡県　佐賀県　長崎県"⟩,
+  ⟨"熊本国税不服審判所", "熊本市", "熊本県　大分県　宮崎県　鹿児島県"⟩,
+  ⟨"国税不服審判所沖縄事務所", "那覇市", "沖縄県"⟩
+]
+
 theorem agreeDirectoryIsAppendedTable (directory appendedTable : List String) :
     directoryIsAppendedTable directory appendedTable = specDirectoryIsAppendedTable directory appendedTable := by
   unfold directoryIsAppendedTable specDirectoryIsAppendedTable
@@ -19,5 +40,10 @@ theorem agreeDirectoryIsAppendedTable (directory appendedTable : List String) :
 theorem agreeAppendedTableSource : appendedTableSource = specAppendedTableSource := by
   unfold appendedTableSource specAppendedTableSource
   rfl
+
+theorem agreeDirectoryEntries :
+    directoryEntries.map (fun x => (x.name, x.location, x.jurisdiction)) =
+      specDirectoryEntries.map (fun x => (x.name, x.location, x.jurisdiction)) := by
+  decide
 
 end JapanTaxLaw.NationalTaxAppealsBranchDirectory
