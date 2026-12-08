@@ -175,6 +175,13 @@ def main() -> int:
         # regeneration and a session restart.
         saved_status = saved.get("status", core.STATUS_NOT_STARTED)
         rec = state["units"].setdefault(uid, core.default_state(uid))
+        # Keep the durable state ledger aligned with the evidence-derived queue.
+        # Otherwise a successful queue regeneration can persist FULLY_VERIFIED
+        # while its state record still contains only empty evidence placeholders.
+        rec["evidence"] = {
+            axis: evidence.get(uid, {}).get(axis, "")
+            for axis in core.EVIDENCE_AXES
+        }
         rec["status"] = derived
         if saved_status != derived:
             rec.setdefault("history", []).append({
