@@ -234,3 +234,5 @@ lake clean && lake build                                                # 再現
 日本国とアメリカ合衆国との間の相互防衛援助協定の実施に伴う関税法等の臨時特例に関する法律施行令 附則 art.1 UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDate.lean（施行日 平成13年4月1日=2001-04-01 — 他条・実体規定 NOT MODELLED）
 
 アメリカ合衆国軍隊等が行う免税軽油の引取りの手続に関する総理府令 附則 art.1 UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDate.lean（施行日 平成21年4月1日=2009-04-01 — 他条・実体規定 NOT MODELLED）
+
+国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRulesEnforcementDate.lean（施行日 平成2年10月1日=1990-10-01 — 他条・実体規定 NOT MODELLED）
