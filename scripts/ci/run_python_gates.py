@@ -19,6 +19,8 @@ REPO = Path(__file__).resolve().parents[2]
 GATE_RESULTS = REPO / "build" / "gate_results.json"
 
 GATES = [
+    ("Discount-bond ownership-period refund exact source audit", ["python", "scripts/ci/source_audit_discount_bond_ownership_refund.py"], ["scripts/ci/source_audit_discount_bond_ownership_refund.py", "scripts/ci/task_queue.py", "data/INVENTORY.json", "data/raw/337CO0000000227_20260401_508CO0000000083.law.json", "JapanTaxLaw/DiscountBondOwnershipRefund.lean", "JapanTaxLaw/DiscountBondOwnershipRefundSpec.lean", "JapanTaxLaw/DiscountBondOwnershipRefundTests.lean", "docs/adversarial/reviews-discount-bond-ownership-refund.md"]),
+    ("Discount-bond ownership-period refund source-audit tests", ["python", "-m", "unittest", "scripts.tests.test_source_audit_discount_bond_ownership_refund", "-v"], ["scripts/tests/test_source_audit_discount_bond_ownership_refund.py", "scripts/ci/source_audit_discount_bond_ownership_refund.py"]),
     ("Unfiled-return surtax Article 66(3) exact source audit", ["python", "scripts/ci/source_audit_unfiled_return_surtax_art66_para3.py"], ["scripts/ci/source_audit_unfiled_return_surtax_art66_para3.py", "data/INVENTORY.json", "data/raw/337AC0000000066_20261101_507AC0000000013.law.json", "data/TRANSCRIPTION_PINS/UnfiledReturnSurtaxArt66Para3.json", "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3.lean", "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3Spec.lean", "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3Tests.lean", "docs/adversarial/reviews-unfiled-return-surtax-art66-para3.md"]),
     ("Unfiled-return surtax Article 66(3) source-audit tests", ["python", "-m", "unittest", "scripts.tests.test_source_audit_unfiled_return_surtax_art66_para3", "-v"], ["scripts/tests/test_source_audit_unfiled_return_surtax_art66_para3.py", "scripts/ci/source_audit_unfiled_return_surtax_art66_para3.py"]),
     ("structural audit tests", ["python", "-m", "unittest", "scripts.tests.test_structural_audit", "-v"], ["scripts/tests/test_structural_audit.py"]),
@@ -91,6 +93,8 @@ GATES = [
 # SKIP is never PASS for these.  The queue/completion machinery is the first
 # execution task of the directive and must exist on every branch.
 REQUIRED_GATES = {
+    "Discount-bond ownership-period refund exact source audit",
+    "Discount-bond ownership-period refund source-audit tests",
     "Unfiled-return surtax Article 66(3) exact source audit",
     "Unfiled-return surtax Article 66(3) source-audit tests",
     "normative core (queue/completion) tests",
