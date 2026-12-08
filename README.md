@@ -1111,3 +1111,7 @@ JapanTaxLaw/LocalGasolineTaxCabinetOrderEnforcementDateTests.lean # 施行日 sm
 JapanTaxLaw/UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDate.lean    # 日本国とアメリカ合衆国との間の相互防衛援助協定の実施に伴う関税法等の臨時特例に関する法律施行令 施行日2001-04-01（附則 art.1）L4
 JapanTaxLaw/UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDate.lean    # アメリカ合衆国軍隊等が行う免税軽油の引取りの手続に関する総理府令 施行日2009-04-01（附則 art.1）L4
+JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDateTests.lean # 施行日 smokeテスト
