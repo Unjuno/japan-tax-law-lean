@@ -1127,3 +1127,7 @@ JapanTaxLaw/ForeignBondNonTaxableExclusionCabinetOrderEnforcementDateTests.lean 
 JapanTaxLaw/IntlReconstructionBondExclusionCabinetOrderEnforcementDate.lean    # 国際復興開発銀行等からの外資の受入に関する特別措置に関する法律に基づく債券の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 施行日2015-04-01（附則 art.1）L4
 JapanTaxLaw/IntlReconstructionBondExclusionCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/IntlReconstructionBondExclusionCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/PrivateCarTemporaryImportCustomsTreatyEnforcementDate.lean    # 自家用自動車の一時輸入に関する通関条約の実施に伴う関税法等の特例に関する法律 施行日1991-10-01（附則 art.1）L4
+JapanTaxLaw/PrivateCarTemporaryImportCustomsTreatyEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/PrivateCarTemporaryImportCustomsTreatyEnforcementDateTests.lean # 施行日 smokeテスト
