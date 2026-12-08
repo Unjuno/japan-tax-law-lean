@@ -14,7 +14,7 @@ Status: source and arithmetic slice prepared; **independent adversarial review p
 
 - H (hypothesis): the item 2 amount applies the uncollected-sales fraction to the eligible taxable gas weight, then multiplies by the rate applicable on the removal date.
 - T (test): the exact pinned item text and task id/path are checked by `scripts/ci/source_audit_petroleum_gas_partial_refund.py`; the model compiles and tests exact rational outputs for half, full and zero fractions.
-- D (domain): the fraction denominator must be positive. Eligibility, the eligible weight, and shipment-date tax rate are supplied by the caller.
+- D (domain): the sale and rate denominators must be positive. Eligibility, the eligible weight, and the exact shipment-date tax rate are supplied by the caller.
 - C (counterexample): an uncollected amount larger than total sales could make the ratio exceed one; this model does not silently clamp it because the source clause gives no such clamp here.
 - U (unresolved): statutory ratio construction, rounding of adjusted weight/tax, approval procedure, rate history, credit interactions in item 1, and the full tax context require separate modelling and qualified human legal review.
 

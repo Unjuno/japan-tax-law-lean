@@ -76,10 +76,10 @@ def audit() -> list[tuple[str, bool]]:
         ("model preserves the sales ratio as an exact fraction", all(
             x in impl for x in ("unrecoveredSales", "totalSales", "totalSalesPositive", "denominator := sales.totalSales"))),
         ("model uses the shipment-date rate as supplied and introduces no rounding", all(
-            x in impl for x in ("ratePerWeight", "caller-established", "adds no rounding"))),
+            x in impl for x in ("ExactTaxRate", "rate.denominator", "caller-established", "adds no rounding"))),
         ("independent specification checks factorized amount", "implementation_matches_spec" in spec),
         ("tests cover half, full, zero recovery and generic bridge", all(
-            x in tests for x in ("⟨6800, 2⟩", "⟨6800, 1⟩", "⟨0, 1⟩", "implementation_matches_spec"))),
+            x in tests for x in ("⟨14000, 4⟩", "⟨14000, 2⟩", "⟨0, 2⟩", "implementation_matches_spec"))),
         ("approval, rate history and item 1 are explicitly out of scope", all(
             x in impl for x in ("does not model item 1", "application procedure", "caller-established"))),
     ]

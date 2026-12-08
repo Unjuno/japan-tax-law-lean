@@ -22,19 +22,24 @@ structure SalesFraction where
   totalSales : Nat
   totalSalesPositive : totalSales > 0
 
+structure ExactTaxRate where
+  numerator : Nat
+  denominator : Nat
+  denominatorPositive : denominator > 0
+
 structure ExactAmount where
   numerator : Nat
   denominator : Nat
   deriving DecidableEq, Repr
 
 /-- Exact representation of adjusted weight × shipment-date tax rate. -/
-def partialRefund (unrecoveredWeight ratePerWeight : Nat) (sales : SalesFraction) : ExactAmount :=
-  { numerator := sales.unrecoveredSales * (unrecoveredWeight * ratePerWeight)
-    denominator := sales.totalSales }
+def partialRefund (unrecoveredWeight : Nat) (rate : ExactTaxRate) (sales : SalesFraction) : ExactAmount :=
+  { numerator := sales.unrecoveredSales * (unrecoveredWeight * rate.numerator)
+    denominator := sales.totalSales * rate.denominator }
 
 theorem partialRefund_numerator
-    (weight rate : Nat) (sales : SalesFraction) :
+    (weight : Nat) (rate : ExactTaxRate) (sales : SalesFraction) :
     (partialRefund weight rate sales).numerator =
-      sales.unrecoveredSales * (weight * rate) := rfl
+      sales.unrecoveredSales * (weight * rate.numerator) := rfl
 
 end JapanTaxLaw.PetroleumGasPartialRefund
