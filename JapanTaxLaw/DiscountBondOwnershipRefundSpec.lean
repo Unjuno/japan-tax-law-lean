@@ -1,3 +1,5 @@
+import JapanTaxLaw.DiscountBondOwnershipRefund
+
 /-! Independent arithmetic restatement for the Article 17(1)(1) slice.
 The statutory phrase is “源泉徴収による所得税の額 × 所有期間割合” less
 “償還差益 × 所有期間割合 × 10%”. Eligibility, ratio derivation and rounding

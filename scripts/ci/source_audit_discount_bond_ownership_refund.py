@@ -84,7 +84,8 @@ def audit() -> list[tuple[str, bool]]:
             s in impl for s in ("statutoryRateNumerator : Nat := 10", "statutoryRateDenominator : Nat := 100",
                                 "denominator := 10 * ownership.denominator", "Int.ofNat (redemptionGain * ownership.numerator)"))),
         ("independent spec restates base less period gain", all(
-            s in spec for s in ("specTaxBaseNumerator", "specPeriodGainNumerator", "implementation_matches_independent_spec"))),
+            s in spec for s in ("import JapanTaxLaw.DiscountBondOwnershipRefund", "specTaxBaseNumerator",
+                                "specPeriodGainNumerator", "implementation_matches_independent_spec"))),
         ("tests cover full ownership, half ownership, zero ownership, and generic bridge", all(
             s in tests for s in ("⟨800, 10⟩", "⟨800, 20⟩", "⟨0, 10⟩", "implementation_matches_independent_spec"))),
         ("scope and human legal review are explicitly bounded and pending", all(
