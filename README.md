@@ -1139,3 +1139,7 @@ JapanTaxLaw/TaxTreatyImplementationSpecialActEnforcementDateTests.lean # 施行�
 JapanTaxLaw/TaxSpecialMeasuresTransparencyActEnforcementDate.lean    # 租税特別措置の適用状況の透明化等に関する法律 施行日2019-01-07（附則 art.1）L4
 JapanTaxLaw/TaxSpecialMeasuresTransparencyActEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxSpecialMeasuresTransparencyActEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDate.lean    # 明治三十二年発行の英貨公債を償還する等のため発行する外貨公債に関する特別措置法に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 施行日2015-04-01（附則 art.1）L4
+JapanTaxLaw/MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
