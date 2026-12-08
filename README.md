@@ -1147,3 +1147,7 @@ JapanTaxLaw/MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDateTests
 JapanTaxLaw/UnForcesIncomeTaxSpecialCabinetOrderEnforcementDate.lean    # 日本国における国際連合の軍隊の地位に関する協定の実施に伴う所得税法等の臨時特例に関する法律施行令 施行日2009-04-01（附則 art.1）L4
 JapanTaxLaw/UnForcesIncomeTaxSpecialCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/UnForcesIncomeTaxSpecialCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/UnForcesLocalTaxSpecialActEnforcementDate.lean    # 日本国における国際連合の軍隊の地位に関する協定の実施に伴う地方税法の臨時特例に関する法律 施行日2019-04-01（附則 art.1）L4
+JapanTaxLaw/UnForcesLocalTaxSpecialActEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/UnForcesLocalTaxSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
