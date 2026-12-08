@@ -15,6 +15,8 @@ example : reducedRateRefund 100 200 halfOwnership = ⟨800, 20⟩ := by decide
 
 example : reducedRateRefund 100 200 zeroOwnership = ⟨0, 10⟩ := by decide
 
+example : reducedRateRefund 100 100 fullOwnership = ⟨900, 10⟩ := by decide
+
 example (w g : Nat) (f : OwnershipFraction) :
     (reducedRateRefund w g f).numerator =
       Int.ofNat (10 * (w * f.numerator)) - Int.ofNat (periodCorrespondingGainNumerator g f) :=
