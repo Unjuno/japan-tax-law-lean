@@ -93,6 +93,30 @@ class NumeralTests(unittest.TestCase):
         self.assertIn("boolean_exhaustive", complete_cats)
         self.assertNotIn("boolean_exhaustive", incomplete_cats)
 
+    def test_closed_constant_spec_can_verify_literal_without_fake_boundary(self):
+        fixed = """
+        def specRateNum : Nat := 90
+        def specRateDen : Nat := 100
+        def specRate : Nat := specRateNum
+        """
+        dynamic = "def specRate (period : Nat) : Nat := period * 90 / 100"
+        self.assertTrue(ve.closed_constant_spec(fixed))
+        self.assertFalse(ve.closed_constant_spec(dynamic))
+        tests = """
+        example : statutoryRate = 90 := by decide
+        example : statutoryRate * rateDen = 90 * 100 := by decide
+        example : statutoryRate > 0 := by decide
+        example : statutoryRate < rateDen := by decide
+        example : statutoryRate + 10 = rateDen := by decide
+        """
+        cats = ve.boundary_evidence_categories(
+            tests, {90, 100}, closed_constant_model=ve.closed_constant_spec(fixed))
+        self.assertIn("constant_output", cats)
+        self.assertNotIn(
+            "constant_output",
+            ve.boundary_evidence_categories(
+                tests, {90, 100}, closed_constant_model=ve.closed_constant_spec(dynamic)))
+
     def test_independent_spec_accepts_both_naming_conventions(self):
         impl = "def full : Nat := 2_900_000\n"
         prefix = "def specFull : Nat := 2_900_000\n"

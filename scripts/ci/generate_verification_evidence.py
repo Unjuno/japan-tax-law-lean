@@ -340,6 +340,18 @@ def spec_literals(spec_text: str) -> set[int]:
     return out
 
 
+def closed_constant_spec(spec_text: str) -> bool:
+    """Whether every statutory `spec*` definition has no varying arguments.
+
+    A fixed statutory rate or fee has no input boundary to test. Only a spec
+    composed of closed definitions qualifies; any parameter makes it dynamic.
+    """
+    body = strip_comments(spec_text)
+    definitions = re.findall(r"(?m)^\s*def\s+(spec\w+)([^:\n]*):", body)
+    return bool(definitions) and all(not arguments.strip()
+                                     for _name, arguments in definitions)
+
+
 ATTR = r"(?:@\[[^\]]*\]\s*)*"
 def impl_defs(impl_text: str) -> set[str]:
     return set(re.findall(r"^\s*" + ATTR + r"def\s+([A-Za-z]\w*)", strip_comments(impl_text), re.M))
@@ -538,7 +550,8 @@ def normalize_article(art: str) -> str:
 
 
 def boundary_evidence_categories(tests_text: str, literals=None,
-                                *, boolean_domain_complete: bool = False) -> set[str]:
+                                *, boolean_domain_complete: bool = False,
+                                closed_constant_model: bool = False) -> set[str]:
     """Detect GENUINE boundary coverage in kernel-decided examples.
 
     The old check counted the substrings 0/1/11/12/13 anywhere in the file,
@@ -553,6 +566,8 @@ def boundary_evidence_categories(tests_text: str, literals=None,
       threshold_above - an example exercises L+1 for a statutory literal L.
       boolean_exhaustive - a Bool-valued spec domain has kernel-decided cases
                            for both false and true.
+      constant_output - a closed constant spec has a kernel-decided example
+                        that returns a statutory literal.
 
     `literals` are the numeric literals transcribed from the independent spec
     (the statutory thresholds). The three threshold categories recognise the
@@ -580,6 +595,9 @@ def boundary_evidence_categories(tests_text: str, literals=None,
         bool_cases.update(re.findall(r"\b(?:true|false)\b", lhs))
         inputs = [int(x.replace("_", "")) for x in re.findall(r"\b\d[\d_]*\b", lhs)]
         result = re.search(r"\b\d[\d_]*\b", rhs)
+        if (closed_constant_model and result
+                and int(result.group(0).replace("_", "")) in lit_set):
+            cats.add("constant_output")
         if 0 in inputs:
             cats.add("zero")
         if any(1 <= x <= 13 for x in inputs):
@@ -686,8 +704,10 @@ def build() -> dict:
         n_examples = len(re.findall(r"example\s*:", strip_comments(tests_text)))
         boolean_domain_complete = bool(re.search(
             r"\(\s*\w+\s*:\s*Bool\s*\)", spec_text))
+        closed_constant = closed_constant_spec(spec_text)
         boundary_categories = boundary_evidence_categories(
-            tests_text, lits, boolean_domain_complete=boolean_domain_complete)
+            tests_text, lits, boolean_domain_complete=boolean_domain_complete,
+            closed_constant_model=closed_constant)
         boundary_examples = len(boundary_categories)
         review = review_ok(base, review_text)
         independent = independent_spec_ok(spec_text, impl_text)
@@ -698,6 +718,7 @@ def build() -> dict:
             "kanji_literals": sorted(kanji),
             "needles_scoped": needles_ok,
             "independent_spec": independent,
+            "closed_constant_spec": closed_constant,
             "kernel_decided_examples": n_examples,
             "boundary_examples_found": boundary_examples,
             "adversarial_review": review,
@@ -708,8 +729,9 @@ def build() -> dict:
         # legitimately have no statutory numeral. They are still verifiable via
         # the independently pinned needle anchor at CLAUSE level (below).
         exhaustive_bool = "boolean_exhaustive" in boundary_categories
+        constant_output = "constant_output" in boundary_categories
         if not (ok and needles_ok and independent and review and n_examples >= 5
-                and (boundary_examples >= 3 or exhaustive_bool)):
+                and (boundary_examples >= 3 or exhaustive_bool or constant_output)):
             continue
 
         for t in task_index.get((info["law_id"], info["article"]), ()):
@@ -757,7 +779,10 @@ def build() -> dict:
                 "implementation": "JapanTaxLaw/%s.lean sha256=%s" % (base, h_impl),
                 "kernel_proof": "%s: commit %s, build/axiom job success, 3 module hashes re-verified" % (prov["workflow_run"], prov["commit"]),
                 "proof_scope": "basis=%s; constants %s used by kernel-checked impl + independent spec" % (clause_basis, sorted(lits)),
-                "boundary_proof": "attested Tests module contains %d kernel-decided examples covering boundary inputs" % n_examples,
+                "boundary_proof": (
+                    "closed constant specification; attested Tests module kernel-decides a statutory literal"
+                    if constant_output else
+                    "attested Tests module contains %d kernel-decided examples covering boundary inputs" % n_examples),
                 "cross_law_proof": "unit dependencies=%s; enforced revision=%s resolved from INVENTORY" % (len(t.get("dependencies", [])), t.get("revision", "")),
                 "tests": "JapanTaxLaw/%sTests.lean sha256=%s (%d kernel-decided examples)" % (base, h_tests, n_examples),
                 "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
