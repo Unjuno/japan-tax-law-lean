@@ -1119,3 +1119,7 @@ JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDateTests.lean 
 JapanTaxLaw/NationalTaxQuestionInspectionRulesEnforcementDate.lean    # 国税質問検査章規則 施行日1990-10-01（附則 art.1）L4
 JapanTaxLaw/NationalTaxQuestionInspectionRulesEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/NationalTaxQuestionInspectionRulesEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/ForeignBondNonTaxableExclusionCabinetOrderEnforcementDate.lean    # 外貨公債の発行に関する法律に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 施行日2015-04-01（附則 art.1）L4
+JapanTaxLaw/ForeignBondNonTaxableExclusionCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/ForeignBondNonTaxableExclusionCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
