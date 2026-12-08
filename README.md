@@ -1123,3 +1123,7 @@ JapanTaxLaw/NationalTaxQuestionInspectionRulesEnforcementDateTests.lean # 施行
 JapanTaxLaw/ForeignBondNonTaxableExclusionCabinetOrderEnforcementDate.lean    # 外貨公債の発行に関する法律に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 施行日2015-04-01（附則 art.1）L4
 JapanTaxLaw/ForeignBondNonTaxableExclusionCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/ForeignBondNonTaxableExclusionCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/IntlReconstructionBondExclusionCabinetOrderEnforcementDate.lean    # 国際復興開発銀行等からの外資の受入に関する特別措置に関する法律に基づく債券の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 施行日2015-04-01（附則 art.1）L4
+JapanTaxLaw/IntlReconstructionBondExclusionCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/IntlReconstructionBondExclusionCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト

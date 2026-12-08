@@ -238,3 +238,5 @@ lake clean && lake build                                                # 再現
 国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRulesEnforcementDate.lean（施行日 平成2年10月1日=1990-10-01 — 他条・実体規定 NOT MODELLED）
 
 外貨公債の発行に関する法律に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 附則 art.1 ForeignBondNonTaxableExclusionCabinetOrderEnforcementDate.lean（施行日 平成27年4月1日=2015-04-01 — 他条・実体規定 NOT MODELLED）
+
+国際復興開発銀行等からの外資の受入に関する特別措置に関する法律に基づく債券の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 附則 art.1 IntlReconstructionBondExclusionCabinetOrderEnforcementDate.lean（施行日 平成27年4月1日=2015-04-01 — 他条・実体規定 NOT MODELLED）
