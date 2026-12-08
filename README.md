@@ -1095,3 +1095,7 @@ JapanTaxLaw/PetroleumCoalTaxEnforcementOrderEnforcementDateTests.lean # 施行�
 JapanTaxLaw/IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDate.lean    # 所得税法等の一部を改正する法律附則第百十九条の二の規定による経過措置を定める政令 施行日2009-04-01（附則 art.1）L4
 JapanTaxLaw/IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/AntiDumpingDutyCabinetOrderEnforcementDate.lean    # 不当廉売関税等に関する政令 施行日2001-01-06（附則 art.1）L4
+JapanTaxLaw/AntiDumpingDutyCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/AntiDumpingDutyCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
