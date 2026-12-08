@@ -425,6 +425,9 @@ import JapanTaxLaw.CustomsDomesticValueTests
 import JapanTaxLaw.CustomsDutiableValueThreshold
 import JapanTaxLaw.CustomsDutiableValueThresholdSpec
 import JapanTaxLaw.CustomsDutiableValueThresholdTests
+import JapanTaxLaw.CustomsDutyTaxBase
+import JapanTaxLaw.CustomsDutyTaxBaseSpec
+import JapanTaxLaw.CustomsDutyTaxBaseTests
 import JapanTaxLaw.CustomsExcessPortion3M
 import JapanTaxLaw.CustomsExcessPortion3MSpec
 import JapanTaxLaw.CustomsExcessPortion3MTests

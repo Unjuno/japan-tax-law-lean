@@ -970,6 +970,12 @@ def checks():
            "article", "第六条",
            ["（報復関税等）第六条", "別表の税率による関税のほか、当該貨物の課税価格と同額以下の関税を課することができる", "別表の税率による関税のほか、その貨物の課税価格と同額以下の関税を課することができる", "ただし、前項第一号に規定する紛争解決機関の手続に委ねられるべき場合は、この限りでない"])
 
+    # CustomsDutyTaxBase.lean — Article 3(1) explicitly permits price or quantity as the tax base.
+    yield ("関税定率法 art. 3(1)（関税の課税標準は輸入貨物の価格又は数量、税率は別表）↔ CustomsDutyTaxBase.lean（区分インターフェースのみ。別表税率・品目分類は未モデル化）",
+           "143AC0000000054",
+           "article", "第三条",
+           ["関税は、輸入貨物の価格又は数量を課税標準として課するものとし、その税率は、別表による。"])
+
     # 相続税法 art. 21の13/26/17 — InheritanceMiscRates.lean
     yield ("相続税法 art. 21の13/26/17（相続時精算課税20%・立木評価85%・各相続人税額の課税価格按分）↔ InheritanceMiscRates.lean",
            "325AC0000000073",
