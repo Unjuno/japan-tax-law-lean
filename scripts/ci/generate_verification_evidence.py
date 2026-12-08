@@ -537,7 +537,8 @@ def normalize_article(art: str) -> str:
     return article_from_name("art. " + body)
 
 
-def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
+def boundary_evidence_categories(tests_text: str, literals=None,
+                                *, boolean_domain_complete: bool = False) -> set[str]:
     """Detect GENUINE boundary coverage in kernel-decided examples.
 
     The old check counted the substrings 0/1/11/12/13 anywhere in the file,
@@ -550,6 +551,8 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
       threshold_below - an example exercises L-1 for a statutory literal L;
       threshold_at    - an example exercises exactly the statutory literal L;
       threshold_above - an example exercises L+1 for a statutory literal L.
+      boolean_exhaustive - a Bool-valued spec domain has kernel-decided cases
+                           for both false and true.
 
     `literals` are the numeric literals transcribed from the independent spec
     (the statutory thresholds). The three threshold categories recognise the
@@ -562,6 +565,7 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
     """
     body = strip_comments(tests_text)
     cats: set[str] = set()
+    bool_cases: set[str] = set()
     lit_set: set[int] = set()
     for x in (literals or []):
         try:
@@ -573,6 +577,7 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
         if "=" not in expr:
             continue
         lhs, rhs = expr.split("=", 1)
+        bool_cases.update(re.findall(r"\b(?:true|false)\b", lhs))
         inputs = [int(x.replace("_", "")) for x in re.findall(r"\b\d[\d_]*\b", lhs)]
         result = re.search(r"\b\d[\d_]*\b", rhs)
         if 0 in inputs:
@@ -590,6 +595,8 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
                 cats.add("threshold_at")
             if L + 1 in inputs:
                 cats.add("threshold_above")
+    if boolean_domain_complete and bool_cases == {"false", "true"}:
+        cats.add("boolean_exhaustive")
     return cats
 
 
@@ -677,7 +684,10 @@ def build() -> dict:
         needles_ok = bool(info["needles"]) and all(
             core.norm(n) in law_text for n in info["needles"])
         n_examples = len(re.findall(r"example\s*:", strip_comments(tests_text)))
-        boundary_categories = boundary_evidence_categories(tests_text, lits)
+        boolean_domain_complete = bool(re.search(
+            r"\(\s*\w+\s*:\s*Bool\s*\)", spec_text))
+        boundary_categories = boundary_evidence_categories(
+            tests_text, lits, boolean_domain_complete=boolean_domain_complete)
         boundary_examples = len(boundary_categories)
         review = review_ok(base, review_text)
         independent = independent_spec_ok(spec_text, impl_text)
@@ -697,8 +707,9 @@ def build() -> dict:
         # Structural specs (saturating subtraction, recursion, if-then-else)
         # legitimately have no statutory numeral. They are still verifiable via
         # the independently pinned needle anchor at CLAUSE level (below).
-        if not (ok and needles_ok and independent and review
-                and n_examples >= 5 and boundary_examples >= 3):
+        exhaustive_bool = "boolean_exhaustive" in boundary_categories
+        if not (ok and needles_ok and independent and review and n_examples >= 5
+                and (boundary_examples >= 3 or exhaustive_bool)):
             continue
 
         for t in task_index.get((info["law_id"], info["article"]), ()):

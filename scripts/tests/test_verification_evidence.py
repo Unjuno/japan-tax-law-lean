@@ -78,6 +78,21 @@ class NumeralTests(unittest.TestCase):
         cats = ve.boundary_evidence_categories(tests, literals)
         self.assertTrue({"threshold_below", "threshold_at", "threshold_above"} <= cats)
 
+    def test_bool_valued_spec_requires_both_cases_for_exhaustive_coverage(self):
+        spec = "def specRate (reduced : Bool) : Nat := if reduced then 8 else 10"
+        self.assertRegex(spec, r"\(\s*\w+\s*:\s*Bool\s*\)")
+        complete = """
+        example : rate false = 10 := by decide
+        example : rate true = 8 := by decide
+        """
+        incomplete = "example : rate true = 8 := by decide"
+        complete_cats = ve.boundary_evidence_categories(
+            complete, {8, 10, 100}, boolean_domain_complete=True)
+        incomplete_cats = ve.boundary_evidence_categories(
+            incomplete, {8, 10, 100}, boolean_domain_complete=True)
+        self.assertIn("boolean_exhaustive", complete_cats)
+        self.assertNotIn("boolean_exhaustive", incomplete_cats)
+
     def test_independent_spec_accepts_both_naming_conventions(self):
         impl = "def full : Nat := 2_900_000\n"
         prefix = "def specFull : Nat := 2_900_000\n"
