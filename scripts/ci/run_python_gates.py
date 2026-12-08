@@ -19,6 +19,8 @@ REPO = Path(__file__).resolve().parents[2]
 GATE_RESULTS = REPO / "build" / "gate_results.json"
 
 GATES = [
+    ("Unfiled-return surtax Article 66(3) exact source audit", ["python", "scripts/ci/source_audit_unfiled_return_surtax_art66_para3.py"], ["scripts/ci/source_audit_unfiled_return_surtax_art66_para3.py", "data/INVENTORY.json", "data/raw/337AC0000000066_20261101_507AC0000000013.law.json", "data/TRANSCRIPTION_PINS/UnfiledReturnSurtaxArt66Para3.json", "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3.lean", "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3Spec.lean", "JapanTaxLaw/UnfiledReturnSurtaxArt66Para3Tests.lean", "docs/adversarial/reviews-unfiled-return-surtax-art66-para3.md"]),
+    ("Unfiled-return surtax Article 66(3) source-audit tests", ["python", "-m", "unittest", "scripts.tests.test_source_audit_unfiled_return_surtax_art66_para3", "-v"], ["scripts/tests/test_source_audit_unfiled_return_surtax_art66_para3.py", "scripts/ci/source_audit_unfiled_return_surtax_art66_para3.py"]),
     ("structural audit tests", ["python", "-m", "unittest", "scripts.tests.test_structural_audit", "-v"], ["scripts/tests/test_structural_audit.py"]),
     ("mutation injection tests", ["python", "-m", "unittest", "scripts.tests.test_mutation_injection", "-v"], ["scripts/tests/test_mutation_injection.py"]),
     ("inventory selection tests", ["python", "-m", "unittest", "scripts.tests.test_inventory_selection", "-v"], ["scripts/tests/test_inventory_selection.py"]),
@@ -89,6 +91,8 @@ GATES = [
 # SKIP is never PASS for these.  The queue/completion machinery is the first
 # execution task of the directive and must exist on every branch.
 REQUIRED_GATES = {
+    "Unfiled-return surtax Article 66(3) exact source audit",
+    "Unfiled-return surtax Article 66(3) source-audit tests",
     "normative core (queue/completion) tests",
     "completion gate adversary tests",
     "completion gate adversarial (full §1 rule set)",
