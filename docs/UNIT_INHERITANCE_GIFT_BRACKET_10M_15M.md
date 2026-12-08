@@ -29,7 +29,7 @@ Byte fidelity: all statutory Japanese strings (title, law number, article captio
 ## Model and proof scope
 
 - Implementation: `JapanTaxLaw/InheritanceGiftTaxRateBracket10M15M.lean` — `lowerExclusiveYen=10_000_000`, `upperInclusiveYen=15_000_000`; `inBracket amount := lower < amount ∧ amount ≤ upper`.
-- Independent spec: successor-based half-open form `Nat.succ lower ≤ amount ∧ amount ≤ upper`; `agree_in_bracket` universal & axiom-free.
+- Independent spec: separately declared `specLowerBoundaryYen`/`specUpperBoundaryYen` constants and successor-based form `Nat.succ specLowerBoundaryYen ≤ amount ∧ amount ≤ specUpperBoundaryYen`; `agree_in_bracket` universal & axiom-free.
 - Boundary checks: ¥10,000,000 excluded; ¥10,000,001 and ¥15,000,000 included; ¥15,000,001 excluded.
 - Build: `lake build` → full build success (881 jobs); 5 theorems axiom-free; no `sorryAx`/`Classical.choice`.
 
@@ -39,4 +39,32 @@ Paired tax rate, other brackets, deduction rules, other paragraphs and articles.
 
 ## Adversarial review
 
-Independent findings recorded in `docs/ADVERSARIAL_INHERITANCE_GIFT_BRACKET_10M_15M.md`.
+Independent findings recorded in `docs/ADVERSARIAL_InheritanceGiftTaxRateBracket10M15M.md` (module-specific filename consumed by the evidence generator; the earlier all-caps copy remains for legacy cross-references).
+
+## Exact-source audit and workflow status (2026-12-08)
+
+Added `scripts/ci/source_audit_inheritance_gift_bracket_10m_15m.py` and its
+required regression test. The audit binds the exact normative ID to the current
+2026-04-01 enforced revision and raw SHA-256, checks the exact Article 21-7(1)
+table path and unique verbatim phrase, independently decodes the two bounds,
+and checks the implementation, independent spec, boundary tests, adversarial
+review and pending human legal review. All 10 checks and the unittest passed;
+`lake build JapanTaxLaw.InheritanceGiftTaxRateBracket10M15MTests` passed.
+
+This local source audit does not itself create a CI-bound kernel attestation.
+The module-filtered evidence generator reports zero attested units for this
+module; after queue regeneration this exact unit remains `NOT_STARTED` with
+`no source location evidence`. Human legal review also remains pending. This
+bracket is only a model slice; no status is claimed for the full gift-tax
+calculation, Article 21-7, or Japanese tax law generally.
+
+## Evidence-pipeline adversarial correction (2026-12-08)
+
+The evidence generator exposed two deficiencies in the prior proof package:
+the earlier spec reused implementation boundary constants, and the test module
+did not contain numeric examples for the bounds. The spec now declares its own
+two boundary constants, and tests kernel-decide both bounds and adjacent values
+directly. The independent-review file is also available at the module-specific
+filename the evidence generator recognizes. The generator must be rerun after
+the changed spec/test hashes receive a fresh kernel attestation; human legal
+review remains pending.
