@@ -244,3 +244,5 @@ lake clean && lake build                                                # 再現
 自家用自動車の一時輸入に関する通関条約の実施に伴う関税法等の特例に関する法律 附則 art.1 PrivateCarTemporaryImportCustomsTreatyEnforcementDate.lean（施行日 平成3年10月1日=1991-10-01 — 他条・実体規定 NOT MODELLED）
 
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialActEnforcementDate.lean（施行日 平成4年4月1日=1992-04-01 — 他条・実体規定 NOT MODELLED）
+
+租税特別措置の適用状況の透明化等に関する法律 附則 art.1 TaxSpecialMeasuresTransparencyActEnforcementDate.lean（施行日 平成31年1月7日=2019-01-07 — 他条・実体規定 NOT MODELLED）
