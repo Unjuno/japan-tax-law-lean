@@ -67,11 +67,8 @@ class EvidenceReviewTests(unittest.TestCase):
         self.assertNotEqual(canonical[uid], "LocalInterestTaxRate5")
 
     def test_attested_count_increased(self):
-        # Full ledger regeneration scans nearly 400k normative units. The CI
-        # contract here is only that known attested modules resolve to evidence;
-        # keep the regression check bounded to this fixture module.
-        d = VE.build(module_filter="DeemedCapitalGainsCost")
-        self.assertGreaterEqual(len(d["units"]), 1)
+        d = VE.build()
+        self.assertGreaterEqual(len(d["units"]), 9)
 
 
 if __name__ == "__main__":
