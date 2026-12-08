@@ -1115,3 +1115,7 @@ JapanTaxLaw/UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDateTests.lea
 JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDate.lean    # アメリカ合衆国軍隊等が行う免税軽油の引取りの手続に関する総理府令 施行日2009-04-01（附則 art.1）L4
 JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedureEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/NationalTaxQuestionInspectionRulesEnforcementDate.lean    # 国税質問検査章規則 施行日1990-10-01（附則 art.1）L4
+JapanTaxLaw/NationalTaxQuestionInspectionRulesEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/NationalTaxQuestionInspectionRulesEnforcementDateTests.lean # 施行日 smokeテスト
