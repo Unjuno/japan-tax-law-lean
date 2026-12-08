@@ -1143,3 +1143,22 @@ JapanTaxLaw/TaxSpecialMeasuresTransparencyActEnforcementDateTests.lean # 施行�
 JapanTaxLaw/MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDate.lean    # 明治三十二年発行の英貨公債を償還する等のため発行する外貨公債に関する特別措置法に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 施行日2015-04-01（附則 art.1）L4
 JapanTaxLaw/MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/UnForcesIncomeTaxSpecialCabinetOrderEnforcementDate.lean    # 日本国における国際連合の軍隊の地位に関する協定の実施に伴う所得税法等の臨時特例に関する法律施行令 施行日2009-04-01（附則 art.1）L4
+JapanTaxLaw/UnForcesIncomeTaxSpecialCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/UnForcesIncomeTaxSpecialCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/UnForcesLocalTaxSpecialActEnforcementDate.lean    # 日本国における国際連合の軍隊の地位に関する協定の実施に伴う地方税法の臨時特例に関する法律 施行日2019-04-01（附則 art.1）L4
+JapanTaxLaw/UnForcesLocalTaxSpecialActEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/UnForcesLocalTaxSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/UsForcesNationalTaxGeneralSpecialActEnforcementDate.lean    # 日本国とアメリカ合衆国との間の相互協力及び安全保障条約第六条に基づく施設及び区域並びに日本国における合衆国軍隊の地位に関する協定の実施に伴う国税通則法等の臨時特例に関する法律 施行日2001-04-01（附則 art.1）L4
+JapanTaxLaw/UsForcesNationalTaxGeneralSpecialActEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/UsForcesNationalTaxGeneralSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
+JapanTaxLaw/InternationalTouristTaxEnforcementDate.lean    # 国際観光旅客税法施行令 施行日2019-01-07（附則 art.1）L4
+JapanTaxLaw/InternationalTouristTaxEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/InternationalTouristTaxEnforcementDateTests.lean # 同上 退行テスト
+
+JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDate.lean    # 貿易保険法に規定する法人税に係る課税の特例に関する省令 施行日2022-04-01（附則 art.1）L4
+JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDateTests.lean # 施行日 smokeテスト
