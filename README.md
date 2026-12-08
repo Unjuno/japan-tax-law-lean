@@ -1135,3 +1135,7 @@ JapanTaxLaw/PrivateCarTemporaryImportCustomsTreatyEnforcementDateTests.lean # �
 JapanTaxLaw/TaxTreatyImplementationSpecialActEnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1992-04-01（附則 art.1）L4
 JapanTaxLaw/TaxTreatyImplementationSpecialActEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxTreatyImplementationSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxSpecialMeasuresTransparencyActEnforcementDate.lean    # 租税特別措置の適用状況の透明化等に関する法律 施行日2019-01-07（附則 art.1）L4
+JapanTaxLaw/TaxSpecialMeasuresTransparencyActEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxSpecialMeasuresTransparencyActEnforcementDateTests.lean # 施行日 smokeテスト
