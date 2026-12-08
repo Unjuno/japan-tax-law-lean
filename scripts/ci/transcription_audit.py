@@ -5637,6 +5637,11 @@ def checks():
            "337CO0000000227", "file", None,
            ["国内不動産の価額の合計額の占める割合が百分の五十以上である法人の株式"])
 
+    # 相互主義非課税法施行令 art. 17(2)(1) — DiscountBondShareholderRefundArt17Para2Item1.lean
+    yield ("相互主義非課税法施行令 art. 17(2)(1)（株主等対象償還差益の期間対応還付額）↔ DiscountBondShareholderRefundArt17Para2Item1.lean",
+           "337CO0000000227", "file", None,
+           ["株主等対象償還差益に対する所得税の額", "当該株主等対象償還差益に係る期間対応差益"])
+
     # 租税特別措置法施行令 art. 25の18の3 — TransferPriceAtMost120.lean (120%以下)
     yield ("租税特別措置法施行令 art. 25_18_3（移転価格120%以下）↔ TransferPriceAtMost120.lean",
            "332CO0000000043", "file", None,
