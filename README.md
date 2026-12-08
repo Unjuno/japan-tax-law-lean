@@ -1158,3 +1158,7 @@ JapanTaxLaw/UsForcesNationalTaxGeneralSpecialActEnforcementDateTests.lean # 施�
 JapanTaxLaw/InternationalTouristTaxEnforcementDate.lean    # 国際観光旅客税法施行令 施行日2019-01-07（附則 art.1）L4
 JapanTaxLaw/InternationalTouristTaxEnforcementDateSpec.lean # 同上 独立定式
 JapanTaxLaw/InternationalTouristTaxEnforcementDateTests.lean # 同上 退行テスト
+
+JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDate.lean    # 貿易保険法に規定する法人税に係る課税の特例に関する省令 施行日2022-04-01（附則 art.1）L4
+JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDateTests.lean # 施行日 smokeテスト
