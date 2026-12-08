@@ -248,3 +248,5 @@ lake clean && lake build                                                # 再現
 租税特別措置の適用状況の透明化等に関する法律 附則 art.1 TaxSpecialMeasuresTransparencyActEnforcementDate.lean（施行日 平成31年1月7日=2019-01-07 — 他条・実体規定 NOT MODELLED）
 
 明治三十二年発行の英貨公債を償還する等のため発行する外貨公債に関する特別措置法に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令 附則 art.1 MeijiSterlingBondNonTaxableExclusionCabinetOrderEnforcementDate.lean（施行日 平成27年4月1日=2015-04-01 — 他条・実体規定 NOT MODELLED）
+
+日本国における国際連合の軍隊の地位に関する協定の実施に伴う所得税法等の臨時特例に関する法律施行令 附則 art.1 UnForcesIncomeTaxSpecialCabinetOrderEnforcementDate.lean（施行日 平成21年4月1日=2009-04-01 — 他条・実体規定 NOT MODELLED）
