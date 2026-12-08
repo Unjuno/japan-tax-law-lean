@@ -3772,6 +3772,19 @@
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[6]/Article:87/Article#87/Paragraph#3/Item#1/ItemSentence/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/Employee300Tests.lean sha256=50d91ea2fa91b5fa73b94f639f79880f012ed76e0d1c3a6a6cec3897cc1c9630 (11 kernel-decided examples)"
     },
+    "NORM|2cc2b71f6487afef706bd73f035592c54b770d10dd57e7cddbd9e5f4f51f8588": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 17 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=332CO0000000043_20261101_507CO0000000127 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/GiftLand3000sqm.lean sha256=dfe9ba1c060166bd5d21828c5c75fbdc3aa1a1a5c47273a6d09d29f61c16117f",
+      "independent_spec": "JapanTaxLaw/GiftLand3000sqmSpec.lean sha256=243e389a5a902831d28a5a565a2304a85a7f62e4be2ecc246d45ce64789b911d (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48041602716: commit 62ccd0a8d3157783624d23b4b2d09ce69028c862, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [3000] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"3000\": [\"三千\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/332CO0000000043_20261101_507CO0000000127.law.json#LawBody[3]/MainProvision/MainProvision[4]/Article:40_23/Article#40_23/Paragraph#1/Item#1/ItemSentence/Sentence#1 sha256=d0ad21a838fd3d2a3b107a001b91a31ee00c267dc776bcd608b0ef018cf5494d (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/GiftLand3000sqmTests.lean sha256=f5586bfcb567d751fc55aa53e6dccfa12f0e14044115bf5a19186173238bbe04 (17 kernel-decided examples)"
+    },
     "NORM|2ccc78a751feb8bb3f498e18ba350d1074ab6107e6666e921a34fed7ec7cfd45": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 7 kernel-decided examples covering boundary inputs",
