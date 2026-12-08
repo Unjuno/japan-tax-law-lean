@@ -29,7 +29,7 @@ Byte fidelity: all statutory Japanese strings (title, law number, article captio
 ## Model and proof scope
 
 - Implementation: `JapanTaxLaw/InheritanceGiftTaxRateBracket10M15M.lean` — `lowerExclusiveYen=10_000_000`, `upperInclusiveYen=15_000_000`; `inBracket amount := lower < amount ∧ amount ≤ upper`.
-- Independent spec: successor-based half-open form `Nat.succ lower ≤ amount ∧ amount ≤ upper`; `agree_in_bracket` universal & axiom-free.
+- Independent spec: separately declared `specLowerBoundaryYen`/`specUpperBoundaryYen` constants and successor-based form `Nat.succ specLowerBoundaryYen ≤ amount ∧ amount ≤ specUpperBoundaryYen`; `agree_in_bracket` universal & axiom-free.
 - Boundary checks: ¥10,000,000 excluded; ¥10,000,001 and ¥15,000,000 included; ¥15,000,001 excluded.
 - Build: `lake build` → full build success (881 jobs); 5 theorems axiom-free; no `sorryAx`/`Classical.choice`.
 
@@ -39,4 +39,41 @@ Paired tax rate, other brackets, deduction rules, other paragraphs and articles.
 
 ## Adversarial review
 
-Independent findings recorded in `docs/ADVERSARIAL_INHERITANCE_GIFT_BRACKET_10M_15M.md`.
+Independent findings recorded in `docs/ADVERSARIAL_InheritanceGiftTaxRateBracket10M15M.md` (module-specific filename consumed by the evidence generator; the earlier all-caps copy remains for legacy cross-references).
+
+## Exact-source audit and workflow status (2026-12-08)
+
+Added `scripts/ci/source_audit_inheritance_gift_bracket_10m_15m.py` and its
+required regression test. The audit binds the exact normative ID to the current
+2026-04-01 enforced revision and raw SHA-256, checks the exact Article 21-7(1)
+table path and unique verbatim phrase, independently decodes the two bounds,
+and checks the implementation, independent spec, boundary tests, adversarial
+review and pending human legal review. All 10 checks and the unittest passed;
+`lake build JapanTaxLaw.InheritanceGiftTaxRateBracket10M15MTests` passed.
+
+The corrected implementation, spec and tests are bound by
+`data/PROOF_ATTESTATION_SCOPED_InheritanceGiftTaxRateBracket10M15M.json` to
+successful GitHub Actions run 48011346519 at commit
+`bbb948dc9999e70639b2037635c8311e47c6f07d` (full workflow: Lean build,
+reproducibility checks, and Python audit gates). The attestation records the
+exact committed hashes. A module-specific H/T/D/C/U review is also recorded at
+`docs/adversarial/reviews-gift-tax-bracket-10m-15m.md`, which the current
+evidence generator recognizes. Evidence and queue ledgers have been regenerated;
+this exact slice is `FULLY_VERIFIED` on the technical axis. Human legal review
+remains `LEGAL_REVIEW_PENDING`. Current machine queue counts are 396,854
+normative units: 1,442 `FULLY_VERIFIED`, 395,410 `NOT_STARTED`, 2 `BLOCKED`, and
+none `PARTIAL` or `PROVED_SCOPE`. These figures do not mean the national legal-
+review goal is complete. This is only one bracket, not a whole article or full
+gift-tax computation.
+
+## Evidence-pipeline adversarial correction (2026-12-08)
+
+The evidence generator exposed two deficiencies in the prior proof package:
+the earlier spec reused implementation boundary constants, and the test module
+did not contain numeric examples for the bounds. The spec now declares its own
+two boundary constants, and tests kernel-decide both bounds and adjacent values
+directly. The module-specific H/T/D/C/U review is recorded under
+`docs/adversarial/`, which the current generator recognizes. The corrected
+spec/test hashes have a commit-bound attestation from the successful workflow
+run recorded above; evidence and queue status have been regenerated. Human legal
+review remains pending.

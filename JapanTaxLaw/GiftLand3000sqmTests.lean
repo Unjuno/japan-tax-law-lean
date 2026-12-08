@@ -7,16 +7,22 @@ namespace JapanTaxLaw.GiftLand3000sqmTests
 open JapanTaxLaw.GiftLand3000sqm
 open JapanTaxLaw.GiftLand3000sqmSpec
 
-example : hasGiftLand3000 0 = false := by decide
-example : hasGiftLand3000 2999999 = false := by decide
-example : hasGiftLand3000 3000000 = true := by decide
-example : hasGiftLand3000 3000001 = true := by decide
-example : specWithin 2999999 = false := by decide
-example : specWithin 3000000 = true := by decide
-example : specWithin 3000001 = true := by decide
+example : hasGiftLandAtLeast3000SqM 0 = false := by decide
+example : hasGiftLandAtLeast3000SqM 2999 = false := by decide
+example : hasGiftLandAtLeast3000SqM ((299999 : Rat) / 100) = false := by native_decide
+example : hasGiftLandAtLeast3000SqM 3000 = true := by decide
+example : hasGiftLandAtLeast3000SqM ((300001 : Rat) / 100) = true := by native_decide
+example : hasGiftLandAtLeast3000SqM 3001 = true := by decide
+example : specWithin 2999 = false := by decide
+example : specWithin ((299999 : Rat) / 100) = false := by native_decide
+example : specWithin 3000 = true := by decide
+example : specWithin ((300001 : Rat) / 100) = true := by native_decide
+example : specWithin 3001 = true := by decide
 example : agree 0 := agree_thm 0
-example : agree 2999999 := agree_thm 2999999
-example : agree 3000000 := agree_thm 3000000
-example : agree 3000001 := agree_thm 3000001
+example : agree 2999 := agree_thm 2999
+example : agree ((299999 : Rat) / 100) := agree_thm _
+example : agree 3000 := agree_thm 3000
+example : agree ((300001 : Rat) / 100) := agree_thm _
+example : agree 3001 := agree_thm 3001
 
 end JapanTaxLaw.GiftLand3000sqmTests

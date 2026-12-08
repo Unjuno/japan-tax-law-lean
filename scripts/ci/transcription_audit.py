@@ -4412,7 +4412,7 @@ def checks():
            ["赤色、緑色及び青色の階調がそれぞれ二百五十六階調以上で読み取るものであること。"])
 
     # 敷地の面積 三千平方メートル以上 — GiftLand3000sqm.lean
-    yield ("租税特別措置法施行令 art. 40_23（敷地の面積 三千平方メートル以上）↔ GiftLand3000sqm.lean (giftLandFloor3000 3000000)",
+    yield ("租税特別措置法施行令 art. 40_23（敷地の面積 三千平方メートル以上）↔ GiftLand3000sqm.lean (giftLandFloorSqM 3000)",
            "332CO0000000043",
            "file", None,
            ["当該建築物の敷地の面積が三千平方メートル以上であること。"])
