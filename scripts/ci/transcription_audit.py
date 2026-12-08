@@ -142,8 +142,13 @@ def checks():
             "前項の規定は、同項に定める税率より低い税率を定める法令の規定の適用を妨げない。"])
 
     # PetroleumGasRefundAmount — 石油ガス税法施行規則 art.12(3)(1)
-    yield ("石油ガス税法施行規則 art.12(3)一（領収不能金額＝重量×税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
+    yield ("石油ガス税法施行令 art.12(3)一（領収不能金額＝重量×税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
            "341CO0000000005", "article", "第十二条", ["販売代金の領収をすることができなくなつた課税石油ガスの重量（石油ガス税を免除されるものの重量を除く。次号において同じ。）につき"])
+
+    # PetroleumGasPartialRefund — same law/revision, distinct item 2 normative unit.
+    yield ("石油ガス税法施行令 art.12(3)二（販売代金一部領収不能の割合按分額）↔ PetroleumGasPartialRefund.lean",
+           "341CO0000000005", "article", "第十二条",
+           ["販売代金のうちに占める当該領収をすることができなくなつた販売代金の割合を販売代金の領収をすることができなくなつた課税石油ガスの重量に乗じて得た重量につき"])
 
     # DoubtfulReceivableDeduction (restored registered check)
     yield ("DoubtfulReceivableDeduction ↔ DoubtfulReceivableDeduction.lean", "326M50000040055", "article", "第二十二条の三", ["取立不能のおそれのある債権については、事業年度の末日においてその時に取り立てることができないと見込まれる額を控除しなければならない。"])
