@@ -41,12 +41,15 @@ constants; direct kernel-decided examples cover below, at and above the lower
 bound and at/above the upper bound. A correctly named copy of this review is
 provided for the generator's module-specific lookup. After these repairs the
 diagnostic reports independent spec and review true, with three boundary
-categories. Kernel attestation is currently false because the changed spec and
-test hashes are not in the prior attestation. Human legal review remains
-pending.
+categories. The corrected implementation/spec/tests are bound to successful
+GitHub Actions run 48011346519 at commit
+`bbb948dc9999e70639b2037635c8311e47c6f07d` by
+`data/PROOF_ATTESTATION_SCOPED_InheritanceGiftTaxRateBracket10M15M.json`.
+Human legal review remains pending.
 
 H/T/D/C/U: H = independent spec and boundary coverage must be separately
 established; T = evidence-generator module diagnostic; D = initial diagnostic
 found both missing, subsequent diagnostic passes both; C = this validates
-technical evidence only, not statutory legal correctness; U = new CI-bound
-kernel attestation and human legal review remain open.
+technical evidence only, not statutory legal correctness; U = regenerate
+verification evidence/queue with the scoped attestation and complete human legal
+review.

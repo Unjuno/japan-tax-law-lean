@@ -51,12 +51,16 @@ and checks the implementation, independent spec, boundary tests, adversarial
 review and pending human legal review. All 10 checks and the unittest passed;
 `lake build JapanTaxLaw.InheritanceGiftTaxRateBracket10M15MTests` passed.
 
-This local source audit does not itself create a CI-bound kernel attestation.
-The module-filtered evidence generator reports zero attested units for this
-module; after queue regeneration this exact unit remains `NOT_STARTED` with
-`no source location evidence`. Human legal review also remains pending. This
-bracket is only a model slice; no status is claimed for the full gift-tax
-calculation, Article 21-7, or Japanese tax law generally.
+The corrected implementation, spec and tests are bound by
+`data/PROOF_ATTESTATION_SCOPED_InheritanceGiftTaxRateBracket10M15M.json` to
+successful GitHub Actions run 48011346519 at commit
+`bbb948dc9999e70639b2037635c8311e47c6f07d` (full workflow: Lean build,
+reproducibility checks, and Python audit gates). The attestation records the
+exact committed hashes. The evidence generator and queue still need to be
+regenerated with this scoped attestation present before assigning this unit a
+verification-state count. Human legal review remains pending. This bracket is
+only a model slice; no status is claimed for the full gift-tax calculation,
+Article 21-7, or Japanese tax law generally.
 
 ## Evidence-pipeline adversarial correction (2026-12-08)
 
@@ -65,6 +69,7 @@ the earlier spec reused implementation boundary constants, and the test module
 did not contain numeric examples for the bounds. The spec now declares its own
 two boundary constants, and tests kernel-decide both bounds and adjacent values
 directly. The independent-review file is also available at the module-specific
-filename the evidence generator recognizes. The generator must be rerun after
-the changed spec/test hashes receive a fresh kernel attestation; human legal
+filename the evidence generator recognizes. The corrected spec/test hashes now
+have a commit-bound attestation from the successful workflow run recorded above;
+regenerate evidence and queue status before counting this unit. Human legal
 review remains pending.
