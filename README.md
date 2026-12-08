@@ -1131,3 +1131,7 @@ JapanTaxLaw/IntlReconstructionBondExclusionCabinetOrderEnforcementDateTests.lean
 JapanTaxLaw/PrivateCarTemporaryImportCustomsTreatyEnforcementDate.lean    # 自家用自動車の一時輸入に関する通関条約の実施に伴う関税法等の特例に関する法律 施行日1991-10-01（附則 art.1）L4
 JapanTaxLaw/PrivateCarTemporaryImportCustomsTreatyEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/PrivateCarTemporaryImportCustomsTreatyEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialActEnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1992-04-01（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialActEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
