@@ -1099,3 +1099,7 @@ JapanTaxLaw/IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDateTests.lean 
 JapanTaxLaw/AntiDumpingDutyCabinetOrderEnforcementDate.lean    # 不当廉売関税等に関する政令 施行日2001-01-06（附則 art.1）L4
 JapanTaxLaw/AntiDumpingDutyCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/AntiDumpingDutyCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/CorporateSpecialTaxRuleEnforcementDate.lean    # 法人特別税法施行規則 施行日2003-01-06（附則 art.1）L4
+JapanTaxLaw/CorporateSpecialTaxRuleEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/CorporateSpecialTaxRuleEnforcementDateTests.lean # 施行日 smokeテスト

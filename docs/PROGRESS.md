@@ -226,3 +226,5 @@ lake clean && lake build                                                # 再現
 所得税法等の一部を改正する法律附則第百十九条の二の規定による経過措置を定める政令 附則 art.1 IncomeTaxAmendmentTransitionalCabinetOrderEnforcementDate.lean（施行日 平成21年4月1日=2009-04-01 — 他条・実体規定 NOT MODELLED）
 
 不当廉売関税等に関する政令 附則 art.1 AntiDumpingDutyCabinetOrderEnforcementDate.lean（施行日 平成13年1月6日=2001-01-06 — 他条・実体規定 NOT MODELLED）
+
+法人特別税法施行規則 附則 art.1 CorporateSpecialTaxRuleEnforcementDate.lean（施行日 平成15年1月6日=2003-01-06 — 他条・実体規定 NOT MODELLED）
