@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 236 | 327 | 72.17% |
+| laws with >=1 pinned literal check | 237 | 327 | 72.48% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 903 | n/a | n/a |
+| pinned literal checks | 904 | n/a | n/a |
 | distinct article pins | 255 | 42584 | 0.60% |
-| pinned Lean modules (cross-law) | 1480 | n/a | n/a |
+| pinned Lean modules (cross-law) | 1481 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1716 |
+| unpinned Lean modules (not counted as verified) | 1718 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -87,7 +87,7 @@ evidence of absence of defects.
 
 | axis | count |
 |---|---:|
-| adversarial review sessions recorded | 164 |
+| adversarial review sessions recorded | 165 |
 
 These are machine-based independent cross-checks by a separate review
 agent, NOT human legal review and NOT a count of fully reviewed articles.
@@ -185,6 +185,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `337M50000040028` 国税通則法施行規則
 - `337M50000040031` 国税徴収法施行規則
 - `338CO0000000122` 外貨公債の発行に関する法律に基づく外貨債の利子の非課税等に関する規定の適用を受けない者の範囲を定める政令
+- `339AC0000000101` 自家用自動車の一時輸入に関する通関条約の実施に伴う関税法等の特例に関する法律
 - `339CO0000000182` 自家用自動車の一時輸入に関する通関条約の実施に伴う関税法等の特例に関する法律施行令
 - `340AC0000000033` 所得税法
 - `340AC0000000034` 法人税法
