@@ -19,6 +19,8 @@ REPO = Path(__file__).resolve().parents[2]
 GATE_RESULTS = REPO / "build" / "gate_results.json"
 
 GATES = [
+    ("Petroleum Gas Tax Order Article 12(3)(1) exact source audit", ["python", "scripts/ci/source_audit_petroleum_gas_refund_amount.py"], ["scripts/ci/source_audit_petroleum_gas_refund_amount.py", "data/INVENTORY.json", "data/raw/341CO0000000005_20250401_507CO0000000006.law.json", "JapanTaxLaw/PetroleumGasRefundAmount.lean", "JapanTaxLaw/PetroleumGasRefundAmountSpec.lean", "JapanTaxLaw/PetroleumGasRefundAmountTests.lean", "docs/adversarial/reviews-petroleum-gas-refund-amount.md"]),
+    ("Petroleum Gas Tax Order Article 12(3)(1) source-audit tests", ["python", "-m", "unittest", "scripts.tests.test_source_audit_petroleum_gas_refund_amount", "-v"], ["scripts/tests/test_source_audit_petroleum_gas_refund_amount.py", "scripts/ci/source_audit_petroleum_gas_refund_amount.py"]),
     ("Petroleum Gas Tax Order Article 12(3)(2) exact source audit", ["python", "scripts/ci/source_audit_petroleum_gas_partial_refund.py"], ["scripts/ci/source_audit_petroleum_gas_partial_refund.py", "data/INVENTORY.json", "data/raw/341CO0000000005_20250401_507CO0000000006.law.json", "JapanTaxLaw/PetroleumGasPartialRefund.lean", "JapanTaxLaw/PetroleumGasPartialRefundSpec.lean", "JapanTaxLaw/PetroleumGasPartialRefundTests.lean", "docs/adversarial/reviews-petroleum-gas-partial-refund.md"]),
     ("Petroleum Gas Tax Order Article 12(3)(2) source-audit tests", ["python", "-m", "unittest", "scripts.tests.test_source_audit_petroleum_gas_partial_refund", "-v"], ["scripts/tests/test_source_audit_petroleum_gas_partial_refund.py", "scripts/ci/source_audit_petroleum_gas_partial_refund.py"]),
     ("Customs Tariff Act Article 3(1) exact source audit", ["python", "scripts/ci/source_audit_customs_duty_tax_base.py"], ["scripts/ci/source_audit_customs_duty_tax_base.py", "data/INVENTORY.json", "data/raw/143AC0000000054_20260601_508AC0000000005.law.json", "JapanTaxLaw/CustomsDutyTaxBase.lean", "JapanTaxLaw/CustomsDutyTaxBaseSpec.lean", "JapanTaxLaw/CustomsDutyTaxBaseTests.lean", "docs/adversarial/reviews-customs-duty-tax-base.md"]),
@@ -103,6 +105,8 @@ GATES = [
 # SKIP is never PASS for these.  The queue/completion machinery is the first
 # execution task of the directive and must exist on every branch.
 REQUIRED_GATES = {
+    "Petroleum Gas Tax Order Article 12(3)(1) exact source audit",
+    "Petroleum Gas Tax Order Article 12(3)(1) source-audit tests",
     "Petroleum Gas Tax Order Article 12(3)(2) exact source audit",
     "Petroleum Gas Tax Order Article 12(3)(2) source-audit tests",
     "Customs Tariff Act Article 3(1) exact source audit",

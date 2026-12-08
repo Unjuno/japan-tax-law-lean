@@ -142,8 +142,9 @@ def checks():
             "前項の規定は、同項に定める税率より低い税率を定める法令の規定の適用を妨げない。"])
 
     # PetroleumGasRefundAmount — 石油ガス税法施行規則 art.12(3)(1)
-    yield ("石油ガス税法施行令 art.12(3)一（領収不能金額＝重量×税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
-           "341CO0000000005", "article", "第十二条", ["販売代金の領収をすることができなくなつた課税石油ガスの重量（石油ガス税を免除されるものの重量を除く。次号において同じ。）につき"])
+    yield ("石油ガス税法施行令 art.12(3)(1)（領収不能金額＝重量×搬出日税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
+           "341CO0000000005", "article", "第十二条",
+           ["販売代金の領収をすることができなくなつた課税石油ガスの重量（石油ガス税を免除されるものの重量を除く。次号において同じ。）につき、当該課税石油ガスを石油ガスの充てん場から移出した日において適用された石油ガス税の税率により計算した金額（当該金額のうち、他の法律の規定により控除又は還付を受ける石油ガス税額に相当する金額を除く。同号において同じ。）"])
 
     # PetroleumGasPartialRefund — same law/revision, distinct item 2 normative unit.
     yield ("石油ガス税法施行令 art.12(3)二（販売代金一部領収不能の割合按分額）↔ PetroleumGasPartialRefund.lean",
