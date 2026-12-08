@@ -1103,3 +1103,7 @@ JapanTaxLaw/AntiDumpingDutyCabinetOrderEnforcementDateTests.lean # 施行日 smo
 JapanTaxLaw/CorporateSpecialTaxRuleEnforcementDate.lean    # 法人特別税法施行規則 施行日2003-01-06（附則 art.1）L4
 JapanTaxLaw/CorporateSpecialTaxRuleEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/CorporateSpecialTaxRuleEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/LocalGasolineTaxCabinetOrderEnforcementDate.lean    # 地方揮発油税法施行令 施行日2009-04-01（附則 art.1）L4
+JapanTaxLaw/LocalGasolineTaxCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/LocalGasolineTaxCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト

@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 230
+- with >=1 pinned literal check (semantic model): 231
 - with recorded human legal review: 0
 
 ## All laws
@@ -67,7 +67,7 @@ a completion flag.
 | `330AC0000000037` | 輸入品に対する内国消費税の徴収等に関する法律 | 330AC0000000037_20260401_508AC0000000012 | CurrentEnforced | YES | ok | 163 | YES (1) | NO |
 | `330CO0000000100` | 輸入品に対する内国消費税の徴収等に関する法律施行令 | 330CO0000000100_20250401_506CO0000000372 | CurrentEnforced | YES | ok | 132 | YES (1) | NO |
 | `330AC0000000104` | 地方揮発油税法 | 330AC0000000104_20260401_508AC0000000012 | CurrentEnforced | YES | ok | 74 | YES (4) | NO |
-| `330CO0000000151` | 地方揮発油税法施行令 | 330CO0000000151_20241001_506CO0000000148 | CurrentEnforced | YES | ok | 14 | NO (0) | NO |
+| `330CO0000000151` | 地方揮発油税法施行令 | 330CO0000000151_20241001_506CO0000000148 | CurrentEnforced | YES | ok | 14 | YES (1) | NO |
 | `330AC0000000113` | 地方揮発油譲与税法 | 330AC0000000113_20190401_431AC0000000002 | CurrentEnforced | YES | ok | 52 | YES (1) | NO |
 | `330CO0000000237` | 関税定率法第五条の規定による便益関税の適用に関する政令 | 330CO0000000237_20250401_507CO0000000141 | CurrentEnforced | YES | ok | 81 | YES (1) | NO |
 | `331M50000002007` | 地方揮発油譲与税法施行規則 | 331M50000002007_20230401_505M60000008036 | CurrentEnforced | YES | ok | 55 | YES (2) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 544
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 545
