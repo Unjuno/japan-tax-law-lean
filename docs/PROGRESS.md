@@ -230,3 +230,5 @@ lake clean && lake build                                                # 再現
 法人特別税法施行規則 附則 art.1 CorporateSpecialTaxRuleEnforcementDate.lean（施行日 平成15年1月6日=2003-01-06 — 他条・実体規定 NOT MODELLED）
 
 地方揮発油税法施行令 附則 art.1 LocalGasolineTaxCabinetOrderEnforcementDate.lean（施行日 平成21年4月1日=2009-04-01 — 他条・実体規定 NOT MODELLED）
+
+日本国とアメリカ合衆国との間の相互防衛援助協定の実施に伴う関税法等の臨時特例に関する法律施行令 附則 art.1 UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDate.lean（施行日 平成13年4月1日=2001-04-01 — 他条・実体規定 NOT MODELLED）

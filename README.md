@@ -1107,3 +1107,7 @@ JapanTaxLaw/CorporateSpecialTaxRuleEnforcementDateTests.lean # 施行日 smoke�
 JapanTaxLaw/LocalGasolineTaxCabinetOrderEnforcementDate.lean    # 地方揮発油税法施行令 施行日2009-04-01（附則 art.1）L4
 JapanTaxLaw/LocalGasolineTaxCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/LocalGasolineTaxCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDate.lean    # 日本国とアメリカ合衆国との間の相互防衛援助協定の実施に伴う関税法等の臨時特例に関する法律施行令 施行日2001-04-01（附則 art.1）L4
+JapanTaxLaw/UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/UsMutualDefenseAssistanceCustomsCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
