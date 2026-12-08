@@ -1155,3 +1155,6 @@ JapanTaxLaw/UnForcesLocalTaxSpecialActEnforcementDateTests.lean # 施行日 smok
 JapanTaxLaw/UsForcesNationalTaxGeneralSpecialActEnforcementDate.lean    # 日本国とアメリカ合衆国との間の相互協力及び安全保障条約第六条に基づく施設及び区域並びに日本国における合衆国軍隊の地位に関する協定の実施に伴う国税通則法等の臨時特例に関する法律 施行日2001-04-01（附則 art.1）L4
 JapanTaxLaw/UsForcesNationalTaxGeneralSpecialActEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/UsForcesNationalTaxGeneralSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
+JapanTaxLaw/InternationalTouristTaxEnforcementDate.lean    # 国際観光旅客税法施行令 施行日2019-01-07（附則 art.1）L4
+JapanTaxLaw/InternationalTouristTaxEnforcementDateSpec.lean # 同上 独立定式
+JapanTaxLaw/InternationalTouristTaxEnforcementDateTests.lean # 同上 退行テスト

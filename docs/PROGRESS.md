@@ -254,3 +254,4 @@ lake clean && lake build                                                # 再現
 日本国における国際連合の軍隊の地位に関する協定の実施に伴う地方税法の臨時特例に関する法律 附則 art.1 UnForcesLocalTaxSpecialActEnforcementDate.lean（施行日 平成31年4月1日=2019-04-01 — 他条・実体規定 NOT MODELLED）
 
 日本国とアメリカ合衆国との間の相互協力及び安全保障条約第六条に基づく施設及び区域並びに日本国における合衆国軍隊の地位に関する協定の実施に伴う国税通則法等の臨時特例に関する法律 附則 art.1 UsForcesNationalTaxGeneralSpecialActEnforcementDate.lean（施行日 平成13年4月1日=2001-04-01 — 他条・実体規定 NOT MODELLED）
+国際観光旅客税法施行令 附則 art.1 InternationalTouristTaxEnforcementDate.lean（施行日 平成31年1月7日=2019-01-07 — 他条・実体規定 NOT MODELLED）
