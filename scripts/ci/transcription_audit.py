@@ -156,6 +156,13 @@ def checks():
     # FifthWheelGrossWeight (restored registered check)
     yield ("FifthWheelGrossWeight ↔ FifthWheelGrossWeight.lean", "346CO0000000275", "article", "第五条", ["その自動車検査証に記録される車両総重量から第五輪荷重を控除し牽けん引重量を加えた重量"])
 
+    # TreatyEntityMemberApplication.lean — two distinct Article 2(4) member-filing units.
+    yield ("租税条約認定省令 art.2(4)（構成員間通知・共同申請と他構成員のみなし提出）↔ TreatyEntityMemberApplication.lean",
+           "416M60000040025", "article", "第二条", [
+               "通知を受けた事項を併せて記載した構成員認定申請書を第一項の規定に基づき提出することができる。",
+               "この場合において、当該他の全ての構成員については、その者が支払を受ける当該相手国団体等に係る相手国団体所得等につき構成員認定申請書の提出があったものとみなす。",
+           ])
+
     # ShipProvisionalRateReduction (restored registered check)
     yield ("ShipProvisionalRateReduction ↔ ShipProvisionalRateReduction.lean", "342AC0000000035", "article", "第十七条", ["同号（二）の税率欄に掲げる割合から千分の四を控除した割合とする"])
 
