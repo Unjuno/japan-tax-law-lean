@@ -158,6 +158,8 @@ def main() -> int:
         evidence = json.loads(EVIDENCE_PATH.read_text(encoding="utf-8")).get("units", {})
     tasks = build_tasks(inv)
     state, notes = core.merge_state(state, tasks)
+    status_transitions: dict[str, int] = {}
+    changed_units: list[tuple[str, str, str]] = []
     for task in tasks:
         uid = task["normative_id"]
         saved = state["units"].get(uid, {})
@@ -174,6 +176,11 @@ def main() -> int:
         # Record a history event when it changes so the audit trail survives a
         # regeneration and a session restart.
         saved_status = saved.get("status", core.STATUS_NOT_STARTED)
+        if saved_status != derived:
+            key = f"{saved_status}->{derived}"
+            status_transitions[key] = status_transitions.get(key, 0) + 1
+            if len(changed_units) < 40:
+                changed_units.append((uid, saved_status, derived))
         rec = state["units"].setdefault(uid, core.default_state(uid))
         # Keep the durable state ledger aligned with the evidence-derived queue.
         # Otherwise a successful queue regeneration can persist FULLY_VERIFIED
@@ -188,6 +195,9 @@ def main() -> int:
                 "event": "status_changed", "from": saved_status, "to": derived,
             })
     counts = {s: sum(1 for t in tasks if t["status"] == s) for s in core.STATUS_VALUES}
+    if status_transitions:
+        print("task-queue status transitions:", json.dumps(status_transitions, sort_keys=True))
+        print("task-queue changed unit samples:", json.dumps(changed_units, ensure_ascii=False))
     payload = {
         "tool": "scripts/ci/task_queue.py",
         "schema": "normative-unit-queue-v3",

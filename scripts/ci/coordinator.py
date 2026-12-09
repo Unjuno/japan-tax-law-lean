@@ -256,6 +256,9 @@ def main() -> int:
             old = committed.get("assignments", [])
             new = data.get("assignments", [])
             print("assignment counts: committed=%d generated=%d" % (len(old), len(new)))
+            print("generated assignment sample:", json.dumps(
+                [{k: a.get(k) for k in ("normative_id", "law_id", "article", "role", "status")}
+                 for a in new], ensure_ascii=False))
             for i, (a, b) in enumerate(zip(old, new)):
                 fields = [k for k in set(a) | set(b) if a.get(k) != b.get(k)]
                 if fields:
