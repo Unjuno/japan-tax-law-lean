@@ -120,13 +120,27 @@ def build() -> str:
     # `tasks`. Reading only the legacy key silently reported all zeros.
     tasks = q.get("units", q.get("tasks", []))
     live_counts = Counter(t.get("status", "NOT_STARTED") for t in tasks)
+    # A coordinator or local mini-check may not have generated the enormous,
+    # ignored queue file. In that case, derive the national headline from the
+    # durable state ledger (which task_queue.py keeps evidence-synchronized)
+    # and the committed total. Never turn a missing build artifact into 0.
+    state_ledger = _load(REPO / "data" / "task_state.json") or {}
+    state_units = state_ledger.get("units", {})
+    state_counts = Counter(v.get("status", "NOT_STARTED")
+                           for v in state_units.values())
     committed_counts = committed_queue_counts()
     # The committed document is authoritative for the real ~397k-unit queue.
     # Synthetic/test queues and early partial generations must not inherit its
     # totals (a 1-unit fixture must report 1 unit, not the published headline).
-    use_committed = bool(committed_counts
-                         and committed_counts.get("TOTAL") == len(tasks))
-    counts = Counter(committed_counts) if use_committed else live_counts
+    use_committed = bool(committed_counts and committed_counts.get("TOTAL"))
+    if tasks and committed_counts and committed_counts.get("TOTAL") == len(tasks):
+        counts = Counter(committed_counts)
+    elif not tasks and use_committed and sum(state_counts.values()) <= committed_counts["TOTAL"]:
+        counts = state_counts
+        counts["NOT_STARTED"] += committed_counts["TOTAL"] - sum(counts.values())
+    else:
+        use_committed = False
+        counts = live_counts
     evidence_ledger = _load(REPO / "data" / "verification_evidence.json") or {}
     evidence_by_id = evidence_ledger.get("units", {})
     axes = Counter()
@@ -157,13 +171,30 @@ def build() -> str:
             legal = state if isinstance(state, str) else ""
         if legal and legal != "LEGAL_REVIEW_PENDING":
             layers["human_reviewed"] += 1
-    blockers = sum(1 for t in tasks if t.get("blockers"))
-    unhandled = sum(1 for t in tasks if t.get("unhandled_conditions"))
+    if not tasks and state_units:
+        for uid, rec in state_units.items():
+            ev = rec.get("evidence", {}) or evidence_by_id.get(uid, {}) or {}
+            for axis, value in ev.items():
+                if value is True or (isinstance(value, str) and value.strip()):
+                    axes[axis] += 1
+            if any(ev.get(k) for k in ("independent_spec", "implementation", "tests")):
+                layers["partially_formalized"] += 1
+            if ev.get("kernel_proof"):
+                layers["kernel_proved"] += 1
+            if ev.get("source_correspondence_audit"):
+                layers["source_audited"] += 1
+            legal = rec.get("legal_review", "")
+            if legal and legal != "LEGAL_REVIEW_PENDING":
+                layers["human_reviewed"] += 1
+    blockers = (sum(1 for t in tasks if t.get("blockers")) if tasks else
+                sum(1 for t in state_units.values() if t.get("blockers")))
+    unhandled = (sum(1 for t in tasks if t.get("unhandled_conditions")) if tasks else
+                 sum(1 for t in state_units.values() if t.get("unhandled_conditions")))
     reviews, candidates = human_review_count()
     reg = registered_checks()
 
     complete_units = counts.get("FULLY_VERIFIED", 0)
-    total = (committed_counts or {}).get("TOTAL", len(tasks)) if use_committed else len(tasks)
+    total = committed_counts["TOTAL"] if use_committed else len(tasks)
     # Technical completion is independent of human review (directive §1).
     all_complete = bool(total) and complete_units == total and blockers == 0 \
         and unhandled == 0

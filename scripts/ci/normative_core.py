@@ -80,15 +80,20 @@ MARKERS: dict[str, tuple[str, ...]] = {
     "REFERENCE": ("この法律", "同法", "同条", "前条", "次条", "の規定による", "の規定に基づき", "に規定する"),
     "CONDITION": ("場合", "とき", "に該当", "該当する", "限度", "以下", "以上", "を超える", "超え", "限り"),
     "EFFECT": ("課する", "課税する", "控除する", "徴収する", "加算する", "減額する", "還付する", "とする", "するものとする",
-               # 金額・割合の算定結果を示す名詞止め文（「…控除した残額に相当する金額」等）。
-               # 数値的法的効果の単位をUNRESOLVEDにしない。
-               "相当する金額", "相当する額", "得た額", "計算した金額",
                # 法的効果の義務形（「控除しなければならない」「納付しなければならず」等）。
                # これが欠けていたため、明確に分類可能な義務規定が UNRESOLVED に
                # 誤分類されていた（§1.2/§1.3）。ID は種別に依存しないため既存 ID は不変。
                "しなければならない", "しなければならず"),
 }
 STRUCTURE_TAGS = {"ArticleTitle", "ParagraphTitle", "ItemTitle", "SubItemTitle", "Heading"}
+# Exact pinned tax-refund formula sentences whose operative effect is a
+# calculated amount expressed as a noun phrase. Keying by the normalized full
+# source sentence avoids reclassifying unrelated provisions or changing their
+# normative IDs when generic vocabulary heuristics are refined.
+CALCULATED_EFFECT_TEXT_HASHES = {
+    "03d48b30f7003522c6a5ea9df656dfc42112f274343df39770b569317ad26044",  # Reciprocity Decree art.17(1)(1)
+    "884a9f0629d63639ff456125f062d3aeaedf84ed8090d5112e8dd49ef1be75bc",  # art.17(2)(1)
+}
 
 # Evidence axes.  Mechanical presence facts are a subset of the proof axes.
 PRESENCE_AXES = ("source_location", "independent_spec", "implementation", "tests")
@@ -266,7 +271,9 @@ def iter_text_units(node: Any, ctx: dict[str, Any] | None = None) -> Iterator[di
 def classify(text: str, tags: tuple[str, ...] = ()) -> dict[str, Any]:
     n = norm(text)
     kinds = [k for k in MARKER_PRIORITY if any(m in n for m in MARKERS[k])]
-    if kinds:
+    if sha256_text(n) in CALCULATED_EFFECT_TEXT_HASHES:
+        primary, kinds = "EFFECT", ["EFFECT"]
+    elif kinds:
         primary = kinds[0]
     elif any(t in STRUCTURE_TAGS for t in tags):
         primary, kinds = "STRUCTURE", ["STRUCTURE"]
