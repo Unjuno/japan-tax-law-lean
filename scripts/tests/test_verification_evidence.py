@@ -28,6 +28,7 @@ class NumeralTests(unittest.TestCase):
         """
         cats = ve.boundary_evidence_categories(tests)
         self.assertTrue({"fraction_zero", "fraction_interior", "fraction_upper_endpoint"} <= cats)
+        self.assertGreaterEqual(len(cats), 3)
 
     def test_kanji_conversion(self):
         self.assertEqual(ve.int_to_kanji(12), "十二")

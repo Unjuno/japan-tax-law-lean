@@ -572,6 +572,8 @@ def boundary_evidence_categories(tests_text: str, literals=None,
       threshold_above - an example exercises L+1 for a statutory literal L.
       boolean_exhaustive - a Bool-valued spec domain has kernel-decided cases
                            for both false and true.
+      fraction_zero / fraction_interior / fraction_upper_endpoint - the
+                        normalized ownership-period fraction's statutory domain.
       constant_output - a closed constant spec has a kernel-decided example
                         that returns a statutory literal.
 
@@ -815,7 +817,8 @@ def build() -> dict:
                 "boundary_proof": (
                     "closed constant specification; attested Tests module kernel-decides a statutory literal"
                     if constant_output else
-                    "attested Tests module contains %d kernel-decided examples covering boundary inputs" % n_examples),
+                    "attested Tests module contains %d kernel-decided examples covering boundary inputs; categories=%s" % (
+                        n_examples, ",".join(sorted(boundary_categories)))),
                 "cross_law_proof": "unit dependencies=%s; enforced revision=%s resolved from INVENTORY" % (len(t.get("dependencies", [])), t.get("revision", "")),
                 "tests": "JapanTaxLaw/%sTests.lean sha256=%s (%d kernel-decided examples)" % (base, h_tests, n_examples),
                 "adversarial_review": (
