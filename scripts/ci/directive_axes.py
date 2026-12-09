@@ -356,6 +356,13 @@ def main() -> int:
             changed = True
     if changed:
         print("wrote", OUT_JSON, "and", OUT_MD)
+        print("directive-axis summary:", json.dumps({
+            "units_total": data.get("units_total"),
+            "technical_status_counts": data.get("technical_status_counts"),
+            "axis_totals": data.get("axis_totals"),
+            "scope_counts": data.get("scope_counts"),
+            "legal_review_counts": data.get("legal_review_counts"),
+        }, ensure_ascii=False, sort_keys=True))
         return 1
     print("directive axis ledger matches committed state (deterministic)")
     return 0

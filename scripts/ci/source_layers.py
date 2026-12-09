@@ -286,6 +286,9 @@ def main() -> int:
     else:
         OUT_JSON.write_text(text, encoding="utf-8")
         print("wrote", OUT_JSON)
+        print("source-layer pipeline:", json.dumps(payload.get("verification_pipeline", {}),
+                                                    ensure_ascii=False, sort_keys=True))
+        print("source-layer backlog:", payload.get("backlog", {}).get("task_count"))
         changed = True
 
     lines = [
