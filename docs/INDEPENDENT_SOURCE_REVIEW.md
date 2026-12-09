@@ -1,5 +1,54 @@
 # Independent source-correspondence reviews (module-specific)
 
+### PetroleumGasPartialRefund.lean
+
+- Module: `JapanTaxLaw/PetroleumGasPartialRefund.lean` (+ `Spec`, `Tests`)
+- Law: 石油ガス税法施行令 (law id `341CO0000000005`), revision
+  `341CO0000000005_20250401_507CO0000000006`, Article 12(3)(2)
+- 一次資料: `data/raw/341CO0000000005_20250401_507CO0000000006.law.json`,
+  SHA-256 `54954b7dba3ddb778c336665b32b92ae59384386cc9ce22b6e3c756290b33fc3`.
+
+**独立再抽出.** Pinned Article 12(3) distinguishes total nonreceipt (item 1)
+from partial nonreceipt (item 2). Item 2 multiplies the nonreceived-sales
+fraction by taxable gas weight and applies the rate effective on removal from
+the filling station. Paragraph 1 separately requires an application, evidence
+of justifiable grounds, and both the relevant sales amount and nonreceived
+amount for partial nonreceipt.
+
+**照合.** The implementation preserves the fraction and rate as exact
+numerator/denominator inputs and models the item 2 multiplication. It does not
+apply rounding. Item 1 expressly excludes tax amounts credited/refunded under
+other laws; item 2 refers to that item 1 amount through 「同号において同じ」 in
+the item 1 parenthetical concerning eligible weight and calculation amount,
+but the exact reach of that cross-reference needs legal interpretation. The
+module currently does not represent the item 1 exclusion; this is a material
+scope limitation and must not be treated as an approved refund amount.
+
+**H (falsifiable).** If the implementation silently capped the sales fraction
+at one, an input of `3/2` would not yield the current diagnostic result
+`42000/4`; that test documents model behavior, not statutory validity.
+
+**T (reproduction).** Re-extract Article 12 from the pinned JSON and run the
+module source audit, Lean Tests module and project CI build.
+
+**D (判定).** PASS only for exact arithmetic on caller-supplied inputs. The
+model does not establish that the fraction is statutory, that the amount is
+legally refundable, or how the item 1 cross-reference affects item 2. The
+updated audit checks application prerequisites and the neighboring exclusion.
+
+**C (competing interpretation).** The parenthetical 「同号において同じ」 can
+be read to carry item 1's tax-credit exclusion into item 2; if so, directly
+using gross weight × rate overstates the amount. This remains unresolved and
+is intentionally not papered over by arithmetic equivalence.
+
+**U (uncertainty).** Ratio construction, eligible-weight derivation, item 1
+credit/refund exclusion reach, rounding, approval procedure, historical rates
+and cross-law interactions remain outside the model. `LEGAL_REVIEW_PENDING`;
+this is not a legal conclusion or whole-article claim.
+
+Reviewed independently by re-extracting the pinned source; no legal opinion
+is asserted.
+
 Each section is produced by an ADVERSARIAL reviewer who did not implement the
 corresponding module. Reviews are recorded with H/T/D/C/U and are separate
 from Lean proof and from human legal review.

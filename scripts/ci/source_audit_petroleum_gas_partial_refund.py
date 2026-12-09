@@ -59,6 +59,7 @@ def audit() -> list[tuple[str, bool]]:
     article_nodes = [n for n in walk(raw.get("law_full_text"))
                      if n.get("tag") == "Article" and str((n.get("attr") or {}).get("Num", "")) == "12"]
     matching = [n for n in article_nodes if SOURCE_FRAGMENT in flat(n)]
+    article_text = flat(article_nodes[0]) if article_nodes else ""
     impl_path = REPO / "JapanTaxLaw/PetroleumGasPartialRefund.lean"
     spec_path = REPO / "JapanTaxLaw/PetroleumGasPartialRefundSpec.lean"
     tests_path = REPO / "JapanTaxLaw/PetroleumGasPartialRefundTests.lean"
@@ -70,6 +71,12 @@ def audit() -> list[tuple[str, bool]]:
             law and law.get("current_revision", {}).get("law_revision_id") == REVISION)),
         ("raw snapshot SHA-256 matches", hashlib.sha256(raw_bytes).hexdigest() == RAW_SHA256),
         ("Article 12(3)(2) exact formula exists in official text", bool(matching)),
+        ("Article 12(3)(1) carries an explicit other-law credit exclusion that item 2 does not repeat", bool(
+            "他の法律の規定により控除又は還付を受ける石油ガス税額に相当する金額を除く" in article_text
+            and "同号において同じ" in article_text)),
+        ("Article 12(1) application requires grounds and both sales figures for partial nonreceipt", bool(
+            "正当な理由があることを証する書類" in article_text
+            and "当該販売代金及び当該領収をすることができなくなつた販売代金" in article_text)),
         ("normative unit id, task text and structural path match", bool(
             task and task.get("source_path") == SOURCE_PATH and task.get("text") == SOURCE_FRAGMENT
             and UNIT_ID in impl and SOURCE_PATH in impl)),
@@ -78,8 +85,8 @@ def audit() -> list[tuple[str, bool]]:
         ("model uses the shipment-date rate as supplied and introduces no rounding", all(
             x in impl for x in ("ExactTaxRate", "rate.denominator", "caller-established", "adds no rounding"))),
         ("independent specification checks factorized amount", "implementation_matches_spec" in spec),
-        ("tests cover half, full, zero recovery and generic bridge", all(
-            x in tests for x in ("⟨14000, 4⟩", "⟨14000, 2⟩", "⟨0, 2⟩", "implementation_matches_spec"))),
+        ("tests cover half, full, zero, over-one diagnostic, zero weight and generic bridge", all(
+            x in tests for x in ("⟨14000, 4⟩", "⟨14000, 2⟩", "⟨0, 2⟩", "⟨42000, 4⟩", "partialRefund 0", "implementation_matches_spec"))),
         ("approval, rate history and item 1 are explicitly out of scope", all(
             x in impl for x in ("does not model item 1", "application procedure", "caller-established"))),
     ]
