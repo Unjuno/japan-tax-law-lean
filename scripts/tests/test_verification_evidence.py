@@ -20,6 +20,15 @@ ve = load()
 
 
 class NumeralTests(unittest.TestCase):
+    def test_discount_bond_fraction_domain_boundaries(self):
+        tests = """
+        example : refundAmount 20 100 40 1 2 proof proof proof = x := by decide
+        example : refundAmount 20 100 40 1 1 proof proof proof = x := by decide
+        example : refundAmount 20 100 40 0 3 proof proof proof = x := by decide
+        """
+        cats = ve.boundary_evidence_categories(tests)
+        self.assertTrue({"fraction_zero", "fraction_interior", "fraction_upper_endpoint"} <= cats)
+
     def test_kanji_conversion(self):
         self.assertEqual(ve.int_to_kanji(12), "十二")
         self.assertEqual(ve.int_to_kanji(2_900_000), "二百九十万")

@@ -624,6 +624,18 @@ def boundary_evidence_categories(tests_text: str, literals=None,
                 cats.add("threshold_at")
             if L + 1 in inputs:
                 cats.add("threshold_above")
+    # The refund formula's final two Nat arguments are the already-normalized
+    # ownership-period fraction.  Its statutory domain is [0, 1], so test
+    # evidence must exercise zero, an interior fraction, and the capped upper
+    # endpoint.  Recognize only explicit refundAmount applications.
+    for match in re.finditer(r"\brefundAmount\s+\d[\d_]*\s+\d[\d_]*\s+\d[\d_]*\s+(\d[\d_]*)\s+(\d[\d_]*)", body):
+        p, d = (int(x.replace("_", "")) for x in match.groups())
+        if d > 0 and p == 0:
+            cats.add("fraction_zero")
+        elif d > 0 and 0 < p < d:
+            cats.add("fraction_interior")
+        elif d > 0 and p == d:
+            cats.add("fraction_upper_endpoint")
     if boolean_domain_complete and bool_cases == {"false", "true"}:
         cats.add("boolean_exhaustive")
     return cats
