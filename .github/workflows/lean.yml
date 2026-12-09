@@ -59,3 +59,21 @@ jobs:
           python-version: '3.12'
       - name: Python audit gates (present-branch execution, honest skips)
         run: python3 scripts/ci/run_python_gates.py
+
+      - name: Preserve regenerated national ledgers on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-national-ledgers
+          path: |
+            data/task_state.json
+            data/verification_evidence.json
+            data/DIRECTIVE_AXES.json
+            data/COORDINATOR_STATE.json
+            data/SOURCE_LAYERS.json
+            docs/TASK_QUEUE.md
+            docs/DIRECTIVE_AXES.md
+            docs/COORDINATOR_STATE.md
+            docs/SOURCE_LAYERS.md
+          if-no-files-found: warn
+          retention-days: 3
