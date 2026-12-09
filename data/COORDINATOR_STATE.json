@@ -4,10 +4,10 @@
     {
       "article": "17",
       "checklist": [
-        "re-extract the needle independently from the pinned article/cell, not the whole text",
-        "record H/T/D/C/U in a module-specific adversarial review file",
-        "check conditions, exceptions, rounding, periods and enforcement date separately",
-        "this is a mechanical review, never a human legal approval"
+        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
+        "implement the pinned clause as a separate Lean module",
+        "record pinned law id / revision / scoped article and exact needle in both headers",
+        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
       ],
       "claim_owner": "",
       "dependencies": [],
@@ -15,11 +15,23 @@
       "law_id": "337CO0000000227",
       "legal_review": "LEGAL_REVIEW_PENDING",
       "normative_id": "NORM|857ab8c306d7ae9ad2e825d1d617e06563534be93f268bcf28d4ce9a52f39fe4",
-      "remaining_axes": [],
+      "remaining_axes": [
+        "source_location",
+        "decomposition_audit",
+        "source_correspondence_audit",
+        "independent_spec",
+        "implementation",
+        "kernel_proof",
+        "proof_scope",
+        "boundary_proof",
+        "cross_law_proof",
+        "tests",
+        "adversarial_review"
+      ],
       "revision": "337CO0000000227_20260401_508CO0000000083",
-      "role": "CHALLENGE",
+      "role": "FORMALIZE",
       "scope": "FULL_ARTICLE",
-      "status": "PROVED_SCOPE",
+      "status": "NOT_STARTED",
       "unhandled_conditions": []
     },
     {
@@ -596,8 +608,8 @@
       "status_counts": {
         "BLOCKED": 2,
         "FULLY_VERIFIED": 1441,
-        "NOT_STARTED": 395378,
-        "PROVED_SCOPE": 33
+        "NOT_STARTED": 395379,
+        "PROVED_SCOPE": 32
       }
     },
     {
@@ -614,11 +626,11 @@
     {
       "assignments_by_role": {
         "CHALLENGE": [
-          "NORM|857ab8c306d7ae9ad2e825d1d617e06563534be93f268bcf28d4ce9a52f39fe4",
           "NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7",
           "NORM|34a573f53421262fb9326c5c32576f2fca6484ced306c8bed76190fd5c4f2cc5"
         ],
         "FORMALIZE": [
+          "NORM|857ab8c306d7ae9ad2e825d1d617e06563534be93f268bcf28d4ce9a52f39fe4",
           "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
           "NORM|a11280c637a5ae6f1fc4d92f686be23e45f97cdb3ab9664aca6828809dedc5a3",
           "NORM|e793442266061792ae29f7d03fc7f6faf2411db2a225e54af596fd94ca5d2c95",
