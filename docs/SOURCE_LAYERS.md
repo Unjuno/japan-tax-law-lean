@@ -25,8 +25,8 @@ layer is never folded into the statutory ledger.
 
 - normative_units_total: 396854
 - fully_verified_units: 1441
-- proved_scope_units: 32
-- not_started_units: 395379
+- proved_scope_units: 33
+- not_started_units: 395378
 - blocked_units: 2
 - human_legal_reviews: 0
 

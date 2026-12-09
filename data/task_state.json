@@ -31365,6 +31365,44 @@
       "unhandled_conditions": [],
       "unit_id": "NORM|856c263d19f7b8229cbbff5649334773f28e6a2d4b97e21a6e1d10c3b0f10b22"
     },
+    "NORM|857ab8c306d7ae9ad2e825d1d617e06563534be93f268bcf28d4ce9a52f39fe4": {
+      "artifacts": {
+        "adversarial_review": "",
+        "implementation": "",
+        "kernel_proof": "",
+        "source_audit": "",
+        "source_pin": "",
+        "spec": "",
+        "tests": ""
+      },
+      "blockers": [],
+      "evidence": {
+        "adversarial_review": "",
+        "boundary_proof": "attested Tests module contains 4 kernel-decided examples covering boundary inputs",
+        "cross_law_proof": "unit dependencies=0; enforced revision=337CO0000000227_20260401_508CO0000000083 resolved from INVENTORY",
+        "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+        "implementation": "JapanTaxLaw/DiscountBondShareholderRefundArt17Para2Item1.lean sha256=57796cd08a98a03edcb31d5ed844c9fca423b723010555236dadcd5e3ca8576d",
+        "independent_spec": "JapanTaxLaw/DiscountBondShareholderRefundArt17Para2Item1Spec.lean sha256=cd6255729aa6e95ecd878ee3daac0be2c09a12cfa507ea615628915252572de4 (defines spec* without implementation constants)",
+        "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48202604583: commit dcc040bf98e4a26778fe25e9aaa6f45a9d8df2a1, build/axiom job success, 3 module hashes re-verified",
+        "proof_scope": "basis=spec numerals / rate ratio in clause; constants [10] used by kernel-checked impl + independent spec",
+        "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"]}; statutory rate = 1/10; needles scoped",
+        "source_location": "data/raw/337CO0000000227_20260401_508CO0000000083.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:17/Article#17/Paragraph#2/Item#1/ItemSentence/Column#2/Sentence#1 sha256=3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f (verbatim unit text located in scoped article)",
+        "tests": "JapanTaxLaw/DiscountBondShareholderRefundArt17Para2Item1Tests.lean sha256=b840934716aad5271b88d9bd23f46f93f2d5296e71e8e82eb86d3ad94ecb6490 (4 kernel-decided examples)"
+      },
+      "history": [
+        {
+          "event": "status_changed",
+          "from": "NOT_STARTED",
+          "to": "PROVED_SCOPE"
+        }
+      ],
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "owner": "",
+      "source_digest": "3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f",
+      "status": "PROVED_SCOPE",
+      "unhandled_conditions": [],
+      "unit_id": "NORM|857ab8c306d7ae9ad2e825d1d617e06563534be93f268bcf28d4ce9a52f39fe4"
+    },
     "NORM|858e9336d064be5184e29344c4264969a7b873186bc242ed3df6bde2687eebc2": {
       "artifacts": {
         "adversarial_review": "",

@@ -11,9 +11,9 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 | axis | achieved units | remaining units |
 |---|---:|---:|
 | SOURCE_ACQUIRED | 1474 | 395380 |
-| VERSION_PINNED | 1379 | 395475 |
-| STRUCTURE_IDENTIFIED | 0 | 396854 |
-| NORM_DECOMPOSED | 0 | 396854 |
+| VERSION_PINNED | 1474 | 395380 |
+| STRUCTURE_IDENTIFIED | 1468 | 395386 |
+| NORM_DECOMPOSED | 1473 | 395381 |
 | NORMS_FORMALIZED | 1474 | 395380 |
 | SPEC_IMPL_CORRESPONDENCE | 1474 | 395380 |
 | BOUNDARY_CHECKED | 1474 | 395380 |
@@ -25,14 +25,14 @@ Conditions, exceptions, effects, delegations, periods, amounts,
 rounding and enforcement dates are recorded in independent fields
 (data/DIRECTIVE_AXES.json), never merged into one generic blob.
 
-- conditions: 0 units
-- exceptions: 0 units
-- effects: 0 units
-- delegations: 0 units
-- periods: 0 units
-- amounts: 0 units
-- rounding: 0 units
-- enforcement_dates: 0 units
+- conditions: 1181 units
+- exceptions: 256 units
+- effects: 464 units
+- delegations: 243 units
+- periods: 155 units
+- amounts: 351 units
+- rounding: 29 units
+- enforcement_dates: 33 units
 
 ## Reading this ledger
 
