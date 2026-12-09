@@ -70,6 +70,11 @@ class DecompositionTests(unittest.TestCase):
         self.assertEqual(cls["kind"], core.UNRESOLVED)
         self.assertTrue(cls["unhandled_conditions"])
 
+    def test_calculated_tax_amount_effect_is_classified(self):
+        cls = core.classify("計算した金額を控除した残額に相当する金額")
+        self.assertEqual(cls["kind"], "EFFECT")
+        self.assertFalse(cls["unhandled_conditions"])
+
 
 class DependencyTests(unittest.TestCase):
     def test_name_article_and_enforced_version(self):

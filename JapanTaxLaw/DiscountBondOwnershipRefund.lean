@@ -3,7 +3,7 @@
 
 Sources (pinned): law `337CO0000000227`, revision
 `337CO0000000227_20260401_508CO0000000083` (2026-04-01).
-Normative unit: `NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68`.
+Normative unit: `NORM|fe0ea01879b05abaf39acfcd891a21c202430972e229850e99b58a3c33101125`.
 Exact formula fragment: 「当該償還差益に対する源泉徴収による所得税の額に
 当該外国居住者等の当該割引債に係る所有期間割合を乗じて計算した金額から
 期間対応差益…に百分の十の税率を乗じて計算した金額を控除した残額」

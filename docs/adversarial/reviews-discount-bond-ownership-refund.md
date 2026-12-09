@@ -6,7 +6,7 @@ Status: arithmetic model and source audit prepared; **LEGAL_REVIEW_PENDING**.
 
 - Law: `337CO0000000227`, 外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行令.
 - Revision: `337CO0000000227_20260401_508CO0000000083`, effective 2026-04-01.
-- Normative unit: `NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68`.
+- Normative unit: `NORM|fe0ea01879b05abaf39acfcd891a21c202430972e229850e99b58a3c33101125`.
 - Source path: `LawBody[3]/MainProvision/MainProvision[0]/Article:17/Article#17/Paragraph#1/Item#1/ItemSentence/Column#2/Sentence#1`.
 - Raw snapshot SHA-256: `3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f`.
 

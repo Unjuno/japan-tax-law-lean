@@ -89,3 +89,8 @@ documented scope boundary, not a rate error.
 conditions are outside this slice. Human legal review remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
+
+
+### DiscountBondOwnershipRefund.lean
+
+独立再抽出・一次資料照合: `data/raw/337CO0000000227_20260401_508CO0000000083.law.json` の SHA-256 と現行改正を照合し、外国居住者等所得相互免除法施行令17条1項1号の一意な構造パスから全文式を独立抽出した。転記監査判定: FOUND。H/T/D/C/U: H=固定スナップショットSHA-256、T=17条1項1号の構造パス、D=一意の原文断片、C=全文式とモデル対応一致、U=所有期間割合の導出・適格性・徴収制限・端数処理は本モデルの範囲外。これはコード・一次資料の独立照合記録であり、法律専門家による法的意見ではない。`LEGAL_REVIEW_PENDING`。

@@ -5,7 +5,7 @@ Status: implementation author self-review only; **independent adversarial review
 ## Source pin
 
 - Law: `337CO0000000227`, revision `337CO0000000227_20260401_508CO0000000083`.
-- Normative unit: `NORM|bc1fb2521cda4cadd7f707a4ec31354a1f83d8ccc219e4502cb5cc0aae0fe26f`.
+- Normative unit: `NORM|857ab8c306d7ae9ad2e825d1d617e06563534be93f268bcf28d4ce9a52f39fe4`.
 - Source path: `LawBody[3]/MainProvision/MainProvision[0]/Article:17/Article#17/Paragraph#2/Item#1/ItemSentence/Column#2/Sentence#1`.
 - Raw SHA-256: `3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f`.
 

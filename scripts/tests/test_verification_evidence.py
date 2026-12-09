@@ -239,7 +239,17 @@ class LedgerTests(unittest.TestCase):
             for axis in axes:
                 self.assertIsInstance(ev.get(axis), str)
                 if owned in str(ev.get("source_correspondence_audit", "")):
-                    self.assertGreater(len(ev[axis]), 10, (uid, axis))
+                    if axis == "adversarial_review" and not ev[axis]:
+                        # Technical evidence without a separate reviewer is
+                        # retained, but normative_core must cap it at PROVED_SCOPE.
+                        import sys
+                        sys.path.insert(0, str(CI))
+                        import normative_core as core
+                        unit = {"id": uid, "blockers": [], "unhandled_conditions": []}
+                        status, _ = core.derive_status(unit, ev)
+                        self.assertEqual(status, core.STATUS_PROVED_SCOPE)
+                    else:
+                        self.assertGreater(len(ev[axis]), 10, (uid, axis))
 
 
 if __name__ == "__main__":
