@@ -13,7 +13,7 @@ obligations being complete. SKIP is never counted as PASS.
 - SKIP: 0
 - required gates SKIPped: 0
 - gate results commit: (none)
-- current HEAD commit: dcc040bf98e4a26778fe25e9aaa6f45a9d8df2a1
+- current HEAD commit: 0103077cf45646cd076ecf5ae574446af8fbc566
 - results bound to this commit: False
 - registered checks all green: False
 
@@ -41,8 +41,8 @@ obligations being complete. SKIP is never counted as PASS.
 | layer | units | denominator |
 |---|---:|---:|
 | all targets (generated normative units) | 396854 | 396854 |
-| acquired (pinned source file + SHA-256) | 0 | 396854 |
-| decomposed (exact reconstruction + unique ids) | 0 | 396854 |
+| acquired (pinned source file + SHA-256) | 1487 | 396854 |
+| decomposed (exact reconstruction + unique ids) | 1487 | 396854 |
 | partially formalized (spec / impl / tests evidence) | 1487 | 396854 |
 | kernel proved (CI-attested proof evidence) | 1487 | 396854 |
 | source-audited (原文 correspondence evidence) | 1487 | 396854 |

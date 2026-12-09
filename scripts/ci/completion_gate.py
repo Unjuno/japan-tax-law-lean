@@ -171,7 +171,7 @@ def build() -> str:
             legal = state if isinstance(state, str) else ""
         if legal and legal != "LEGAL_REVIEW_PENDING":
             layers["human_reviewed"] += 1
-    if not tasks and state_units:
+    if state_units:
         for uid, rec in state_units.items():
             ev = rec.get("evidence", {}) or evidence_by_id.get(uid, {}) or {}
             for axis, value in ev.items():
@@ -179,6 +179,10 @@ def build() -> str:
                     axes[axis] += 1
             if any(ev.get(k) for k in ("independent_spec", "implementation", "tests")):
                 layers["partially_formalized"] += 1
+            if ev.get("source_location"):
+                layers["acquired"] += 1
+            if ev.get("decomposition_audit"):
+                layers["decomposed"] += 1
             if ev.get("kernel_proof"):
                 layers["kernel_proved"] += 1
             if ev.get("source_correspondence_audit"):
