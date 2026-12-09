@@ -15,10 +15,13 @@ multiply by the foreign corporation's ownership-period fraction, then subtract
 10% of the period-adjusted shareholder-target gain.
 
 The result is represented as an exact signed numerator/positive denominator.
-No rounding is introduced. Total redemption gain, withholding tax, the
-shareholder-target gain, and the ownership-period fraction are caller-established.
-Eligibility under the referenced Act, derivation of those inputs, application
-procedure and legal correctness are not modelled.
+No rounding is introduced. The ownership-period fraction is the normalized
+fraction after applying Article 3(6) of the Tax Treaty Special Measures
+Enforcement Order, including its cap at one; the API requires its numerator to
+be at most its denominator. Total redemption gain, withholding tax, and the
+shareholder-target gain are caller-established. Eligibility under the
+referenced Act, derivation of those inputs, application procedure and legal
+correctness are not modelled.
 -/
 
 namespace JapanTaxLaw.DiscountBondShareholderRefundArt17Para2Item1
@@ -44,15 +47,18 @@ def tenPercentDenominator : Nat := 10
     The two numerator terms are the allocated withholding tax and the 10%
     deduction on period-adjusted shareholder-target gain. -/
 def refundAmount (withheldTax totalGain shareholderGain periodNumerator periodDenominator : Nat)
-    (totalGainPositive : 0 < totalGain) (periodDenominatorPositive : 0 < periodDenominator) : ExactAmount :=
+    (totalGainPositive : 0 < totalGain) (periodDenominatorPositive : 0 < periodDenominator)
+    (_periodFractionAtMostOne : periodNumerator ≤ periodDenominator) : ExactAmount :=
   { numerator := Int.ofNat (tenPercentDenominator * withheldTax * shareholderGain * periodNumerator) -
       Int.ofNat (shareholderGain * periodNumerator * totalGain)
     denominator := tenPercentDenominator * totalGain * periodDenominator
     denominatorPositive := Nat.mul_pos (Nat.mul_pos (by decide) totalGainPositive) periodDenominatorPositive }
 
 theorem refundAmount_numerator (withheldTax totalGain shareholderGain periodNumerator periodDenominator : Nat)
-    (hTotal : 0 < totalGain) (hPeriod : 0 < periodDenominator) :
-    (refundAmount withheldTax totalGain shareholderGain periodNumerator periodDenominator hTotal hPeriod).numerator =
+    (hTotal : 0 < totalGain) (hPeriod : 0 < periodDenominator)
+    (hPeriodFraction : periodNumerator ≤ periodDenominator) :
+    (refundAmount withheldTax totalGain shareholderGain periodNumerator periodDenominator
+      hTotal hPeriod hPeriodFraction).numerator =
       Int.ofNat (10 * withheldTax * shareholderGain * periodNumerator) -
         Int.ofNat (shareholderGain * periodNumerator * totalGain) := rfl
 

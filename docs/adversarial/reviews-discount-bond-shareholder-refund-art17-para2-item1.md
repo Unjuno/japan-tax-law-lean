@@ -1,6 +1,8 @@
 # Discount bond shareholder refund, Article 17(2)(1) — review checkpoint
 
-Status: implementation author self-review only; **independent adversarial review and LEGAL_REVIEW_PENDING**.
+Status: implementation note; a separate mechanical source review is recorded in
+`docs/INDEPENDENT_SOURCE_REVIEW.md`; human legal review remains
+**LEGAL_REVIEW_PENDING**.
 
 ## Source pin
 

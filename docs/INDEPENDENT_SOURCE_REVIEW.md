@@ -50,6 +50,56 @@ Human legal review of the statutory interpretation remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
 
+### DiscountBondShareholderRefundArt17Para2Item1.lean
+
+- Module: `JapanTaxLaw/DiscountBondShareholderRefundArt17Para2Item1.lean`
+  (+ `Spec`, `Tests`)
+- Formula source: `data/raw/337CO0000000227_20260401_508CO0000000083.law.json`,
+  law `337CO0000000227`, Article 17(2)(1), raw SHA-256
+  `3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f`.
+- Ownership-period source: `data/raw/362CO0000000335_20260521_506CO0000000150.law.json`,
+  law `362CO0000000335`, Article 3(5)(6), raw SHA-256
+  `8b21ff78cd78a30af9f90521756b31c40e33d0fd919481bb90822de542421e18`.
+
+**独立再抽出.** Article 17(2)(1) returns the allocated withholding-tax
+amount multiplied by the ownership-period ratio, less 10% of the
+period-adjusted shareholder-target gain. The referenced order's Article 3(5)
+defines that ratio from holding months (or days for short-term public bonds);
+Article 3(6) rounds those month counts and expressly says that when the ratio
+exceeds one it is taken as one. This second-pass source review was performed by
+a reviewer who did not author the original module.
+
+**照合 / 修正.** The original function accepted any `periodNumerator` and
+`periodDenominator`, including `2/1`, so for `withheldTax=100`,
+`totalGain=100`, `shareholderGain=100` it returned 180 instead of the capped
+one-period result 90. The implementation and independent specification now
+require `periodNumerator ≤ periodDenominator`; the API takes the already
+normalized fraction and does not derive month counts. The focused Lean Tests
+module and pinned-source audit check the valid fraction domain and the
+Article 3(6) cap text.
+
+**H (falsifiable).** If a ratio greater than one were still admitted, the
+`2/1` example above would produce 180 rather than the statutory cap's 90.
+
+**T (reproduction).** Re-extract both pinned articles; run
+`lake build JapanTaxLaw.DiscountBondShareholderRefundArt17Para2Item1Tests` and
+`python scripts/ci/source_audit_discount_bond_shareholder_refund_art17_para2_item1.py`.
+
+**D (判定).** PASS for the Article 17(2)(1) formula over an already normalized
+ownership-period fraction. The actual month/day fraction derivation remains a
+separate rule and is not computed by this module.
+
+**C (competing interpretation).** The month-count rounding in Article 3(6)
+can make an uncapped raw ratio exceed one; the text resolves this by capping
+the ratio at one before this formula receives it.
+
+**U (uncertainty).** Article 17(2)(1) eligibility under Act Articles 15(3) and
+18(2), tax and gain input derivation, calendrical month/day counting,
+application procedure and rounding of the final refund are not modelled here.
+`LEGAL_REVIEW_PENDING`; this is not legal advice or a whole-article claim.
+
+Reviewed independently of the original implementer; no legal conclusion is drawn.
+
 ### NonpaymentSurcharge.lean
 
 - Module: `JapanTaxLaw/NonpaymentSurcharge.lean` (+ `Spec`, `Tests`)

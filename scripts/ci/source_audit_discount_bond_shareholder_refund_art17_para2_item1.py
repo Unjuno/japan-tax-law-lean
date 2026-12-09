@@ -15,6 +15,10 @@ LAW_ID = "337CO0000000227"
 REVISION = "337CO0000000227_20260401_508CO0000000083"
 RAW_REL = f"data/raw/{REVISION}.law.json"
 RAW_SHA256 = "3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f"
+PERIOD_LAW_ID = "362CO0000000335"
+PERIOD_REVISION = "362CO0000000335_20260521_506CO0000000150"
+PERIOD_RAW_REL = f"data/raw/{PERIOD_REVISION}.law.json"
+PERIOD_RAW_SHA256 = "8b21ff78cd78a30af9f90521756b31c40e33d0fd919481bb90822de542421e18"
 UNIT_ID = "NORM|857ab8c306d7ae9ad2e825d1d617e06563534be93f268bcf28d4ce9a52f39fe4"
 SOURCE_PATH = "LawBody[3]/MainProvision/MainProvision[0]/Article:17/Article#17/Paragraph#2/Item#1/ItemSentence/Column#2/Sentence#1"
 SOURCE_FRAGMENT = (
@@ -69,6 +73,21 @@ def audit() -> list[tuple[str, bool]]:
     tests = tests_path.read_text(encoding="utf-8") if tests_path.is_file() else ""
     review_path = REPO / "docs/adversarial/reviews-discount-bond-shareholder-refund-art17-para2-item1.md"
     review = review_path.read_text(encoding="utf-8") if review_path.is_file() else ""
+    independent_path = REPO / "docs/INDEPENDENT_SOURCE_REVIEW.md"
+    independent_review = independent_path.read_text(encoding="utf-8") if independent_path.is_file() else ""
+    period_law = next((x for x in inv.get("laws", []) if x.get("law_id") == PERIOD_LAW_ID), {})
+    period_raw_path = REPO / PERIOD_RAW_REL
+    period_raw_ok = False
+    if period_raw_path.is_file():
+        period_raw_bytes = period_raw_path.read_bytes()
+        period_raw = json.loads(period_raw_bytes)
+        period_articles = [n for n in walk(period_raw.get("law_full_text"))
+                           if n.get("tag") == "Article" and str((n.get("attr") or {}).get("Num", "")) == "3"]
+        period_raw_ok = (
+            hashlib.sha256(period_raw_bytes).hexdigest() == PERIOD_RAW_SHA256
+            and any("同項の割合が一を超えるときは、これを一とする" in flat(n)
+                    for n in period_articles)
+        )
     return [
         ("inventory current revision matches the pinned revision", bool(
             law and law.get("current_revision", {}).get("law_revision_id") == REVISION)),
@@ -86,6 +105,21 @@ def audit() -> list[tuple[str, bool]]:
             x in tests for x in ("⟨4000, 2000", "⟨4000, 1000", "⟨0, 3000", "implementation_matches_spec"))),
         ("review checkpoint states remaining human-review limits", all(
             x in review for x in ("LEGAL_REVIEW_PENDING", "caller-established", "period-fraction", "H:", "T:", "D:", "C:", "U:"))),
+        ("current cross-reference revision pins Article 3(6) ownership-fraction cap", bool(
+            period_law
+            and period_law.get("current_revision", {}).get("law_revision_id") == PERIOD_REVISION
+            and period_law.get("raw_snapshot", {}).get("source_sha256", "").lower() == PERIOD_RAW_SHA256
+            and period_raw_ok)),
+        ("refund API requires an already capped ownership-period fraction", all(
+            x in impl for x in ("_periodFractionAtMostOne", "periodNumerator ≤ periodDenominator"))),
+        ("independent specification requires the same lawful fraction domain", all(
+            x in spec for x in ("_hPeriodFraction", "periodNumerator ≤ periodDenominator"))),
+        ("separate H/T/D/C/U review records the Article 3(6) finding", all(
+            x in independent_review for x in (
+                "### DiscountBondShareholderRefundArt17Para2Item1.lean",
+                "Article 3(6)", "2/1", "H (falsifiable)", "T (reproduction)",
+                "D (判定)", "C (competing interpretation)", "U (uncertainty)",
+                "LEGAL_REVIEW_PENDING"))),
     ]
 
 
