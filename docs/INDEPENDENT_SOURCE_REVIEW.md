@@ -1,8 +1,149 @@
 # Independent source-correspondence reviews (module-specific)
 
+### PetroleumGasPartialRefund.lean
+
+- Module: `JapanTaxLaw/PetroleumGasPartialRefund.lean` (+ `Spec`, `Tests`)
+- Law: 石油ガス税法施行令 (law id `341CO0000000005`), revision
+  `341CO0000000005_20250401_507CO0000000006`, Article 12(3)(2)
+- 一次資料: `data/raw/341CO0000000005_20250401_507CO0000000006.law.json`,
+  SHA-256 `54954b7dba3ddb778c336665b32b92ae59384386cc9ce22b6e3c756290b33fc3`.
+
+**独立再抽出.** Pinned Article 12(3) distinguishes total nonreceipt (item 1)
+from partial nonreceipt (item 2). Item 2 multiplies the nonreceived-sales
+fraction by taxable gas weight and applies the rate effective on removal from
+the filling station. Paragraph 1 separately requires an application, evidence
+of justifiable grounds, and both the relevant sales amount and nonreceived
+amount for partial nonreceipt.
+
+**照合.** The implementation preserves the fraction and rate as exact
+numerator/denominator inputs and models the item 2 multiplication. It does not
+apply rounding. Item 1 expressly excludes tax amounts credited/refunded under
+other laws; item 2 refers to that item 1 amount through 「同号において同じ」 in
+the item 1 parenthetical concerning eligible weight and calculation amount,
+but the exact reach of that cross-reference needs legal interpretation. The
+module currently does not represent the item 1 exclusion; this is a material
+scope limitation and must not be treated as an approved refund amount.
+
+**H (falsifiable).** If the implementation silently capped the sales fraction
+at one, an input of `3/2` would not yield the current diagnostic result
+`42000/4`; that test documents model behavior, not statutory validity.
+
+**T (reproduction).** Re-extract Article 12 from the pinned JSON and run the
+module source audit, Lean Tests module and project CI build.
+
+**D (判定).** PASS only for exact arithmetic on caller-supplied inputs. The
+model does not establish that the fraction is statutory, that the amount is
+legally refundable, or how the item 1 cross-reference affects item 2. The
+updated audit checks application prerequisites and the neighboring exclusion.
+
+**C (competing interpretation).** The parenthetical 「同号において同じ」 can
+be read to carry item 1's tax-credit exclusion into item 2; if so, directly
+using gross weight × rate overstates the amount. This remains unresolved and
+is intentionally not papered over by arithmetic equivalence.
+
+**U (uncertainty).** Ratio construction, eligible-weight derivation, item 1
+credit/refund exclusion reach, rounding, approval procedure, historical rates
+and cross-law interactions remain outside the model. `LEGAL_REVIEW_PENDING`;
+this is not a legal conclusion or whole-article claim.
+
+Reviewed independently by re-extracting the pinned source; no legal opinion
+is asserted.
+
 Each section is produced by an ADVERSARIAL reviewer who did not implement the
 corresponding module. Reviews are recorded with H/T/D/C/U and are separate
 from Lean proof and from human legal review.
+
+### NationalTaxAppealsBranchDeputyAppointmentDelegation.lean
+
+- Module: `JapanTaxLaw/NationalTaxAppealsBranchDeputyAppointmentDelegation.lean`
+  (+ `Spec`, `Tests`)
+- Law: 国税不服審判所組織令 (`345CO0000000050`), revision
+  `345CO0000000050_20010106_412CO0000000307`, Article 2(1).
+- Pinned source: `data/raw/345CO0000000050_20010106_412CO0000000307.law.json`,
+  SHA-256 `1084c2d40d7dd4535dfdd548819a261dfcf33d50952ab927b2b5db95345cc6da`.
+
+**独立再抽出 (一次資料).** Article 2(1) reads: 「国税不服審判所の支部（以下『支部』
+という。）のうち財務省令で定めるものに、次席国税審判官各一人を置き、
+国税審判官をもつてこれに充てる。」 The source path is the main provision's
+Article 2, Paragraph 1, ParagraphSentence, Sentence 1.
+
+**照合.** The canonical model checks three distinct requirements: the branch
+is ordinance-designated, the deputy count is exactly one, and the post is
+filled with a national tax judge. The independent proposition
+`specCompliant` restates all three; the tests include false cases for each
+condition and kernel-checked implementation/spec equivalence. The duplicate
+`BranchDeputyAppointment` model covers only designation and count, so it is
+explicitly noncanonical for this complete sentence.
+
+**H (falsifiable).** If the qualification predicate were omitted, the input
+`(designated=true, count=1, filledWithNationalTaxJudge=false)` would satisfy
+the model, contradicting 「国税審判官をもつてこれに充てる」; the existing
+negative test rejects that input.
+
+**T (reproduction).** Re-extract the pinned Article 2(1) sentence; run the
+Article 2 transcription audit and build
+`JapanTaxLaw.NationalTaxAppealsBranchDeputyAppointmentDelegationTests`.
+
+**D (判定).** PASS for the Boolean/count relationship expressed by this
+sentence, conditional on caller-supplied ordinance-designation and judge
+qualification facts. This is a scoped code/source result, not a legal
+determination.
+
+**C (competing interpretation).** 「財務省令で定めるもの」 identifies the
+branch set through delegated subordinate legislation; this model does not
+infer that set from the decree itself. Article 2(2)'s deputy duties are a
+separate normative unit and are not represented by this Article 2(1) model.
+
+**U (uncertainty).** The ordinance's current branch list, actual appointment
+records, judge qualification facts, procedural rules, and qualified human
+legal review remain outstanding. `LEGAL_REVIEW_PENDING`; no whole-decree or
+legal correctness claim.
+
+Independent pinned-source re-extraction completed by a reviewer other than
+the module implementer; legal review remains pending.
+
+### FifthWheelGrossWeight.lean
+
+- Module: `JapanTaxLaw/FifthWheelGrossWeight.lean` (+ `Spec`, `Tests`).
+- Law: 自動車重量税法施行令 (`346CO0000000275`), revision
+  `346CO0000000275_20230101_504CO0000000195`, Article 5(1).
+- Pinned source: `data/raw/346CO0000000275_20230101_504CO0000000195.law.json`,
+  SHA-256 `6524c51f4b415cae58173ba03786579f38754245b8abcaa38c754c7b395e1c26`.
+- Exact source path: `LawBody[2]/MainProvision/MainProvision[4]/Article:5/Article#5/Paragraph#1/ParagraphSentence/Sentence#1`.
+
+**独立再抽出 (一次資料).** Article 5(1) contains the conditional towing-vehicle
+weight rule: subtract the fifth-wheel load recorded as the maximum payload from
+the vehicle inspection certificate's gross weight, then add towing weight.
+The separate towed-vehicle rule sets its weight to zero under its own stated
+conditions; it is not part of this model.
+
+**照合.** The implementation computes `(recorded - fifthWheel) + towing`
+with natural-number subtraction. The independent spec uses a case split on
+whether the fifth-wheel load exceeds recorded weight, and kernel proof equates
+the two. The pinned-source audit checks revision, hash, exact unit fragment,
+structural path, and complete Article 5(1) sentence; local Lean boundary tests
+cover the subtraction floor and add-back behavior.
+
+**H (falsifiable).** For an established qualifying towing vehicle, the
+computed gross weight is `(recorded gross weight − fifth-wheel load) + towing
+weight`; if the load is at least the recorded weight, the subtraction floors
+at zero before towing weight is added.
+
+**T (reproduction).** Run
+`python scripts/ci/source_audit_fifth_wheel_gross_weight.py` and build
+`JapanTaxLaw.FifthWheelGrossWeightTests`.
+
+**D (判定).** PASS for the conditional arithmetic slice only. The formula does
+not establish the vehicle classification or the underlying statutory facts.
+
+**C (competing interpretation).** The vehicle-category preconditions and the
+separate zero-weight rule for the towed vehicle are independent clauses; this
+module does not infer or subsume them.
+
+**U (uncertainty).** Vehicle classification, recorded towing-weight derivation,
+the fifth-wheel/max-payload equality, other Article 5 rules, downstream tax
+assessment, full project CI, and qualified human legal review remain open.
+`LEGAL_REVIEW_PENDING`; no whole-article or legal-correctness claim.
 
 ### DeemedCapitalGainsCost.lean
 
@@ -50,6 +191,56 @@ Human legal review of the statutory interpretation remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
 
+### DiscountBondShareholderRefundArt17Para2Item1.lean
+
+- Module: `JapanTaxLaw/DiscountBondShareholderRefundArt17Para2Item1.lean`
+  (+ `Spec`, `Tests`)
+- Formula source: `data/raw/337CO0000000227_20260401_508CO0000000083.law.json`,
+  law `337CO0000000227`, Article 17(2)(1), raw SHA-256
+  `3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f`.
+- Ownership-period source: `data/raw/362CO0000000335_20260521_506CO0000000150.law.json`,
+  law `362CO0000000335`, Article 3(5)(6), raw SHA-256
+  `8b21ff78cd78a30af9f90521756b31c40e33d0fd919481bb90822de542421e18`.
+
+**独立再抽出.** Article 17(2)(1) returns the allocated withholding-tax
+amount multiplied by the ownership-period ratio, less 10% of the
+period-adjusted shareholder-target gain. The referenced order's Article 3(5)
+defines that ratio from holding months (or days for short-term public bonds);
+Article 3(6) rounds those month counts and expressly says that when the ratio
+exceeds one it is taken as one. This second-pass source review was performed by
+a reviewer who did not author the original module.
+
+**照合 / 修正.** The original function accepted any `periodNumerator` and
+`periodDenominator`, including `2/1`, so for `withheldTax=100`,
+`totalGain=100`, `shareholderGain=100` it returned 180 instead of the capped
+one-period result 90. The implementation and independent specification now
+require `periodNumerator ≤ periodDenominator`; the API takes the already
+normalized fraction and does not derive month counts. The focused Lean Tests
+module and pinned-source audit check the valid fraction domain and the
+Article 3(6) cap text.
+
+**H (falsifiable).** If a ratio greater than one were still admitted, the
+`2/1` example above would produce 180 rather than the statutory cap's 90.
+
+**T (reproduction).** Re-extract both pinned articles; run
+`lake build JapanTaxLaw.DiscountBondShareholderRefundArt17Para2Item1Tests` and
+`python scripts/ci/source_audit_discount_bond_shareholder_refund_art17_para2_item1.py`.
+
+**D (判定).** PASS for the Article 17(2)(1) formula over an already normalized
+ownership-period fraction. The actual month/day fraction derivation remains a
+separate rule and is not computed by this module.
+
+**C (competing interpretation).** The month-count rounding in Article 3(6)
+can make an uncapped raw ratio exceed one; the text resolves this by capping
+the ratio at one before this formula receives it.
+
+**U (uncertainty).** Article 17(2)(1) eligibility under Act Articles 15(3) and
+18(2), tax and gain input derivation, calendrical month/day counting,
+application procedure and rounding of the final refund are not modelled here.
+`LEGAL_REVIEW_PENDING`; this is not legal advice or a whole-article claim.
+
+Reviewed independently of the original implementer; no legal conclusion is drawn.
+
 ### NonpaymentSurcharge.lean
 
 - Module: `JapanTaxLaw/NonpaymentSurcharge.lean` (+ `Spec`, `Tests`)
@@ -89,3 +280,8 @@ documented scope boundary, not a rate error.
 conditions are outside this slice. Human legal review remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
+
+
+### DiscountBondOwnershipRefund.lean
+
+独立再抽出・一次資料照合: `data/raw/337CO0000000227_20260401_508CO0000000083.law.json` の SHA-256 と現行改正を照合し、外国居住者等所得相互免除法施行令17条1項1号の一意な構造パスから全文式を独立抽出した。転記監査判定: FOUND。H/T/D/C/U: H=固定スナップショットSHA-256、T=17条1項1号の構造パス、D=一意の原文断片、C=全文式とモデル対応一致、U=所有期間割合の導出・適格性・徴収制限・端数処理は本モデルの範囲外。これはコード・一次資料の独立照合記録であり、法律専門家による法的意見ではない。`LEGAL_REVIEW_PENDING`。

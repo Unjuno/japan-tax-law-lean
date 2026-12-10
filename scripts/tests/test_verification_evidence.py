@@ -20,6 +20,16 @@ ve = load()
 
 
 class NumeralTests(unittest.TestCase):
+    def test_discount_bond_fraction_domain_boundaries(self):
+        tests = """
+        example : refundAmount 20 100 40 1 2 proof proof proof = x := by decide
+        example : refundAmount 20 100 40 1 1 proof proof proof = x := by decide
+        example : refundAmount 20 100 40 0 3 proof proof proof = x := by decide
+        """
+        cats = ve.boundary_evidence_categories(tests)
+        self.assertTrue({"fraction_zero", "fraction_interior", "fraction_upper_endpoint"} <= cats)
+        self.assertGreaterEqual(len(cats), 3)
+
     def test_kanji_conversion(self):
         self.assertEqual(ve.int_to_kanji(12), "十二")
         self.assertEqual(ve.int_to_kanji(2_900_000), "二百九十万")
@@ -56,6 +66,66 @@ class NumeralTests(unittest.TestCase):
         def agreeX : Bool := specFull == 99
         """
         self.assertEqual(ve.spec_literals(text), {2_900_000, 12})
+
+    def test_proven_spec_cap_values_count_as_canonical_boundaries(self):
+        spec = """
+        def specFirstCap : Nat := 5 * 10 * 10 * 10 * 10 * 10
+        def specSecondCap : Nat := 3 * 100 * 10 * 10 * 10 * 10
+        theorem spec_caps_verified :
+            specFirstCap = 500000 ∧ specSecondCap = 3000000 := by decide
+        example : f 499999 = false := by decide
+        """
+        literals = ve.spec_literals(spec)
+        self.assertEqual(literals, {3, 5, 10, 100, 500_000, 3_000_000})
+        tests = """
+        example : applies 2999999 = false := by decide
+        example : applies 3000000 = false := by decide
+        example : applies 3000001 = true := by decide
+        example : applies 499999 = false := by decide
+        example : applies 500000 = true := by decide
+        example : applies 500001 = true := by decide
+        """
+        cats = ve.boundary_evidence_categories(tests, literals)
+        self.assertTrue({"threshold_below", "threshold_at", "threshold_above"} <= cats)
+
+    def test_bool_valued_spec_requires_both_cases_for_exhaustive_coverage(self):
+        spec = "def specRate (reduced : Bool) : Nat := if reduced then 8 else 10"
+        self.assertRegex(spec, r"\(\s*\w+\s*:\s*Bool\s*\)")
+        complete = """
+        example : rate false = 10 := by decide
+        example : rate true = 8 := by decide
+        """
+        incomplete = "example : rate true = 8 := by decide"
+        complete_cats = ve.boundary_evidence_categories(
+            complete, {8, 10, 100}, boolean_domain_complete=True)
+        incomplete_cats = ve.boundary_evidence_categories(
+            incomplete, {8, 10, 100}, boolean_domain_complete=True)
+        self.assertIn("boolean_exhaustive", complete_cats)
+        self.assertNotIn("boolean_exhaustive", incomplete_cats)
+
+    def test_closed_constant_spec_can_verify_literal_without_fake_boundary(self):
+        fixed = """
+        def specRateNum : Nat := 90
+        def specRateDen : Nat := 100
+        def specRate : Nat := specRateNum
+        """
+        dynamic = "def specRate (period : Nat) : Nat := period * 90 / 100"
+        self.assertTrue(ve.closed_constant_spec(fixed))
+        self.assertFalse(ve.closed_constant_spec(dynamic))
+        tests = """
+        example : statutoryRate = 90 := by decide
+        example : statutoryRate * rateDen = 90 * 100 := by decide
+        example : statutoryRate > 0 := by decide
+        example : statutoryRate < rateDen := by decide
+        example : statutoryRate + 10 = rateDen := by decide
+        """
+        cats = ve.boundary_evidence_categories(
+            tests, {90, 100}, closed_constant_model=ve.closed_constant_spec(fixed))
+        self.assertIn("constant_output", cats)
+        self.assertNotIn(
+            "constant_output",
+            ve.boundary_evidence_categories(
+                tests, {90, 100}, closed_constant_model=ve.closed_constant_spec(dynamic)))
 
     def test_independent_spec_accepts_both_naming_conventions(self):
         impl = "def full : Nat := 2_900_000\n"
@@ -179,7 +249,17 @@ class LedgerTests(unittest.TestCase):
             for axis in axes:
                 self.assertIsInstance(ev.get(axis), str)
                 if owned in str(ev.get("source_correspondence_audit", "")):
-                    self.assertGreater(len(ev[axis]), 10, (uid, axis))
+                    if axis == "adversarial_review" and not ev[axis]:
+                        # Technical evidence without a separate reviewer is
+                        # retained, but normative_core must cap it at PROVED_SCOPE.
+                        import sys
+                        sys.path.insert(0, str(CI))
+                        import normative_core as core
+                        unit = {"id": uid, "blockers": [], "unhandled_conditions": []}
+                        status, _ = core.derive_status(unit, ev)
+                        self.assertEqual(status, core.STATUS_PROVED_SCOPE)
+                    else:
+                        self.assertGreater(len(ev[axis]), 10, (uid, axis))
 
 
 if __name__ == "__main__":

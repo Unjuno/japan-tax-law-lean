@@ -70,6 +70,15 @@ class DecompositionTests(unittest.TestCase):
         self.assertEqual(cls["kind"], core.UNRESOLVED)
         self.assertTrue(cls["unhandled_conditions"])
 
+    def test_only_pinned_calculated_refund_sentences_use_noun_phrase_effect(self):
+        from scripts.ci.source_audit_discount_bond_ownership_refund import SOURCE_FRAGMENT as item_1
+        from scripts.ci.source_audit_discount_bond_shareholder_refund_art17_para2_item1 import SOURCE_FRAGMENT as item_2
+        for text in (item_1, item_2):
+            cls = core.classify(text)
+            self.assertEqual(cls["kind"], "EFFECT")
+            self.assertFalse(cls["unhandled_conditions"])
+        self.assertEqual(core.classify("計算した金額を控除した残額に相当する金額")["kind"], core.UNRESOLVED)
+
 
 class DependencyTests(unittest.TestCase):
     def test_name_article_and_enforced_version(self):

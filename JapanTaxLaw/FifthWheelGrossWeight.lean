@@ -1,7 +1,7 @@
 import JapanTaxLaw.TaxFinance
 
 /-
-# FifthWheelGrossWeight — 登録免許税法施行規則 art.5(1)（牽引自動車の車両総重量）
+# FifthWheelGrossWeight — 自動車重量税法施行令 art.5(1)（牽引自動車の車両総重量）
 
 Pinned: law 346CO0000000275, revision 346CO0000000275_20230101_504CO0000000195,
 raw `data/raw/346CO0000000275_20230101_504CO0000000195.law.json`, Article 5 §1.
@@ -14,7 +14,8 @@ Variables (`Nat`, unit kg):
   `towing` = 牽けん引重量.
   `grossWeight = (recorded - fifthWheel) + towing` (saturating subtraction first).
 
-Scope: ONLY the arithmetic. The precondition (第五輪荷重 = 最大積載量), the
+Scope: ONLY the arithmetic after the statutory vehicle-category conditions
+have been established. The precondition (第五輪荷重 = 最大積載量), the
 definition of セミトレーラ and 牽けん引重量, and the 被牽けん引自動車 rule are
 NOT MODELLED. No `sorry`, `admit`, `axiom`.
 -/

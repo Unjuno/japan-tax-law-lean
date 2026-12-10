@@ -16,7 +16,7 @@ objective_baseline_date: 2026-11-17 (JST; as stated in the directive)
 | laws in ledger | 327 | 327 | 100.00% |
 | current-enforced (auditable) laws | 324 | 327 | 99.08% |
 | laws with pinned raw snapshot | 325 | 327 | 99.39% |
-| laws with >=1 pinned literal check | 245 | 327 | 74.92% |
+| laws with >=1 pinned literal check | 246 | 327 | 75.23% |
 | unresolved (unenforced) laws | 2 | 327 | 0.61% |
 
 ## Structural sweep axes (denominator = structural units checked)
@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 912 | n/a | n/a |
-| distinct article pins | 255 | 42584 | 0.60% |
-| pinned Lean modules (cross-law) | 1489 | n/a | n/a |
+| pinned literal checks | 916 | n/a | n/a |
+| distinct article pins | 256 | 42584 | 0.60% |
+| pinned Lean modules (cross-law) | 1490 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1734 |
+| unpinned Lean modules (not counted as verified) | 1748 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -296,6 +296,7 @@ any candidate as an anomaly; it is NOT evidence that no defect exists.
 - `415M60000008069` 収入印紙及び自動車重量税印紙の売りさばきに関する省令
 - `415M60000040007` 税関関係法令に係る情報通信技術を活用した行政の推進等に関する省令
 - `415M60000040071` 国税関係法令に係る情報通信技術を活用した行政の推進等に関する省令
+- `416M60000040025` 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律に基づく租税条約に基づく認定に関する省令
 - `417CO0000000035` 経済連携協定に基づく関税割当制度に関する政令
 - `417CO0000000289` 玉軸受等に対して課する報復関税に関する政令
 - `417M60000200012` 経済連携協定に基づく農林水産省の所掌事務に係る物資の関税割当制度に関する省令

@@ -8,6 +8,12 @@ namespace JapanTaxLaw.NationalTaxAppealsBranchDirectory
 example : directoryIsAppendedTable [] [] = true := by decide
 example : directoryIsAppendedTable [] ["x"] = false := by decide
 example : directoryIsAppendedTable ["x"] [] = false := by decide
+
+example : directoryEntries.length = 12 := by decide
+example : directoryEntries.map (fun x => (x.name, x.location, x.jurisdiction)) =
+    specDirectoryEntries.map (fun x => (x.name, x.location, x.jurisdiction)) := agreeDirectoryEntries
+example : directoryEntries[0]! = ⟨"札幌国税不服審判所", "札幌市", "北海道"⟩ := by decide
+example : directoryEntries[11]! = ⟨"国税不服審判所沖縄事務所", "那覇市", "沖縄県"⟩ := by decide
 example : directoryIsAppendedTable ["x"] ["x"] = true := by decide
 example : directoryIsAppendedTable ["x"] ["y"] = false := by decide
 example : directoryIsAppendedTable ["x", "y"] ["x"] = false := by decide

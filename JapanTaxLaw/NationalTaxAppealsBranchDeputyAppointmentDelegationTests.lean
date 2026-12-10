@@ -15,10 +15,10 @@ example : appointedForDesignatedBranch true 0 true = false := zero_deputies
 example : appointedForDesignatedBranch true 2 true = false := two_deputies
 example : appointedForDesignatedBranch true 1 false = false := not_filled_with_national_tax_judge
 
-example : appointedForDesignatedBranch true 1 true = true ↔ SpecCompliant true 1 true := spec_agreement true 1 true
-example : appointedForDesignatedBranch false 1 true = true ↔ SpecCompliant false 1 true := spec_agreement false 1 true
-example : appointedForDesignatedBranch true 0 true = true ↔ SpecCompliant true 0 true := spec_agreement true 0 true
-example : appointedForDesignatedBranch true 2 true = true ↔ SpecCompliant true 2 true := spec_agreement true 2 true
-example : appointedForDesignatedBranch true 1 false = true ↔ SpecCompliant true 1 false := spec_agreement true 1 false
+example : appointedForDesignatedBranch true 1 true = true ↔ specCompliant true 1 true := spec_agreement true 1 true
+example : appointedForDesignatedBranch false 1 true = true ↔ specCompliant false 1 true := spec_agreement false 1 true
+example : appointedForDesignatedBranch true 0 true = true ↔ specCompliant true 0 true := spec_agreement true 0 true
+example : appointedForDesignatedBranch true 2 true = true ↔ specCompliant true 2 true := spec_agreement true 2 true
+example : appointedForDesignatedBranch true 1 false = true ↔ specCompliant true 1 false := spec_agreement true 1 false
 
 end JapanTaxLaw.NationalTaxAppealsBranchDeputyAppointmentDelegation

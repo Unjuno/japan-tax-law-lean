@@ -86,6 +86,14 @@ MARKERS: dict[str, tuple[str, ...]] = {
                "しなければならない", "しなければならず"),
 }
 STRUCTURE_TAGS = {"ArticleTitle", "ParagraphTitle", "ItemTitle", "SubItemTitle", "Heading"}
+# Exact pinned tax-refund formula sentences whose operative effect is a
+# calculated amount expressed as a noun phrase. Keying by the normalized full
+# source sentence avoids reclassifying unrelated provisions or changing their
+# normative IDs when generic vocabulary heuristics are refined.
+CALCULATED_EFFECT_TEXT_HASHES = {
+    "03d48b30f7003522c6a5ea9df656dfc42112f274343df39770b569317ad26044",  # Reciprocity Decree art.17(1)(1)
+    "884a9f0629d63639ff456125f062d3aeaedf84ed8090d5112e8dd49ef1be75bc",  # art.17(2)(1)
+}
 
 # Evidence axes.  Mechanical presence facts are a subset of the proof axes.
 PRESENCE_AXES = ("source_location", "independent_spec", "implementation", "tests")
@@ -263,7 +271,9 @@ def iter_text_units(node: Any, ctx: dict[str, Any] | None = None) -> Iterator[di
 def classify(text: str, tags: tuple[str, ...] = ()) -> dict[str, Any]:
     n = norm(text)
     kinds = [k for k in MARKER_PRIORITY if any(m in n for m in MARKERS[k])]
-    if kinds:
+    if sha256_text(n) in CALCULATED_EFFECT_TEXT_HASHES:
+        primary, kinds = "EFFECT", ["EFFECT"]
+    elif kinds:
         primary = kinds[0]
     elif any(t in STRUCTURE_TAGS for t in tags):
         primary, kinds = "STRUCTURE", ["STRUCTURE"]

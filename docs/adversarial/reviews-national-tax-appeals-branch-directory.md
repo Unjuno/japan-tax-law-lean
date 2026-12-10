@@ -10,10 +10,13 @@ Appended table `LawBody/AppdxTable[0]/TableStruct/Table`, per-cell JSON `data/NA
 ## H — falsifiable hypotheses
 1. `directoryIsAppendedTable directory appendedTable` is true iff `directory = appendedTable`.
 2. `appendedTableSource = "別表"`.
-3. Name/location/jurisdiction are not separately proved equal for concrete branches in this scoped slice.
+3. Exact name/location/jurisdiction strings for all 12 table rows (11 branches plus Okinawa office) are transcribed in implementation and independently repeated in spec; the Lean theorem compares the tuple lists.
 
 ## T — reproducible checks actually run
-- `lake build JapanTaxLaw.NationalTaxAppealsBranchDirectoryTests`.
+- `lake build JapanTaxLaw.NationalTaxAppealsBranchDirectoryTests` passed locally after transcription change.
+- `python scripts/ci/source_audit_national_tax_appeals_branch_directory.py` and its unittest passed locally; 40/40 table cells match pinned raw source.
+- `git diff --check` passed.
+- CI for this new revision has not yet run.
 - `python scripts/ci/transcription_audit.py`.
 - `python scripts/ci/generate_umbrella.py` + `--check`.
 - `python scripts/ci/check_no_sorry.py`.
@@ -29,6 +32,6 @@ Appended table `LawBody/AppdxTable[0]/TableStruct/Table`, per-cell JSON `data/NA
 - `支部` vs `国税不服審判所沖縄事務所` appended row: no claim that every appended-table row is a `支部`; source transcription retained.
 
 ## U — residual uncertainty
-- Concrete `name`, `location`, `jurisdiction` equality for each appended-table cell not separately proved.
+- Table transcription is checked against pinned raw source; human legal review remains pending.
 - Human legal review 0 recorded; appended table source fidelity is not legal correctness.
 - No merge, no REST/GraphQL-green CI, no scoped attestation, no post-merge regeneration/re-measurement at time of writing.

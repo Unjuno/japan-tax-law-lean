@@ -142,14 +142,27 @@ def checks():
             "前項の規定は、同項に定める税率より低い税率を定める法令の規定の適用を妨げない。"])
 
     # PetroleumGasRefundAmount — 石油ガス税法施行規則 art.12(3)(1)
-    yield ("石油ガス税法施行規則 art.12(3)一（領収不能金額＝重量×税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
-           "341CO0000000005", "article", "第十二条", ["販売代金の領収をすることができなくなつた課税石油ガスの重量（石油ガス税を免除されるものの重量を除く。次号において同じ。）につき"])
+    yield ("石油ガス税法施行令 art.12(3)(1)（領収不能金額＝重量×搬出日税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
+           "341CO0000000005", "article", "第十二条",
+           ["販売代金の領収をすることができなくなつた課税石油ガスの重量（石油ガス税を免除されるものの重量を除く。次号において同じ。）につき、当該課税石油ガスを石油ガスの充てん場から移出した日において適用された石油ガス税の税率により計算した金額（当該金額のうち、他の法律の規定により控除又は還付を受ける石油ガス税額に相当する金額を除く。同号において同じ。）"])
+
+    # PetroleumGasPartialRefund — same law/revision, distinct item 2 normative unit.
+    yield ("石油ガス税法施行令 art.12(3)二（販売代金一部領収不能の割合按分額）↔ PetroleumGasPartialRefund.lean",
+           "341CO0000000005", "article", "第十二条",
+           ["販売代金のうちに占める当該領収をすることができなくなつた販売代金の割合を販売代金の領収をすることができなくなつた課税石油ガスの重量に乗じて得た重量につき"])
 
     # DoubtfulReceivableDeduction (restored registered check)
     yield ("DoubtfulReceivableDeduction ↔ DoubtfulReceivableDeduction.lean", "326M50000040055", "article", "第二十二条の三", ["取立不能のおそれのある債権については、事業年度の末日においてその時に取り立てることができないと見込まれる額を控除しなければならない。"])
 
     # FifthWheelGrossWeight (restored registered check)
     yield ("FifthWheelGrossWeight ↔ FifthWheelGrossWeight.lean", "346CO0000000275", "article", "第五条", ["その自動車検査証に記録される車両総重量から第五輪荷重を控除し牽けん引重量を加えた重量"])
+
+    # TreatyEntityMemberApplication.lean — two distinct Article 2(4) member-filing units.
+    yield ("租税条約認定省令 art.2(4)（構成員間通知・共同申請と他構成員のみなし提出）↔ TreatyEntityMemberApplication.lean",
+           "416M60000040025", "article", "第二条", [
+               "通知を受けた事項を併せて記載した構成員認定申請書を第一項の規定に基づき提出することができる。",
+               "この場合において、当該他の全ての構成員については、その者が支払を受ける当該相手国団体等に係る相手国団体所得等につき構成員認定申請書の提出があったものとみなす。",
+           ])
 
     # ShipProvisionalRateReduction (restored registered check)
     yield ("ShipProvisionalRateReduction ↔ ShipProvisionalRateReduction.lean", "342AC0000000035", "article", "第十七条", ["同号（二）の税率欄に掲げる割合から千分の四を控除した割合とする"])
@@ -969,6 +982,12 @@ def checks():
            "143AC0000000054",
            "article", "第六条",
            ["（報復関税等）第六条", "別表の税率による関税のほか、当該貨物の課税価格と同額以下の関税を課することができる", "別表の税率による関税のほか、その貨物の課税価格と同額以下の関税を課することができる", "ただし、前項第一号に規定する紛争解決機関の手続に委ねられるべき場合は、この限りでない"])
+
+    # CustomsDutyTaxBase.lean — Article 3(1) explicitly permits price or quantity as the tax base.
+    yield ("関税定率法 art. 3(1)（関税の課税標準は輸入貨物の価格又は数量、税率は別表）↔ CustomsDutyTaxBase.lean（区分インターフェースのみ。別表税率・品目分類は未モデル化）",
+           "143AC0000000054",
+           "article", "第三条",
+           ["関税は、輸入貨物の価格又は数量を課税標準として課するものとし、その税率は、別表による。"])
 
     # 相続税法 art. 21の13/26/17 — InheritanceMiscRates.lean
     yield ("相続税法 art. 21の13/26/17（相続時精算課税20%・立木評価85%・各相続人税額の課税価格按分）↔ InheritanceMiscRates.lean",
@@ -5617,6 +5636,11 @@ def checks():
     yield ("相互主義非課税法施行令 art. 7（国内不動産50%以上）↔ DomesticRealEstateRatioAtLeast50.lean",
            "337CO0000000227", "file", None,
            ["国内不動産の価額の合計額の占める割合が百分の五十以上である法人の株式"])
+
+    # 相互主義非課税法施行令 art. 17(2)(1) — DiscountBondShareholderRefundArt17Para2Item1.lean
+    yield ("相互主義非課税法施行令 art. 17(2)(1)（株主等対象償還差益の期間対応還付額）↔ DiscountBondShareholderRefundArt17Para2Item1.lean",
+           "337CO0000000227", "file", None,
+           ["株主等対象償還差益に対する所得税の額", "当該株主等対象償還差益に係る期間対応差益"])
 
     # 租税特別措置法施行令 art. 25の18の3 — TransferPriceAtMost120.lean (120%以下)
     yield ("租税特別措置法施行令 art. 25_18_3（移転価格120%以下）↔ TransferPriceAtMost120.lean",

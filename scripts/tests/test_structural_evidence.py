@@ -42,6 +42,13 @@ class ClauseCorrespondenceTests(unittest.TestCase):
         # all literals present but no needle in this clause must fail
         self.assertFalse(ve.clause_correspondence({10, 100, 20}, clause, ["別の条"], scoped)[0])
 
+    def test_exact_one_tenth_rate_matches_percent_ten_wording(self):
+        clause = "百分の十の税率を乗じて計算した金額"
+        self.assertTrue(ve.source_literals_verified({10}, clause))
+
+    def test_one_tenth_without_source_rate_wording_does_not_match(self):
+        self.assertFalse(ve.source_literals_verified({10}, "一定の税率を乗じて計算した金額"))
+
     def test_no_needle_and_no_literals_is_not_source_correspondence(self):
         ok, _ = ve.clause_correspondence(set(), "いずれの needle もない文言。", [])
         self.assertFalse(ok)

@@ -5,8 +5,8 @@ Do not hand-edit. Regenerate with `scripts/ci/audit_evidence_references.py`.
 A document name in an evidence string is not proof that the document
 supports the unit. This audit resolves each reference against the artifact.
 
-- units checked: 1424
-- references resolved: 7024/7024
+- units checked: 1475
+- references resolved: 7247/7247
 - references UNRESOLVED: 0
 - all-complete claimable from references: True
 

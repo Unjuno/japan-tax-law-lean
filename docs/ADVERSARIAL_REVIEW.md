@@ -19057,3 +19057,34 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `172`（`^## .*review`）、Batch FO の存在、Batch FP の不在、ファイル SHA-256 `4f8aeaa3bcc1bb41d36b10c817809c1bdfa1f2b74925f14531a3d8c8395fe916`（2,294,094 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
 - **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 FP-3/FP-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
 - **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
+### DiscountBondOwnershipRefund.lean — Article 17(1)(1)
+
+Status: code-level adversarial checks and source audit are recorded; qualified
+human legal review remains `LEGAL_REVIEW_PENDING`.
+
+Independent source check: independently re-extracted the full formula from the
+pinned official snapshot and compared it with the unique Article 17(1)(1)
+structural path. The exact path, revision, raw SHA-256, formula, and model
+correspondence all match. Decision: source transcription FOUND; the scope limits
+below remain unresolved and require qualified human legal review.
+
+H/T/D/C/U: H = pinned raw snapshot SHA-256; T = exact Article 17(1)(1) path;
+D = source fragment uniquely located; C = exact formula fragment matched;
+U = ownership-ratio derivation, eligibility, collection constraints and
+rounding remain outside this model.
+
+- Pinned law/revision: `337CO0000000227` / `337CO0000000227_20260401_508CO0000000083`.
+- Normative unit: `NORM|fe0ea01879b05abaf39acfcd891a21c202430972e229850e99b58a3c33101125`.
+- Exact source path and snapshot SHA-256 are checked by
+  `scripts/ci/source_audit_discount_bond_ownership_refund.py`.
+- Independent re-extraction: that audit reloads the committed e-Gov raw JSON,
+  checks its SHA-256 and current inventory revision, resolves the exact
+  Article 17(1)(1) unit and structural path, and matches the entire formula
+  fragment against the source text.
+- Adversarial arithmetic checks: `DiscountBondOwnershipRefundTests.lean`
+  kernel-decides full, half and zero ownership cases and checks the generic
+  independent-spec bridge. The exact rational representation does not add a
+  rounding rule.
+- Scope limits: validity/derivation of the ownership ratio, eligibility under
+  incorporated provisions, collection limits and monetary rounding remain
+  outside this slice. No qualified human legal review has been performed.
