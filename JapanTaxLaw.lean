@@ -265,6 +265,9 @@ import JapanTaxLaw.CommutingDistance95Tests
 import JapanTaxLaw.ConditionalApprovalFee
 import JapanTaxLaw.ConditionalApprovalFeeSpec
 import JapanTaxLaw.ConditionalApprovalFeeTests
+import JapanTaxLaw.ConfirmationNoticeRequired
+import JapanTaxLaw.ConfirmationNoticeRequiredSpec
+import JapanTaxLaw.ConfirmationNoticeRequiredTests
 import JapanTaxLaw.ConsolidationCreditLimit
 import JapanTaxLaw.ConsolidationCreditLimitSpec
 import JapanTaxLaw.ConsolidationCreditLimitTests

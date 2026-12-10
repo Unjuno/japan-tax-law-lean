@@ -991,6 +991,17 @@
         120700
       ]
     },
+    "ConfirmationNoticeRequired": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [],
+      "kernel_attested": true,
+      "kernel_decided_examples": 5,
+      "needles_scoped": true,
+      "scoped_article_chars": 2887,
+      "spec_literals": []
+    },
     "ConsolidationCreditLimit": {
       "adversarial_review": true,
       "boundary_examples_found": 3,
@@ -28978,6 +28989,20 @@
           "七十"
         ]
       },
+      "NORM|cbfbf22991d9a8fb5e0ff5c19b476c1335f9323a154fdef83537685d0c0945a8": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 5,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "ConfirmationNoticeRequired",
+        "spec_kanji_in_原文": []
+      },
       "NORM|cc12ce40ce4269071d8297f7d3c8184dcc0107f2fc6ec61f28c7ed9235fc3dd4": {
         "checks": {
           "cross_law": true,
@@ -47068,6 +47093,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"70\": [\"七十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/332M50000040015_20261101_507M60000040026.law.json#LawBody[4]/MainProvision/MainProvision[3]/Article:23_10/Article#23_10/Paragraph#28/Item#1/ItemSentence/Sentence#1 sha256=2e5d3e585b99e15ffb030c8b6fa0dcc6ccf7cc9532924fa5b6438a68cc05767c (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/DeceasedUnder70Tests.lean sha256=7e0ff9d03663ad7a80a71e322a1fdf313eeb0c1a5a746e08d56f86e0e52cbabc (11 kernel-decided examples)"
+    },
+    "NORM|cbfbf22991d9a8fb5e0ff5c19b476c1335f9323a154fdef83537685d0c0945a8": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 5 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=427CO0000000156_20250401_507CO0000000006 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/ConfirmationNoticeRequired.lean sha256=acdbaf00f5baf91e86203a11f08039c505f5cba743fb321162dec5dd3a888365",
+      "independent_spec": "JapanTaxLaw/ConfirmationNoticeRequiredSpec.lean sha256=b5b319c9f047ae38cc082b4433d50b8d0440202355c04fe732a7629881a5b455 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48526073081: commit 32d0e9f3176f54fdbaf4b6de2956f2efee72a4fc, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['第三項の申請書の提出を受けた税務署長は、改正法附']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['第三項の申請書の提出を受けた税務署長は、改正法附']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/427CO0000000156_20250401_507CO0000000006.law.json#LawBody[2]/MainProvision/MainProvision[0]/Article:1/Article#1/Paragraph#5/ParagraphSentence/Sentence#1 sha256=559e34c9935b430ff0f028315988950f81f8d4497e574bc811bc4c890d720c4d (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/ConfirmationNoticeRequiredTests.lean sha256=1f0b528758f6f2ca19d04e51a983ad4c3497e9350eea9bd2a61174e67ca1dc7c (5 kernel-decided examples)"
     },
     "NORM|cc12ce40ce4269071d8297f7d3c8184dcc0107f2fc6ec61f28c7ed9235fc3dd4": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
