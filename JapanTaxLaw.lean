@@ -265,6 +265,9 @@ import JapanTaxLaw.CommutingDistance95Tests
 import JapanTaxLaw.ConditionalApprovalFee
 import JapanTaxLaw.ConditionalApprovalFeeSpec
 import JapanTaxLaw.ConditionalApprovalFeeTests
+import JapanTaxLaw.ConfirmationNoticeRequired
+import JapanTaxLaw.ConfirmationNoticeRequiredSpec
+import JapanTaxLaw.ConfirmationNoticeRequiredTests
 import JapanTaxLaw.ConsolidationCreditLimit
 import JapanTaxLaw.ConsolidationCreditLimitSpec
 import JapanTaxLaw.ConsolidationCreditLimitTests
@@ -3221,6 +3224,3 @@ import JapanTaxLaw.WirePitch165nmTests
 import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15
 import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15Spec
 import JapanTaxLaw.ZincWireCertificateIssuanceDeadline15Tests
-import JapanTaxLaw.ConfirmationNoticeRequired
-import JapanTaxLaw.ConfirmationNoticeRequiredSpec
-import JapanTaxLaw.ConfirmationNoticeRequiredTests
