@@ -102,6 +102,49 @@ legal correctness claim.
 Independent pinned-source re-extraction completed by a reviewer other than
 the module implementer; legal review remains pending.
 
+### FifthWheelGrossWeight.lean
+
+- Module: `JapanTaxLaw/FifthWheelGrossWeight.lean` (+ `Spec`, `Tests`).
+- Law: 自動車重量税法施行令 (`346CO0000000275`), revision
+  `346CO0000000275_20230101_504CO0000000195`, Article 5(1).
+- Pinned source: `data/raw/346CO0000000275_20230101_504CO0000000195.law.json`,
+  SHA-256 `6524c51f4b415cae58173ba03786579f38754245b8abcaa38c754c7b395e1c26`.
+- Exact source path: `LawBody[2]/MainProvision/MainProvision[4]/Article:5/Article#5/Paragraph#1/ParagraphSentence/Sentence#1`.
+
+**独立再抽出 (一次資料).** Article 5(1) contains the conditional towing-vehicle
+weight rule: subtract the fifth-wheel load recorded as the maximum payload from
+the vehicle inspection certificate's gross weight, then add towing weight.
+The separate towed-vehicle rule sets its weight to zero under its own stated
+conditions; it is not part of this model.
+
+**照合.** The implementation computes `(recorded - fifthWheel) + towing`
+with natural-number subtraction. The independent spec uses a case split on
+whether the fifth-wheel load exceeds recorded weight, and kernel proof equates
+the two. The pinned-source audit checks revision, hash, exact unit fragment,
+structural path, and complete Article 5(1) sentence; local Lean boundary tests
+cover the subtraction floor and add-back behavior.
+
+**H (falsifiable).** For an established qualifying towing vehicle, the
+computed gross weight is `(recorded gross weight − fifth-wheel load) + towing
+weight`; if the load is at least the recorded weight, the subtraction floors
+at zero before towing weight is added.
+
+**T (reproduction).** Run
+`python scripts/ci/source_audit_fifth_wheel_gross_weight.py` and build
+`JapanTaxLaw.FifthWheelGrossWeightTests`.
+
+**D (判定).** PASS for the conditional arithmetic slice only. The formula does
+not establish the vehicle classification or the underlying statutory facts.
+
+**C (competing interpretation).** The vehicle-category preconditions and the
+separate zero-weight rule for the towed vehicle are independent clauses; this
+module does not infer or subsume them.
+
+**U (uncertainty).** Vehicle classification, recorded towing-weight derivation,
+the fifth-wheel/max-payload equality, other Article 5 rules, downstream tax
+assessment, full project CI, and qualified human legal review remain open.
+`LEGAL_REVIEW_PENDING`; no whole-article or legal-correctness claim.
+
 ### DeemedCapitalGainsCost.lean
 
 - Module: `JapanTaxLaw/DeemedCapitalGainsCost.lean` (+ `Spec`, `Tests`)
