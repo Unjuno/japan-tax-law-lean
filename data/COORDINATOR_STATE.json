@@ -4,10 +4,10 @@
     {
       "article": "12",
       "checklist": [
-        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
-        "implement the pinned clause as a separate Lean module",
-        "record pinned law id / revision / scoped article and exact needle in both headers",
-        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
+        "re-extract the needle independently from the pinned article/cell, not the whole text",
+        "record H/T/D/C/U in a module-specific adversarial review file",
+        "check conditions, exceptions, rounding, periods and enforcement date separately",
+        "this is a mechanical review, never a human legal approval"
       ],
       "claim_owner": "",
       "dependencies": [],
@@ -15,23 +15,11 @@
       "law_id": "341CO0000000005",
       "legal_review": "LEGAL_REVIEW_PENDING",
       "normative_id": "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
-      "remaining_axes": [
-        "source_location",
-        "decomposition_audit",
-        "source_correspondence_audit",
-        "independent_spec",
-        "implementation",
-        "kernel_proof",
-        "proof_scope",
-        "boundary_proof",
-        "cross_law_proof",
-        "tests",
-        "adversarial_review"
-      ],
+      "remaining_axes": [],
       "revision": "341CO0000000005_20250401_507CO0000000006",
-      "role": "FORMALIZE",
+      "role": "CHALLENGE",
       "scope": "COMPUTABLE_SLICE_ONLY",
-      "status": "NOT_STARTED",
+      "status": "PROVED_SCOPE",
       "unhandled_conditions": [
         "販売代金のうちに占める当該領収をすることができなくなつた販売代金の割合を販売代金の領収をすることができなくなつた課税石油ガスの重量に乗じて得た重量につき、当該課税石油ガスを石油ガスの充てん場から移出した日において適用された石油ガス税の税率により計算した金額"
       ]
@@ -610,8 +598,8 @@
       "status_counts": {
         "BLOCKED": 2,
         "FULLY_VERIFIED": 1442,
-        "NOT_STARTED": 395378,
-        "PROVED_SCOPE": 32
+        "NOT_STARTED": 395377,
+        "PROVED_SCOPE": 33
       }
     },
     {
@@ -628,11 +616,11 @@
     {
       "assignments_by_role": {
         "CHALLENGE": [
+          "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
           "NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7",
           "NORM|34a573f53421262fb9326c5c32576f2fca6484ced306c8bed76190fd5c4f2cc5"
         ],
         "FORMALIZE": [
-          "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
           "NORM|a11280c637a5ae6f1fc4d92f686be23e45f97cdb3ab9664aca6828809dedc5a3",
           "NORM|e793442266061792ae29f7d03fc7f6faf2411db2a225e54af596fd94ca5d2c95",
           "NORM|0c5bbb344cb4d605c413e96fc5521b0532958d99ae7cc3a70be1e4c45844fb23",

@@ -5,16 +5,16 @@ Do not hand-edit. Regenerate with `python scripts/ci/coordinator.py`.
 Loop: INSPECT -> SELECT -> CLAIM -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> INTEGRATE -> REPEAT
 
 - queue units: 396854
-- statuses: BLOCKED=2, FULLY_VERIFIED=1442, NOT_STARTED=395378, PROVED_SCOPE=32
+- statuses: BLOCKED=2, FULLY_VERIFIED=1442, NOT_STARTED=395377, PROVED_SCOPE=33
 - selected this iteration: 12
 - blocked by dependency/blocker: 184 (reported, not stopping the queue)
 - human legal review: LEGAL_REVIEW_PENDING, separate axis; never a filter or a formalization gate
 
 | role | assigned unit ids |
 |---|---|
-| FORMALIZE | NORM|fe2d863b549f87eb767, NORM|a11280c637a5ae6f1fc, NORM|e793442266061792ae2, NORM|0c5bbb344cb4d605c41, NORM|8fe27993461f995a934 (+5) |
+| FORMALIZE | NORM|a11280c637a5ae6f1fc, NORM|e793442266061792ae2, NORM|0c5bbb344cb4d605c41, NORM|8fe27993461f995a934, NORM|aede3e35dc7ff67cbf5 (+4) |
 | PROVE | — |
-| CHALLENGE | NORM|35a13101d938c5a9c05, NORM|34a573f53421262fb93 |
+| CHALLENGE | NORM|fe2d863b549f87eb767, NORM|35a13101d938c5a9c05, NORM|34a573f53421262fb93 |
 | VERIFY | — |
 
 Role separation: the formalizer writes spec + implementation, the prover writes kernel bridges/tests, and the challenger writes an independent module-specific H/T/D/C/U review. One unit is assigned to one role at a time; claims prevent parallel edits of the same artifact.

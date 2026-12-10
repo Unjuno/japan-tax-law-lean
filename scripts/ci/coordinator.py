@@ -192,7 +192,8 @@ def render(data: dict) -> str:
         "Loop: " + " -> ".join(data["loop"]),
         "",
         f"- queue units: {sum(counts.values())}",
-        "- statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())),
+        ("- statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
+         if counts else "- statuses: none"),
         f"- selected this iteration: {stages['SELECT']['selected']}",
         f"- blocked by dependency/blocker: {data['blocked_total']} "
         "(reported, not stopping the queue)",
