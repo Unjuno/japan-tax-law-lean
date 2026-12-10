@@ -1,7 +1,7 @@
 import JapanTaxLaw.NationalTaxAppealsBranchDeputyAppointmentDelegation
 
 /-!
-# NationalTaxAppealsBranchDeputyAppointmentDelegationSpec — independent spec
+# NationalTaxAppealsBranchDeputyAppointmentDelegationSpec — independent spec, Article 2
 
 Law id: 345CO0000000050 国税不服審判所組織令, revision 345CO0000000050_20010106_412CO0000000307.
 Art.2 DELEGATION 「国税不服審判所の支部（以下「支部」という。）のうち財務省令で定めるものに、次席国税審判官各一人を置き、国税審判官をもつてこれに充てる。」.
@@ -16,13 +16,13 @@ Not modelled: which branches are designated, ordinance contents, legal correctne
 namespace JapanTaxLaw.NationalTaxAppealsBranchDeputyAppointmentDelegation
 
 /-- Independent spec, representationally distinct from Bool implementation. -/
-def SpecCompliant (ordinanceDesignated : Bool) (deputyCount : Nat) (filledWithNationalTaxJudge : Bool) : Prop :=
+def specCompliant (ordinanceDesignated : Bool) (deputyCount : Nat) (filledWithNationalTaxJudge : Bool) : Prop :=
   ordinanceDesignated = true ∧ deputyCount = 1 ∧ filledWithNationalTaxJudge = true
 
 /-- Kernel-checked agreement between implementation and independent spec. -/
 theorem spec_agreement (ordinanceDesignated : Bool) (deputyCount : Nat) (filledWithNationalTaxJudge : Bool) :
     appointedForDesignatedBranch ordinanceDesignated deputyCount filledWithNationalTaxJudge = true ↔
-      SpecCompliant ordinanceDesignated deputyCount filledWithNationalTaxJudge := by
+      specCompliant ordinanceDesignated deputyCount filledWithNationalTaxJudge := by
   constructor
   · intro h
     change (ordinanceDesignated && (deputyCount == 1) && filledWithNationalTaxJudge) = true at h

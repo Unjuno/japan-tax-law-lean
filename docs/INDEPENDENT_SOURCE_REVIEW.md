@@ -53,6 +53,55 @@ Each section is produced by an ADVERSARIAL reviewer who did not implement the
 corresponding module. Reviews are recorded with H/T/D/C/U and are separate
 from Lean proof and from human legal review.
 
+### NationalTaxAppealsBranchDeputyAppointmentDelegation.lean
+
+- Module: `JapanTaxLaw/NationalTaxAppealsBranchDeputyAppointmentDelegation.lean`
+  (+ `Spec`, `Tests`)
+- Law: 国税不服審判所組織令 (`345CO0000000050`), revision
+  `345CO0000000050_20010106_412CO0000000307`, Article 2(1).
+- Pinned source: `data/raw/345CO0000000050_20010106_412CO0000000307.law.json`,
+  SHA-256 `1084c2d40d7dd4535dfdd548819a261dfcf33d50952ab927b2b5db95345cc6da`.
+
+**独立再抽出 (一次資料).** Article 2(1) reads: 「国税不服審判所の支部（以下『支部』
+という。）のうち財務省令で定めるものに、次席国税審判官各一人を置き、
+国税審判官をもつてこれに充てる。」 The source path is the main provision's
+Article 2, Paragraph 1, ParagraphSentence, Sentence 1.
+
+**照合.** The canonical model checks three distinct requirements: the branch
+is ordinance-designated, the deputy count is exactly one, and the post is
+filled with a national tax judge. The independent proposition
+`specCompliant` restates all three; the tests include false cases for each
+condition and kernel-checked implementation/spec equivalence. The duplicate
+`BranchDeputyAppointment` model covers only designation and count, so it is
+explicitly noncanonical for this complete sentence.
+
+**H (falsifiable).** If the qualification predicate were omitted, the input
+`(designated=true, count=1, filledWithNationalTaxJudge=false)` would satisfy
+the model, contradicting 「国税審判官をもつてこれに充てる」; the existing
+negative test rejects that input.
+
+**T (reproduction).** Re-extract the pinned Article 2(1) sentence; run the
+Article 2 transcription audit and build
+`JapanTaxLaw.NationalTaxAppealsBranchDeputyAppointmentDelegationTests`.
+
+**D (判定).** PASS for the Boolean/count relationship expressed by this
+sentence, conditional on caller-supplied ordinance-designation and judge
+qualification facts. This is a scoped code/source result, not a legal
+determination.
+
+**C (competing interpretation).** 「財務省令で定めるもの」 identifies the
+branch set through delegated subordinate legislation; this model does not
+infer that set from the decree itself. Article 2(2)'s deputy duties are a
+separate normative unit and are not represented by this Article 2(1) model.
+
+**U (uncertainty).** The ordinance's current branch list, actual appointment
+records, judge qualification facts, procedural rules, and qualified human
+legal review remain outstanding. `LEGAL_REVIEW_PENDING`; no whole-decree or
+legal correctness claim.
+
+Independent pinned-source re-extraction completed by a reviewer other than
+the module implementer; legal review remains pending.
+
 ### DeemedCapitalGainsCost.lean
 
 - Module: `JapanTaxLaw/DeemedCapitalGainsCost.lean` (+ `Spec`, `Tests`)

@@ -4,10 +4,12 @@
   "note": "When more than one Lean module can match a clause, only the canonical module may produce evidence for that normative unit. This prevents double-counting and prevents a less faithful model from overwriting a more faithful one.",
   "canonical_modules": {
     "NORM|7e5f5d2a586ff79c2ee3e9c86d120d3180ba67a3d00fd8a4dba9ab376ba02b5a": "InterestSplitRate5Pct",
-    "NORM|fe0ea01879b05abaf39acfcd891a21c202430972e229850e99b58a3c33101125": "DiscountBondOwnershipRefund"
+    "NORM|fe0ea01879b05abaf39acfcd891a21c202430972e229850e99b58a3c33101125": "DiscountBondOwnershipRefund",
+    "NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7": "NationalTaxAppealsBranchDeputyAppointmentDelegation"
   },
   "rationale": {
     "InterestSplitRate5Pct": "local tax art.71_6(1) prescribes an exact 5/100 rate with no rounding rule; this model keeps numerator and denominator separate and imports no floor/ceiling. LocalInterestTaxRate5 applies Nat division (floor), which imports an unstated rounding rule, so it must not produce evidence for this unit.",
-    "DiscountBondOwnershipRefund": "Article 17(1)(1) exact ownership-ratio formula, pinned to the unique source unit. The exact rational model leaves ratio derivation, eligibility and rounding outside scope; duplicate discount-bond models cover other articles or formula units."
+    "DiscountBondOwnershipRefund": "Article 17(1)(1) exact ownership-ratio formula, pinned to the unique source unit. The exact rational model leaves ratio derivation, eligibility and rounding outside scope; duplicate discount-bond models cover other articles or formula units.",
+    "NationalTaxAppealsBranchDeputyAppointmentDelegation": "For Article 2(1), this canonical model checks ordinance designation, exactly one deputy per designated branch, and filling the post with a national tax judge. BranchDeputyAppointment models only the first two conditions and is therefore not canonical for the complete sentence. Which branches are designated and the content of the ordinance remain caller-established; legal review is pending."
   }
 }
