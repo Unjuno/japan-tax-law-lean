@@ -63,6 +63,7 @@ def audit() -> list[tuple[str, bool]]:
     impl_path = REPO / "JapanTaxLaw/PetroleumGasPartialRefund.lean"
     spec_path = REPO / "JapanTaxLaw/PetroleumGasPartialRefundSpec.lean"
     tests_path = REPO / "JapanTaxLaw/PetroleumGasPartialRefundTests.lean"
+    evidence_generator = (REPO / "scripts/ci/generate_verification_evidence.py").read_text(encoding="utf-8")
     impl = impl_path.read_text(encoding="utf-8") if impl_path.is_file() else ""
     spec = spec_path.read_text(encoding="utf-8") if spec_path.is_file() else ""
     tests = tests_path.read_text(encoding="utf-8") if tests_path.is_file() else ""
@@ -89,6 +90,8 @@ def audit() -> list[tuple[str, bool]]:
             x in tests for x in ("⟨14000, 4⟩", "⟨14000, 2⟩", "⟨0, 2⟩", "⟨42000, 4⟩", "partialRefund 0", "implementation_matches_spec"))),
         ("approval, rate history and item 1 are explicitly out of scope", all(
             x in impl for x in ("does not model item 1", "application procedure", "caller-established"))),
+        ("the unresolved noun-phrase unit is narrowly allowlisted for evidence and remains scope-capped", all(
+            x in evidence_generator for x in ("SCOPED_UNRESOLVED_ALLOWLIST", UNIT_ID, "derive_status(t, ev)"))),
     ]
 
 

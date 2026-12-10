@@ -56582,6 +56582,47 @@
       "unhandled_conditions": [],
       "unit_id": "NORM|fe1c3c8c01095b645c754f352fb9b8fecec7b0f01888680aca7b17cb465140ce"
     },
+    "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b": {
+      "artifacts": {
+        "adversarial_review": "docs/INDEPENDENT_SOURCE_REVIEW.md",
+        "implementation": "JapanTaxLaw/PetroleumGasPartialRefund.lean",
+        "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48258720921: commit dc2f671e1ad6d51291a1e39463a042abff041714, build/axiom job success, 3 module hashes re-verified",
+        "source_audit": "scripts/ci/source_audit_petroleum_gas_partial_refund.py",
+        "source_pin": "data/raw/341CO0000000005_20250401_507CO0000000006.law.json",
+        "spec": "JapanTaxLaw/PetroleumGasPartialRefundSpec.lean",
+        "tests": "JapanTaxLaw/PetroleumGasPartialRefundTests.lean"
+      },
+      "blockers": [],
+      "evidence": {
+        "adversarial_review": "docs/INDEPENDENT_SOURCE_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+        "boundary_proof": "attested Tests module contains 6 kernel-decided examples covering boundary inputs; categories=saturation,small_input,zero",
+        "cross_law_proof": "unit dependencies=0; enforced revision=341CO0000000005_20250401_507CO0000000006 resolved from INVENTORY",
+        "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+        "implementation": "JapanTaxLaw/PetroleumGasPartialRefund.lean sha256=f1a576fa7196368b31761e6b357d4cf94bf71826ded925c72304337593523b27",
+        "independent_spec": "JapanTaxLaw/PetroleumGasPartialRefundSpec.lean sha256=60b7d14108837b1322b05a85ff37546d42f94862c391eac35eb69570dfe11b7d (defines spec* without implementation constants)",
+        "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48258720921: commit dc2f671e1ad6d51291a1e39463a042abff041714, build/axiom job success, 3 module hashes re-verified",
+        "proof_scope": "basis=pinned needle(s) in clause: ['販売代金のうちに占める当該領収をすることができな']; constants [] used by kernel-checked impl + independent spec",
+        "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['販売代金のうちに占める当該領収をすることができな']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+        "source_location": "data/raw/341CO0000000005_20250401_507CO0000000006.law.json#LawBody[2]/MainProvision/MainProvision[12]/Article:12/Article#12/Paragraph#3/Item#2/ItemSentence/Column#2/Sentence#1 sha256=54954b7dba3ddb778c336665b32b92ae59384386cc9ce22b6e3c756290b33fc3 (verbatim unit text located in scoped article)",
+        "tests": "JapanTaxLaw/PetroleumGasPartialRefundTests.lean sha256=b2e21f0ea7c8b22abbc94abf872a9cda57ab12567ee41b9f1c86a7f57b418b96 (6 kernel-decided examples)"
+      },
+      "history": [
+        {
+          "event": "status_changed",
+          "from": "NOT_STARTED",
+          "reason": "scoped arithmetic evidence complete; legal/source semantics remain unresolved",
+          "to": "PROVED_SCOPE"
+        }
+      ],
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "owner": "",
+      "source_digest": "54954b7dba3ddb778c336665b32b92ae59384386cc9ce22b6e3c756290b33fc3",
+      "status": "PROVED_SCOPE",
+      "unhandled_conditions": [
+        "販売代金のうちに占める当該領収をすることができなくなつた販売代金の割合を販売代金の領収をすることができなくなつた課税石油ガスの重量に乗じて得た重量につき、当該課税石油ガスを石油ガスの充てん場から移出した日において適用された石油ガス税の税率により計算した金額"
+      ],
+      "unit_id": "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b"
+    },
     "NORM|fe4b5a7524de4d8950a8a6db005e5bfabb8a96a5b103079e0f7ffb081c345056": {
       "artifacts": {
         "adversarial_review": "",

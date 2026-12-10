@@ -19008,6 +19008,19 @@
       "source_location": "data/raw/347M50000008026_20250905_507M60000008091.law.json#LawBody[2]/MainProvision/MainProvision[3]/Article:4/Article#4/Paragraph#3/TableStruct/Table/TableRow/TableColumn/Sentence#1 sha256=7304e9a98c078d84b5ca2468a5e9932313ffe49e0bf90b40a75371822418b75c (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/PopulationInterval15M75MTests.lean sha256=86d8ddc377332fb2d455521d55b73a97a835cbd0d57441b2e3a654b9eec8c0b4 (23 kernel-decided examples)"
     },
+    "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b": {
+      "adversarial_review": "docs/INDEPENDENT_SOURCE_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 6 kernel-decided examples covering boundary inputs; categories=saturation,small_input,zero",
+      "cross_law_proof": "unit dependencies=0; enforced revision=341CO0000000005_20250401_507CO0000000006 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/PetroleumGasPartialRefund.lean sha256=f1a576fa7196368b31761e6b357d4cf94bf71826ded925c72304337593523b27",
+      "independent_spec": "JapanTaxLaw/PetroleumGasPartialRefundSpec.lean sha256=60b7d14108837b1322b05a85ff37546d42f94862c391eac35eb69570dfe11b7d (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48258720921: commit dc2f671e1ad6d51291a1e39463a042abff041714, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['販売代金のうちに占める当該領収をすることができな']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['販売代金のうちに占める当該領収をすることができな']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/341CO0000000005_20250401_507CO0000000006.law.json#LawBody[2]/MainProvision/MainProvision[12]/Article:12/Article#12/Paragraph#3/Item#2/ItemSentence/Column#2/Sentence#1 sha256=54954b7dba3ddb778c336665b32b92ae59384386cc9ce22b6e3c756290b33fc3 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/PetroleumGasPartialRefundTests.lean sha256=b2e21f0ea7c8b22abbc94abf872a9cda57ab12567ee41b9f1c86a7f57b418b96 (6 kernel-decided examples)"
+    },
     "NORM|fe4b5a7524de4d8950a8a6db005e5bfabb8a96a5b103079e0f7ffb081c345056": {
       "adversarial_review": "docs/INDEPENDENT_SOURCE_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs; categories=threshold_above,threshold_at,threshold_below,zero",

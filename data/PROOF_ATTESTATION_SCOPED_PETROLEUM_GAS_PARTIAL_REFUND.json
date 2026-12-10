@@ -1,0 +1,32 @@
+{
+  "commit": "dc2f671e1ad6d51291a1e39463a042abff041714",
+  "jobs": {
+    "Build Lean project and check axioms": {
+      "conclusion": "success",
+      "job_url": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48258720921",
+      "required_steps": [
+        "Build explicitly",
+        "No sorry/admit in adopted proofs",
+        "Axioms of key theorems",
+        "Reproducibility check 1 (clean build)",
+        "Reproducibility check 2 (clean build)"
+      ]
+    }
+  },
+  "modules": {
+    "PetroleumGasPartialRefund.lean": {
+      "sha256": "f1a576fa7196368b31761e6b357d4cf94bf71826ded925c72304337593523b27"
+    },
+    "PetroleumGasPartialRefundSpec.lean": {
+      "sha256": "60b7d14108837b1322b05a85ff37546d42f94862c391eac35eb69570dfe11b7d"
+    },
+    "PetroleumGasPartialRefundTests.lean": {
+      "sha256": "b2e21f0ea7c8b22abbc94abf872a9cda57ab12567ee41b9f1c86a7f57b418b96"
+    }
+  },
+  "note": "Scoped attestation: this module was kernel-built at a different commit than the main attestation. scope=full_run means the whole CI run succeeded; scope=lean_job_only would cover ONLY the Lean job.",
+  "run_conclusion": "success",
+  "schema": 1,
+  "scope": "full_run",
+  "workflow_run": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/48258720921"
+}

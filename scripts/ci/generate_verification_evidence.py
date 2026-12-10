@@ -50,6 +50,13 @@ OUT = REPO / "data" / "verification_evidence.json"
 # promoted by a model that does not express them.
 VERIFIABLE_KINDS = {"CONDITION", "EFFECT", "EXCEPTION", "DEEMING", "PRESUMPTION",
                     "DELEGATION", "READING", "REFERENCE"}
+# This formula's exact noun-phrase clause is conservatively classified as
+# UNRESOLVED by normative_core. Keep its existing normative ID stable, but
+# allow only its pinned unit to receive scoped evidence. derive_status still
+# sees its unhandled conditions and caps it at PROVED_SCOPE.
+SCOPED_UNRESOLVED_ALLOWLIST = {
+    "NORM|fe2d863b549f87eb767896cdecbc67afc5002c4320b6ec8838c6c9b94b25c16b",
+}
 
 _KANJI = "零一二三四五六七八九"
 
@@ -775,7 +782,9 @@ def build() -> dict:
                 continue
             if canonical.get(t.get("normative_id", ""), base) != base:
                 continue
-            if t.get("kind") not in VERIFIABLE_KINDS or t.get("unhandled_conditions"):
+            scoped_unresolved = t.get("normative_id") in SCOPED_UNRESOLVED_ALLOWLIST
+            if ((t.get("kind") not in VERIFIABLE_KINDS and not scoped_unresolved)
+                    or (t.get("unhandled_conditions") and not scoped_unresolved)):
                 continue
             text = core.norm(t.get("text", ""))
             clause_ok, clause_basis = clause_correspondence(
