@@ -81,6 +81,31 @@ def _load(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
+def queue_tasks() -> list[dict]:
+    """Load the persisted projection or reconstruct its small in-memory view.
+
+    The complete JSON queue can exceed local disk budgets. When absent, build
+    the same task/status projection from pinned inputs without writing that
+    very large file, so local `--check` agrees with CI.
+    """
+    if QUEUE.exists():
+        return _load(QUEUE, {"tasks": []}).get("tasks", [])
+    import task_queue as tq
+    inv = _load(REPO / "data" / "INVENTORY.json", {"laws": []})
+    evidence = _load(REPO / "data" / "verification_evidence.json", {}).get("units", {})
+    state = core.load_state(STATE)
+    tasks = tq.build_tasks(inv)
+    state, _ = core.merge_state(state, tasks)
+    for task in tasks:
+        uid = task["normative_id"]
+        saved = state["units"].get(uid, {})
+        task["blockers"] = saved.get("blockers") or task.get("blockers", [])
+        task["unhandled_conditions"] = saved.get("unhandled_conditions") or task.get("unhandled_conditions", [])
+        task["legal_review"] = saved.get("legal_review", core.LEGAL_REVIEW_PENDING)
+        task["status"], task["status_errors"] = core.derive_status(task, evidence.get(uid, {}))
+    return tasks
+
+
 def role_for(task: dict, evidence: dict) -> str:
     """Assign the next unfinished role. Most advanced missing axis decides."""
     ev = evidence or {}
@@ -231,7 +256,7 @@ def main() -> int:
     if not args.once and not args.check:
         print("use --once to run one coordinator iteration, or --check for drift")
         return 2
-    tasks = _load(QUEUE, {"tasks": []}).get("tasks", [])
+    tasks = queue_tasks()
     # --check is the deterministic regeneration gate and deliberately does not
     # depend on clock-sensitive claims. --once loads durable atomic claims first,
     # then an explicit legacy packet if supplied.

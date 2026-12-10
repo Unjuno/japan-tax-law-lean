@@ -113,9 +113,15 @@ def queue_units() -> dict:
     yields UNKNOWN coordinates and COMPUTABLE_SLICE_ONLY (the conservative
     default) rather than a guessed FULL_ARTICLE claim.
     """
-    if not QUEUE.exists():
-        return {}
-    data = _read_json(QUEUE)
+    if QUEUE.exists():
+        data = _read_json(QUEUE)
+    else:
+        # The full task array can exceed local disk budgets. Rebuild only the
+        # in-memory projection needed here, preserving deterministic structure
+        # and scope enrichment for local ledger regeneration.
+        import task_queue as tq
+        inv = _read_json(REPO / "data" / "INVENTORY.json")
+        data = {"tasks": tq.build_tasks(inv)}
     out = {}
     for t in data.get("tasks", []):
         uid = t.get("id") or t.get("normative_id")
