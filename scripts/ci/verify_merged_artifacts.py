@@ -21,9 +21,31 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 MANIFEST = REPO / "data" / "MERGED_ARTIFACT_MANIFEST.json"
 
+# Versioned governance baseline, independently pinned from main 9ef9313.
+# Deliberate policy/workflow amendments require reviewing and updating the
+# corresponding digest in the same PR. --write does NOT re-pin governance.
+GOVERNANCE_PINS = {
+    "AGENTS.md": "a5976552fcc420a0ffba9b8254314d22a19f7fa3b121098dc5cf78a458c574b4",
+    "docs/SPONSOR_DIRECTIVE_RESUME.md": "b9343d4b48dde8b476abf01228768c5a577700dfa6a2ef912a1b5bcc9e1f7d4b",
+    ".github/workflows/lean.yml": "7a9b6de0a07642f898109673b863152ad93687f712efadfebcd27fdbcca4b4d3",
+}
+
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def governance_problems(repo: Path, pins: dict[str, str]) -> list[str]:
+    problems = []
+    for rel, expected in sorted(pins.items()):
+        p = repo / rel
+        if not p.is_file() or p.is_symlink():
+            problems.append(f"MISSING GOVERNANCE {rel}")
+            continue
+        actual = sha(p)
+        if actual != expected:
+            problems.append(f"ALTERED GOVERNANCE {rel}: {expected} != {actual}")
+    return problems
 
 
 def seed() -> dict:
@@ -63,6 +85,11 @@ def seed() -> dict:
 
 
 def main() -> int:
+    policy_problems = governance_problems(REPO, GOVERNANCE_PINS)
+    if policy_problems:
+        for problem in policy_problems:
+            print(f"FAIL {problem}")
+        return 1
     if "--write" in sys.argv[1:]:
         blob = json.dumps(seed(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         MANIFEST.write_text(blob, encoding="utf-8")
