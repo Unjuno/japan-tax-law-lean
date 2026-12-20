@@ -271,3 +271,5 @@ lake clean && lake build                                                # 再現
 日本国における国際連合の軍隊の地位に関する協定の実施に伴う所得税法等の臨時特例に関する法律施行令 附則 art.1 UnForcesIncomeTaxSpecial2019EnforcementDate.lean（施行日 平成31年4月1日=2019-01-07 — 他条・実体規定 NOT MODELLED）
 
 復興特別所得税に関する省令 附則 art.1 ReconstructionSpecialIncomeTaxRule2020EnforcementDate.lean（施行日 令和2年4月1日=2020-04-01 — 他条・実体規定 NOT MODELLED）
+
+復興特別所得税に関する省令 附則 art.1 ReconstructionSpecialIncomeTaxRule2015EnforcementDate.lean（施行日 平成27年4月1日=2015-10-01 — 他条・実体規定 NOT MODELLED）

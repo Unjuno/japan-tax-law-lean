@@ -1190,3 +1190,7 @@ JapanTaxLaw/UnForcesIncomeTaxSpecial2019EnforcementDateTests.lean # 施行日 sm
 JapanTaxLaw/ReconstructionSpecialIncomeTaxRule2020EnforcementDate.lean    # 復興特別所得税に関する省令 施行日2020-04-01（附則 art.1）L4
 JapanTaxLaw/ReconstructionSpecialIncomeTaxRule2020EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/ReconstructionSpecialIncomeTaxRule2020EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/ReconstructionSpecialIncomeTaxRule2015EnforcementDate.lean    # 復興特別所得税に関する省令 施行日2015-10-01（附則 art.1）L4
+JapanTaxLaw/ReconstructionSpecialIncomeTaxRule2015EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/ReconstructionSpecialIncomeTaxRule2015EnforcementDateTests.lean # 施行日 smokeテスト
