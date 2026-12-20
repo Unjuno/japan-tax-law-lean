@@ -1170,3 +1170,7 @@ JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRuleEnforcementDateTests.lean # 施行
 JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRuleEnforcementDate.lean    # 福島復興再生特別措置法第二十六条等の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令 施行日2021-04-01（附則 art.1）L4
 JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRuleEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRuleEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDate.lean    # 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 施行日2020-04-01（附則 art.1）L4
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDateTests.lean # 施行日 smokeテスト
