@@ -1174,3 +1174,7 @@ JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRuleEnforcementDateTests.lean # 施
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDate.lean    # 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 施行日2020-04-01（附則 art.1）L4
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDate.lean    # 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 施行日2024-04-01（附則 art.1）L4
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDateTests.lean # 施行日 smokeテスト

@@ -19318,3 +19318,90 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `175`（`^## .*review`）、Batch FR の存在、Batch FS の不在、ファイル SHA-256 `44f03904bbca73d029bb2a8e55080f8c2774cb55cf080b86d44ee3749d4ac8cd`（2,323,748 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
 - **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 FS-3/FS-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
 - **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch FT review (2026-12-20) — 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 附則 art.1（施行日 令和6年4月1日 = 2024-04-01）/ `EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDate.lean`（cycle-181 の1モデル、機械的独立照合・反例探索）
+
+### FT-1. pinned 原文の直接独立抽出と照合
+
+- 対象スナップショット `data/raw/423M60000040020_20260414_508M60000040039.law.json`（UTF-8 JSON を Python `json.load` で直接パースし、形式化担当の補助ファイルに依存せず独立抽出）。
+- `law_info.law_id = 423M60000040020`、`law_info.law_type = MinisterialOrdinance`、`law_info.law_num = 平成二十三年財務省令第二十号`、`revision_info.law_revision_id = 423M60000040020_20260414_508M60000040039`、`revision_info.law_title = 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則`、`law_info.promulgation_date = 2011-04-27` を確認。
+- `law_full_text` の `LawBody` 子は 43 要素、39 の `SupplProvision`（附　則）。令和6年4月1日の条は **suppl[34]（`children[38]`）**（`AmendLawNum = 令和六年三月三〇日財務省令第二七号`）の `Article`（`Num=1`、Caption `（施行期日）`）に位置する。
+- 当該 `Article` の原文逐語（独立抽出）:
+  - `ArticleTitle`: `第一条`
+  - `ParagraphSentence/Sentence[0]`: `この省令は、令和六年四月一日から施行する。`
+  - ただし書・各号は**art.1 には存在しない**。続く第二条（特定の資産の買換えの場合等の課税の特例に関する経過措置）は NOT MODELLED。
+- Impl の原文逐語 `「第一条 この省令は、令和六年四月一日から施行する。」` は `ArticleTitle` + `Sentence[0]` と照合一致。
+- 元号換算: `2018 + 6 = 2024`、`2019 + 6 - 1 = 2024`（令和元年 = 2019）を独立再計算し一致。`reiwaToSeireki 6 = 2024`、`enforcementDate = (2024,4,1)`、`enforcementKey = 20240401`、`inForce(d) = dateKey(d) >= 20240401` を確認。
+
+### FT-2. needle 2 本の照合
+
+- `scripts/ci/transcription_audit.py` の cycle-181 エントリ（`EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDate.lean` / `423M60000040020` / `file` / `None`）を確認。
+- needle は次の 2 本。監査と同じ空白正規化 `re.sub(r"[\s　]+", "", s)` で pinned 原文の平坦化テキストに対し独立照合:
+  1. `第一条この省令は、令和六年四月一日から施行する` — **FOUND**、U+3000 = 0、出現 **1 回のみ**（一意）
+  2. `この省令は、令和六年四月一日から施行する` — **FOUND**、U+3000 = 0、出現 **1 回のみ**（一意）
+- **2/2 FOUND**、U+3000 = 0、重複なしを確認。needle 1 は `ArticleTitle` + `Sentence[0]` の正規化連結、needle 2 は `Sentence[0]` の正規化文字列で、双方とも当該附則 art.1 に由来する（他条からの流用ではない）。
+- 補足: 当該 pinned JSON 全体の U+3000 は 57 個（多数の附則 label `附　則` 等に由来）だが、needle 文字列自体には含まれない。なお直前のスライス検討で suppl[25]（令和四年）は needle2 が 2 箇所出現したため不採用とし、本 suppl[34]（双方 1 箇所）を選定した。
+
+### FT-3. 反例探索と 2022〜2026 全範囲スイープ
+
+- 独立実装（`inForce`: `dateKey = y*10000+m*100+d`、`>= 20240401` / `specInForce`: `y>2024 || (y==2024 && m>4) || (y==2024 && m==4 && d>=1)`) で照合:
+  | 日付 | inForce | specInForce | 一致 |
+  |---|---|---|---|
+  | (2024,3,31) | false | false | ✓ |
+  | (2024,4,1) | true | true | ✓ |
+  | (2024,4,2) | true | true | ✓ |
+- 2022〜2026（年 5 × 月 12 × 日 31 = **1,860** 組み合わせ）で **MISMATCH 0**。Spec の `agreeEastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDate = true` も `by decide` で確認。
+- cycle-180（同一法令の別スライス、2020-04-01）由来の定数残存なし: 年 `令和2年 → 令和6年`、結果 `2020→2024`、キー `20200401` → `20240401`。3 モジュール内に `20200401` / `令和二年` / `2020-04-01` / 旧モジュール名 `EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDate` は **すべて 0 件**（同一法令の別 norm のため law id は共通で正当、月・日境界 `>4`/`==4`/`>=1` も共通で正当）。
+
+### FT-4. `#print axioms`
+
+- 一時プローブ（リポジトリ外）で 3 モジュールを import し、8 宣言（`reiwaToSeireki` / `enforcementDate` / `dateKey` / `enforcementKey` / `inForce` / `specDate` / `specInForce` / `agreeEastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDate`）に `#print axioms` を適用。
+- 結果 **8/8 が `'... does not depend on any axioms'`**。`Classical.choice` / `sorryAx` / `Quot.sound` / **`propext`** への依存は **いずれも 0 件**。`lake env lean` は exit 0。プローブはリポジトリ外にありコミット対象外。
+
+### FT-5. doc-comment ピン値検査
+
+| doc-comment 項目 | pinned 値 | 判定 |
+|---|---|---|
+| `Law id: 423M60000040020`（Impl） | `law_info.law_id` と一致 | OK |
+| `Revision: 423M60000040020_20260414_508M60000040039` | `revision_info.law_revision_id` と一致 | OK |
+| `Raw snapshot: data/raw/423M60000040020_20260414_508M60000040039.law.json` | 実ファイルが存在 | OK |
+
+- **Scope 行**: `附則の他条（経過措置等）・省令の実体規定（東日本大震災の被災者等に係る国税の減免・徴収猶予等）は NOT MODELLED` — cycle-180 と同一の正確な題名引用。両者は同一法令の異なる附則スライスであり、混同ではない。
+- **Spec / Tests**: `law 423M60000040020, revision ...`、月境界 `>4`/`==4`、日境界 `>=1` — 数値は cycle-180 と同一（同一改正の4月1日施行）であり正当、旧スライスの日付残存なし。
+- **README / PROGRESS / aggregator**: `README.md`・`docs/PROGRESS.md` に cycle-181 行を、`JapanTaxLaw.lean`（generate_umbrella 生成）に 3 import を確認。
+- **transcription_audit.py**: cycle-181 エントリが存在し、監査本体は exit 0 を確認（件数は FT-7 の最終ゲートで記録）。
+
+### FT-6. CONFIRMED / BY-DESIGN / UNRESOLVED の分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0（欠陥なし）** |
+| **BY-DESIGN** | **9** |
+| **UNRESOLVED** | **3** |
+
+> CONFIRMED = 0 の根拠: pinned 原文との逐語一致、元号換算（令和）、needle 2/2（一意）、3 反例、1,860 組み合わせの全範囲一致、cycle-180 からの日付更新、8/8 axioms 依存 0、doc-comment ピン値、旧スライス残存 0 — いずれも矛盾を検出せず。
+
+#### BY-DESIGN（9 件：設計・範囲上の制約）
+
+- **B-1 附則他条と実体規定**: 39 の SupplProvision の他条及び本則（被災者等に係る国税の減免・徴収猶予等）は Scope 外。当該附則の第二条（買換え特例の経過措置）も含まれる。
+- **B-2 `dateKey` = YYYYMMDD 数値比較**: 「施行日**以降**」を単調な整数キーで表現。不正日の意味は保証しないが、1,860 組み合わせの有効範囲では独立 Spec と一致。
+- **B-3 元号ベース定数 `2018`（令和）**: `2019+6-1 = 2018+6` の同値性を確認。
+- **B-4 doc-comment の引用形式**: `ArticleTitle` + `Sentence[0]` を連結引用。needle は監査の空白正規化に従い U+3000 = 0。
+- **B-5 独立 Spec と Impl の比較手法**: 成分比較と数値キー比較は実装が異なるが全範囲で一致。
+- **B-6 cycle-180 → cycle-181 の更新**: 同一法令の別 norm のため law id は共通。日付 `2020-04-01 → 2024-04-01`、キー `20200401→20240401`、モジュール名を更新。旧スライスの文字列残存 0。
+- **B-7 needle 2 本の構成**: 1 本目は `第一条` 付き、2 本目は `第一条` なしの文。双方 FOUND（各1回）で対象条を二重に固定。
+- **B-8 README / PROGRESS / aggregator / audit は行単位でサイクル同期**: cycle-180 行は残る（同一法令・別スライス）が cycle-181 行への混入なし。
+- **B-9 transcription audit は全チェック通過**: cycle-181 エントリ登録済みで全件 passed（exit 0）。
+
+#### UNRESOLVED（3 件：pinned 原文のみでは判断不能）
+
+- **U-1 実体規定の内容**: 被災者等に係る国税の減免・徴収猶予等（本則）は未形式化。当レビューでは真偽を判定しない → **LEGAL_REVIEW_PENDING**。
+- **U-2 経過措置の適用関係**: 同一附則第二条の買換え特例の経過措置の適用範囲は本モデル外であり、pinned テキストだけでは個別適用関係は確定しない。
+- **U-3 レビューの限界**: 本レビューは pinned 原文・機械的照合・反例・axioms・メタデータのチェックであり、**人間の法律専門家による法的レビューではない**。最終的な法的判断・適用判定には専門家レビューを要する。
+
+### FT-7. 書き込み・検証・後始末
+
+- **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `176`（`^## .*review`）、Batch FS の存在、Batch FT の不在、ファイル SHA-256 `83fd047162df151e2c7cf223408a7eedeb0e7d745e97344a67d16f3f1ac84e6f`（2,333,506 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
+- **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 FT-3/FT-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
+- **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
