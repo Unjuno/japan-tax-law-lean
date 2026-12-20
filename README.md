@@ -1198,3 +1198,7 @@ JapanTaxLaw/ReconstructionSpecialIncomeTaxRule2015EnforcementDateTests.lean # �
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2023EnforcementDate.lean    # 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 施行日2023-04-01（附則 art.1）L4
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2023EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2023EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialAct1995EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1995-04-01（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialAct1995EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialAct1995EnforcementDateTests.lean # 施行日 smokeテスト
