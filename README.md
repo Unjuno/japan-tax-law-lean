@@ -1162,3 +1162,7 @@ JapanTaxLaw/InternationalTouristTaxEnforcementDateTests.lean # 同上 退行テ�
 JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDate.lean    # 貿易保険法に規定する法人税に係る課税の特例に関する省令 施行日2022-04-01（附則 art.1）L4
 JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TradeInsuranceCorporationTaxSpecialRuleEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRuleEnforcementDate.lean    # 原子力発電施設等立地地域の振興に関する特別措置法第十条の地方税の不均一課税に伴う措置が適用される場合等を定める省令 施行日2021-04-01（附則 art.1）L4
+JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRuleEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRuleEnforcementDateTests.lean # 施行日 smokeテスト
