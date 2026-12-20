@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 248
+- with >=1 pinned literal check (semantic model): 249
 - with recorded human legal review: 0
 
 ## All laws
@@ -275,7 +275,7 @@ a completion flag.
 | `423M60000008168` | 所得税法等の一部を改正する法律附則第九十六条の規定による改正前の東日本大震災復興特別区域 | 423M60000008168_20260401_508M60000008052 | CurrentEnforced | YES | ok | 16 | YES (1) | NO |
 | `424CO0000000016` | 復興特別所得税に関する政令 | 424CO0000000016_20260525_507CO0000000244 | PreviousEnforced | YES | ok | 42 | YES (1) | NO |
 | `424CO0000000017` | 復興特別法人税に関する政令 | 424CO0000000017_20240401_505CO0000000208 | CurrentEnforced | YES | ok | 20 | YES (2) | NO |
-| `424M60000040006` | 復興特別所得税に関する省令 | 424M60000040006_20260901_506M60000040028 | CurrentEnforced | YES | ok | 35 | NO (0) | NO |
+| `424M60000040006` | 復興特別所得税に関する省令 | 424M60000040006_20260901_506M60000040028 | CurrentEnforced | YES | ok | 35 | YES (1) | NO |
 | `424M60000040007` | 復興特別法人税に関する省令 | 424M60000040007_20210415_503M60000040045 | CurrentEnforced | YES | ok | 15 | YES (2) | NO |
 | `424M60000040012` | 株式会社東日本大震災事業者再生支援機構が取得した不動産に関する権利の移転登記の登録免許税 | 424M60000040012_20130401_425M60000040026 | CurrentEnforced | YES | ok | 3 | NO (0) | NO |
 | `424AC0000000068` | 社会保障の安定財源の確保等を図る税制の抜本的な改革を行うための消費税法の一部を改正する等 | 424AC0000000068_20250401_506AC0000000046 | CurrentEnforced | YES | ok | 12 | YES (1) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 564
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 565
