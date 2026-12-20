@@ -2966,6 +2966,12 @@ def checks():
            "file", None,
            ["第一条この政令は、平成三十一年一月七日から施行する", "この政令は、平成三十一年一月七日から施行する"])
 
+    # ReconstructionSpecialIncomeTaxRuleEnforcementDate — cycle-151 model (audit pin restored in cycle-185)
+    yield ("ReconstructionSpecialIncomeTaxRuleEnforcementDate.lean",
+           "424M60000040006",
+           "file", None,
+           ["第一条この省令は、平成二十八年一月一日から施行する", "この省令は、平成二十八年一月一日から施行する"])
+
     # ReconstructionSpecialIncomeTaxRule2020EnforcementDate — cycle-184
     yield ("ReconstructionSpecialIncomeTaxRule2020EnforcementDate.lean",
            "424M60000040006",
