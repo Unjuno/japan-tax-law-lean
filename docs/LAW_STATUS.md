@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 246
+- with >=1 pinned literal check (semantic model): 247
 - with recorded human legal review: 0
 
 ## All laws
@@ -280,7 +280,7 @@ a completion flag.
 | `424M60000040012` | 株式会社東日本大震災事業者再生支援機構が取得した不動産に関する権利の移転登記の登録免許税 | 424M60000040012_20130401_425M60000040026 | CurrentEnforced | YES | ok | 3 | NO (0) | NO |
 | `424AC0000000068` | 社会保障の安定財源の確保等を図る税制の抜本的な改革を行うための消費税法の一部を改正する等 | 424AC0000000068_20250401_506AC0000000046 | CurrentEnforced | YES | ok | 12 | YES (1) | NO |
 | `425CO0000000025` | 税制調査会令 | 425CO0000000025_20221202_504CO0000000367 | CurrentEnforced | YES | ok | 14 | YES (2) | NO |
-| `425M60000008049` | 福島復興再生特別措置法第二十六条等の地方税の課税免除又は不均一課税に伴う措置が適用される | 425M60000008049_20260401_508M60000008052 | CurrentEnforced | YES | ok | 14 | NO (0) | NO |
+| `425M60000008049` | 福島復興再生特別措置法第二十六条等の地方税の課税免除又は不均一課税に伴う措置が適用される | 425M60000008049_20260401_508M60000008052 | CurrentEnforced | YES | ok | 14 | YES (1) | NO |
 | `426AC0000000011` | 地方法人税法 | 426AC0000000011_20260401_507AC0000000013 | CurrentEnforced | YES | ok | 112 | YES (4) | NO |
 | `426CO0000000139` | 地方法人税法施行令 | 426CO0000000139_20260401_508CO0000000095 | CurrentEnforced | YES | ok | 37 | YES (2) | NO |
 | `426M60000040022` | 地方法人税法施行規則 | 426M60000040022_20260414_508M60000040040 | CurrentEnforced | YES | ok | 79 | YES (1) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 559
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 560

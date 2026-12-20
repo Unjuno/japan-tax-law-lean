@@ -259,3 +259,5 @@ lake clean && lake build                                                # 再現
 貿易保険法に規定する法人税に係る課税の特例に関する省令 附則 art.1 TradeInsuranceCorporationTaxSpecialRuleEnforcementDate.lean（施行日 令和4年4月1日=2022-04-01 — 他条・実体規定 NOT MODELLED）
 
 原子力発電施設等立地地域の振興に関する特別措置法第十条の地方税の不均一課税に伴う措置が適用される場合等を定める省令 附則 art.1 NuclearPowerSiteLocalTaxUnevenRuleEnforcementDate.lean（施行日 令和3年4月1日=2021-04-01 — 他条・実体規定 NOT MODELLED）
+
+福島復興再生特別措置法第二十六条等の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令 附則 art.1 FukushimaRevivalLocalTaxExemptionRuleEnforcementDate.lean（施行日 令和3年4月1日=2021-04-01 — 他条・実体規定 NOT MODELLED）
