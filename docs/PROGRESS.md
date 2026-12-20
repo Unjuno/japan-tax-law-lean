@@ -265,3 +265,5 @@ lake clean && lake build                                                # 再現
 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 附則 art.1 EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDate.lean（施行日 令和2年4月1日=2020-04-01 — 他条・実体規定 NOT MODELLED）
 
 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 附則 art.1 EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDate.lean（施行日 令和6年4月1日=2024-04-01 — 他条・実体規定 NOT MODELLED）
+
+原子力発電施設等立地地域の振興に関する特別措置法第十条の地方税の不均一課税に伴う措置が適用される場合等を定める省令 附則 art.1 NuclearPowerSiteLocalTaxUnevenRule2025EnforcementDate.lean（施行日 令和7年4月1日=2025-04-01 — 他条・実体規定 NOT MODELLED）

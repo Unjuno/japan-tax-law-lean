@@ -1178,3 +1178,7 @@ JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRuleEnforcementDateTests.lean #
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDate.lean    # 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 施行日2024-04-01（附則 art.1）L4
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2024EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRule2025EnforcementDate.lean    # 原子力発電施設等立地地域の振興に関する特別措置法第十条の地方税の不均一課税に伴う措置が適用される場合等を定める省令 施行日2025-04-01（附則 art.1）L4
+JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRule2025EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRule2025EnforcementDateTests.lean # 施行日 smokeテスト
