@@ -1250,3 +1250,7 @@ JapanTaxLaw/TaxTreatyImplementationSpecialAct1998EnforcementDateTests.lean # 施
 JapanTaxLaw/TaxTreatyImplementationSpecialAct1999EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1999-04-01（附則 art.1）L4
 JapanTaxLaw/TaxTreatyImplementationSpecialAct1999EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxTreatyImplementationSpecialAct1999EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2002EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日2002-08-01（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2002EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2002EnforcementDateTests.lean # 施行日 smokeテスト
