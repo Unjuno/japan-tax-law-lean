@@ -277,3 +277,5 @@ lake clean && lake build                                                # 再現
 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 附則 art.1 EastJapanEarthquakeNationalTaxSpecialRule2023EnforcementDate.lean（施行日 令和5年4月1日=2023-04-01 — 他条・実体規定 NOT MODELLED）
 
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct1995EnforcementDate.lean（施行日 平成7年4月1日=1995-04-01 — 他条・実体規定 NOT MODELLED）
+
+国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRules1999EnforcementDate.lean（施行日 平成11年4月1日=1999-04-01 — 他条・実体規定 NOT MODELLED）
