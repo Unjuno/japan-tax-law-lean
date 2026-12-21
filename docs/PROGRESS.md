@@ -279,3 +279,5 @@ lake clean && lake build                                                # 再現
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct1995EnforcementDate.lean（施行日 平成7年4月1日=1995-04-01 — 他条・実体規定 NOT MODELLED）
 
 国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRules1999EnforcementDate.lean（施行日 平成11年4月1日=1999-04-01 — 他条・実体規定 NOT MODELLED）
+
+租税特別措置の適用状況の透明化等に関する法律施行令 附則 art.1 TaxSpecialMeasuresTransparencyOrder2014EnforcementDate.lean（施行日 平成26年4月1日=2014-04-01 — 他条・実体規定 NOT MODELLED）
