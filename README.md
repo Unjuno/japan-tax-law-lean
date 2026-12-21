@@ -1270,3 +1270,7 @@ JapanTaxLaw/TaxTreatyImplementationSpecialAct2019JanEnforcementDateTests.lean # 
 JapanTaxLaw/TaxTreatyImplementationSpecialAct2016EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日2016-04-01（附則 art.1）L4
 JapanTaxLaw/TaxTreatyImplementationSpecialAct2016EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxTreatyImplementationSpecialAct2016EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRule2026EnforcementDate.lean    # 福島復興再生特別措置法第二十六条等の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令 施行日2026-04-01（附則 art.1）L4
+JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRule2026EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRule2026EnforcementDateTests.lean # 施行日 smokeテスト
