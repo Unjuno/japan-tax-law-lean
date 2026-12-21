@@ -307,3 +307,5 @@ lake clean && lake build                                                # 再現
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2003EnforcementDate.lean（施行日 平成15年4月1日=2003-04-01 — 他条・実体規定 NOT MODELLED）
 
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2005EnforcementDate.lean（施行日 平成17年4月1日=2005-04-01 — 他条・実体規定 NOT MODELLED）
+
+租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2019JanEnforcementDate.lean（施行日 平成31年1月7日=2019-01-07 — 他条・実体規定 NOT MODELLED）
