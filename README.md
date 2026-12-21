@@ -1242,3 +1242,7 @@ JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2013EnforcementDateTests.lean # �
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2016EnforcementDate.lean    # 租税特別措置の適用状況の透明化等に関する法律施行令 施行日2016-01-01（附則 art.1）L4
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2016EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2016EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialAct1998EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1998-12-01（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialAct1998EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialAct1998EnforcementDateTests.lean # 施行日 smokeテスト
