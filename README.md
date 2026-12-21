@@ -1234,3 +1234,7 @@ JapanTaxLaw/NationalTaxQuestionInspectionRules2010EnforcementDateTests.lean # �
 JapanTaxLaw/NationalTaxQuestionInspectionRules1992EnforcementDate.lean    # 国税質問検査章規則 施行日1992-01-01（附則 art.1）L4
 JapanTaxLaw/NationalTaxQuestionInspectionRules1992EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/NationalTaxQuestionInspectionRules1992EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2013EnforcementDate.lean    # 租税特別措置の適用状況の透明化等に関する法律施行令 施行日2013-04-01（附則 art.1）L4
+JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2013EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2013EnforcementDateTests.lean # 施行日 smokeテスト
