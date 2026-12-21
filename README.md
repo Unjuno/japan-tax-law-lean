@@ -1218,3 +1218,7 @@ JapanTaxLaw/NationalTaxQuestionInspectionRules2001EnforcementDateTests.lean # �
 JapanTaxLaw/NationalTaxQuestionInspectionRules2003EnforcementDate.lean    # 国税質問検査章規則 施行日2003-01-01（附則 art.1）L4
 JapanTaxLaw/NationalTaxQuestionInspectionRules2003EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/NationalTaxQuestionInspectionRules2003EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/NationalTaxQuestionInspectionRules2004EnforcementDate.lean    # 国税質問検査章規則 施行日2004-04-01（附則 art.1）L4
+JapanTaxLaw/NationalTaxQuestionInspectionRules2004EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/NationalTaxQuestionInspectionRules2004EnforcementDateTests.lean # 施行日 smokeテスト
