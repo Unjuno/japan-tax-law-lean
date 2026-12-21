@@ -311,3 +311,5 @@ lake clean && lake build                                                # 再現
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2019JanEnforcementDate.lean（施行日 平成31年1月7日=2019-01-07 — 他条・実体規定 NOT MODELLED）
 
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2016EnforcementDate.lean（施行日 平成28年4月1日=2016-04-01 — 他条・実体規定 NOT MODELLED）
+
+福島復興再生特別措置法第二十六条等の地方税の課税免除又は不均一課税に伴う措置が適用される場合等を定める省令 附則 art.1 FukushimaRevivalLocalTaxExemptionRule2026EnforcementDate.lean（施行日 令和8年4月1日=2026-04-01 — 他条・実体規定 NOT MODELLED）
