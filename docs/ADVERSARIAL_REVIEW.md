@@ -20408,3 +20408,91 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `188`（`^## .*review`）、Batch GE の存在、Batch GF の不在、ファイル SHA-256 `5e6a1502f37074e9ebb56f67b27c894b7eecd43e59bd794fd2e9ad7eb141a5f4`（2,444,016 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
 - **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 GF-3/GF-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
 - **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch GG review (2026-12-21) — 国税質問検査章規則 附則 art.1（施行日 平成16年4月1日 = 2004-04-01）/ `NationalTaxQuestionInspectionRules2004EnforcementDate.lean`（cycle-194 の1モデル、機械的独立照合・反例探索）
+
+### GG-1. pinned 原文の直接独立抽出と照合
+
+- 対象スナップショット `data/raw/340M50000040049_20260101_506M60000040048.law.json`（UTF-8 JSON を Python `json.load` で直接パースし、形式化担当の補助ファイルに依存せず独立抽出）。
+- `law_info.law_id = 340M50000040049`、`law_info.law_type = MinisterialOrdinance`、`law_info.law_num = 昭和四十年大蔵省令第四十九号`、`revision_info.law_revision_id = 340M50000040049_20260101_506M60000040048`、`revision_info.law_title = 国税質問検査章規則`、`law_info.promulgation_date = 1965-08-13` を確認。
+- `LawBody` 子は 60 要素、51 の `SupplProvision`（附　則）。平成16年4月1日の条は **suppl[22]**（`AmendLawNum = 平成一六年三月三一日財務省令第三一号`、`Extract=true`）の `Article`（`Num=1`、Caption `（施行期日）`）に位置し、同附則は当該一条のみからなる。
+- 当該 `Article` の原文逐語（独立抽出）:
+  - `ArticleTitle`: `第一条`
+  - `ParagraphSentence/Sentence[0]`: `この省令は、平成十六年四月一日から施行する。`
+  - ただし書・各号は**存在しない**。
+- Impl の原文逐語 `「第一条 この省令は、平成十六年四月一日から施行する。」` は `ArticleTitle` + `Sentence[0]` と照合一致。
+- 元号換算: `1988 + 16 = 2004`、`1989 + 16 - 1 = 2004`（平成元年 = 1989）を独立再計算し一致。`heiseiToSeireki 16 = 2004`、`enforcementDate = (2004,4,1)`、`enforcementKey = 20040401`、`inForce(d) = dateKey(d) >= 20040401` を確認。
+
+### GG-2. needle 2 本の照合
+
+- `scripts/ci/transcription_audit.py` の cycle-194 エントリ（`NationalTaxQuestionInspectionRules2004EnforcementDate.lean` / `340M50000040049` / `file` / `None`）を確認。
+- needle は次の 2 本。監査と同じ空白正規化 `re.sub(r"[\s　]+", "", s)` で pinned 原文の平坦化テキストに対し独立照合:
+  1. `第一条この省令は、平成十六年四月一日から施行する` — **FOUND**、U+3000 = 0、出現 **1 回のみ**（一意）
+  2. `この省令は、平成十六年四月一日から施行する` — **FOUND**、U+3000 = 0、出現 **1 回のみ**（一意）
+- **2/2 FOUND**、U+3000 = 0、重複なしを確認。needle 1 は `ArticleTitle` + `Sentence[0]` の正規化連結、needle 2 は `Sentence[0]` の正規化文字列で、双方とも当該附則 art.1 に由来する（他条からの流用ではない）。
+- 補足: 当該 pinned JSON 全体の U+3000 は 51 個（多数の附則 label `附　則` 等に由来）だが、needle 文字列自体には含まれない。
+
+### GG-3. 反例探索と 2002〜2006 全範囲スイープ
+
+- 独立実装（`inForce`: `dateKey = y*10000+m*100+d`、`>= 20040401` / `specInForce`: `y>2004 || (y==2004 && m>4) || (y==2004 && m==4 && d>=1)`) で照合:
+  | 日付 | inForce | specInForce | 一致 |
+  |---|---|---|---|
+  | (2004,3,31) | false | false | ✓ |
+  | (2004,4,1) | true | true | ✓ |
+  | (2004,4,2) | true | true | ✓ |
+- 2002〜2006（年 5 × 月 12 × 日 31 = **1,860** 組み合わせ）で **MISMATCH 0**。Spec の `agreeNationalTaxQuestionInspectionRules2004EnforcementDate = true` も `by decide` で確認。
+- 同一法令の既存スライス（cycle-166 = 1990-10-01、cycle-189 = 1999-04-01、cycle-192 = 2001-04-01、cycle-193 = 2003-01-01）由来の定数残存なし: 結果 `1990/1999/2001/2003 → 2004`、キーは更新済み。3 モジュール内に `19901001`・`19990401`・`20010401`・`20030101`・旧モジュール名（`NationalTaxQuestionInspectionRulesEnforcementDate` / `…1999…` / `…2001…` / `…2003…`）は **すべて 0 件**（同一法令の別 norm のため law id は共通で正当、月・日境界は各スライスに合わせて設定）。
+- **初回生成時の誤り**: 汎用文字列置換の順序により月日が `(2004, 1, 1)` のまま残った（施行日 doc-comment も「平成16年1月1日」）。コミット前に検出し、`(2004, 4, 1)` / `平成16年4月1日` へ修正、残存 0 件を確認した。
+
+### GG-4. `#print axioms`
+
+- 一時プローブ（リポジトリ外）で 3 モジュールを import し、8 宣言（`heiseiToSeireki` / `enforcementDate` / `dateKey` / `enforcementKey` / `inForce` / `specDate` / `specInForce` / `agreeNationalTaxQuestionInspectionRules2004EnforcementDate`）に `#print axioms` を適用。
+- 結果 **8/8 が `'... does not depend on any axioms'`**。`Classical.choice` / `sorryAx` / `Quot.sound` / **`propext`** への依存は **いずれも 0 件**。`lake env lean` は exit 0。プローブはリポジトリ外にありコミット対象外。
+
+### GG-5. doc-comment ピン値検査
+
+| doc-comment 項目 | pinned 値 | 判定 |
+|---|---|---|
+| `Law id: 340M50000040049`（Impl） | `law_info.law_id` と一致 | OK |
+| `Revision: 340M50000040049_20260101_506M60000040048` | `revision_info.law_revision_id` と一致 | OK |
+| `Raw snapshot: data/raw/340M50000040049_20260101_506M60000040048.law.json` | 実ファイルが存在 | OK |
+
+- **Scope 行**: `附則の他条（経過措置等）・省令の実体規定（国税の質問検査の手続等）は NOT MODELLED`（INVENTORY の `law_type` = MinisterialOrdinance と一致）。
+- **Spec / Tests**: `law 340M50000040049, revision ...`、月境界 `>4`/`==4`、日境界 `>=1`。
+- **README / PROGRESS / aggregator**: `README.md`・`docs/PROGRESS.md` に cycle-194 行を、`JapanTaxLaw.lean`（generate_umbrella 生成）に 3 import を確認。
+- **transcription_audit.py**: cycle-194 エントリが存在し、監査本体は exit 0 を確認（件数は GG-7 の最終ゲートで記録）。
+
+### GG-6. CONFIRMED / BY-DESIGN / UNRESOLVED の分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0（欠陥なし）** |
+| **BY-DESIGN** | **9** |
+| **UNRESOLVED** | **3** |
+
+> CONFIRMED = 0 の根拠: pinned 原文との逐語一致、元号換算（平成）、needle 2/2（一意）、3 反例、1,860 組み合わせの全範囲一致、既存スライスからの定数更新、8/8 axioms 依存 0、doc-comment ピン値、旧スライス残存 0 — いずれも矛盾を検出せず。
+
+#### BY-DESIGN（9 件：設計・範囲上の制約）
+
+- **B-1 附則他条と実体規定**: 51 の SupplProvision の他条及び本則（国税の質問検査の手続等）は Scope 外。当該附則は一条のみからなる。
+- **B-2 `dateKey` = YYYYMMDD 数値比較**: 「施行日**以降**」を単調な整数キーで表現。不正日の意味は保証しないが、1,860 組み合わせの有効範囲では独立 Spec と一致。
+- **B-3 元号ベース定数 `1988`（平成）**: `1989+16-1 = 1988+16` の同値性を確認。
+- **B-4 doc-comment の引用形式**: `ArticleTitle` + `Sentence[0]` を連結引用。needle は監査の空白正規化に従い U+3000 = 0。
+- **B-5 独立 Spec と Impl の比較手法**: 成分比較と数値キー比較は実装が異なるが全範囲で一致。
+- **B-6 既存スライス → cycle-194 の更新**: 同一法令の別 norm のため law id は共通。日付 `1990-10-01 / 1999-04-01 / 2001-04-01 / 2003-01-01 → 2004-04-01`、キー更新、モジュール名を更新。旧スライスの文字列残存 0。
+- **B-7 needle 2 本の構成**: 1 本目は `第一条` 付き、2 本目は `第一条` なしの文。双方 FOUND（各1回）で対象条を二重に固定。
+- **B-8 README / PROGRESS / aggregator / audit は行単位でサイクル同期**: 既存スライス行は残る（同一法令・別スライス）が cycle-194 行への混入なし。
+- **B-9 transcription audit は全チェック通過**: cycle-194 エントリ登録済みで全件 passed（exit 0）。
+
+#### UNRESOLVED（3 件：pinned 原文のみでは判断不能）
+
+- **U-1 実体規定の内容**: 国税の質問検査の手続等（本則）は未形式化。当レビューでは真偽を判定しない → **LEGAL_REVIEW_PENDING**。
+- **U-2 改正履歴の適用関係**: 51 の SupplProvision には公布日施行・他法連動施行の改正が含まれ、本モデルは平成16年改正附則 art.1 のみを扱う。個別の適用関係は pinned テキストだけでは確定しない。
+- **U-3 レビューの限界**: 本レビューは pinned 原文・機械的照合・反例・axioms・メタデータのチェックであり、**人間の法律専門家による法的レビューではない**。最終的な法的判断・適用判定には専門家レビューを要する。
+
+### GG-7. 書き込み・検証・後始末
+
+- **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `189`（`^## .*review`）、Batch GF の存在、Batch GG の不在、ファイル SHA-256 `a35024683612462f30898010abae064bdba2ab8f9674e77e47de932ca39bc954`（2,453,595 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
+- **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 GG-3/GG-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
+- **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
