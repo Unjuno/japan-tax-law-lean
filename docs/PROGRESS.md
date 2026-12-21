@@ -295,3 +295,5 @@ lake clean && lake build                                                # 再現
 国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRules1992EnforcementDate.lean（施行日 平成4年1月1日=1992-01-01 — 他条・実体規定 NOT MODELLED）
 
 租税特別措置の適用状況の透明化等に関する法律施行令 附則 art.1 TaxSpecialMeasuresTransparencyOrder2013EnforcementDate.lean（施行日 平成25年1月4日=2013-04-01 — 他条・実体規定 NOT MODELLED）
+
+租税特別措置の適用状況の透明化等に関する法律施行令 附則 art.1 TaxSpecialMeasuresTransparencyOrder2016EnforcementDate.lean（施行日 平成28年1月4日=2016-01-01 — 他条・実体規定 NOT MODELLED）
