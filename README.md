@@ -1210,3 +1210,7 @@ JapanTaxLaw/NationalTaxQuestionInspectionRules1999EnforcementDateTests.lean # �
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2014EnforcementDate.lean    # 租税特別措置の適用状況の透明化等に関する法律施行令 施行日2014-04-01（附則 art.1）L4
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2014EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxSpecialMeasuresTransparencyOrder2014EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/NationalTaxQuestionInspectionRules2001EnforcementDate.lean    # 国税質問検査章規則 施行日2001-04-01（附則 art.1）L4
+JapanTaxLaw/NationalTaxQuestionInspectionRules2001EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/NationalTaxQuestionInspectionRules2001EnforcementDateTests.lean # 施行日 smokeテスト
