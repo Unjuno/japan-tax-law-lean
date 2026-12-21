@@ -20180,3 +20180,57 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `185`（`^## .*review`）、Batch GB の存在、Batch GC の不在、ファイル SHA-256 `13253c5f7bf3b0b564f58b3cf400ef0776a1ab3f1b1cc4de33e54ba00119c7de`（2,420,360 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
 - **検証**: `lake build` 成功（3265 jobs）、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 GC-3/GC-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
 - **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch GD review (2026-12-21) — Scope 行の法令種別表記の機械的監査と是正（3モデル、修理サイクル）
+
+### GD-0. 経緯
+
+- 各サイクルで「附則の他条（経過措置等）・**X**の実体規定（…）は NOT MODELLED」という Scope 行を doc-comment に書くが、**X**（法律/政令/省令）は元になったテンプレートから引き継がれるため、法令種別が実際と異なる場合がある。cycle-190 で 422CO0000000067（政令）の Scope 行が「省令」になっていたことを検出・修正したのを機に、`main` 上の全 Impl モジュールを機械的に照合した。
+- 本 cycle-191 は新しい規範モデルを追加せず、**doc-comment の表記のみ**を是正する修理サイクルである。宣言・証明の内容は変更しない。
+
+### GD-1. 機械的スキャンの方法
+
+- `data/INVENTORY.json` の `law_id → law_type`（Act/CabinetOrder/MinisterialOrdinance）から期待表記（法律/政令/省令）を導出。
+- `JapanTaxLaw/*.lean`（Spec/Tests を除く Impl のみ）を走査し、`Law id: <id>` ヘッダと `・(法律|政令|省令)の実体規定` を抽出して照合。
+- 結果: 対象モジュールのうち **3 件が不一致**:
+
+| モジュール | law_id | 実際の種別 | 記載されていた種別 |
+|---|---|---|---|
+| `MutualDefenseAidAgreementEnforcementDate.lean` | 329CO0000000103 | CabinetOrder（政令） | 法律 |
+| `TaxTreatyImplementationSpecialAct1995EnforcementDate.lean` | 344AC0000000046 | Act（法律） | 省令 |
+| `UnForcesIncomeTaxSpecial2019EnforcementDate.lean` | 329CO0000000128 | CabinetOrder（政令） | 省令 |
+
+### GD-2. 是正
+
+- 上記 3 ファイルの Scope 行の種別のみを、各法令の実種別（政令/法律/政令）に置換した。1 ファイルにつき該当文字列は 1 箇所であることをアサート。
+- 是正後に同じスキャンを再実行し、**`mismatched models: 0`** を確認。
+- 併せて、各モジュールの原文逐語・needle の種別（法律/政令/省令）は cycle 毎のレビューで監査済み（transcription audit が needle を照合）であり、本件は Scope 行に限った表記の問題である。
+
+### GD-3. ビルドと回帰確認
+
+- doc-comment のみの変更だが、Lean のソースハッシュが変わるため `lake build` を再実行し、成功を確認する（結果は GD-5 の最終ゲートで記録）。
+- 証明項・宣言名・型は不変のため、axiom 依存の変化はない（既存の各レビューで 8/8 依存なしを記録済み）。
+
+### GD-4. CONFIRMED / BY-DESIGN / UNRESOLVED の分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0（未解決の欠陥なし）** |
+| **BY-DESIGN** | **2** |
+| **UNRESOLVED** | **1** |
+
+#### BY-DESIGN（2 件）
+
+- **B-1 doc-comment のみの変更**: 証明・宣言・モデル意味論に影響しないため、意味ベースの再証明は行わずビルドと監査で確認する。
+- **B-2 種別表記は機械照合のみ**: Scope 行の内容（何が NOT MODELLED か）の正しさは人間の法律専門家の確認対象であり、本スキャンは種別の整合のみを検査する。
+
+#### UNRESOLVED（1 件）
+
+- **U-1 法的レビュー未完了**: 本件を含む全モデルは `LEGAL_REVIEW_PENDING`。表記の是正は法的判断ではない。
+
+### GD-5. 書き込み・検証・後始末
+
+- **二段 read-then-write**: 書き込み前に 2 回読込。見出し数 `186`（`^## .*review`）、ファイル SHA-256 `50f39c73f14ddd0c9fd099a93f8e9ea6e8fa78357e1bacbae6a53e4b4e1cc725`（2,430,277 bytes）を確認してから本節のみを末尾に append する。
+- **検証**: `lake build` 成功、スキャン `mismatched models: 0`、`verify_queue_invariants` 17/17、`verify_merged_artifacts` 3288 intact（本節は再生成後の実測を記録）。
+- **後始末**: レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
