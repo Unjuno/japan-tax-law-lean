@@ -291,3 +291,5 @@ lake clean && lake build                                                # 再現
 国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRules2008EnforcementDate.lean（施行日 平成20年4月1日=2008-01-04 — 他条・実体規定 NOT MODELLED）
 
 国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRules2010EnforcementDate.lean（施行日 平成22年1月4日=2010-06-01 — 他条・実体規定 NOT MODELLED）
+
+国税質問検査章規則 附則 art.1 NationalTaxQuestionInspectionRules1992EnforcementDate.lean（施行日 平成4年1月1日=1992-01-01 — 他条・実体規定 NOT MODELLED）
