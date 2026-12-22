@@ -1314,3 +1314,7 @@ JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedure1989EnforcementDateTests.l
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa62EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1987-10-01（附則 art.1）L4
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa62EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa62EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2007EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日2007-04-01（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2007EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2007EnforcementDateTests.lean # 施行日 smokeテスト
