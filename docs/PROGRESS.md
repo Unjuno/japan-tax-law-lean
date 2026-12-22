@@ -317,3 +317,5 @@ lake clean && lake build                                                # 再現
 原子力発電施設等立地地域の振興に関する特別措置法第十条の地方税の不均一課税に伴う措置が適用される場合等を定める省令 附則 art.1 NuclearPowerSiteLocalTaxUnevenRule2023EnforcementDate.lean（施行日 令和5年4月1日=2023-04-01 — 他条・実体規定 NOT MODELLED）
 
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2001MarEnforcementDate.lean（施行日 平成13年3月31日=2001-03-31 — 他条・実体規定 NOT MODELLED）
+
+租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2004EnforcementDate.lean（施行日 平成16年4月1日=2004-04-01 — 他条・実体規定 NOT MODELLED）

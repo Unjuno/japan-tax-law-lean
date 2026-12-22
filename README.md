@@ -1282,3 +1282,7 @@ JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRule2023EnforcementDateTests.lean # �
 JapanTaxLaw/TaxTreatyImplementationSpecialAct2001MarEnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日2001-03-31（附則 art.1）L4
 JapanTaxLaw/TaxTreatyImplementationSpecialAct2001MarEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxTreatyImplementationSpecialAct2001MarEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2004EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日2004-04-01（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2004EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2004EnforcementDateTests.lean # 施行日 smokeテスト
