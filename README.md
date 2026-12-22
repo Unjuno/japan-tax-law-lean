@@ -1302,3 +1302,7 @@ JapanTaxLaw/TaxTreatyImplementationSpecialActShowa52EnforcementDateTests.lean # 
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa61EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1986-04-01（附則 art.1）L4
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa61EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa61EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2022EnforcementDate.lean    # 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 施行日2022-04-01（附則 art.1）L4
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2022EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2022EnforcementDateTests.lean # 施行日 smokeテスト
