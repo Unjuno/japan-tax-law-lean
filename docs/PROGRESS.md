@@ -327,3 +327,5 @@ lake clean && lake build                                                # 再現
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialActShowa52EnforcementDate.lean（施行日 昭和52年4月1日=1977-04-01 — 他条・実体規定 NOT MODELLED）
 
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialActShowa61EnforcementDate.lean（施行日 昭和61年4月1日=1986-04-01 — 他条・実体規定 NOT MODELLED）
+
+東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 附則 art.1 EastJapanEarthquakeNationalTaxSpecialRule2022EnforcementDate.lean（施行日 令和4年4月1日=2022-04-01 — 他条・実体規定 NOT MODELLED）
