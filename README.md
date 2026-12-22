@@ -1306,3 +1306,7 @@ JapanTaxLaw/TaxTreatyImplementationSpecialActShowa61EnforcementDateTests.lean # 
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2022EnforcementDate.lean    # 東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行規則 施行日2022-04-01（附則 art.1）L4
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2022EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/EastJapanEarthquakeNationalTaxSpecialRule2022EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedure1989EnforcementDate.lean    # アメリカ合衆国軍隊等が行う免税軽油の引取りの手続に関する総理府令 施行日1989-10-01（附則 art.1）L4
+JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedure1989EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/UsForcesTaxFreeLightOilWithdrawalProcedure1989EnforcementDateTests.lean # 施行日 smokeテスト
