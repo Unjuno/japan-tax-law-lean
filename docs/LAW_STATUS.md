@@ -11,7 +11,7 @@ a completion flag.
 - laws in ledger: 327
 - with pinned raw snapshot: 325
 - structural audit status ok: 325
-- with >=1 pinned literal check (semantic model): 249
+- with >=1 pinned literal check (semantic model): 250
 - with recorded human legal review: 0
 
 ## All laws
@@ -249,7 +249,7 @@ a completion flag.
 | `420CO0000000196` | 電解二酸化マンガンに対して課する不当廉売関税に関する政令 | 420CO0000000196_20240301_506CO0000000039 | CurrentEnforced | YES | ok | 13 | YES (1) | NO |
 | `420M60000040041` | 電解二酸化マンガンに対して課する不当廉売関税に関する政令第一条第一項第一号に規定する電気 | 420M60000040041_20140306_426M60000040009 | CurrentEnforced | YES | ok | 4 | NO (0) | NO |
 | `420M60000400040` | 電解二酸化マンガンに対して課する不当廉売関税に関する政令第一条第一項第一号に規定する電気 | 420M60000400040_20240301_506M60000400008 | CurrentEnforced | YES | ok | 14 | NO (0) | NO |
-| `420CO0000000210` | 電子情報処理組織による税関手続の特例等に関する法律の一部を改正する法律の施行に伴う関係政 | 420CO0000000210_20081001_000000000000000 | CurrentEnforced | YES | ok | 4 | NO (0) | NO |
+| `420CO0000000210` | 電子情報処理組織による税関手続の特例等に関する法律の一部を改正する法律の施行に伴う関係政 | 420CO0000000210_20081001_000000000000000 | CurrentEnforced | YES | ok | 4 | YES (1) | NO |
 | `420M60000040051` | 地方法人特別税等に関する暫定措置法に基づく地方法人特別税の納付手続の特例に関する省令 | 420M60000040051_20210101_502M60000040073 | CurrentEnforced | YES | ok | 7 | NO (0) | NO |
 | `420M60000040053` | 株式会社商工組合中央金庫が受ける設立登記の登録免許税の免税を受けるための手続に関する省令 | 420M60000040053_20081001_000000000000000 | CurrentEnforced | YES | ok | 2 | NO (0) | NO |
 | `420AC0000000084` | 地方税等減収補てん臨時交付金に関する法律 | 420AC0000000084_20081022_000000000000000 | CurrentEnforced | YES | ok | 12 | YES (1) | NO |
@@ -346,4 +346,4 @@ a completion flag.
 | `508M60000400060` | ニッケル系ステンレス冷延鋼帯及び冷延鋼板に対して課する不当廉売関税に関する政令第一条第三 | 508M60000400060_20261031_508M60000400078 | CurrentEnforced | YES | ok | 6 | NO (0) | NO |
 | `508CO0000000254` | 溶融亜鉛めっき鋼帯及び鋼板に対して課する暫定的な不当廉売関税に関する政令 | 508CO0000000254_20260808_000000000000000 | CurrentEnforced | YES | ok | 5 | YES (1) | NO |
 
-review modules seen in docs/ADVERSARIAL_REVIEW.md: 605
+review modules seen in docs/ADVERSARIAL_REVIEW.md: 606
