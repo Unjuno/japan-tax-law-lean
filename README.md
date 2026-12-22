@@ -1278,3 +1278,7 @@ JapanTaxLaw/FukushimaRevivalLocalTaxExemptionRule2026EnforcementDateTests.lean #
 JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRule2023EnforcementDate.lean    # 原子力発電施設等立地地域の振興に関する特別措置法第十条の地方税の不均一課税に伴う措置が適用される場合等を定める省令 施行日2023-04-01（附則 art.1）L4
 JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRule2023EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/NuclearPowerSiteLocalTaxUnevenRule2023EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2001MarEnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日2001-03-31（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2001MarEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialAct2001MarEnforcementDateTests.lean # 施行日 smokeテスト
