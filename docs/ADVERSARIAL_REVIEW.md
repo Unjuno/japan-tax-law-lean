@@ -22790,3 +22790,93 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `215`（`^## .*review`）、Batch HF の存在、Batch HG の不在、ファイル SHA-256 `ec6fe2742fac661f146dff6cbbd8040f06cd1d63efd5ade8ac9a0405e8acca6d`（2,707,742 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
 - **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 HG-3/HG-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
 - **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HH review (2026-12-21) — 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1（施行日 平成26年4月1日 = 2014-04-01、ただし書付き）/ `TaxTreatyImplementationSpecialAct2014EnforcementDate.lean`（cycle-221 の1モデル、機械的独立照合・反例探索）
+
+### HH-1. pinned 原文の直接独立抽出と照合
+
+- 対象スナップショット `data/raw/344AC0000000046_20260521_508AC0000000012.law.json`（UTF-8 JSON を Python `json.load` で直接パースし、形式化担当の補助ファイルに依存せず独立抽出）。
+- `law_info.law_id = 344AC0000000046`、`law_info.law_type = Act`、`law_info.law_num = 昭和四十四年法律第四十六号`、`revision_info.law_revision_id = 344AC0000000046_20260521_508AC0000000012`、`revision_info.law_title = 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律`、`law_info.promulgation_date = 1969-06-17` を確認。
+- `LawBody` 子は 62 要素、60 の `SupplProvision`（附　則）。平成26年4月1日の条は **suppl[34]**（`AmendLawNum = 平成二六年三月三一日法律第一〇号`、`Extract=true`）の `Article`（`Num=1`、Caption `（施行期日）`）に位置する。
+- 当該 `Article` の原文逐語（独立抽出）:
+  - `ArticleTitle`: `第一条`
+  - `ParagraphSentence/Sentence[0]`: `この法律は、平成二十六年四月一日から施行する。`
+  - 続くただし書: `ただし、次の各号に掲げる規定は、当該各号に定める日から施行する。`（各号に別施行日、例: 平成27年4月1日）
+- Impl の原文逐語 `「第一条 この法律は、平成二十六年四月一日から施行する。」` は本文 `Sentence[0]` と照合一致。
+- 元号換算: `1988 + 26 = 2014`、`1989 + 26 - 1 = 2014`（平成元年 = 1989）を独立再計算し一致。`heiseiToSeireki 26 = 2014`、`enforcementDate = (2014,4,1)`、`enforcementKey = 20140401`、`inForce(d) = dateKey(d) >= 20140401` を確認。
+
+### HH-2. needle 2 本の照合
+
+- `scripts/ci/transcription_audit.py` の cycle-221 エントリ（`TaxTreatyImplementationSpecialAct2014EnforcementDate.lean` / `344AC0000000046` / `file` / `None`）を確認。
+- needle は次の 2 本。監査と同じ空白正規化 `re.sub(r"[\s　]+", "", s)` で pinned 原文の平坦化テキストに対し独立照合:
+  1. `第一条この法律は、平成二十六年四月一日から施行する` — **FOUND**、U+3000 = 0、出現 **1 回のみ**（一意）
+  2. `この法律は、平成二十六年四月一日から施行する` — **FOUND**、U+3000 = 0、出現 **1 回のみ**（一意）
+- **2/2 FOUND**、U+3000 = 0、重複なしを確認。needle 1 は `ArticleTitle` + `Sentence[0]` の正規化連結、needle 2 は `Sentence[0]` の正規化文字列で、双方とも当該附則 art.1 の本文に由来する（他条からの流用ではない）。
+- 補足: 当該 pinned JSON 全体の U+3000 は 64 個（多数の附則 label `附　則` 等に由来）だが、needle 文字列自体には含まれない。
+
+### HH-3. 反例探索と 2012〜2016 全範囲スイープ
+
+- 独立実装（`inForce`: `dateKey = y*10000+m*100+d`、`>= 20140401` / `specInForce`: `y>2014 || (y==2014 && m>4) || (y==2014 && m==4 && d>=1)`) で照合:
+  | 日付 | inForce | specInForce | 一致 |
+  |---|---|---|---|
+  | (2014,3,31) | false | false | ✓ |
+  | (2014,4,1) | true | true | ✓ |
+  | (2014,4,2) | true | true | ✓ |
+- 2012〜2016（年 5 × 月 12 × 日 31 = **1,860** 組み合わせ）で **MISMATCH 0**。Spec の `agreeTaxTreatyImplementationSpecialAct2014EnforcementDate = true` も `by decide` で確認。
+- **ただし書の扱い**: 各号ごとに別施行日が存在するため単一閾値では表現できない。Scope に明記して NOT MODELLED とし、`inForce` は本文の施行日のみを表す（BY-DESIGN）。
+- 既存スライス（昭和50〜平成24年など多数）由来の定数残存なし: 結果は `2014` に更新。3 モジュール内に旧キー・旧モジュール名は **すべて 0 件**（同一法令の別 norm のため law id は共通で正当）。
+- 完全パラメータ化生成器で生成し、初回から正しい値（原文「法律」、`(2014,4,1)`、`20140401`、`>4/==4/>=1`）を出力した。
+
+### HH-4. `#print axioms`
+
+- 一時プローブ（リポジトリ外）で 3 モジュールを import し、8 宣言（`heiseiToSeireki` / `enforcementDate` / `dateKey` / `enforcementKey` / `inForce` / `specDate` / `specInForce` / `agreeTaxTreatyImplementationSpecialAct2014EnforcementDate`）に `#print axioms` を適用。
+- 結果 **8/8 が `'... does not depend on any axioms'`**。`Classical.choice` / `sorryAx` / `Quot.sound` / **`propext`** への依存は **いずれも 0 件**。`lake env lean` は exit 0。プローブはリポジトリ外にありコミット対象外。
+
+### HH-5. doc-comment ピン値検査
+
+| doc-comment 項目 | pinned 値 | 判定 |
+|---|---|---|
+| `Law id: 344AC0000000046`（Impl） | `law_info.law_id` と一致 | OK |
+| `Revision: 344AC0000000046_20260521_508AC0000000012` | `revision_info.law_revision_id` と一致 | OK |
+| `Raw snapshot: data/raw/344AC0000000046_20260521_508AC0000000012.law.json` | 実ファイルが存在 | OK |
+
+- **Scope 行**: `同条のただし書（各号に定める別施行日）は NOT MODELLED。inForce は本文の施行日（2014-04-01）のみを表す。` + `附則の他条（経過措置等）・法律の実体規定（所得税法・法人税法・地方税法の特例等）は NOT MODELLED`。
+- **Spec / Tests**: `law 344AC0000000046, revision ...`、月境界 `>4`/`==4`、日境界 `>=1`。
+- **README / PROGRESS / aggregator**: `README.md`・`docs/PROGRESS.md` に cycle-221 行を、`JapanTaxLaw.lean`（generate_umbrella 生成）に 3 import を確認。
+- **transcription_audit.py**: cycle-221 エントリが存在し、監査本体は exit 0（955/955）を確認。
+
+### HH-6. CONFIRMED / BY-DESIGN / UNRESOLVED の分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0（欠陥なし）** |
+| **BY-DESIGN** | **10** |
+| **UNRESOLVED** | **3** |
+
+> CONFIRMED = 0 の根拠: pinned 原文との逐語一致、元号換算（平成）、needle 2/2（一意）、3 反例、1,860 組み合わせの全範囲一致、8/8 axioms 依存 0、doc-comment ピン値、旧スライス残存 0 — いずれも矛盾を検出せず。
+
+#### BY-DESIGN（10 件：設計・範囲上の制約）
+
+- **B-1 ただし書の別施行日**: 各号に定める日は単一閾値で表現不能 → NOT MODELLED（Scope に明記）。
+- **B-2 附則他条と実体規定**: 60 の SupplProvision の他条及び本則（所得税法・法人税法・地方税法の特例等）は Scope 外。
+- **B-3 `dateKey` = YYYYMMDD 数値比較**: 「施行日**以降**」を単調な整数キーで表現。不正日の意味は保証しないが、1,860 組み合わせの有効範囲では独立 Spec と一致。
+- **B-4 元号ベース定数 `1988`（平成）**: `1989+26-1 = 1988+26` の同値性を確認。
+- **B-5 doc-comment の引用形式**: `ArticleTitle` + `Sentence[0]` を連結引用。needle は監査の空白正規化に従い U+3000 = 0。
+- **B-6 独立 Spec と Impl の比較手法**: 成分比較と数値キー比較は実装が異なるが全範囲で一致。
+- **B-7 既存スライス → cycle-221 の更新**: 同一法令の別 norm のため law id は共通。日付 `2014-04-01` に設定。旧スライスの文字列残存 0。
+- **B-8 needle 2 本の構成**: 1 本目は `第一条` 付き、2 本目は `第一条` なしの文。双方 FOUND（各1回）で対象条を二重に固定。
+- **B-9 README / PROGRESS / aggregator / audit は行単位でサイクル同期**: 既存スライス行は残る（同一法令・別スライス）が cycle-221 行への混入なし。
+- **B-10 transcription audit は全チェック通過**: cycle-221 エントリ登録済みで 955/955 passed（exit 0）。
+
+#### UNRESOLVED（3 件：pinned 原文のみでは判断不能）
+
+- **U-1 実体規定の内容**: 所得税法・法人税法・地方税法の特例等（本則）は未形式化。当レビューでは真偽を判定しない → **LEGAL_REVIEW_PENDING**。
+- **U-2 ただし書各号の法的効果**: 各号の別施行日・対象規定の適用関係は本モデル外であり、pinned テキストだけでは確定しない。
+- **U-3 レビューの限界**: 本レビューは pinned 原文・機械的照合・反例・axioms・メタデータのチェックであり、**人間の法律専門家による法的レビューではない**。最終的な法的判断・適用判定には専門家レビューを要する。
+
+### HH-7. 書き込み・検証・後始末
+
+- **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `216`（`^## .*review`）、Batch HG の存在、Batch HH の不在、ファイル SHA-256 `4d4ab0cd8aa26521edaa39acc6a64c322ae2e242df251bd1c568d3346c93e556`（2,717,603 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
+- **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 HH-3/HH-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
+- **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
