@@ -1294,3 +1294,7 @@ JapanTaxLaw/TaxTreatyImplementationSpecialActShowa63EnforcementDateTests.lean # 
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa50EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1975-04-01（附則 art.1）L4
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa50EnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/TaxTreatyImplementationSpecialActShowa50EnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/TaxTreatyImplementationSpecialActShowa52EnforcementDate.lean    # 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 施行日1977-04-01（附則 art.1）L4
+JapanTaxLaw/TaxTreatyImplementationSpecialActShowa52EnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/TaxTreatyImplementationSpecialActShowa52EnforcementDateTests.lean # 施行日 smokeテスト
