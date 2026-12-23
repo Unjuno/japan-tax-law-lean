@@ -1378,3 +1378,5 @@ JapanTaxLaw/NationalTaxAppealsBranchDirectoryTests.lean # smoke・境界テス�
 JapanTaxLaw/AntiDumpingSeparateDutyRateSelection502.lean    # トリス（クロロプロピル）ホスフェートに対して課する不当廉売関税に関する政令 第四条（別個の関税・条約特例税率）norm
 JapanTaxLaw/AntiDumpingSeparateDutyRateSelection502Spec.lean # 独立定式
 JapanTaxLaw/AntiDumpingSeparateDutyRateSelection502Tests.lean # smoke・境界テスト
+
+JapanTaxLaw/DelegatedEnforcementWithinThreeMonths.lean    # 平成二十二年四月以降において発生が確認された口蹄疫に起因して生じた事態に対処するための手当金等についての所得税及び法人税の臨時特例に関する法律 附則 art.1（公布の日から起算して三月以内の政令施行日）L4 norm
