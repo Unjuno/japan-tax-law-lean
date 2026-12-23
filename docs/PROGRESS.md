@@ -351,3 +351,5 @@ lake clean && lake build                                                # 再現
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2023EnforcementDate.lean（施行日 令和5年4月1日=2023-04-01 — 他条・実体規定 NOT MODELLED）
 
 租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律 附則 art.1 TaxTreatyImplementationSpecialAct2022JanEnforcementDate.lean（施行日 令和4年1月1日=2022-01-01 — 他条・実体規定 NOT MODELLED）
+
+電子情報処理組織による税関手続の特例等に関する法律の一部を改正する法律の施行に伴う関係政令の整備及び経過措置に関する政令 附則 art.1 EprocCustomsProcedureCabinetOrderEnforcementDate.lean（施行日 平成20年10月1日=2008-10-01 — 他条・実体規定 NOT MODELLED）
