@@ -23638,3 +23638,45 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **BY-DESIGN 3 件**: B-1 指定は Bool として抽象化、B-2 第2項は NOT MODELLED、B-3 任命手続は NOT MODELLED。
 
 本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HT review (2026-12-22) — 高重合度ポリエチレンテレフタレートに対して課する不当廉売関税に関する政令 第四条 NORM|002a3c8c2e720b21e564754ec9a062aba7c45e506e32a4584866b889f66103f9 / `AntiDumpingSeparateDutyRateSelection.lean`（機械的独立照合、法的レビューではない）
+
+### HT-1. 一次資料の独立再抽出
+
+- 対象スナップショット `data/raw/429CO0000000234_20230204_505CO0000000028.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 429CO0000000234`、`law_info.law_type = CabinetOrder`、`law_info.law_num = 平成二十九年政令第二百三十四号`、`revision_info.law_revision_id = 429CO0000000234_20230204_505CO0000000028`、`revision_info.law_title = 高重合度ポリエチレンテレフタレートに対して課する不当廉売関税に関する政令`、`law_info.promulgation_date = 2017-12-22` を確認。
+- queue の規範ユニットは `NORM|002a3c8c2e720b21e564754ec9a062aba7c45e506e32a4584866b889f66103f9`（kind REFERENCE、kinds [REFERENCE, CONDITION, EFFECT]、article 4、paragraph 1、source_path `LawBody[2]/MainProvision/MainProvision[3]/Article:4/Article#4/Paragraph#1/ParagraphSentence/Sentence#1`）。`build/task_queue.json` 内の当該ユニットを直接探索して一致を確認した。
+- 原文逐語（正規化後）:
+  「特定貨物又は暫定不当廉売関税賦課貨物に課する不当廉売関税及び法の別表の税率（条約中に関税について特別の規定があり当該特別の規定の適用がある場合にあっては、当該特別の規定による税率とする。）による関税については、それぞれ別個の関税として関税法（昭和二十九年法律第六十一号）第二章の規定を適用する。」
+- needle 2 本（`不当廉売関税及び法の別表の税率` / `それぞれ別個の関税として関税法`）は原文に各1回のみ出現。
+
+### HT-2. モデルと独立定式
+
+- Impl: `applicableRate schedule treaty`（別表税率、ただし条約特別規定が適用されるときは条約税率）、`dutiesFor`（別個に適用する関税の列）、`dutyCount`、`separateDuties = true`。
+- Spec は独自の `specApplicableRate`（`Option.elim`）、`specDuties`、`specDutyCount := specDuties.length`、`specSeparateDuties := true` を定義し、実装の定数を再利用しない。一致定理 `spec_rate_agrees`（全分岐 `cases t <;> rfl`）、`spec_count_agrees`、`spec_separate_agrees` を kernel で証明。
+- Tests: 6 本の kernel-decided example（0/1/12–13 の税率選択、条約あり/なし、関税数、別個適用）。境界カテゴリは zero / small_input / saturation の3種。
+
+### HT-3. axioms
+
+- 一時プローブで Impl/Spec の 12 宣言に `#print axioms` を適用 → **12/12 依存なし**（`sorryAx` / `propext` / `Classical.choice` / `Quot.sound` いずれも 0）。プローブはコミット対象外。
+
+### HT-4. H/T/D/C/U と分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0** |
+| **BY-DESIGN** | **4** |
+| **UNRESOLVED** | **3** |
+
+- **H (hinge)**: 本節・pin ファイル・モデルヘッダが同一 NORM id・同一 source_path・同一原文を指す。
+- **T (test)**: 6 例（境界3カテゴリ）が kernel で決定。
+- **D (disagreement)**: 0（Spec と Impl は全分岐で一致）。
+- **C (counterexample)**: 独立定式との比較で不一致なし。
+- **U (underdetermined)**: UNRESOLVED 3 件:
+  - U-1: 特定貨物・暫定不当廉売関税賦課貨物の実体的定義は本モデル外。
+  - U-2: 別表の税率・条約税率の具体的金額は本モデル外（値は変数）。
+  - U-3: 関税法第二章（適用手続）自体の内容は本モデル外。
+- **BY-DESIGN 4 件**: B-1 関税を列として抽象化、B-2 税率は Nat 変数、B-3 条約の「特別の規定」の有無は Option で表現、B-4 手続は NOT MODELLED。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
