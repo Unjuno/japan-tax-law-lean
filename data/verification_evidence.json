@@ -15,6 +15,19 @@
       "source_location": "data/raw/335AC0000000036_20260401_508AC0000000005.law.json#LawBody[1]/MainProvision/MainProvision[5]/Article:7_3/Article#7_3/Paragraph#2/Item#2/ItemSentence/Sentence#1 sha256=5528f6f312c8afd280b926f766916a70b1683f071046ad88677370641291e938 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/AverageImportOver30PercentTests.lean sha256=55dc6ccaa599d30038e039ae338448baa35b913c63802a37a5438f8cef989997 (7 kernel-decided examples)"
     },
+    "NORM|002a3c8c2e720b21e564754ec9a062aba7c45e506e32a4584866b889f66103f9": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 6 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=429CO0000000234_20230204_505CO0000000028 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AntiDumpingSeparateDutyRateSelection.lean sha256=6977cf18ecca266f7b1be55614d76c06ac72a686a50ff46ee3663bb8ff6de71f",
+      "independent_spec": "JapanTaxLaw/AntiDumpingSeparateDutyRateSelectionSpec.lean sha256=6d5e27b62be95c5faf7e7769a2f175c4cc7a463a1689b31be579a474a5aa28b8 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/51248481565: commit 260c228050d3c6b5da1390275ec66a94333b51ed, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['不当廉売関税及び法の別表の税率', 'それぞれ別個の関税として関税法']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['不当廉売関税及び法の別表の税率', 'それぞれ別個の関税として関税法']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/429CO0000000234_20230204_505CO0000000028.law.json#LawBody[2]/MainProvision/MainProvision[3]/Article:4/Article#4/Paragraph#1/ParagraphSentence/Sentence#1 sha256=83f1b51794092f8186f8eae7d52fbb2344d0b801850b609bec3f3fa2d8e700ad (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AntiDumpingSeparateDutyRateSelectionTests.lean sha256=0ce1e16985ef91e8d2d4a5f878f2c56b91dbfbfc6d99eb13285e682a5d51103a (6 kernel-decided examples)"
+    },
     "NORM|00715ab1002d150045ab0dc8b2bd958a423b4296d34254dcf43f8c3732899e2a": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs",
