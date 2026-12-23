@@ -1354,3 +1354,7 @@ JapanTaxLaw/TaxTreatyImplementationSpecialAct2022JanEnforcementDateTests.lean # 
 JapanTaxLaw/EprocCustomsProcedureCabinetOrderEnforcementDate.lean    # 電子情報処理組織による税関手続の特例等に関する法律の一部を改正する法律の施行に伴う関係政令の整備及び経過措置に関する政令 施行日2008-10-01（附則 art.1）L4
 JapanTaxLaw/EprocCustomsProcedureCabinetOrderEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/EprocCustomsProcedureCabinetOrderEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/LandValueTaxRuleEnforcementDate.lean    # 地価税法施行規則 施行日1992-01-01（附則 art.1）L4
+JapanTaxLaw/LandValueTaxRuleEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/LandValueTaxRuleEnforcementDateTests.lean # 施行日 smokeテスト
