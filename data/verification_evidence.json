@@ -11039,6 +11039,19 @@
       "source_location": "data/raw/322CO0000000268_20251201_507CO0000000120.law.json#LawBody[32]/SupplProvision/SupplProvision[3]/Article:3/Article#3/Paragraph#5/Item#3/ItemSentence/Column#1/Sentence#1 sha256=f6fe1c9380cd7659d682d0b6d294c920f364045905a23f624f372c419a66a21c (revision from INVENTORY current_revision, matched raw revision_info)",
       "tests": "JapanTaxLaw/DisasterVictimRemunerationBracketTests.lean sha256=9ef4f293847f283cb03f4f263e3a73aeb77d32abc766f9193525b83c26db95ea (kernel-decided boundary checks)"
     },
+    "NORM|8fe27993461f995a934830d4e49a6b502b64fad51f60c92499888031170e7d8d": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 7 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=422AC1000000050_20110701_423AC0000000016 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/DelegatedEnforcementWithinThreeMonths.lean sha256=6b765a9c721352f8b778d972b68254e5fb155c226c9be0cd02839d63898715e7",
+      "independent_spec": "JapanTaxLaw/DelegatedEnforcementWithinThreeMonthsSpec.lean sha256=fb2b5855ee678c4eb3537134be1594a43f9ef52c2949db36e6c0abccf3b56e77 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/51400060616: commit fc52a92f3bcf0c7df76e7574baa532cb05bf296c, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [3] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"3\": [\"三\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/422AC1000000050_20110701_423AC0000000016.law.json#LawBody[3]/SupplProvision/SupplProvision[1]/Article:1/Article#1/Paragraph#1/ParagraphSentence/Sentence#1 sha256=1b7e343b06e305a7e494f501aac926f9a2153a35ad06fcf8ee0dca7c64da17ab (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/DelegatedEnforcementWithinThreeMonthsTests.lean sha256=666c7774de5fa5a39a32055beb0e0b8de1b29fdd64c016f44b6cbc4b5608786f (7 kernel-decided examples)"
+    },
     "NORM|8feba30bc468a76329c950e49c930c96c915a7faf9c75cef8a01be8e71bdd96c": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 10 kernel-decided examples covering boundary inputs",

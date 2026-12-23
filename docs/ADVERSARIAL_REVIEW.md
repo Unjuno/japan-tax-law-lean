@@ -23768,3 +23768,49 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **BY-DESIGN 4 件**: B-1 関税を列として抽象化、B-2 税率は Nat 変数、B-3 条約の「特別の規定」の有無は Option で表現、B-4 手続は NOT MODELLED。
 
 本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HW review (2026-12-24) — 口蹄疫手当金等所得税・法人税臨時特例法 附則第一条 NORM|8fe27993461f995a934830d4e49a6b502b64fad51f60c92499888031170e7d8d / `DelegatedEnforcementWithinThreeMonths.lean`（機械的独立照合、法的レビューではない）
+
+### HW-0. 準備経緯
+
+- 本モデルはサブエージェントがブランチ `prep/422art1`（head `ce303566`）で準備し、本サイクルで `origin/main` 上に cherry-pick した。以下の検証は着陸担当（私）が独立に再実行したものである。
+
+### HW-1. 一次資料の独立再抽出
+
+- 対象スナップショット `data/raw/422AC1000000050_20110701_423AC0000000016.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 422AC1000000050`、`law_info.law_num = 平成二十二年法律第五十号`、`revision_info.law_revision_id = 422AC1000000050_20110701_423AC0000000016`、`revision_info.law_title = 平成二十二年四月以降において発生が確認された口蹄疫に起因して生じた事態に対処するための手当金等についての所得税及び法人税の臨時特例に関する法律`、`raw_snapshot.source_sha256 = 1B7E343B…17AB`（ヘッダの小文字表記と一致）を確認。
+- queue の規範ユニットは `NORM|8fe27993461f995a934830d4e49a6b502b64fad51f60c92499888031170e7d8d`（kind DELEGATION、article 1、paragraph 1、source_path `LawBody[3]/SupplProvision/SupplProvision[1]/Article:1/Article#1/Paragraph#1/ParagraphSentence/Sentence#1`）。`build/task_queue.json` 内で直接探索して一致を確認した。
+- 原文逐語（正規化後）:
+  「この法律は、公布の日から起算して三月を超えない範囲内において政令で定める日から施行する。」
+- needle 2 本（`公布の日から起算して三月を超えない範囲内` / `政令で定める日から施行する`）は私の再計算でも原文に各1回のみ出現。
+
+### HW-2. モデルと独立定式
+
+- Impl: `months := 3`（原文「三月」）、`withinMonths elapsed := decide (elapsed ≤ months)`（三月を超えない = 3月を含む上限）、`enforced delegated := delegated.isSome`（政令で定める日への委任）。
+- Spec は独自の `specMonths`、`specWithinMonths`、`specEnforced`（`!delegated.isNone`）のみを定義し、実装の定数を再利用しない（`independent_spec_ok = True`）。一致定理は kernel で証明。
+- Tests: 7 本の kernel-decided example（withinMonths 0/2/3/4、enforced none/some 0/some 12）。境界カテゴリは zero / small_input / threshold_below / threshold_at / threshold_above の5種（閾値は spec リテラル 3）。
+
+### HW-3. axioms
+
+- `#print axioms` を Impl/Spec の主要宣言に適用 → 依存なし（`sorryAx` / `propext` / `Classical.choice` / `Quot.sound` いずれも 0）。プローブはコミット対象外。
+
+### HW-4. H/T/D/C/U と分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0** |
+| **BY-DESIGN** | **4** |
+| **UNRESOLVED** | **3** |
+
+- **H (hinge)**: 本節・pin ファイル・モデルヘッダ・disambiguation が同一 NORM id・同一 source_path・同一原文を指す。
+- **T (test)**: 7 例（境界5カテゴリ）が kernel で決定。
+- **D (disagreement)**: 0（Spec と Impl は全分岐で一致）。
+- **C (counterexample)**: 独立定式との比較で不一致なし。
+- **U (underdetermined)**: UNRESOLVED 3 件:
+  - U-1: 民法の期間計算（起算日不算入・応当日等）による正確な期限日は本モデル外。
+  - U-2: 政令が実際に指定する施行日は本モデル外（Option で抽象化）。
+  - U-3: 手当金等の実体規定は本モデル外。
+- **BY-DESIGN 4 件**: B-1 月数を Nat で抽象化、B-2 期間計算は月数比較で近似（暦計算は NOT MODELLED）、B-3 指定日は Option で表現、B-4 実体規定は NOT MODELLED。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。

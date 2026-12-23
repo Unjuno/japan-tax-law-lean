@@ -365,3 +365,5 @@ lake clean && lake build                                                # 再現
 国税不服審判所組織規則 第一条 NationalTaxAppealsBranchDirectory.lean（NORM|a11280c6…、別表の内容は NOT MODELLED）
 
 トリス（クロロプロピル）ホスフェートに対して課する不当廉売関税に関する政令 第四条 AntiDumpingSeparateDutyRateSelection502.lean（NORM|0b0e39e9…、税率額・第二章の内容は NOT MODELLED）
+
+平成二十二年四月以降において発生が確認された口蹄疫に起因して生じた事態に対処するための手当金等についての所得税及び法人税の臨時特例に関する法律 附則 第一条 DelegatedEnforcementWithinThreeMonths.lean（NORM|8fe27993…、施行日の実指定・民法の期間計算・実体規定は NOT MODELLED）
