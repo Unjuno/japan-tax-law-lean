@@ -1374,3 +1374,7 @@ JapanTaxLaw/AntiDumpingSeparateDutyRateSelectionTests.lean # smoke・境界テ�
 JapanTaxLaw/NationalTaxAppealsBranchDirectory.lean    # 国税不服審判所組織規則 第一条（支部の名称・位置・管轄区域）norm
 JapanTaxLaw/NationalTaxAppealsBranchDirectorySpec.lean # 独立定式
 JapanTaxLaw/NationalTaxAppealsBranchDirectoryTests.lean # smoke・境界テスト
+
+JapanTaxLaw/AntiDumpingSeparateDutyRateSelection502.lean    # トリス（クロロプロピル）ホスフェートに対して課する不当廉売関税に関する政令 第四条（別個の関税・条約特例税率）norm
+JapanTaxLaw/AntiDumpingSeparateDutyRateSelection502Spec.lean # 独立定式
+JapanTaxLaw/AntiDumpingSeparateDutyRateSelection502Tests.lean # smoke・境界テスト
