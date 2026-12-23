@@ -340,39 +340,6 @@
       "unhandled_conditions": []
     },
     {
-      "article": "4",
-      "checklist": [
-        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
-        "implement the pinned clause as a separate Lean module",
-        "record pinned law id / revision / scoped article and exact needle in both headers",
-        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
-      ],
-      "claim_owner": "",
-      "dependencies": [],
-      "enforcement_date": "2026-07-09",
-      "law_id": "503CO0000000065",
-      "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|048c54dd7cb2f42b5f9eac23d9a40ee63216baf64655ae20b019520bac78fadc",
-      "remaining_axes": [
-        "source_location",
-        "decomposition_audit",
-        "source_correspondence_audit",
-        "independent_spec",
-        "implementation",
-        "kernel_proof",
-        "proof_scope",
-        "boundary_proof",
-        "cross_law_proof",
-        "tests",
-        "adversarial_review"
-      ],
-      "revision": "503CO0000000065_20260709_508CO0000000223",
-      "role": "FORMALIZE",
-      "scope": "FULL_ARTICLE",
-      "status": "NOT_STARTED",
-      "unhandled_conditions": []
-    },
-    {
       "article": "1",
       "checklist": [
         "write an independent spec FIRST (own spec* definitions, no implementation ids)",
@@ -400,6 +367,39 @@
         "adversarial_review"
       ],
       "revision": "504CO0000000372_20221208_000000000000000",
+      "role": "FORMALIZE",
+      "scope": "FULL_ARTICLE",
+      "status": "NOT_STARTED",
+      "unhandled_conditions": []
+    },
+    {
+      "article": "2",
+      "checklist": [
+        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
+        "implement the pinned clause as a separate Lean module",
+        "record pinned law id / revision / scoped article and exact needle in both headers",
+        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
+      ],
+      "claim_owner": "",
+      "dependencies": [],
+      "enforcement_date": "2024-04-26",
+      "law_id": "505M60000008043",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "normative_id": "NORM|2290b2cbd01b84f844fb49373c3d12f99f54a714e9332e2cb132f733d7861429",
+      "remaining_axes": [
+        "source_location",
+        "decomposition_audit",
+        "source_correspondence_audit",
+        "independent_spec",
+        "implementation",
+        "kernel_proof",
+        "proof_scope",
+        "boundary_proof",
+        "cross_law_proof",
+        "tests",
+        "adversarial_review"
+      ],
+      "revision": "505M60000008043_20240426_506M60000008046",
       "role": "FORMALIZE",
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
@@ -608,7 +608,7 @@
       "reason": "BLOCKED_BY_DEPENDENCY"
     }
   ],
-  "blocked_total": 192,
+  "blocked_total": 194,
   "legal_review_is_not_a_completion_gate": true,
   "legal_review_is_not_a_filter": true,
   "loop": [
@@ -635,14 +635,14 @@
       "stage": "INSPECT",
       "status_counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1430,
-        "NOT_STARTED": 395422
+        "FULLY_VERIFIED": 1431,
+        "NOT_STARTED": 395421
       }
     },
     {
-      "selectable": 395422,
+      "selectable": 395421,
       "selected": 12,
-      "skipped_dependency_or_blocker": 192,
+      "skipped_dependency_or_blocker": 194,
       "stage": "SELECT"
     },
     {
@@ -664,8 +664,8 @@
           "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0",
           "NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d",
           "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0",
-          "NORM|048c54dd7cb2f42b5f9eac23d9a40ee63216baf64655ae20b019520bac78fadc",
-          "NORM|c5eaa95521d1c30970948f12d64e2d1fa30a46cc28bcab61dde374fc8d885b98"
+          "NORM|c5eaa95521d1c30970948f12d64e2d1fa30a46cc28bcab61dde374fc8d885b98",
+          "NORM|2290b2cbd01b84f844fb49373c3d12f99f54a714e9332e2cb132f733d7861429"
         ],
         "PROVE": [],
         "VERIFY": []
