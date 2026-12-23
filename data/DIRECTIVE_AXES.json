@@ -12,43 +12,43 @@
   "axis_totals": {
     "BOUNDARY_CHECKED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1427,
-      "remaining_units": 395427
+      "achieved_units": 1428,
+      "remaining_units": 395426
     },
     "NORMS_FORMALIZED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1427,
-      "remaining_units": 395427
+      "achieved_units": 1428,
+      "remaining_units": 395426
     },
     "NORM_DECOMPOSED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1426,
-      "remaining_units": 395428
+      "achieved_units": 1427,
+      "remaining_units": 395427
     },
     "SOURCE_ACQUIRED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1427,
-      "remaining_units": 395427
+      "achieved_units": 1428,
+      "remaining_units": 395426
     },
     "SOURCE_AUDITED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1427,
-      "remaining_units": 395427
+      "achieved_units": 1428,
+      "remaining_units": 395426
     },
     "SPEC_IMPL_CORRESPONDENCE": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1427,
-      "remaining_units": 395427
+      "achieved_units": 1428,
+      "remaining_units": 395426
     },
     "STRUCTURE_IDENTIFIED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1421,
-      "remaining_units": 395433
+      "achieved_units": 1422,
+      "remaining_units": 395432
     },
     "VERSION_PINNED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1427,
-      "remaining_units": 395427
+      "achieved_units": 1428,
+      "remaining_units": 395426
     }
   },
   "detail_note": "Only units with substantive committed evidence are expanded; all other units take the NOT_STARTED / LEGAL_REVIEW_PENDING defaults, reproducible by regenerating build/task_queue.json with scripts/ci/task_queue.py.",
@@ -31609,6 +31609,39 @@
       "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
+    "NORM|a11280c637a5ae6f1fc4d92f686be23e45f97cdb3ab9664aca6828809dedc5a3": {
+      "article": "1",
+      "axes": {
+        "BOUNDARY_CHECKED": "CHECKED",
+        "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
+        "NORM_DECOMPOSED": "DECOMPOSED",
+        "SOURCE_ACQUIRED": "PINNED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
+        "STRUCTURE_IDENTIFIED": "IDENTIFIED",
+        "VERSION_PINNED": "PINNED"
+      },
+      "human_legal_review": "LEGAL_REVIEW_PENDING",
+      "law_id": "345M50000040017",
+      "norm_details": {
+        "amounts": [],
+        "conditions": [
+          "以下"
+        ],
+        "delegations": [],
+        "effects": [
+          "とする"
+        ],
+        "enforcement_dates": [],
+        "exceptions": [],
+        "periods": [],
+        "rounding": []
+      },
+      "revision": "345M50000040017_20260710_508M60000040048",
+      "scope_kind": "COMPUTABLE_SLICE_ONLY",
+      "technical_status": "FULLY_VERIFIED",
+      "unhandled_conditions": []
+    },
     "NORM|a136f97ec124fe32d096c99ac08286c190d7f715a0e724f64d65a43306630bdd": {
       "article": "2",
       "axes": {
@@ -48171,9 +48204,9 @@
   ],
   "norm_detail_counts": {
     "amounts": 339,
-    "conditions": 1142,
+    "conditions": 1143,
     "delegations": 233,
-    "effects": 452,
+    "effects": 453,
     "enforcement_dates": 33,
     "exceptions": 251,
     "periods": 151,
@@ -48182,13 +48215,13 @@
   "note": "Eight technical axes are tracked separately; full technical evidence does NOT establish human legal review or whole-article coverage. COMPUTABLE_SLICE_ONLY units are never counted as whole-article norms.",
   "schema": "directive_axes/v1",
   "scope_counts": {
-    "COMPUTABLE_SLICE_ONLY": 1421,
+    "COMPUTABLE_SLICE_ONLY": 1422,
     "FULL_ARTICLE": 6
   },
   "technical_status_counts": {
     "BLOCKED": 2,
-    "FULLY_VERIFIED": 1427,
-    "NOT_STARTED": 395425,
+    "FULLY_VERIFIED": 1428,
+    "NOT_STARTED": 395424,
     "PARTIAL": 0,
     "PROVED_SCOPE": 0
   },

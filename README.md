@@ -1370,3 +1370,7 @@ JapanTaxLaw/NationalTaxAppealsBranchDeputyJudgeTests.lean # smoke・境界テス
 JapanTaxLaw/AntiDumpingSeparateDutyRateSelection.lean    # 不当廉売関税政令 第四条（別個の関税・条約特例税率）norm
 JapanTaxLaw/AntiDumpingSeparateDutyRateSelectionSpec.lean # 独立定式
 JapanTaxLaw/AntiDumpingSeparateDutyRateSelectionTests.lean # smoke・境界テスト
+
+JapanTaxLaw/NationalTaxAppealsBranchDirectory.lean    # 国税不服審判所組織規則 第一条（支部の名称・位置・管轄区域）norm
+JapanTaxLaw/NationalTaxAppealsBranchDirectorySpec.lean # 独立定式
+JapanTaxLaw/NationalTaxAppealsBranchDirectoryTests.lean # smoke・境界テスト

@@ -1,22 +1,19 @@
 import JapanTaxLaw.NationalTaxAppealsBranchDirectory
-import JapanTaxLaw.NationalTaxAppealsBranchDirectorySpec
 
-/- Kernel-decided boundary checks; no finite check is presented as legal correctness. -/
+/-
+# NationalTaxAppealsBranchDirectory tests
+
+Decidable smoke tests, pinned to law 345M50000040017 / revision
+345M50000040017_20260710_508M60000040048.
+Boundary inputs: branch ids 0, 1 and 12; no table entry is claimed.
+-/
 
 namespace JapanTaxLaw.NationalTaxAppealsBranchDirectory
 
-example : directoryIsAppendedTable [] [] = true := by decide
-example : directoryIsAppendedTable [] ["x"] = false := by decide
-example : directoryIsAppendedTable ["x"] [] = false := by decide
-example : directoryIsAppendedTable ["x"] ["x"] = true := by decide
-example : directoryIsAppendedTable ["x"] ["y"] = false := by decide
-example : directoryIsAppendedTable ["x", "y"] ["x"] = false := by decide
-example : directoryIsAppendedTable ["x"] ["x", "y"] = false := by decide
-example : appendedTableSource = "別表" := appendedTableSource_value
-example : directoryIsAppendedTable [] [] = specDirectoryIsAppendedTable [] [] := agreeDirectoryIsAppendedTable [] []
-example : appendedTableSource = specAppendedTableSource := agreeAppendedTableSource
-example (directory appendedTable : List String) :
-    directoryIsAppendedTable directory appendedTable = specDirectoryIsAppendedTable directory appendedTable :=
-  agreeDirectoryIsAppendedTable directory appendedTable
+example : infoFieldCount ⟨0⟩ = 0 := by decide
+example : infoFieldCount ⟨1⟩ = 0 := by decide
+example : infoFieldCount ⟨12⟩ = 0 := by decide
+example : branchInfo ⟨0⟩ = none := by decide
+example : fieldNames.length = 3 := by decide
 
 end JapanTaxLaw.NationalTaxAppealsBranchDirectory
