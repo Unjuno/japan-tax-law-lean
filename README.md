@@ -1366,3 +1366,7 @@ JapanTaxLaw/AtaConventionCustomsSpecialActEnforcementDateTests.lean # 施行日 
 JapanTaxLaw/NationalTaxAppealsBranchDeputyJudge.lean    # 国税不服審判所組織令 第二条第一項（支部・次席国税審判官）L4 norm
 JapanTaxLaw/NationalTaxAppealsBranchDeputyJudgeSpec.lean # 独立定式
 JapanTaxLaw/NationalTaxAppealsBranchDeputyJudgeTests.lean # smoke・境界テスト
+
+JapanTaxLaw/AntiDumpingSeparateDutyRateSelection.lean    # 不当廉売関税政令 第四条（別個の関税・条約特例税率）norm
+JapanTaxLaw/AntiDumpingSeparateDutyRateSelectionSpec.lean # 独立定式
+JapanTaxLaw/AntiDumpingSeparateDutyRateSelectionTests.lean # smoke・境界テスト
