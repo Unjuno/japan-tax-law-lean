@@ -176,6 +176,17 @@
       "scoped_article_chars": 158,
       "spec_literals": []
     },
+    "AntiDumpingSeparateDutyRateSelection503": {
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
+      "independent_spec": true,
+      "kanji_literals": [],
+      "kernel_attested": true,
+      "kernel_decided_examples": 8,
+      "needles_scoped": true,
+      "scoped_article_chars": 158,
+      "spec_literals": []
+    },
     "ApplicationChangeSameTreatment": {
       "adversarial_review": true,
       "boundary_examples_found": 3,
@@ -12200,6 +12211,20 @@
         "spec_kanji_in_原文": [
           "十"
         ]
+      },
+      "NORM|048c54dd7cb2f42b5f9eac23d9a40ee63216baf64655ae20b019520bac78fadc": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 8,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "AntiDumpingSeparateDutyRateSelection503",
+        "spec_kanji_in_原文": []
       },
       "NORM|04a9e7721777d1c516ef6f9bcbeaf9334357489dfb340c2b79dd330af37811e9": {
         "checks": {
@@ -33667,6 +33692,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/326AC1000000237_20251001_505AC0000000053.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:8/Article#8/Paragraph#2/ParagraphSentence/Sentence#1 sha256=46d956e2c48954577ec3479c5e8c83a2a2ff913860a2ba6b2eea327f3107916f (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/TaxAccountantExamExemptionTests.lean sha256=68e544487efda0edb940449af5297cfc3a9c3c99a9e6b0b0b011bedc0b14aa49 (8 kernel-decided examples)"
+    },
+    "NORM|048c54dd7cb2f42b5f9eac23d9a40ee63216baf64655ae20b019520bac78fadc": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 8 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=503CO0000000065_20260709_508CO0000000223 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AntiDumpingSeparateDutyRateSelection503.lean sha256=7d47488c7ae806d090a154827f50b12c982946eee25172c75d1988ced4466a70",
+      "independent_spec": "JapanTaxLaw/AntiDumpingSeparateDutyRateSelection503Spec.lean sha256=319b22df0481cbe0e1fd7c8d035ae1048c769197a7c7502660f760561f1a6768 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/51429016987: commit fa28a56a50677f57af6d02f70b4cb5c6f2d65341, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['不当廉売関税及び法の別表の税率', 'それぞれ別個の関税として関税法']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['不当廉売関税及び法の別表の税率', 'それぞれ別個の関税として関税法']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/503CO0000000065_20260709_508CO0000000223.law.json#LawBody[2]/MainProvision/MainProvision[3]/Article:4/Article#4/Paragraph#1/ParagraphSentence/Sentence#1 sha256=1545be35fe52b629c7336b1f4a55d01bba8fd544332315b89812db75424c3320 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AntiDumpingSeparateDutyRateSelection503Tests.lean sha256=af73f07e0e778b05435424a82cef5bb2cf64b7969faa0fd7dafb1d5ba61b6d5b (8 kernel-decided examples)"
     },
     "NORM|04a9e7721777d1c516ef6f9bcbeaf9334357489dfb340c2b79dd330af37811e9": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

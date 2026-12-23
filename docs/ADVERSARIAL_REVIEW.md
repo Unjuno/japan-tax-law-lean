@@ -23814,3 +23814,49 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **BY-DESIGN 4 件**: B-1 月数を Nat で抽象化、B-2 期間計算は月数比較で近似（暦計算は NOT MODELLED）、B-3 指定日は Option で表現、B-4 実体規定は NOT MODELLED。
 
 本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HX review (2026-12-24) — 炭酸二カリウムに対して課する不当廉売関税に関する政令 第四条 NORM|048c54dd7cb2f42b5f9eac23d9a40ee63216baf64655ae20b019520bac78fadc / `AntiDumpingSeparateDutyRateSelection503.lean`（機械的独立照合、法的レビューではない）
+
+### HX-0. 準備経緯
+
+- 本モデルはサブエージェントがブランチ `prep/503art4`（head `9673664c`）で準備し、本サイクルで `origin/main` 上に cherry-pick した。以下の検証は着陸担当（私）が独立に再実行したものである。準備エージェントは source_path から `normative_core.make_normative_id` を用いて NORM id を独立に再現し、既存の 502 テンプレートとも一致することを確認した。
+
+### HX-1. 一次資料の独立再抽出
+
+- 対象スナップショット `data/raw/503CO0000000065_20260709_508CO0000000223.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 503CO0000000065`、`law_info.law_type = CabinetOrder`、`law_info.law_num = 令和三年政令第六十五号`、`revision_info.law_revision_id = 503CO0000000065_20260709_508CO0000000223`、`revision_info.law_title = 炭酸二カリウムに対して課する不当廉売関税に関する政令`、`raw_snapshot.source_sha256 = 1545BE35…3320`（ヘッダの小文字表記と一致）を確認。
+- queue の規範ユニットは `NORM|048c54dd7cb2f42b5f9eac23d9a40ee63216baf64655ae20b019520bac78fadc`（kind REFERENCE、article 4、paragraph 1、source_path `LawBody[2]/MainProvision/MainProvision[3]/Article:4/Article#4/Paragraph#1/ParagraphSentence/Sentence#1`）。
+- 原文逐語（正規化後）:
+  「特定貨物又は暫定不当廉売関税賦課貨物に課する不当廉売関税及び法の別表の税率（条約中に関税について特別の規定があり当該特別の規定の適用がある場合にあっては、当該特別の規定による税率とする。）による関税については、それぞれ別個の関税として関税法（昭和二十九年法律第六十一号）第二章の規定を適用する。」
+- needle 2 本（`不当廉売関税及び法の別表の税率` / `それぞれ別個の関税として関税法`）は原文に各1回のみ出現。
+
+### HX-2. モデルと独立定式
+
+- Impl: `applicableRate schedule treaty`（別表税率、ただし条約特別規定が適用されるときは条約税率）、`dutiesFor`（別個に適用する関税の列）、`dutyCount`、`separateDuties = true`。
+- Spec は独自の `spec*` 定義のみを用い、実装の定数を再利用しない（`independent_spec_ok = True`）。一致定理は kernel で証明。
+- Tests: 8 本の kernel-decided example。境界カテゴリは zero / small_input / saturation。
+
+### HX-3. axioms
+
+- `#print axioms` を主要宣言に適用 → 依存なし（`sorryAx` / `propext` / `Classical.choice` / `Quot.sound` いずれも 0）。プローブはコミット対象外。
+
+### HX-4. H/T/D/C/U と分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0** |
+| **BY-DESIGN** | **4** |
+| **UNRESOLVED** | **3** |
+
+- **H (hinge)**: 本節・pin ファイル・モデルヘッダ・disambiguation が同一 NORM id・同一 source_path・同一原文を指す。
+- **T (test)**: 8 例（境界3カテゴリ）が kernel で決定。
+- **D (disagreement)**: 0（Spec と Impl は全分岐で一致）。
+- **C (counterexample)**: 独立定式との比較で不一致なし。
+- **U (underdetermined)**: UNRESOLVED 3 件:
+  - U-1: 特定貨物・暫定不当廉売関税賦課貨物の実体的定義は本モデル外。
+  - U-2: 別表の税率・条約税率の具体的金額は本モデル外（値は変数）。
+  - U-3: 関税法第二章（適用手続）自体の内容は本モデル外。
+- **BY-DESIGN 4 件**: B-1 関税を列として抽象化、B-2 税率は Nat 変数、B-3 条約の「特別の規定」の有無は Option で表現、B-4 手続は NOT MODELLED。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
