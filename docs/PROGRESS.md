@@ -357,3 +357,5 @@ lake clean && lake build                                                # 再現
 地価税法施行規則 附則 art.1 LandValueTaxRuleEnforcementDate.lean（施行日 平成4年1月1日=1992-01-01 — 他条・実体規定 NOT MODELLED）
 
 物品の一時輸入のための通関手帳に関する通関条約（ＡＴＡ条約）の実施に伴う関税法等の特例に関する法律 附則 art.1 AtaConventionCustomsSpecialActEnforcementDate.lean（施行日 平成17年4月1日=2005-04-01 — 他条・実体規定 NOT MODELLED）
+
+国税不服審判所組織令 第二条第一項 NationalTaxAppealsBranchDeputyJudge.lean（NORM|35a131…、第2項の職務等は NOT MODELLED）

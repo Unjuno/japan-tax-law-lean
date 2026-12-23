@@ -23597,3 +23597,44 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **二段 read-then-write**: 書き込み前に 2 回読込。1 回目で見出し数 `224`（`^## .*review`）、Batch HO の存在、Batch HP の不在、ファイル SHA-256 `aa725e23112ae5c5cfde60e027d847510edd03d507c3d9a2f975f774bcf421da`（2,795,112 bytes）を確認。2 回目で同一 SHA を確認してから本節のみを末尾に append（CRLF を保持、既存節は不変）。
 - **検証**: `lake build` 成功、`check_no_sorry` 通過、`verify_queue_invariants` 17/17、article-scope 全件 scoped、axioms 8/8 依存なし（本節 HP-3/HP-4）。台帳類（law_status / blocked / coverage）は本節追記後に再生成する。
 - **後始末**: axiom プローブはリポジトリ外にありコミットしない。レビュー履歴は append-only を維持。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HQ review (2026-12-21) — 国税不服審判所組織令 第二条第一項（支部の次席国税審判官）NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7 / `NationalTaxAppealsBranchDeputyJudge.lean`（機械的独立照合、法的レビューではない）
+
+### HQ-1. 一次資料の独立再抽出
+
+- 対象スナップショット `data/raw/345CO0000000050_20010106_412CO0000000307.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 345CO0000000050`、`law_info.law_type = CabinetOrder`、`law_info.law_num = 平成十二年政令第五十号`、`revision_info.law_revision_id = 345CO0000000050_20010106_412CO0000000307`、`revision_info.law_title = 国税不服審判所組織令`、`law_info.promulgation_date = 2000-06-07` を確認。
+- queue の規範ユニットは `NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7`（kind DELEGATION、kinds [DELEGATION, CONDITION]、article 2、paragraph 1、source_path `LawBody[2]/MainProvision/MainProvision[1]/Article:2/Article#2/Paragraph#1/ParagraphSentence/Sentence`）。`build/task_queue.json` 内の当該ユニットを直接探索して一致を確認した。
+- 原文逐語（正規化後）:
+  「国税不服審判所の支部（以下「支部」という。）のうち財務省令で定めるものに、次席国税審判官各一人を置き、国税審判官をもつてこれに充てる。」
+- needle 2 本は原文に各1回のみ出現（`財務省令で定めるものに、次席国税審判官各一人を置き` / `国税審判官をもつてこれに充てる`）。
+
+### HQ-2. モデルと独立定式
+
+- Impl: `Branch.designated : Bool`（財務省令で定める支部か）、`deputyChiefCount b = if b.designated then 1 else 0`（各一人）、`deputyChiefFilledBy = Official.nationalTaxJudge`（国税審判官をもって充てる）。
+- Spec は独自の `specDeputyCount : Bool → Nat`（パターンマッチ）と `specFilledByNationalTaxJudge : Bool := true` を定義し、実装の定数を再利用しない。一致定理 `spec_agrees : ∀ b, deputyChiefCount b = specDeputyCount b.designated` を両分岐で証明（`cases d <;> rfl`）。
+- Tests: 5 本の kernel-decided example（designated=true→1、false→0、designated の両値、充てる職）。境界は true（一）と false（零）。
+
+### HQ-3. axioms
+
+- 一時プローブで `specDeputyCount` / `deputyChiefCount` / `deputyChiefFilledBy` / `specFilledByNationalTaxJudge` 等に `#print axioms` を適用 → **依存なし**（`sorryAx` / `propext` / `Classical.choice` / `Quot.sound` いずれも 0）。プローブはコミット対象外。
+
+### HQ-4. H/T/D/C/U と分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0** |
+| **BY-DESIGN** | **3** |
+| **UNRESOLVED** | **2** |
+
+- **H (hinge)**: 本節と pin ファイル、モデルヘッダが同一 NORM id・同一 source_path・同一原文を指す。
+- **T (test)**: 5 例（境界 2 例を含む）が kernel で決定。
+- **D (disagreement)**: 0（Spec と Impl は全分岐で一致）。
+- **C (counterexample)**: 独立定式との比較で不一致なし。
+- **U (underdetermined)**: UNRESOLVED 2 件:
+  - U-1: 「財務省令で定めるもの」の具体的範囲（委任先の財務省令の内容）は本モデル外。
+  - U-2: 第2項（次席国税審判官の職務）は別ユニットであり本モデル外。
+- **BY-DESIGN 3 件**: B-1 指定は Bool として抽象化、B-2 第2項は NOT MODELLED、B-3 任命手続は NOT MODELLED。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。

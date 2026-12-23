@@ -1362,3 +1362,7 @@ JapanTaxLaw/LandValueTaxRuleEnforcementDateTests.lean # 施行日 smokeテスト
 JapanTaxLaw/AtaConventionCustomsSpecialActEnforcementDate.lean    # 物品の一時輸入のための通関手帳に関する通関条約（ＡＴＡ条約）の実施に伴う関税法等の特例に関する法律 施行日2005-04-01（附則 art.1）L4
 JapanTaxLaw/AtaConventionCustomsSpecialActEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/AtaConventionCustomsSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/NationalTaxAppealsBranchDeputyJudge.lean    # 国税不服審判所組織令 第二条第一項（支部・次席国税審判官）L4 norm
+JapanTaxLaw/NationalTaxAppealsBranchDeputyJudgeSpec.lean # 独立定式
+JapanTaxLaw/NationalTaxAppealsBranchDeputyJudgeTests.lean # smoke・境界テスト
