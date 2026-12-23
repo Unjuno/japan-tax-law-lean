@@ -1358,3 +1358,7 @@ JapanTaxLaw/EprocCustomsProcedureCabinetOrderEnforcementDateTests.lean # 施行�
 JapanTaxLaw/LandValueTaxRuleEnforcementDate.lean    # 地価税法施行規則 施行日1992-01-01（附則 art.1）L4
 JapanTaxLaw/LandValueTaxRuleEnforcementDateSpec.lean # 施行日 独立定式
 JapanTaxLaw/LandValueTaxRuleEnforcementDateTests.lean # 施行日 smokeテスト
+
+JapanTaxLaw/AtaConventionCustomsSpecialActEnforcementDate.lean    # 物品の一時輸入のための通関手帳に関する通関条約（ＡＴＡ条約）の実施に伴う関税法等の特例に関する法律 施行日2005-04-01（附則 art.1）L4
+JapanTaxLaw/AtaConventionCustomsSpecialActEnforcementDateSpec.lean # 施行日 独立定式
+JapanTaxLaw/AtaConventionCustomsSpecialActEnforcementDateTests.lean # 施行日 smokeテスト
