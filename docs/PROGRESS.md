@@ -361,3 +361,5 @@ lake clean && lake build                                                # 再現
 国税不服審判所組織令 第二条第一項 NationalTaxAppealsBranchDeputyJudge.lean（NORM|35a131…、第2項の職務等は NOT MODELLED）
 
 不当廉売関税政令 第四条 AntiDumpingSeparateDutyRateSelection.lean（NORM|002a3c8c…、税率額・第二章の内容は NOT MODELLED）
+
+国税不服審判所組織規則 第一条 NationalTaxAppealsBranchDirectory.lean（NORM|a11280c6…、別表の内容は NOT MODELLED）

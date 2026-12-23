@@ -23680,3 +23680,45 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **BY-DESIGN 4 件**: B-1 関税を列として抽象化、B-2 税率は Nat 変数、B-3 条約の「特別の規定」の有無は Option で表現、B-4 手続は NOT MODELLED。
 
 本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HU review (2026-12-22) — 国税不服審判所組織規則 第一条 NORM|a11280c637a5ae6f1fc4d92f686be23e45f97cdb3ab9664aca6828809dedc5a3 / `NationalTaxAppealsBranchDirectory.lean`（機械的独立照合、法的レビューではない）
+
+### HU-1. 一次資料の独立再抽出
+
+- 対象スナップショット `data/raw/345M50000040017_20260710_508M60000040048.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 345M50000040017`、`law_info.law_type = MinisterialOrdinance`、`law_info.law_num = 昭和四十五年大蔵省令第十七号`、`revision_info.law_revision_id = 345M50000040017_20260710_508M60000040048`、`revision_info.law_title = 国税不服審判所組織規則`、`law_info.promulgation_date = 1970-04-01` を確認。
+- queue の規範ユニットは `NORM|a11280c637a5ae6f1fc4d92f686be23e45f97cdb3ab9664aca6828809dedc5a3`（kind CONDITION、kinds [CONDITION, EFFECT]、article 1、paragraph 1、source_path `LawBody[2]/MainProvision/MainProvision[0]/Article:1/Article#1/Paragraph#1/ParagraphSentence/Sentence#1`）。`build/task_queue.json` 内の当該ユニットを直接探索して一致を確認した。
+- 原文逐語（正規化後）:
+  「国税不服審判所の支部（以下「支部」という。）の名称、位置及び管轄区域は、別表のとおりとする。」
+- needle 2 本（`国税不服審判所の支部` / `名称、位置及び管轄区域は、別表のとおりとする`）は原文に各1回のみ出現。
+
+### HU-2. モデルと独立定式
+
+- Impl: `Branch`（id）、`Info`（名称/位置/管轄区域）、`table`（別表の抽象表現、内容 NOT MODELLED のため空）、`branchInfo b = table b`（三項目は別表で一括に定まる）、`fieldNames`（三項目）、`infoFieldCount`（別表記載がある場合の項目数）。
+- Spec は独自の `specFieldNames`、`specTable`、`specBranchInfo`、`specInfoFieldCount` を定義し、実装の定数を再利用しない。一致定理 `spec_fields_agree` / `spec_info_agrees` / `spec_count_agrees` を kernel で証明。
+- Tests: 5 本の kernel-decided example（branch id 0/1/12、別表参照、項目数）。境界カテゴリは zero / small_input / saturation の3種。
+
+### HU-3. axioms
+
+- 一時プローブで Impl/Spec の 11 宣言に `#print axioms` を適用 → **11/11 依存なし**（`sorryAx` / `propext` / `Classical.choice` / `Quot.sound` いずれも 0）。プローブはコミット対象外。
+
+### HU-4. H/T/D/C/U と分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0** |
+| **BY-DESIGN** | **3** |
+| **UNRESOLVED** | **3** |
+
+- **H (hinge)**: 本節・pin ファイル・モデルヘッダが同一 NORM id・同一 source_path・同一原文を指す。
+- **T (test)**: 5 例（境界3カテゴリ）が kernel で決定。
+- **D (disagreement)**: 0（Spec と Impl は全分岐で一致）。
+- **C (counterexample)**: 独立定式との比較で不一致なし。
+- **U (underdetermined)**: UNRESOLVED 3 件:
+  - U-1: 別表の具体的な名称・位置・管轄区域の内容は本モデル外。
+  - U-2: 支部の実体的組織・管轄区域の法的判断は本モデル外。
+  - U-3: 人間の法律専門家によるレビューは未実施。
+- **BY-DESIGN 3 件**: B-1 別表は Option で抽象化し内容を主張しない、B-2 支部は識別子のみ、B-3 三項目は文字列フィールドとして一括表現。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
