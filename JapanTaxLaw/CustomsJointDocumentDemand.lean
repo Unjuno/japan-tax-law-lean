@@ -14,7 +14,7 @@ Pinned sources:
     p2: LawBody[2]/MainProvision/MainProvision[2]/Article:3/Article#3/Paragraph#2/ParagraphSentence/Sentence#1
     p3: LawBody[2]/MainProvision/MainProvision[2]/Article:3/Article#3/Paragraph#3/ParagraphSentence/Sentence#1
     p4 (NOT MODELLED): LawBody[2]/MainProvision/MainProvision[2]/Article:3/Article#3/Paragraph#4/ParagraphSentence/Sentence#1
-  Normative unit (packet): NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d
+  Normative unit (packet): NORM|e36dac597b86ff8d70827d9b03d398375deacadc68c666b0f057ecf7b3b6fb0d
 
 Verbatim 原文 of the modelled sentences:
   p1: 「税関長は、継手又は保税工場若しくは総合保税地域において行われた継手を原料の一部とする製造による製品である外国貨物を輸入しようとする者に対し、当該継手の原産地を証明した書類を提出させることができる。」
