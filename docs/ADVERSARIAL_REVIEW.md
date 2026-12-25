@@ -23907,3 +23907,8 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **BY-DESIGN 4 件**: B-1 文書を列挙型で抽象化、B-2 may/must の区別のみを表現、B-3 件数上限は観察用、B-4 手続は NOT MODELLED。
 
 本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HY-correction (2026-12-25) — norm id correction for `CustomsJointDocumentDemand.lean`
+
+The Batch HY review above recorded the normative unit id `NORM|e36dac59…`, which was a phantom id produced by an off-by-one decomposition replay; it does not correspond to any unit in `build/task_queue.json`. The correct id for the modelled clause (第3条第3項, EFFECT, "…生産者の作成した…生産を証する書類…") is `NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0`. Pin, disambiguation, and model header have been corrected to this id. The review body (H/T/D/C/U, needles, scope) is otherwise unchanged. `LEGAL_REVIEW_PENDING` remains unchanged.
