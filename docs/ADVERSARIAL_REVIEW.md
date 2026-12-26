@@ -23860,3 +23860,55 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 - **BY-DESIGN 4 件**: B-1 関税を列として抽象化、B-2 税率は Nat 変数、B-3 条約の「特別の規定」の有無は Option で表現、B-4 手続は NOT MODELLED。
 
 本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HY review (2026-12-24) — 炭素鋼製突合せ溶接式継手に対して課する不当廉売関税に関する政令 第三条第三項 NORM|e36dac597b86ff8d70827d9b03d398375deacadc68c666b0f057ecf7b3b6fb0d / `CustomsJointDocumentDemand.lean`（機械的独立照合、法的レビューではない）
+
+### HY-0. 準備経緯と norm id の訂正
+
+- 本モデルはサブエージェントがブランチ `prep/429art3`（head `5b9c290a`）で準備し、本サイクルで `origin/main` 上に cherry-pick した。以下の検証は着陸担当（私）が独立に再実行したものである。
+- 準備時に渡した norm id `NORM|34bd6616…` は、私がパケット行を取り違えたもので、実際には別法令 430M60000040039 のユニットに属することが準備エージェントの独立分解で判明した。本サイクルで第3条の正しい分解（`LawBody[2]/MainProvision/MainProvision[2]/Article:3/Article#3`）を再実行し、対象を **第3項の EFFECT ユニット `NORM|e36dac59…`** に訂正した。pin・モデルヘッダ・disambiguation の誤エントリは修正済みで、誤った id のエントリは削除した。
+
+### HY-1. 一次資料の独立再抽出
+
+- 対象スナップショット `data/raw/429CO0000000324_20180331_430CO0000000121.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 429CO0000000324`、`law_info.law_type = CabinetOrder`、`revision_info.law_revision_id = 429CO0000000324_20180331_430CO0000000121`、`revision_info.law_title = 炭素鋼製突合せ溶接式継手に対して課する不当廉売関税に関する政令`、`raw_snapshot.source_sha256 = 6C7BC7C3…D3DB` を確認。
+- 対象ユニットは第3条第3項の文（EFFECT、185字）:
+  「大韓民国を原産地とする炭素鋼製突合せ溶接式継手又は保税工場若しくは総合保税地域において行われた大韓民国を原産地とする炭素鋼製突合せ溶接式継手を原料の一部とする製造による製品である外国貨物を輸入しようとする者は、当該炭素鋼製突合せ溶接式継手の生産者の作成した当該炭素鋼製突合せ溶接式継手の生産を証する書類その他税率の適用のために必要な書類を税関長に提出しなければならない。」
+- needle 2 本（`生産者の作成した当該炭素鋼製突合せ溶接式継手の生産を証する書類` / `税率の適用のために必要な書類を税関長に提出しなければならない`）は原文に各1回のみ出現（私の再計算で確認）。
+
+### HY-2. モデルと独立定式
+
+- Impl: `Origin`（korea/china/other）、`Doc`（originCert/materialCert/decisionDocs/productionCert/rateDocs）、`Mode`（may/must）、`demands origin`（第1〜3項の要求リスト）、`demandCount`、`cappedCount`（上限付き件数）。
+- 第3項の内容は `demands .korea` に `(productionCert, must)` と `(rateDocs, must)` が含まれることで表現され、定理 `korea_rate_docs_must : (Doc.rateDocs, Mode.must) ∈ demands .korea` を kernel で証明。
+- Spec は独自の `spec*` 定義のみ（`specCappedCount` は `min` ではなく条件式で独立に定義）。一致定理は kernel で証明。
+- Tests: 13 本の kernel-decided example。境界カテゴリは zero / small_input / saturation。
+
+### HY-3. axioms
+
+- `#print axioms` を主要宣言に適用 → 依存なし（`sorryAx` / `propext` / `Classical.choice` / `Quot.sound` いずれも 0）。プローブはコミット対象外。
+
+### HY-4. H/T/D/C/U と分類
+
+| 分類 | 件数 |
+|---|---:|
+| **CONFIRMED** | **0** |
+| **BY-DESIGN** | **4** |
+| **UNRESOLVED** | **3** |
+
+- **H (hinge)**: 本節・pin・モデルヘッダ・disambiguation が同一 NORM id（訂正後）・同一条・同一原文を指す。
+- **T (test)**: 13 例（境界3カテゴリ）が kernel で決定。
+- **D (disagreement)**: 0（Spec と Impl は全分岐で一致）。
+- **C (counterexample)**: 独立定式との比較で不一致なし。
+- **U (underdetermined)**: UNRESOLVED 3 件:
+  - U-1: 原産地の意義（第2項は関税法施行令への委任）は本モデル外。
+  - U-2: 第4項の準用（関税法施行令・関税暫定措置法施行令）は本モデル外。
+  - U-3: 税関長の裁量行使の実際（may の判断基準）は本モデル外。
+- **BY-DESIGN 4 件**: B-1 文書を列挙型で抽象化、B-2 may/must の区別のみを表現、B-3 件数上限は観察用、B-4 手続は NOT MODELLED。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch HY-correction (2026-12-25) — norm id correction for `CustomsJointDocumentDemand.lean`
+
+The Batch HY review above recorded the normative unit id `NORM|e36dac59…`, which was a phantom id produced by an off-by-one decomposition replay; it does not correspond to any unit in `build/task_queue.json`. The correct id for the modelled clause (第3条第3項, EFFECT, "…生産者の作成した…生産を証する書類…") is `NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0`. Pin, disambiguation, and model header have been corrected to this id. The review body (H/T/D/C/U, needles, scope) is otherwise unchanged. `LEGAL_REVIEW_PENDING` remains unchanged.
