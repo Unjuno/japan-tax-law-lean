@@ -2856,8 +2856,8 @@
       "decomposition_audit": "scripts/ci/source_audit_discount_bond_refund_residual.py: pinned exact unit; queue class remains UNRESOLVED and is not promoted to full article coverage",
       "implementation": "JapanTaxLaw/DiscountBondRefundResidual.lean sha256=15d59ccf82a53bcab87547225aa8b17eaaf5c3f4d3cb08c63f4e30cdaa215816; exact signed numerator over common denominator 10d; no rounding inferred",
       "independent_spec": "JapanTaxLaw/DiscountBondRefundResidualSpec.lean sha256=ea9bede5d91bcc19c398cc8e6c781b64c62b3ebbef044f66ee24e3881a4f396f; separately associated common-denominator formula",
-      "kernel_proof": "LOCAL VERIFICATION (not remote CI attestation): /home/agent/.elan/bin/lake build JapanTaxLaw.DiscountBondRefundResidualTests passed (5 jobs) after source audit and test rerun.",
-      "proof_scope": "Local Lean v4.35.0 targeted build passed; only art.17(1)(1) residual arithmetic before separately referenced rounding rules; local build is not remote CI attestation",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/52691919353: full CI success at commit b4d6478a25fd50bbfd6d2178ee6d00abc61fdd52; module/spec/tests hashes verified in data/PROOF_ATTESTATION_SCOPED_DiscountBondRefundResidual.json",
+      "proof_scope": "CI-attested exact residual arithmetic module for art.17(1)(1); exact source unit remains UNRESOLVED in decomposition and Article 17(6) rounding/refund eligibility stay outside scope; legal review pending",
       "source_correspondence_audit": "scripts/ci/source_audit_discount_bond_refund_residual.py: 9/9 checks; exact clause, ten-percent rate and source coordinates matched",
       "source_location": "data/raw/337CO0000000227_20260401_508CO0000000083.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:17/Article#17/Paragraph#1/Item#1/ItemSentence/Column#2/Sentence#1 sha256=3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f",
       "tests": "JapanTaxLaw/DiscountBondRefundResidualTests.lean sha256=01a4816b220f98920c0be6b7b33b3462b7e5c8dbc0385d5cd5b7b57e0e96fda4; targeted Lean build passed (5 jobs), source audit unittest passed (1 test)"

@@ -370,3 +370,15 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - 成功runと同一commitの3 Lean blob hashでCOVID改修閾値と関税定率法9条8項1号のscoped CI attestationを生成し、証拠生成監査に登録。関税のpinは拡張子なしmodule名・`article`・`source_text`形式だったため、証拠生成のpin読込がそのmoduleを拾わない欠陥を発見。現存Lean module名でのsuffixなしmapping、article/source_text読込を追加し、回帰テスト18/18 PASS。現行attestationは生成監査上で両moduleのkernel hash一致を確認。
 - ただし両単位の独立異議レビューは未実施のため、証拠生成はそれらを追加完了としてカウントしていない。COVIDと関税は手動の部分証拠を維持し、法律レビューも未完了。最新キューは396,854単位（NOT_STARTED 395,835; PARTIAL 9; PROVED_SCOPE 4; FULLY_VERIFIED 1,004; BLOCKED 2）。全税法のゴールは継続。
 - 次は証拠生成mapping修正・回帰テスト・scope attestationsをコミットしてPRへ更新し、その新コミットのCIも確認。続いて別のbounded unitの出典・境界・異議レビューを進める。
+
+### 2026-12-30 continuation — 割引債還付差額単位のCI証明を接続
+
+- Coordinatorの次のPROVE単位は `NORM|2da7e4fb2bc943689c28e2f220e798466cdf59910d2731aab504db45eaf69a68`（外国居住者等所得相互免除法施行令17条1項1号の期間対応残額）。pinのraw SHAと列2の座標、式、既存H/T/D/C/Uレビューを再確認した。
+- green run `52688329762` と一致する実装・独立仕様・テストのblob hashesからscoped full-run attestationを作り、同単位の `kernel_proof` として保存。Leanの具体テスト9例、原文監査9/9は既存。`normative_core`ではこの単位の分類が `UNRESOLVED` のままなので、追加proof後も状態は `PROVED_SCOPE`。残額式の対象範囲と17条6項の丸め・還付要件を同一範囲に拡張せず、法律レビュー未了も維持する。
+- `UNRESOLVED` は意図的に未解決として記録されている。状態を `EFFECT` に変えて既存normative IDを変化させる案は却下し、型の未解決を明示して証明だけを接続した。次の作業は同じ単位の分類・根拠を明示するか、別の bounded unit を処理する。ゴールは継続。
+
+### 2026-12-30 continuation — CI run 52691919353 成功、VERIFYへ移行
+
+- Commit `b4d6478a25fd50bbfd6d2178ee6d00abc61fdd52` のPR CI run `52691919353` は Lean build/axiom/reproducibility と Python意味監査の2ジョブとも success。pin名のsuffixなし・`article`・`source_text` を扱う回帰テストを含む。
+- 割引債還付差額moduleの実装/spec/testsをこの成功runで再確認し、CI attestをrun `52691919353` に更新。再生成したqueueでも exact unit は `PROVED_SCOPE`、エラーは `unhandled conditions remain` のみ。coordinatorは同unitを VERIFY に選出。これは限定された式のkernel証明を示し、条項全体の意味が確定したとは示さない。
+- 現在の未コミット差分は同unitのCI証拠とcoordinator/監査状態、チェックポイント。次はこれをPRへ通常pushし、その新コミットのCI結果を確認した後、別の法令単位へ進む。
