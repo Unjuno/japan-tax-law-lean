@@ -22,6 +22,7 @@ example : ¬ withinResidualCap 31 1000 900 70 := by
   omega
 
 -- A zero residual admits only zero additional duty.
+example : capResidual 1 0 1 = 0 := by decide
 example : withinResidualCap 0 1000 900 100 := by
   unfold withinResidualCap
   omega

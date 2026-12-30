@@ -404,3 +404,10 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - Commit `632008f` のGitHub Actions run `52701209738` は **2 jobs success**。Lean full build、no-sorry、axiom check、2 clean rebuilds PASS。Python意味監査 **95/95 PASS / 0 FAIL / 0 SKIP**。directive axis・source layerの更新後に実行した全検査。
 - 現在の正規queue: **396,854**（NOT_STARTED 395,835; PARTIAL 1; PROVED_SCOPE 11; FULLY_VERIFIED 1,005; BLOCKED 2）。前進した1,005件は技術的証拠に基づく状態で、法律レビューは全体に別軸として必要。人手法律レビューと残り大多数の出典/技術確認が未完了のため、全国税法のゴールは継続。
 - 現在のPRはdraft #1245、head `632008f`。変更は全て通常push。次のループは coordinator の標準12件から最優先 bounded unitを選び、出典照合・式/境界・レビュー・必要CIを繰り返す。
+
+### 2026-12-30 continuation — 関税定率法9条8項1号の追加関税上限
+
+- Coordinatorの標準12件から `NORM|c3f5d22aad5ef36addde222444b779649034e7378ed223b90f1f1ce23e523e8a` を継続。raw law JSONでピン原文210文字を独立再抽出し、一致は1箇所。source SHA-256、現行施行版、条項座標を専用監査で再確認（9/9 PASS）。
+- 追加境界例 `capResidual 1 0 1 = 0` を入れ、証拠抽出器が `zero`, `small_input`, `saturation` の3カテゴリを認識。モジュール固有の独立レビュー節を追加し、一次資料照合とH/T/D/C/Uを記録。generatorはレビューを受理。これは自動技術レビューであり、人の法的承認ではない。`LEGAL_REVIEW_PENDING` を維持。
+- 証拠生成器は成功（906 attested modules / 1,017 ledger entries）。現作業でLeanテストファイルが変わったため、旧CI attestationのhashは一致せず、この単位を新たにkernel-attestedとはまだ数えない。ローカル `lake`/`elan` は未導入。Lean全体buildは次のGitHub CI runに委ねる。
+- `task_queue.py --check-invariants`: 396,854 units（NOT_STARTED 395,835; PARTIAL 1; PROVED_SCOPE 11; FULLY_VERIFIED 1,005; BLOCKED 2）。directive axis/source layerのdeterministic gate、coordinator `--check`、専用source audit 9/9、関連Python tests 19/19 PASS。変更をコミット・pushし、同一変更のLean buildと全CI結果を待つ。
