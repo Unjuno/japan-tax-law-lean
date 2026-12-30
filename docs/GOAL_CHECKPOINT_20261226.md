@@ -398,3 +398,9 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 
 - 最新commit `38debe8` のCI run `52697937902` はLean build成功。Python 95ゲート中92 PASS・3 FAIL・0 SKIP。失敗3件は、追加attestations/evidenceに伴って `DIRECTIVE_AXES` と `SOURCE_LAYERS` の派生台帳を再生成していなかったために発生（8-axis regeneration、source-layer tests、source-layer registry）。FULLY_VERIFIED 1,005件の証拠被覆はCI上PASS、coordinator状態も件数修正後に合致。
 - `scripts/ci/directive_axes.py` と `scripts/ci/source_layers.py` を実行してJSON/Markdownを更新。両レジストリは再実行でdeterministic PASS、関連テストも各8/8 PASS。Coordinator `--check` もPASS。派生台帳更新をcommitして次の全CIを実行する。
+
+### 2026-12-30 continuation — run 52701209738で派生台帳修正までCI成功
+
+- Commit `632008f` のGitHub Actions run `52701209738` は **2 jobs success**。Lean full build、no-sorry、axiom check、2 clean rebuilds PASS。Python意味監査 **95/95 PASS / 0 FAIL / 0 SKIP**。directive axis・source layerの更新後に実行した全検査。
+- 現在の正規queue: **396,854**（NOT_STARTED 395,835; PARTIAL 1; PROVED_SCOPE 11; FULLY_VERIFIED 1,005; BLOCKED 2）。前進した1,005件は技術的証拠に基づく状態で、法律レビューは全体に別軸として必要。人手法律レビューと残り大多数の出典/技術確認が未完了のため、全国税法のゴールは継続。
+- 現在のPRはdraft #1245、head `632008f`。変更は全て通常push。次のループは coordinator の標準12件から最優先 bounded unitを選び、出典照合・式/境界・レビュー・必要CIを繰り返す。
