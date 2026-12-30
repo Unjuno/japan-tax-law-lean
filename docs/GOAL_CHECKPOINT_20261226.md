@@ -382,3 +382,8 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - Commit `b4d6478a25fd50bbfd6d2178ee6d00abc61fdd52` のPR CI run `52691919353` は Lean build/axiom/reproducibility と Python意味監査の2ジョブとも success。pin名のsuffixなし・`article`・`source_text` を扱う回帰テストを含む。
 - 割引債還付差額moduleの実装/spec/testsをこの成功runで再確認し、CI attestをrun `52691919353` に更新。再生成したqueueでも exact unit は `PROVED_SCOPE`、エラーは `unhandled conditions remain` のみ。coordinatorは同unitを VERIFY に選出。これは限定された式のkernel証明を示し、条項全体の意味が確定したとは示さない。
 - 現在の未コミット差分は同unitのCI証拠とcoordinator/監査状態、チェックポイント。次はこれをPRへ通常pushし、その新コミットのCI結果を確認した後、別の法令単位へ進む。
+
+### 2026-12-30 continuation — CI run 52694188813のCoordinator件数不一致を修復
+
+- Run `52694188813` のLean build / axiom / clean rebuildはsuccess。意味監査は95ゲート中94 PASS・1 FAIL・0 SKIP。失敗したCoordinator状態ゲートは、ローカルで `--n 1` の状態を記録したのにCIの標準再生成は `--n 12` だったため、assignment 1件と12件が不一致になったこと。
+- `python scripts/ci/coordinator.py --once --n 12` で標準12件（PROVE 11、VERIFY 1）へ再生成し、その直後の `python scripts/ci/coordinator.py --check` は deterministic PASS。コード上の失敗や税算術の失敗ではない。修正状態を通常pushして新runで再確認する。
