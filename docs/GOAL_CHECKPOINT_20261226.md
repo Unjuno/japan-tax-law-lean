@@ -411,3 +411,10 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - 追加境界例 `capResidual 1 0 1 = 0` を入れ、証拠抽出器が `zero`, `small_input`, `saturation` の3カテゴリを認識。モジュール固有の独立レビュー節を追加し、一次資料照合とH/T/D/C/Uを記録。generatorはレビューを受理。これは自動技術レビューであり、人の法的承認ではない。`LEGAL_REVIEW_PENDING` を維持。
 - 証拠生成器は成功（906 attested modules / 1,017 ledger entries）。現作業でLeanテストファイルが変わったため、旧CI attestationのhashは一致せず、この単位を新たにkernel-attestedとはまだ数えない。ローカル `lake`/`elan` は未導入。Lean全体buildは次のGitHub CI runに委ねる。
 - `task_queue.py --check-invariants`: 396,854 units（NOT_STARTED 395,835; PARTIAL 1; PROVED_SCOPE 11; FULLY_VERIFIED 1,005; BLOCKED 2）。directive axis/source layerのdeterministic gate、coordinator `--check`、専用source audit 9/9、関連Python tests 19/19 PASS。変更をコミット・pushし、同一変更のLean buildと全CI結果を待つ。
+
+### 2026-12-30 continuation — 関税上限単位の全CI attestation
+
+- Commit `4e5723fe4f5fe8484b3923f10dd7c2eab6d0ab4a` のGitHub Actions run `52705510719` は **両ジョブ成功**。Lean全体build、no-sorry、axiom検査、2回のclean reproducibility buildがPASS。Python意味監査は **95 ran / 0 skipped / 0 failed**。
+- 成功runとコミット上の3 Lean blob SHAが一致するCustomsTariffArt9Para8AdditionalDutyCap scoped attestationを作成。証拠生成後、境界例8件、module-specific adversarial review、原文位置、独立仕様、カーネル証明を一つの証拠行に接続。task queueは396,854件のまま、FULLY_VERIFIED 1,006（前回1,005から+1）、NOT_STARTED 395,834、PARTIAL 1、PROVED_SCOPE 11、BLOCKED 2。人の法律レビューは全体目標上まだ必要で、この件も `LEGAL_REVIEW_PENDING`。
+- 証拠reference auditで既存のCOVID閾値仕様SHAが現ファイルとずれている1件を検出。現物blob SHAへ参照を更新し、references **4,983/4,983 resolved, 0 unresolved**。Claims 22件0 error、merged artifact guard 3,319件保護、coordinator/axes/source-layer再生成もPASS。
+- このCI成功後のattestation・ledger再生成・参照修正は新しいデータコミットに含め、次のCIで全ゲートを再確認する。Coordinatorの次のFORMALIZEは `NORM|057c601cfdf33257bae52e2d98073671a7f6162d8e56c64fe34a1626029fc7c9`（国税通則法施行令1条）へ移動。全国税法ゴールは継続。

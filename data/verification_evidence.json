@@ -9526,7 +9526,7 @@
       "cross_law_proof": "normative queue unit has 0 declared dependencies; current enforced revision matches INVENTORY. No broader cross-law legal conclusion is made.",
       "decomposition_audit": "scripts/ci/source_audit_covid_renovation_net_cost_threshold1m.py: queue id, paragraph coordinates, source path, exact sentence and DELEGATION kind match current task projection (9/9 checks)",
       "implementation": "JapanTaxLaw/CovidRenovationNetCostThreshold1M.lean sha256=d5e07a1d7a28ba4a91db3e71af658fad5b52f58d77cc46fb904732711718ef86; threshold Boolean only",
-      "independent_spec": "JapanTaxLaw/CovidRenovationNetCostThreshold1MSpec.lean sha256=b44122057899060ec14cac56fae9c4a9f80e4acd9662481933f6e9113809c844; signed Int inequality, does not define spec by Nat subtraction",
+      "independent_spec": "JapanTaxLaw/CovidRenovationNetCostThreshold1MSpec.lean sha256=99609a1b8eae81b4fab82c26134b056e7cc18867fdc510bc7190f54b8d85428f; signed Int inequality, does not define spec by Nat subtraction",
       "proof_scope": "Article 6-2(9) threshold slice only: cost and subsidy are caller-supplied; qualifies iff the post-subsidy amount strictly exceeds ¥1,000,000. Work type, owner, grant classification, other delegated requirements and eligibility remain outside scope; no negative net-cost amount is reported.",
       "source_correspondence_audit": "scripts/ci/source_audit_covid_renovation_net_cost_threshold1m.py passed 9/9; exact pinned sentence and threshold numeral match; this is a bounded source correspondence audit",
       "source_location": "data/raw/502AC0000000025_20260401_508AC0000000012.law.json#LawBody[1]/MainProvision/MainProvision[6]/Article:6_2/Article#6_2/Paragraph#9/ParagraphSentence/Sentence#1 sha256=410e0d9715f6ea70fe2a9ca6c986a70abec48a3cbabe625fb54aabaa18efaa23; current enforced revision=502AC0000000025_20260401_508AC0000000012",
@@ -10400,6 +10400,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['取立不能のおそれのある債権については、事業年度の']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
       "source_location": "data/raw/326M50000040055_20260901_506M60000040025.law.json#LawBody[3]/MainProvision/MainProvision[3]/Article:22_3/Article#22_3/Paragraph#6/ParagraphSentence/Sentence#1 sha256=79731fc38da1bf120231f6ffd7053986c1f2f2fa0c7bf573e7f0bbde09121354 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/DoubtfulReceivableDeductionTests.lean sha256=a5165ad83059aa588f553de724a9c0261677e19ca0ee2de81ae5b8219e51f7e2 (13 kernel-decided examples)"
+    },
+    "NORM|c3f5d22aad5ef36addde222444b779649034e7378ed223b90f1f1ce23e523e8a": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 8 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=143AC0000000054_20260601_508AC0000000005 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/CustomsTariffArt9Para8AdditionalDutyCap.lean sha256=38bd5511c55a8860e96d6b00132c1ba828e958af3a6ff87bbd81646bcbc056a6",
+      "independent_spec": "JapanTaxLaw/CustomsTariffArt9Para8AdditionalDutyCapSpec.lean sha256=cb526ce65452135574dfb10d283c969ffb4186eb939a8f79a851bc299eafab1d (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/52705510719: commit 4e5723fe4f5fe8484b3923f10dd7c2eab6d0ab4a, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['指定された期間内に輸入される指定された貨物の全部']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['指定された期間内に輸入される指定された貨物の全部']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/143AC0000000054_20260601_508AC0000000005.law.json#LawBody[1]/MainProvision/MainProvision[19]/Article:9/Article#9/Paragraph#8/Item#1/ItemSentence/Sentence#1 sha256=924a01d3014fd93ea50c6588d5a7ed414becef2ca806918081a18a6ef986ae9c (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/CustomsTariffArt9Para8AdditionalDutyCapTests.lean sha256=23b4343331e102e34a8981c69b781c1502c01adea37709ca1a8517d1298742d2 (8 kernel-decided examples)"
     },
     "NORM|c415e97a15612675904d8ac9742b17cdcdca829a1a8783572feb07516ecbbc4c": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
