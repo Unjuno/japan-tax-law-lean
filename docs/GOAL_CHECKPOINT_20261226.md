@@ -387,3 +387,9 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 
 - Run `52694188813` のLean build / axiom / clean rebuildはsuccess。意味監査は95ゲート中94 PASS・1 FAIL・0 SKIP。失敗したCoordinator状態ゲートは、ローカルで `--n 1` の状態を記録したのにCIの標準再生成は `--n 12` だったため、assignment 1件と12件が不一致になったこと。
 - `python scripts/ci/coordinator.py --once --n 12` で標準12件（PROVE 11、VERIFY 1）へ再生成し、その直後の `python scripts/ci/coordinator.py --check` は deterministic PASS。コード上の失敗や税算術の失敗ではない。修正状態を通常pushして新runで再確認する。
+
+### 2026-12-30 continuation — 10 modulesのCI kernel証明を追記
+
+- Successful full CI run `52691919353` / commit `b4d6478a25fd50bbfd6d2178ee6d00abc61fdd52` は、PetroleumGasPartialRefund、FifthWheelGrossWeight、ForeignResidentReciprocityTreatyExemptionCondition、WeldedJointDocumentSubmission、TouristTaxTaxablePassengers、HotDipGalvanizedSteelScopeException、EarthquakeSpecialGrantFY8NetAmount、EarthquakeSpecialGrantFY5Row49NetAmount、NickelImportDocumentSubmission、NickelNonColdRollingCertificateIssuance の implementation/spec/tests を全てbuild。各3 blobのcommit-bound scoped attestationsを生成し、既存のunit evidenceにkernel証明を記録。
+- キュー再生成結果は **396,854 units**: NOT_STARTED 395,835; PARTIAL 1; PROVED_SCOPE 11; FULLY_VERIFIED 1,005; BLOCKED 2。ForeignResidentReciprocityTreatyExemptionConditionが必要な技術軸を満たしてFULLY_VERIFIEDへ1件進行。残りの対象は未解決条件または独立範囲・cross-law軸不足で PROVED_SCOPE に留まる。法務レビューは全件で別軸のまま未完了。
+- `coordinator.py --once --n 12` と `--check` の両方PASS。最新CI run `52696467826` はこのチェックポイント時点で実行中。これらのattestation/evidence/queue差分をcommitし、新runも待つ。
