@@ -81,21 +81,35 @@ def _load(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
+def role_axis_has(evidence: dict, key: str) -> bool:
+    """Return whether an axis has substantive evidence for Coordinator routing.
+
+    Kernel proof advances past PROVE only with a real Actions run reference;
+    local build notes remain valuable but are not a CI-backed attestation.
+    """
+    value = evidence.get(key)
+    if not isinstance(value, str) or not value.strip() or value.strip().startswith("__"):
+        return False
+    if key == "kernel_proof":
+        return "/actions/runs/" in value and "LOCAL VERIFICATION" not in value.upper()
+    return True
+
+
 def role_for(task: dict, evidence: dict) -> str:
     """Assign the next unfinished role. Most advanced missing axis decides."""
     ev = evidence or {}
 
-    def has(k: str) -> bool:
-        v = ev.get(k)
-        return isinstance(v, str) and bool(v.strip()) and not v.strip().startswith("__")
-
-    if not (has("source_location") and has("independent_spec") and has("implementation")):
+    if not (role_axis_has(ev, "source_location") and role_axis_has(ev, "independent_spec")
+            and role_axis_has(ev, "implementation")):
         return "FORMALIZE"
-    if not (has("kernel_proof") and has("proof_scope") and has("tests")):
+    if not (role_axis_has(ev, "kernel_proof") and role_axis_has(ev, "proof_scope")
+            and role_axis_has(ev, "tests")):
         return "PROVE"
-    if not (has("source_correspondence_audit") and has("adversarial_review")):
+    if not (role_axis_has(ev, "source_correspondence_audit")
+            and role_axis_has(ev, "adversarial_review")):
         return "CHALLENGE"
-    if not (has("boundary_proof") and has("cross_law_proof") and has("decomposition_audit")):
+    if not (role_axis_has(ev, "boundary_proof") and role_axis_has(ev, "cross_law_proof")
+            and role_axis_has(ev, "decomposition_audit")):
         return "CHALLENGE"
     return "VERIFY"
 
@@ -125,13 +139,14 @@ def run_once(tasks: list[dict], n: int, claims: dict | None = None) -> dict:
     # The queue status is a stable, evidence-derived projection already.
     selected = selector.select_tasks(tasks, n, claims)
     assignments = []
+    by_id = {str(t.get("id") or t.get("normative_id") or t.get("unit_id")): t
+             for t in tasks}
     for item in selected["selected"]:
         uid = item["normative_id"]
-        status = str(item.get("status", core.STATUS_NOT_STARTED))
-        remaining = list(AXES) if status in (core.STATUS_NOT_STARTED,
-                                            core.STATUS_PARTIAL) else []
-        role = ("FORMALIZE" if status in (core.STATUS_NOT_STARTED, core.STATUS_PARTIAL)
-                else "CHALLENGE" if status == core.STATUS_PROVED_SCOPE else "VERIFY")
+        task = by_id.get(uid, {})
+        evidence = task.get("evidence", {})
+        remaining = [axis for axis in AXES if not role_axis_has(evidence, axis)]
+        role = role_for(task, evidence)
         assignments.append({
             "normative_id": uid,
             "law_id": item.get("law_id", ""),
@@ -251,8 +266,23 @@ def main() -> int:
             print("coordinator state matches committed state (deterministic)")
             return 0
         committed = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        # Active claims are intentionally omitted in --check because they are
+        # time-sensitive runtime state. A snapshot produced by --once can carry
+        # a nonzero count, while deterministic regeneration has no claim input.
+        # Ignore only that count; all queue selection and stage data stay checked.
+        committed_stages = committed.get("stages", [])
+        generated_stages = data.get("stages", [])
+        for stage in committed_stages:
+            if stage.get("stage") == "CLAIM":
+                stage.pop("active_claims", None)
+        for stage in generated_stages:
+            if stage.get("stage") == "CLAIM":
+                stage.pop("active_claims", None)
         diff = [k for k in set(committed) | set(data)
                 if committed.get(k) != data.get(k)]
+        if not diff and OUT_MD.read_text(encoding="utf-8") == md:
+            print("coordinator state matches committed state (deterministic; active claim count ignored)")
+            return 0
         print("coordinator state DRIFTED; fields=" + ",".join(sorted(diff)))
         if "assignments" in diff:
             old = committed.get("assignments", [])

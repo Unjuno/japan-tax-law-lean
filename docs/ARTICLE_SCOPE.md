@@ -6,7 +6,7 @@ A whole-text numeric match is NOT article-level verification. This is a
 source-fidelity diagnostic (D=PASS means needle in stated article only),
 never a completion gate or a semantic/legal claim.
 
-- checks with article/table-cell scoped needles: 963
+- checks with article/table-cell scoped needles: 979
 - checks with no scoped unit: 0
 
 | law_id | stated article | needle hits | scoped positions | D |
@@ -24,7 +24,10 @@ never a completion gate or a semantic/legal claim.
 | `422CO0000000221` | 第二条 | 2 | 2 | PASS |
 | `330CO0000000237` | 第三条 | 3 | 4 | PASS |
 | `341CO0000000005` | 第十二条 | 3 | 3 | PASS |
+| `341CO0000000005` | 第十二条 | 3 | 3 | PASS |
+| `508M60000008066` | 第二条 | 3 | 3 | PASS |
 | `326M50000040055` | 第二十二条の三 | 2 | 2 | PASS |
+| `346CO0000000275` | 第五条 | 2 | 2 | PASS |
 | `346CO0000000275` | 第五条 | 2 | 2 | PASS |
 | `342AC0000000035` | 第十七条 | 2 | 2 | PASS |
 | `414CO0000000116` | 第二条 | 3 | 3 | PASS |
@@ -150,6 +153,7 @@ never a completion gate or a semantic/legal claim.
 | `328CO0000000407` | (file-level) | 1 | 1 | PASS |
 | `332AC0000000037` | (file-level) | 2 | 3 | PASS |
 | `332CO0000000057` | (file-level) | 1 | 1 | PASS |
+| `332CO0000000057` | (file-level) | 3 | 3 | PASS |
 | `334CO0000000329` | (file-level) | 1 | 1 | PASS |
 | `330AC0000000113` | (file-level) | 2 | 3 | PASS |
 | `325M50000040017` | (file-level) | 2 | 3 | PASS |
@@ -237,6 +241,8 @@ never a completion gate or a semantic/legal claim.
 | `143AC0000000054` | 第十四条 | 3 | 3 | PASS |
 | `143AC0000000054` | 第十四条 | 2 | 2 | PASS |
 | `143AC0000000054` | 第九条 | 3 | 3 | PASS |
+| `143AC0000000054` | 第九条 | 5 | 8 | PASS |
+| `328M50000040011` | 第十条の三 | 3 | 3 | PASS |
 | `143AC0000000054` | 第八条の二 | 2 | 2 | PASS |
 | `143AC0000000054` | 第九条 | 2 | 2 | PASS |
 | `143AC0000000054` | 第八条の二 | 2 | 2 | PASS |
@@ -331,6 +337,9 @@ never a completion gate or a semantic/legal claim.
 | `502CO0000000208` | (file-level) | 2 | 4 | PASS |
 | `341CO0000000005` | (file-level) | 2 | 3 | PASS |
 | `337CO0000000227` | (file-level) | 2 | 3 | PASS |
+| `337CO0000000227` | 第十七条 | 3 | 3 | PASS |
+| `430M60000040039` | 第三条 | 3 | 3 | PASS |
+| `429CO0000000324` | 第三条 | 2 | 2 | PASS |
 | `363M50000040053` | (file-level) | 2 | 3 | PASS |
 | `328CO0000000028` | (file-level) | 2 | 3 | PASS |
 | `347CO0000000057` | (file-level) | 2 | 3 | PASS |
@@ -364,6 +373,11 @@ never a completion gate or a semantic/legal claim.
 | `426M60000040022` | (file-level) | 3 | 4 | PASS |
 | `431CO0000000089` | (file-level) | 2 | 3 | PASS |
 | `428M60000048005` | (file-level) | 2 | 3 | PASS |
+| `508CO0000000224` | 第三条 | 2 | 2 | PASS |
+| `502AC0000000025` | 第六条の二 | 2 | 2 | PASS |
+| `505M60000008043` | 第二条 | 3 | 3 | PASS |
+| `508M60000400060` | 第二条 | 2 | 2 | PASS |
+| `428M60000048005` | 第三条 | 6 | 6 | PASS |
 | `420CO0000000196` | (file-level) | 2 | 3 | PASS |
 | `423M60000008168` | (file-level) | 2 | 3 | PASS |
 | `429M60000008030` | (file-level) | 2 | 3 | PASS |
@@ -521,6 +535,7 @@ never a completion gate or a semantic/legal claim.
 | `326AC1000000237` | 第六十二条 | 2 | 2 | PASS |
 | `346AC0000000065` | 第十八条 | 2 | 2 | PASS |
 | `508CO0000000254` | 第一条 | 3 | 3 | PASS |
+| `508CO0000000254` | 第一条 | 3 | 9 | PASS |
 | `412CO0000000277` | 第七条 | 2 | 2 | PASS |
 | `418M60000008099` | 第三条 | 2 | 2 | PASS |
 | `326CO0000000099` | 第三条 | 2 | 2 | PASS |
@@ -852,6 +867,7 @@ never a completion gate or a semantic/legal claim.
 | `332AC0000000026` | (file-level) | 6 | 6 | PASS |
 | `431M60000008040` | (file-level) | 3 | 3 | PASS |
 | `346CO0000000275` | 第五条 | 2 | 2 | PASS |
+| `347M50000008026` | 第四条 | 2 | 2 | PASS |
 | `347M50000008026` | 第四条 | 2 | 2 | PASS |
 | `340CO0000000096` | (file-level) | 3 | 3 | PASS |
 | `340CO0000000096` | (file-level) | 3 | 3 | PASS |

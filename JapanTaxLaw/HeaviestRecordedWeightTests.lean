@@ -1,6 +1,6 @@
 import JapanTaxLaw.HeaviestRecordedWeightSpec
 
-/-! Kernel-decided boundary examples for 登録免許税法施行規則 art.5(2). -/
+/-! Kernel-decided boundary examples for 自動車重量税法施行令 art.5(2). -/
 namespace JapanTaxLaw.HeaviestRecordedWeight
 
 example : heaviest 10000 9000 = 10000 := by decide

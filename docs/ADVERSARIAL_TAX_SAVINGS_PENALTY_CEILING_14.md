@@ -38,3 +38,18 @@ Every claimed fact was independently reproduced. The review prompt's hinted
 
 No soundness break, wrong pin, transcription error, circular proof, or law-name
 error. No claim of legal correctness; human legal review remains `LEGAL_REVIEW_PENDING`.
+
+## Follow-up finding (2026-12-26)
+
+The review above missed a shared implementation constant in
+`TaxSavingsPenaltyCeilingSpec.lean`: its truncated-subtraction formula used
+`penaltyCeilingYen` from the implementation. The formula shape differed, but
+the threshold input was not independent. An attempted correction was rejected
+by the repository's merged-artifact guard because this legacy file is
+protected. The file was restored to its recorded hash; the shared-constant
+issue remains in that duplicate, which is not an evidence source.
+
+The same normative ID also has the older `TaxSavingsPenaltyCap` representation.
+That module has its own independent literal and is the canonical evidence
+source under `data/MODEL_DISAMBIGUATION.json`; the duplicate ceiling module is
+not used to emit evidence for the unit.

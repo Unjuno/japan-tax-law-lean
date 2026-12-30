@@ -25,7 +25,7 @@ Kind: **EXCEPTION / computable rate operator** — paragraph 3 overrides paragra
 ## Model and proof scope
 
 - Impl: `slice1/slice2/slice3` via `min` and saturated subtraction; `rate1/2/3` with the 5-point reduction; `weighted`; `surtax`; strict `applies` threshold.
-- Independent spec: boundaries rebuilt from kanji numerals, slices written as nested conditionals, percentages as `base − 5`, reversed multiplication order; universal `agrees_surtax` bridge, axiom-free.
+- Independent spec: boundaries are rebuilt from kanji numerals, slices are written as nested conditionals, percentages as `base − 5`, and multiplication order is reversed. The universal `agrees_surtax` bridge is axiom-free.
 - Kernel checks: `lake build JapanTaxLaw.UnfiledReturnSurtaxArt66Para3Tests` — 5/5 jobs, no `sorry`/`admit`/`axiom`/`Classical.choice`.
 - Boundary tests: 0, 499999, 500000, 500001, 2999999, 3000000, 3000001, 10000000; both rate modes; strict threshold; 100万円 cabinet-order deduction bringing a 400万円 base below the threshold.
 

@@ -161,6 +161,9 @@ def main() -> int:
     for task in tasks:
         uid = task["normative_id"]
         saved = state["units"].get(uid, {})
+        # Preserve actual axis references in the queue projection so the
+        # Coordinator can advance roles instead of assigning by status alone.
+        task["evidence"] = evidence.get(uid, {})
         task["owner"] = saved.get("owner", "")
         task["blockers"] = saved.get("blockers") or task.get("blockers", [])
         task["artifacts"] = saved.get("artifacts", {})
