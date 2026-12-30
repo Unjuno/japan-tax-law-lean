@@ -58,6 +58,13 @@ class EvidenceReviewTests(unittest.TestCase):
                          "NORM|7e5f5d2a586ff79c2ee3e9c86d120d3180ba67a3d00fd8a4dba9ab376ba02b5a")
         self.assertEqual(info["article"], "71_6")
 
+    def test_pin_named_by_module_without_suffix_is_attestation_mapped(self):
+        info = VE.checks_by_module().get("CustomsTariffArt9Para8AdditionalDutyCap")
+        self.assertIsNotNone(info)
+        self.assertEqual(info["normative_id"],
+                         "NORM|c3f5d22aad5ef36addde222444b779649034e7378ed223b90f1f1ce23e523e8a")
+        self.assertEqual(info["article"], "9")
+
     def test_canonical_module_owns_the_clause(self):
         canonical = VE.canonical_modules()
         uid = ("NORM|7e5f5d2a586ff79c2ee3e9c86d120d3180ba67a3d00fd8a4dba9ab"

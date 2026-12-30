@@ -715,7 +715,9 @@ def checks_by_module():
             try:
                 rec = json.loads(pf.read_text(encoding="utf-8"))
                 entries.append((rec["name"], rec["law_id"], rec["kind"],
-                                rec.get("art"), rec["needles"], rec.get("normative_id", ""),
+                                rec.get("art", rec.get("article")),
+                                rec.get("needles", [rec.get("source_text", "")]),
+                                rec.get("normative_id", ""),
                                 rec.get("source_scale_factor"),
                                 rec.get("source_scaled_bounds")))
             except (ValueError, KeyError):
@@ -725,9 +727,15 @@ def checks_by_module():
         source_scale_factor = rest[1] if len(rest) > 1 else None
         source_scaled_bounds = rest[2] if len(rest) > 2 else None
         m = re.search(r"(\w+)\.lean", name)
-        if not m:
-            continue
-        base = m.group(1)
+        if m:
+            base = m.group(1)
+        else:
+            # A durable transcription pin may name its Lean module directly
+            # without the `.lean` suffix. Accept that form only when the
+            # corresponding implementation file exists in the repository.
+            if not (REPO / "JapanTaxLaw" / f"{name}.lean").is_file():
+                continue
+            base = name
         if base.endswith("Spec") or base.endswith("Tests"):
             continue
         article = normalize_article(art) if art else article_from_name(name)

@@ -362,3 +362,11 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - 全Pythonゲートを実行。95ゲート中93 PASS、2 FAIL、skip 0。失敗はCOVID専用出典監査とそのunittestのみで、監査が旧Int仕様を要求していたため。監査を新しい独立Nat不等式に合わせ、当該2ゲートは個別再実行でPASS。残り全ゲートは実行時PASS。フルスイートはこの修正後にまだ再実行しておらず、最新のGitHub Actions CIも未確認。したがって全体ゲートは未達。
 - 実行中に再生成された参照監査では 4,966/4,967 解決、1件未解決。キューは396,854単位（NOT_STARTED 395,835; PARTIAL 9; PROVED_SCOPE 4; FULLY_VERIFIED 1,004; BLOCKED 2）。法的レビュー未完了。日本の税法全体の完了は主張しない。
 - 次の具体的作業：変更を通常コミットでPR #1245に更新、CIを実行し、失敗があれば修正して再実行する。CI緑を確認してから対象単位のスコープ証跡を生成する。
+
+### 2026-12-30 continuation — choice-free証明のPR CI成功
+
+- PR #1245 commit `c4140a45dfbb5b9457fe7dd9e3600143d448de3a` のGitHub Actions run `52688329762` は **2 jobs success**。Lean build、sorry/admit検査、axiom probe、2回のclean rebuildすべてPASS。意味監査も全ゲートPASS。
+- 修正後ローカル全Pythonゲートも **95 PASS / 0 FAIL / 0 SKIP**。COVIDと関税の対象出典監査、回帰テストを含む。証明の公理一覧は両方 `[propext]` のみ。
+- 成功runと同一commitの3 Lean blob hashでCOVID改修閾値と関税定率法9条8項1号のscoped CI attestationを生成し、証拠生成監査に登録。関税のpinは拡張子なしmodule名・`article`・`source_text`形式だったため、証拠生成のpin読込がそのmoduleを拾わない欠陥を発見。現存Lean module名でのsuffixなしmapping、article/source_text読込を追加し、回帰テスト18/18 PASS。現行attestationは生成監査上で両moduleのkernel hash一致を確認。
+- ただし両単位の独立異議レビューは未実施のため、証拠生成はそれらを追加完了としてカウントしていない。COVIDと関税は手動の部分証拠を維持し、法律レビューも未完了。最新キューは396,854単位（NOT_STARTED 395,835; PARTIAL 9; PROVED_SCOPE 4; FULLY_VERIFIED 1,004; BLOCKED 2）。全税法のゴールは継続。
+- 次は証拠生成mapping修正・回帰テスト・scope attestationsをコミットしてPRへ更新し、その新コミットのCIも確認。続いて別のbounded unitの出典・境界・異議レビューを進める。
