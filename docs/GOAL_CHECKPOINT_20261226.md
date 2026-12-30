@@ -393,3 +393,8 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - Successful full CI run `52691919353` / commit `b4d6478a25fd50bbfd6d2178ee6d00abc61fdd52` は、PetroleumGasPartialRefund、FifthWheelGrossWeight、ForeignResidentReciprocityTreatyExemptionCondition、WeldedJointDocumentSubmission、TouristTaxTaxablePassengers、HotDipGalvanizedSteelScopeException、EarthquakeSpecialGrantFY8NetAmount、EarthquakeSpecialGrantFY5Row49NetAmount、NickelImportDocumentSubmission、NickelNonColdRollingCertificateIssuance の implementation/spec/tests を全てbuild。各3 blobのcommit-bound scoped attestationsを生成し、既存のunit evidenceにkernel証明を記録。
 - キュー再生成結果は **396,854 units**: NOT_STARTED 395,835; PARTIAL 1; PROVED_SCOPE 11; FULLY_VERIFIED 1,005; BLOCKED 2。ForeignResidentReciprocityTreatyExemptionConditionが必要な技術軸を満たしてFULLY_VERIFIEDへ1件進行。残りの対象は未解決条件または独立範囲・cross-law軸不足で PROVED_SCOPE に留まる。法務レビューは全件で別軸のまま未完了。
 - `coordinator.py --once --n 12` と `--check` の両方PASS。最新CI run `52696467826` はこのチェックポイント時点で実行中。これらのattestation/evidence/queue差分をcommitし、新runも待つ。
+
+### 2026-12-30 continuation — run 526979の派生台帳不一致を修復
+
+- 最新commit `38debe8` のCI run `52697937902` はLean build成功。Python 95ゲート中92 PASS・3 FAIL・0 SKIP。失敗3件は、追加attestations/evidenceに伴って `DIRECTIVE_AXES` と `SOURCE_LAYERS` の派生台帳を再生成していなかったために発生（8-axis regeneration、source-layer tests、source-layer registry）。FULLY_VERIFIED 1,005件の証拠被覆はCI上PASS、coordinator状態も件数修正後に合致。
+- `scripts/ci/directive_axes.py` と `scripts/ci/source_layers.py` を実行してJSON/Markdownを更新。両レジストリは再実行でdeterministic PASS、関連テストも各8/8 PASS。Coordinator `--check` もPASS。派生台帳更新をcommitして次の全CIを実行する。
