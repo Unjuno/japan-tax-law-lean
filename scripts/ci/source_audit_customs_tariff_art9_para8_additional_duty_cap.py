@@ -49,7 +49,7 @@ def audit():
         ("independent spec is separate and states the summed-price inequality",
          "def specAdditionalDutyAllowed" in spec
          and "import JapanTaxLaw.CustomsTariffArt9Para8AdditionalDutyCap" not in spec
-         and "(extra : Int) + (ordinary : Int) + (wholesale : Int) <=" in spec),
+         and "extra + ordinary + wholesale ≤ taxable" in " ".join(spec.split())),
         ("tests cover cap boundary, zero and negative residual plus universal bridge",
          all(token in tests for token in ("withinResidualCap 30", "withinResidualCap 31",
              "capResidual 1000 950 70 = -20", "implementation_agrees_with_independent_spec"))),

@@ -17,7 +17,7 @@ namespace JapanTaxLaw.CustomsTariffArt9Para8AdditionalDutyCap
 
 def specAdditionalDutyAllowed
     (extra taxable wholesale ordinary : Nat) : Prop :=
-  (extra : Int) + (ordinary : Int) + (wholesale : Int) <= (taxable : Int)
+  extra + ordinary + wholesale ≤ taxable
 
 theorem spec_boundary_30 : specAdditionalDutyAllowed 30 1000 900 70 := by
   unfold specAdditionalDutyAllowed

@@ -354,3 +354,11 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - 証拠参照 **4,967/4,967解決、未解決0**。全Pythonゲート **95/95 PASS、失敗0、skip 0**。coordinator、claims（22件、エラー0）、coverage、L7 の再確認もPASS。
 - 全単位キュー **396,854**（NOT_STARTED 395,835; PARTIAL 9; PROVED_SCOPE 4; FULLY_VERIFIED 1,004; BLOCKED 2）。今回の5単位は各 `PARTIAL`。全件に local build / source audit 等はあるが、GitHub Actions の正確なコミット証明はない。レビュー記録の一部は機械的レビューで、独立レビューとして扱っていない。Coordinator の現行選出は PROVE 12、FORMALIZE 0。これら5単位では kernel proof と独立 adversarial review（または依存する cross-law proof）が未充足であり、CI証明なしに完了へ進めない。
 - 法的レビューは引き続き未実施。全日本税法のゴールを継続する。次回は、既存の部分単位をCI証明可能な形で整える方法を調べつつ、別の法源・条項の独立監査も進める。
+
+### 2026-12-30 continuation — CIの依存公理修正と再検証
+
+- 前回のPR CIで `Classical.choice` 依存が検出された2定理を調査。一般形の `omega` が不要な選言なし整数/Nat不等式にも choice を持ち込んでいた。COVID改修費判定の独立仕様を `subsidy + 1_000_000 < cost` にし、Nat減算補題で実装との全入力同値を証明。関税定率法9条8項1号の上限も非負額に対する同値な加算形 `additionalDuty + domesticWholesale + tableDuty ≤ taxableValue` で定義し、差額の負値を許容しない条件を保持。
+- `lake build JapanTaxLaw.CovidRenovationNetCostThreshold1MTests JapanTaxLaw.CustomsTariffArt9Para8AdditionalDutyCapTests` 成功。対象2定理の `#print axioms` はどちらも `[propext]` のみで、`Classical.choice` を含まない。関税の出典監査は全9項目 PASS。COVIDの出典監査は9項目 PASS、専用 unittest 1/1 PASS。
+- 全Pythonゲートを実行。95ゲート中93 PASS、2 FAIL、skip 0。失敗はCOVID専用出典監査とそのunittestのみで、監査が旧Int仕様を要求していたため。監査を新しい独立Nat不等式に合わせ、当該2ゲートは個別再実行でPASS。残り全ゲートは実行時PASS。フルスイートはこの修正後にまだ再実行しておらず、最新のGitHub Actions CIも未確認。したがって全体ゲートは未達。
+- 実行中に再生成された参照監査では 4,966/4,967 解決、1件未解決。キューは396,854単位（NOT_STARTED 395,835; PARTIAL 9; PROVED_SCOPE 4; FULLY_VERIFIED 1,004; BLOCKED 2）。法的レビュー未完了。日本の税法全体の完了は主張しない。
+- 次の具体的作業：変更を通常コミットでPR #1245に更新、CIを実行し、失敗があれば修正して再実行する。CI緑を確認してから対象単位のスコープ証跡を生成する。

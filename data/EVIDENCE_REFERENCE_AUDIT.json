@@ -1,5 +1,5 @@
 {
-  "all_complete_claimable": true,
+  "all_complete_claimable": false,
   "checks": 4967,
   "findings": [
     {
@@ -39362,12 +39362,12 @@
     },
     {
       "C": "a generic/template string may describe a different unit",
-      "D": "PASS",
+      "D": "FAIL",
       "H": "the cited reference does not actually support this axis",
       "T": "resolve the reference against the named artifact",
       "U": "resolution checks artifact identity only, not legal correctness",
       "axis": "independent_spec",
-      "detail": "sha256 match",
+      "detail": "sha256 MISMATCH",
       "reference": "JapanTaxLaw/CovidRenovationNetCostThreshold1MSpec.lean",
       "unit_id": "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0"
     },
@@ -54640,9 +54640,9 @@
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
     }
   ],
-  "resolved": 4967,
+  "resolved": 4966,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
   "units_checked": 1017,
-  "unresolved": 0
+  "unresolved": 1
 }

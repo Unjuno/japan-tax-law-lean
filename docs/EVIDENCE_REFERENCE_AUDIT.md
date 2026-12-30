@@ -6,9 +6,10 @@ A document name in an evidence string is not proof that the document
 supports the unit. This audit resolves each reference against the artifact.
 
 - units checked: 1017
-- references resolved: 4967/4967
-- references UNRESOLVED: 0
-- all-complete claimable from references: True
+- references resolved: 4966/4967
+- references UNRESOLVED: 1
+- all-complete claimable from references: False
 
 | unit | axis | D | detail |
 |---|---|---|---|
+| `NORM|b1fcb66c364f1c2` | independent_spec | FAIL | sha256 MISMATCH |

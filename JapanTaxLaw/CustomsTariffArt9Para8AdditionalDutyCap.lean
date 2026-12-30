@@ -26,8 +26,11 @@ namespace JapanTaxLaw.CustomsTariffArt9Para8AdditionalDutyCap
 def capResidual (taxableValue domesticWholesale tableDuty : Nat) : Int :=
   (taxableValue : Int) - (domesticWholesale : Int) - (tableDuty : Int)
 
-/-- The additional duty does not exceed the exact residual cap in art. 9(8)(一). -/
+/-- The sum-side form of the exact cap inequality in art. 9(8)(一).
+    Because all amount inputs are natural numbers, this is equivalent to
+    additional duty ≤ taxable value − wholesale price − table duty over Int.
+    It also makes a negative residual reject every nonnegative additional duty. -/
 def withinResidualCap (additionalDuty taxableValue domesticWholesale tableDuty : Nat) : Prop :=
-  (additionalDuty : Int) <= capResidual taxableValue domesticWholesale tableDuty
+  additionalDuty + domesticWholesale + tableDuty ≤ taxableValue
 
 end JapanTaxLaw.CustomsTariffArt9Para8AdditionalDutyCap
