@@ -12924,6 +12924,19 @@
       "source_location": "data/raw/325AC0000000226_20261101_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:72_20/Article#72_20/Paragraph#2/ParagraphSentence/Sentence#1 sha256=3dd29e0078bf24e09c79436ce7b0f00fd2cfb5a5bbcb97bd4f4352971be68d53 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/LocalAddedValueStandardTests.lean sha256=f8354718e7a135a3681e9d3a0fc99e3e2715ed7c025f299b51e9cddf1c9715d8 (20 kernel-decided examples)"
     },
+    "NORM|ac398d08cdde2b090d37ff355bf267621d6b36aecc976472ddf09b1595e307a5": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=346CO0000000275_20230101_504CO0000000195 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/VehicleWeightSelection.lean sha256=b3dbb6ab0d37768c21329da78c0dff83f4ca12e591af321b374d490508d67d5e",
+      "independent_spec": "JapanTaxLaw/VehicleWeightSelectionSpec.lean sha256=74a0ea2da0b3a2c7b718d9b6b5f7afbbded61a4bd61df38a320c8d487751ffda (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53185381088: commit b69e96b0b4fa195b9f74b044de36d6772551f87d, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [2] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"2\": [\"二\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/346CO0000000275_20230101_504CO0000000195.law.json#LawBody[2]/MainProvision/MainProvision[4]/Article:5/Article#5/Paragraph#2/ParagraphSentence/Sentence#2 sha256=6524c51f4b415cae58173ba03786579f38754245b8abcaa38c754c7b395e1c26 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/VehicleWeightSelectionTests.lean sha256=28e9ce39391da99b07efd81a84cfb408cdfa216098e6e9a111c40488522f6313 (12 kernel-decided examples)"
+    },
     "NORM|ac3ff069691e424062010107efcc061dc75233df0113af5e9d7fac76fe9ea587": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 6 kernel-decided examples covering boundary inputs",
