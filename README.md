@@ -1385,3 +1385,4 @@ JapanTaxLaw/AntiDumpingSeparateDutyRateSelection503.lean    # 炭酸二カリウ
 
 JapanTaxLaw/CustomsJointDocumentDemand.lean    # 炭素鋼製突合せ溶接式継手に対して課する不当廉売関税に関する政令 第三条（提出書類の要求・may/must の区別）norm
 - VehicleWeightSelection (346CO0000000275 art.5): heaviest recorded total weight selection
+- ForeignTaxRefundDelegation (337CO0000000227 art.17): refund gating on form submission and redemption
