@@ -1120,6 +1120,19 @@
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:42_4/Article#42_4/Paragraph#2/Item#2/Subitem1#2/Subitem1Sentence/Column#1/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CombinedRndExcessAtMost3Tests.lean sha256=3fdc3fae47a4ddd6d01dd0928f06d6336c6638f652f7fa3cc25572d0bb9f991a (6 kernel-decided examples)"
     },
+    "NORM|11b384f61140b1ae67fc7d53b04726c88d4ccd9f3c9098be84e48132472acdc4": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module exhaustively checks finite enum domain (Caption: 1 constructors all kernel-decided) with 7 kernel-decided examples",
+      "cross_law_proof": "unit dependencies=0; enforced revision=408AC0000000002_19960223_000000000000000 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/FY1995BondRepaymentPlanCaption.lean sha256=608107c5dbcabefced2283625f104a6954efe6f84ca1e0a7ce01cb3aaa76a763",
+      "independent_spec": "JapanTaxLaw/FY1995BondRepaymentPlanCaptionSpec.lean sha256=f0f7211a855681f34d7419b3c76b8bab42de0709c743acb92e9c2ad8dca68c9a (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53206269119: commit 6e1bae6729587cddd01565c98c04f40d84b0177f, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['（償還計画の国会への提出）']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['（償還計画の国会への提出）']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/408AC0000000002_19960223_000000000000000.law.json#LawBody[1]/MainProvision/MainProvision[2]/Article:3/Article#3/ArticleCaption sha256=3ff89a7a62e99caa577bf83a447ae1836cdbbcfc778caf6686316921fef52a5f (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/FY1995BondRepaymentPlanCaptionTests.lean sha256=810559538800a694bfd195006018b03c23ff817c343ddc4c9eacab81ab22d759 (7 kernel-decided examples)"
+    },
     "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 9 kernel-decided examples covering boundary inputs",
