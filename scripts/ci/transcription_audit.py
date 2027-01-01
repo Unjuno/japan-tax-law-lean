@@ -1981,6 +1981,12 @@ def checks():
            "article", "第一条",
            ["この法律は、関税の税率、関税を課する場合における課税標準及び関税の減免その他関税制度について定めるものとする。"])
 
+    # InheritanceTreatyPurposeAnchors exact queue unit NORM|462dc73c83a68ff54507e8997b323eb4e6a09534fa5904f992b155750f60343b (law 329AC0000000194 art.1(1))
+    yield ("inheritance treaty implementation purpose anchors - InheritanceTreatyPurposeAnchors.lean",
+           "329AC0000000194",
+           "article", "第一条",
+           ["この法律は、遺産、相続及び贈与に対する租税に関する二重課税の回避及び脱税の防止のための日本国とアメリカ合衆国との間の条約（以下「日米相続税条約」という。）を実施するため、相続税法（昭和二十五年法律第七十三号）の特例その他必要な事項を定めるものとする。"])
+
     # CustomsTariffArt3TaxBase.lean - NORM|88116e54... (tax-base price-or-quantity EFFECT, law 143AC0000000054)
     # Needle is in MainProvision Article 第三条 (Paragraph 1, ParagraphSentence);
     # find_article_text(...,"第三条") returns that article (len 56) with needle -
