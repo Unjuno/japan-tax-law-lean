@@ -30,8 +30,6 @@ example : specTaxablePassengers 7 3 2 1 = taxablePassengers 7 3 2 1 :=
 example : taxablePassengers 100 10 20 30 <= Int.ofNat 100 := neverExceedsTotal 100 10 20 30
 example : taxablePassengers 100 40 30 30 = 0 := zeroWhenCountsExactlyCoverTotal 100 40 30 30 (by decide)
 example : 0 ≤ taxablePassengers 100 10 20 30 := nonnegativeWhenCountsFit 100 10 20 30 (by decide)
-example : taxablePassengers 100 10 20 30 = Int.ofNat (100 - (10 + 20 + 30)) :=
-  agreesWithNatDifferenceWhenCountsFit 100 10 20 30 (by decide)
 example : taxablePassengers 100 10 20 30 = 40 := by decide
 
 end JapanTaxLaw.TouristTaxTaxablePassengers

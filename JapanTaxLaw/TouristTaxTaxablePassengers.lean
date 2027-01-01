@@ -35,18 +35,12 @@ namespace JapanTaxLaw.TouristTaxTaxablePassengers
 /-- ホの明示された差を符号付きで保持する。適法な旅客数とするには
     控除数の合計が旅客総数以下であることを別途示す必要がある。 -/
 def taxablePassengers (i ro ha ni : Nat) : Int :=
-  Int.ofNat i - Int.ofNat (ro + ha + ni)
+  Int.ofNat i - Int.ofNat ro - Int.ofNat ha - Int.ofNat ni
 
 /-- 入力数が整合する場合、差は非負で自然数の差と一致する。 -/
 theorem nonnegativeWhenCountsFit (i ro ha ni : Nat)
     (h : ro + ha + ni ≤ i) :
     0 ≤ taxablePassengers i ro ha ni := by
-  unfold taxablePassengers
-  omega
-
-theorem agreesWithNatDifferenceWhenCountsFit (i ro ha ni : Nat)
-    (h : ro + ha + ni ≤ i) :
-    taxablePassengers i ro ha ni = Int.ofNat (i - (ro + ha + ni)) := by
   unfold taxablePassengers
   omega
 

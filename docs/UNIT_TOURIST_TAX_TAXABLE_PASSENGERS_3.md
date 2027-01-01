@@ -18,7 +18,7 @@ the separately pinned subitem is in `data/TRANSCRIPTION_PINS/TouristTaxTaxablePa
 | C | The determination of the four counts from source documents and the ヘ tax amount are out of scope. The model does not infer that the counts are disjoint or that their sum fits the total. |
 | U | No rounding issue arises (whole persons). Category overlap and count consistency remain caller-established; human legal review is pending. |
 
-Model: `JapanTaxLaw/TouristTaxTaxablePassengers{,Spec,Tests}.lean`. The independent spec uses iterated subtraction; `omega` proves the universal bridge. Human legal review `LEGAL_REVIEW_PENDING`.
+Model: `JapanTaxLaw/TouristTaxTaxablePassengers{,Spec,Tests}.lean`. The implementation applies sequential signed subtraction; the independent spec subtracts the grouped signed sum, and `omega` proves the universal bridge. Human legal review `LEGAL_REVIEW_PENDING`.
 
 ## Cross-law source candidates (not an exhaustive legal determination)
 
