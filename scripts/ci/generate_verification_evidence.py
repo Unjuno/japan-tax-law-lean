@@ -651,6 +651,8 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
       threshold_below - an example exercises L-1 for a statutory literal L;
       threshold_at    - an example exercises exactly the statutory literal L;
       threshold_above - an example exercises L+1 for a statutory literal L.
+      bool_false / bool_true - the input domain is Bool, and that endpoint is
+                               exercised in a kernel-decided example.
 
     `literals` are the numeric literals transcribed from the independent spec
     (the statutory thresholds). The three threshold categories recognise the
@@ -669,7 +671,8 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
             lit_set.add(int(x))
         except (TypeError, ValueError):
             continue
-    for match in re.finditer(r"example\s*:\s*(.+?)\s*:=\s*by\s+(?:decide|rfl)", body):
+    for match in re.finditer(
+            r"example\s*:\s*(.+?)\s*:=\s*(?:by\s+(?:decide|rfl)|rfl)\b", body):
         expr = match.group(1)
         # Both Bool equalities (`f 60 = true`) and propositions
         # (`¬ f 59`, `f 60`) are kernel-decided boundary evidence. For a
@@ -682,6 +685,11 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
             lhs = expr
             result = None
         inputs = [int(x.replace("_", "")) for x in re.findall(r"\b\d[\d_]*\b", lhs)]
+        bool_inputs = set(re.findall(r"\b(?:false|true)\b", lhs))
+        if "false" in bool_inputs:
+            cats.add("bool_false")
+        if "true" in bool_inputs:
+            cats.add("bool_true")
         if 0 in inputs:
             cats.add("zero")
         if any(1 <= x <= 13 for x in inputs):
@@ -802,6 +810,10 @@ def build() -> dict:
         n_examples = len(re.findall(r"example\s*:", strip_comments(tests_text)))
         boundary_categories = boundary_evidence_categories(tests_text, lits)
         boundary_examples = len(boundary_categories)
+        # A Bool parameter has exactly two inhabitants. Exhausting both is a
+        # complete boundary check for this finite input domain, so it does not
+        # need three numeric categories or invented numeric encodings.
+        finite_bool_domain_covered = {"bool_false", "bool_true"} <= boundary_categories
         review = review_ok(base, review_text)
         independent = independent_spec_ok(spec_text, impl_text)
 
@@ -821,7 +833,8 @@ def build() -> dict:
         # legitimately have no statutory numeral. They are still verifiable via
         # the independently pinned needle anchor at CLAUSE level (below).
         if not (ok and needles_ok and independent and review
-                and n_examples >= 5 and boundary_examples >= 3):
+                and n_examples >= 5
+                and (boundary_examples >= 3 or finite_bool_domain_covered)):
             continue
 
         for t in task_index.get((info["law_id"], info["article"]), ()):

@@ -1062,6 +1062,9 @@ import JapanTaxLaw.ExplorationReserveTests
 import JapanTaxLaw.ExtraDepreciationBelow10
 import JapanTaxLaw.ExtraDepreciationBelow10Spec
 import JapanTaxLaw.ExtraDepreciationBelow10Tests
+import JapanTaxLaw.FY1995BondAmortizationEffort
+import JapanTaxLaw.FY1995BondAmortizationEffortSpec
+import JapanTaxLaw.FY1995BondAmortizationEffortTests
 import JapanTaxLaw.FY1995BondRepaymentPlan
 import JapanTaxLaw.FY1995BondRepaymentPlanSpec
 import JapanTaxLaw.FY1995BondRepaymentPlanTests

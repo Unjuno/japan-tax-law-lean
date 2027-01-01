@@ -6292,6 +6292,11 @@ def checks():
            "408AC0000000002", "file", None,
            ["政府は、第一条の議決を経ようとするときは、同条の公債の償還の計画を国会に提出しなければならない。"])
 
+    # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
+    yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
+           "408AC0000000002", "file", None,
+           ["政府は、第一条の規定により発行した公債については、その速やかな減債に努めるものとする。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

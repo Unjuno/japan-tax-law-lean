@@ -36,6 +36,12 @@ class BoundaryDetectorTests(unittest.TestCase):
         cats = ve.boundary_evidence_categories(text)
         self.assertEqual(cats, {"zero", "saturation"})
 
+    def test_finite_boolean_domain_requires_both_values(self):
+        false_only = "example : dutyApplies false = false := rfl\n"
+        both = false_only + "example : dutyApplies true = true := by rfl\n"
+        self.assertEqual(ve.boundary_evidence_categories(false_only), {"bool_false"})
+        self.assertEqual(ve.boundary_evidence_categories(both), {"bool_false", "bool_true"})
+
     def test_examples_without_kernel_proof_are_ignored(self):
         text = "example : f 0 = 0 := by\n  omega\n"
         self.assertEqual(ve.boundary_evidence_categories(text), set())
