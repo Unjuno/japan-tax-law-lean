@@ -371,3 +371,4 @@ lake clean && lake build                                                # 再現
 炭酸二カリウムに対して課する不当廉売関税に関する政令 第四条 AntiDumpingSeparateDutyRateSelection503.lean（NORM|048c54dd…、税率額・第二章の内容は NOT MODELLED）
 
 炭素鋼製突合せ溶接式継手に対して課する不当廉売関税に関する政令 第三条 CustomsJointDocumentDemand.lean（NORM|34bd6616…、第四項の準用・原産地の定義・手続の実体は NOT MODELLED）
+- VehicleWeightSelection: NORM|ac398d08... (346CO0000000275 art.5) prepared
