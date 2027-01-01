@@ -51,7 +51,7 @@ def audit():
         ("queue unit exact id, kind, path, text, and no unresolved dependencies", len(units) == 1 and units[0].get("source_path") == PATH and units[0].get("text") == TEXT and units[0].get("kind") == "STRUCTURE" and not units[0].get("dependencies") and not units[0].get("unhandled_conditions")),
         ("pin binds law, revision, id, path, digest, and caption", pin.get("normative_id") == UID and pin.get("law_id") == LAW and pin.get("revision") == REV and pin.get("source_sha256") == SHA and pin.get("source_path") == PATH and pin.get("source_text") == TEXT and pin.get("kind") == "STRUCTURE"),
         ("implementation is a finite exact caption classifier", 'def sourceText : String := "（施行期日）"' in impl and "def classify" in impl and "near_miss_without_parentheses" in impl and "near_miss_other_heading" in impl),
-        ("independent specification does not import implementation", "import JapanTaxLaw" not in spec and "def isExactCaption" in spec and 'text = "（施行期日）"' in spec),
+        ("independent specification does not import implementation", "import JapanTaxLaw" not in spec and "def isExactCaption" in spec and 'text == "（施行期日）"' in spec),
         ("tests prove exact and near-miss correspondence", all(x in tests for x in ("exact_caption_classifies", "near_miss_without_parentheses", "near_miss_other_heading", "implementation_spec_correspondence"))),
         ("adversarial H/T/D/C/U and pending legal review recorded", all(f"**{x}**" in review for x in "HTDCU") and "LEGAL_REVIEW_PENDING" in review),
         ("caption is registered in transcription audit with whole-law needle", UID in trans and "FixedAssetEvalSupplementaryCaption exact queue unit" in trans and '"law", None' in trans and TEXT in trans),

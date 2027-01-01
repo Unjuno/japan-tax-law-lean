@@ -22,16 +22,15 @@ inductive Caption where
 
 def sourceText : String := "（施行期日）"
 
-def classify (text : String) : Option Caption :=
-  if text = sourceText then some Caption.enforcementDate else none
+def classify (text : String) : Bool := text == sourceText
 
-theorem exact_caption_classifies : classify sourceText = some Caption.enforcementDate := by
-  simp [classify]
+theorem exact_caption_classifies : classify sourceText = true := by
+  rfl
 
-theorem near_miss_without_parentheses : classify "施行期日" = none := by
-  simp [classify, sourceText]
+theorem near_miss_without_parentheses : classify "施行期日" = false := by
+  decide
 
-theorem near_miss_other_heading : classify "（施行日）" = none := by
-  simp [classify, sourceText]
+theorem near_miss_other_heading : classify "（施行日）" = false := by
+  decide
 
 end JapanTaxLaw.FixedAssetEvalSupplementaryCaption
