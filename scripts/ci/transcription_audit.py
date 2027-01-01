@@ -2671,6 +2671,11 @@ def checks():
            "file", None,
            ["この省令は、昭和五十七年四月一日から施行する", "昭和五十七年四月一日"])
 
+    # FixedAssetEvalEnforcementDate — NORM|326eed3a35ff272430758de7582b4c110b786b747f128ecd3a425dfaef5a67d9 exact supplementary sentence unit
+    yield ("FixedAssetEvalEnforcementDateExact exact queue unit",
+           "328M50000002091", "file", None,
+           ["この省令は、昭和五十七年四月一日から施行する。"])
+
     # PaymentCeiling — cycle-86
     yield ("PaymentCeiling.lean",
            "329AC0000000036",

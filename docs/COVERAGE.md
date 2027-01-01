@@ -62,15 +62,15 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count | denominator | rate |
 |---|---:|---:|---:|
-| pinned literal checks | 980 | n/a | n/a |
+| pinned literal checks | 981 | n/a | n/a |
 | distinct article pins | 264 | 42584 | 0.62% |
-| pinned Lean modules (cross-law) | 1546 | n/a | n/a |
+| pinned Lean modules (cross-law) | 1547 | n/a | n/a |
 
 ## Unaddressed / unproved / candidate-inconsistency axes (Objective §4)
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1890 |
+| unpinned Lean modules (not counted as verified) | 1892 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |

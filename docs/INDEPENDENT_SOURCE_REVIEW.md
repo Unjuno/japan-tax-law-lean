@@ -50,6 +50,19 @@ Human legal review of the statutory interpretation remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
 
+### FixedAssetEvalEnforcementDateExact.lean
+
+- Normative unit: `NORM|326eed3a35ff272430758de7582b4c110b786b747f128ecd3a425dfaef5a67d9`
+- Raw source was **独立再抽出** from `data/raw/328M50000002091_20240425_506M60000008045.law.json` at the pinned supplementary provision path.
+- Exact text confirmed: 「この省令は、昭和五十七年四月一日から施行する。」; the raw SHA-256 matches the current inventory.
+- **H** — The targeted model date is falsifiable at the day before and the stated commencement day.
+- **T** — Direct JSON re-extraction yields the pinned sentence and path.
+- **D** — 昭和五十七年 converts to 1982; 判定 date is 1982-04-01.
+- **C** — Caption, later amendments, transitional applications, and calendar validation remain outside this exact sentence slice.
+- **U** — Valid calendar dates are caller-established; human legal review remains `LEGAL_REVIEW_PENDING`.
+
+Independent re-extraction and comparison completed. No human legal approval is claimed.
+
 ### NonpaymentSurcharge.lean
 
 - Module: `JapanTaxLaw/NonpaymentSurcharge.lean` (+ `Spec`, `Tests`)
