@@ -16,9 +16,13 @@ remains pending.
 
 namespace JapanTaxLaw.FixedAssetEvalSupplementaryCaption
 
-inductive Caption where
+inductive Caption : Type
   | enforcementDate
   deriving DecidableEq, Repr
+
+def isEnforcementCaption (caption : Caption) : Bool :=
+  match caption with
+  | Caption.enforcementDate => true
 
 def sourceText : String := "（施行期日）"
 

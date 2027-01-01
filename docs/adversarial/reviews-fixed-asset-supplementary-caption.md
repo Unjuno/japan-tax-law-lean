@@ -1,7 +1,11 @@
-# Adversarial review: fixed asset supplementary Article 1 caption
+### FixedAssetEvalSupplementaryCaption.lean
 
 Normative unit: `NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe`.
 Source: `328M50000002091_20240425_506M60000008045`, `LawBody[18]/SupplProvision/SupplProvision[1]/Article:1/Article#1/ArticleCaption`, exact text 「（施行期日）」.
+
+独立再抽出: 専用source auditがraw JSONの `LawBody[18]` から `AmendLawNum=昭和五七年三月三一日自治省令第九号` の附則を選び、Article `Num=1` の `ArticleCaption` 子要素を直接たどって照合した。全文や隣接文から見出しを推定していない。
+
+H/T/D/C/U review recorded below.
 
 **H** — Removing either parenthesis or changing `期日` to `日` must cease classification; Lean kernel examples check both counterexamples.
 

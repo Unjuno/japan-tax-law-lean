@@ -6,6 +6,7 @@ open JapanTaxLaw.FixedAssetEvalSupplementaryCaption
 open JapanTaxLaw.FixedAssetEvalSupplementaryCaptionSpec
 
 example : classify sourceText = true := exact_caption_classifies
+example : isEnforcementCaption .enforcementDate = true := rfl
 example : classify "施行期日" = false := near_miss_without_parentheses
 example : classify "（施行日）" = false := near_miss_other_heading
 example : isExactCaption "（施行期日）" = true := exact_is_caption
