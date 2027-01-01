@@ -42,6 +42,35 @@ class BoundaryDetectorTests(unittest.TestCase):
         self.assertEqual(ve.boundary_evidence_categories(false_only), {"bool_false"})
         self.assertEqual(ve.boundary_evidence_categories(both), {"bool_false", "bool_true"})
 
+    def test_finite_enum_domain_requires_every_constructor(self):
+        impl = """
+        inductive Subject : Type
+          | first
+          | second
+          | third
+        deriving DecidableEq
+        def selected (subject : Subject) : Bool := true
+        """
+        partial = """
+        example : selected .first = true := rfl
+        example : selected .second = true := by decide
+        """
+        complete = partial + "example : selected .third = true := rfl\n"
+        self.assertIsNone(ve.finite_enum_domain_coverage(impl, partial))
+        self.assertEqual(
+            ve.finite_enum_domain_coverage(impl, complete),
+            "Subject: 3 constructors all kernel-decided",
+        )
+
+    def test_article_one_anchor_enum_is_exhaustively_checked(self):
+        repo = Path(__file__).resolve().parents[2]
+        impl = (repo / "JapanTaxLaw/CustomsTariffArt1SubjectMatter.lean").read_text()
+        tests = (repo / "JapanTaxLaw/CustomsTariffArt1SubjectMatterTests.lean").read_text()
+        self.assertEqual(
+            ve.finite_enum_domain_coverage(impl, tests),
+            "SubjectAnchor: 4 constructors all kernel-decided",
+        )
+
     def test_examples_without_kernel_proof_are_ignored(self):
         text = "example : f 0 = 0 := by\n  omega\n"
         self.assertEqual(ve.boundary_evidence_categories(text), set())

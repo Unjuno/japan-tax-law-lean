@@ -708,6 +708,39 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
     return cats
 
 
+def finite_enum_domain_coverage(impl_text: str, tests_text: str) -> str | None:
+    """Recognise exhaustive kernel-decided examples for a finite enum input.
+
+    Numeric thresholds are not meaningful for a finite vocabulary such as a
+    statutory category list. For a simple nullary Lean enum, require a Bool
+    classifier over that enum and one `rfl`/`decide` example for every declared
+    constructor. Returning a description makes the evidence explicit.
+    """
+    impl = strip_comments(impl_text)
+    tests = strip_comments(tests_text)
+    enum_pattern = re.compile(
+        r"^\s*inductive\s+(\w+)\s*:\s*Type\s*\n(.*?)(?=^\s*(?:deriving\b|end\b))",
+        re.M | re.S,
+    )
+    for match in enum_pattern.finditer(impl):
+        enum_name, body = match.groups()
+        constructors = re.findall(r"^\s*\|\s*(\w+)\s*$", body, re.M)
+        if not constructors:
+            continue
+        functions = re.findall(
+            r"^\s*def\s+(\w+)\s*\(\w+\s*:\s*" + re.escape(enum_name) +
+            r"\)\s*:\s*Bool\b", impl, re.M)
+        for function in functions:
+            covered = set(re.findall(
+                r"example\s*:\s*" + re.escape(function) +
+                r"\s+\.(\w+)\s*=\s*true\s*:=\s*(?:by\s+(?:decide|rfl)|rfl)\b",
+                tests,
+            ))
+            if set(constructors) <= covered:
+                return f"{enum_name}: {len(constructors)} constructors all kernel-decided"
+    return None
+
+
 def checks_by_module():
     spec = importlib.util.spec_from_file_location("ve_audit", AUDIT)
     mod = importlib.util.module_from_spec(spec)
@@ -810,6 +843,7 @@ def build() -> dict:
         n_examples = len(re.findall(r"example\s*:", strip_comments(tests_text)))
         boundary_categories = boundary_evidence_categories(tests_text, lits)
         boundary_examples = len(boundary_categories)
+        finite_enum = finite_enum_domain_coverage(impl_text, tests_text)
         # A Bool parameter has exactly two inhabitants. Exhausting both is a
         # complete boundary check for this finite input domain, so it does not
         # need three numeric categories or invented numeric encodings.
@@ -825,6 +859,7 @@ def build() -> dict:
             "independent_spec": independent,
             "kernel_decided_examples": n_examples,
             "boundary_examples_found": boundary_examples,
+            "finite_enum_domain_coverage": finite_enum,
             "adversarial_review": review,
             "scoped_article_chars": len(scoped),
         }
@@ -834,7 +869,8 @@ def build() -> dict:
         # the independently pinned needle anchor at CLAUSE level (below).
         if not (ok and needles_ok and independent and review
                 and n_examples >= 5
-                and (boundary_examples >= 3 or finite_bool_domain_covered)):
+                and (boundary_examples >= 3 or finite_bool_domain_covered
+                     or finite_enum is not None)):
             continue
 
         for t in task_index.get((info["law_id"], info["article"]), ()):
@@ -885,7 +921,11 @@ def build() -> dict:
                 "implementation": "JapanTaxLaw/%s.lean sha256=%s" % (base, h_impl),
                 "kernel_proof": "%s: commit %s, build/axiom job success, 3 module hashes re-verified" % (prov["workflow_run"], prov["commit"]),
                 "proof_scope": "basis=%s; constants %s used by kernel-checked impl + independent spec" % (clause_basis, sorted(lits)),
-                "boundary_proof": "attested Tests module contains %d kernel-decided examples covering boundary inputs" % n_examples,
+                "boundary_proof": (
+                    "attested Tests module exhaustively checks finite enum domain (%s) with %d kernel-decided examples"
+                    % (finite_enum, n_examples) if finite_enum else
+                    "attested Tests module contains %d kernel-decided examples covering boundary inputs"
+                    % n_examples),
                 "cross_law_proof": "unit dependencies=%s; enforced revision=%s resolved from INVENTORY" % (len(t.get("dependencies", [])), t.get("revision", "")),
                 "tests": "JapanTaxLaw/%sTests.lean sha256=%s (%d kernel-decided examples)" % (base, h_tests, n_examples),
                 "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
