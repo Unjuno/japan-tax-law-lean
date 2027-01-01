@@ -3289,15 +3289,15 @@
     },
     "NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d": {
       "adversarial_review": "docs/UNIT_TOURIST_TAX_TAXABLE_PASSENGERS_3.md: existing module-specific H/T/D/C/U scope and legal review pending",
-      "boundary_proof": "JapanTaxLaw/TouristTaxTaxablePassengersTests.lean sha256=cc733cfc60dceb3f45feae8a9a3255bebec8ae07450039e1384cd530b4a1162b; exact subitem binds to existing kernel boundary cases",
+      "boundary_proof": "JapanTaxLaw/TouristTaxTaxablePassengersTests.lean sha256=5708488932a5a936c4ea7202a8fa73e106ed2b1cace82e894f8ebf3dadfe3261; kernel-decided cases cover zero, exact fit, negative inconsistent tuple and no deductions",
       "decomposition_audit": "scripts/ci/source_audit_tourist_tax_taxable_passengers_exact_unit.py: exact queue span and path independently checked; source queue classification remains UNRESOLVED",
-      "implementation": "JapanTaxLaw/TouristTaxTaxablePassengers.lean sha256=d3c2c5c2056a027f0cc1f212c7da915df325c08dbb7a885735369ccea10177e9; taxable passengers i − (ro + ha + ni) with Nat zero floor",
-      "independent_spec": "JapanTaxLaw/TouristTaxTaxablePassengersSpec.lean sha256=56adf566464a8bed7f36d724cd53718742134febefeb33c8bcd70a7a574f34a6; independent iterated-subtraction specification and agreement theorem",
-      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/52691919353: full CI success at commit b4d6478a25fd50bbfd6d2178ee6d00abc61fdd52; module/spec/tests hashes verified in data/PROOF_ATTESTATION_SCOPED_TouristTaxTaxablePassengers.json",
-      "proof_scope": "Local Lean v4.35.0 targeted build passed; exact subitem is linked to the existing arithmetic module; source count facts and legal review remain external/pending",
+      "implementation": "JapanTaxLaw/TouristTaxTaxablePassengers.lean sha256=6f922c01e66a9ef405d81a9d7c9206d9854f76a117a696f2b965d461649b5431; sequential signed Int subtraction, no zero floor; nonnegative count requires caller condition ro+ha+ni≤i",
+      "independent_spec": "JapanTaxLaw/TouristTaxTaxablePassengersSpec.lean sha256=24fa5bcb0bbe1a7fba3ca1f8832a67b5ad15875c15e1f28e52c518e521e3841e; independently grouped signed sum with universal implementation agreement",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53143733090: full CI success at commit 1cb75d2807421f89bdfe541780e89ad087a87fcc; scoped attestation records current module/spec/tests hashes",
+      "proof_scope": "Exact computable arithmetic slice of International Tourist Tax Regulation Article 3(2) ho only; classification/count facts are caller-supplied; source queue classification UNRESOLVED and legal review pending",
       "source_correspondence_audit": "scripts/ci/source_audit_tourist_tax_taxable_passengers_exact_unit.py: 8/8 checks; pinned exact subitem, current revision and existing model linked",
       "source_location": "data/raw/430M60000040039_20250401_507M60000040024.law.json#LawBody[2]/MainProvision/MainProvision[2]/Article:3/Article#3/Paragraph#1/Item#2/Subitem1#5/Subitem1Sentence/Sentence#1 sha256=16d0239a243ed9077196bde67a0a19b77bd4c54863071b02845a9de1dc0f48b8",
-      "tests": "JapanTaxLaw/TouristTaxTaxablePassengersTests.lean sha256=cc733cfc60dceb3f45feae8a9a3255bebec8ae07450039e1384cd530b4a1162b; targeted Lean build 5 jobs, source-audit unittest 1 test passed"
+      "tests": "JapanTaxLaw/TouristTaxTaxablePassengersTests.lean sha256=5708488932a5a936c4ea7202a8fa73e106ed2b1cace82e894f8ebf3dadfe3261; local targeted Lean build passed; full CI success at run 53143733090"
     },
     "NORM|3531994c92779a13720c6fdcb22e05c417e0c08934750aa97724cc2b443dd025": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
