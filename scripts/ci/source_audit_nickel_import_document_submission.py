@@ -34,6 +34,7 @@ def audit():
       ('independent spec and universal bridges present',all(s in spec for s in ('specSubmissionRequired','specDocumentsComplete','agreeSubmissionRequired','agreeDocumentsComplete'))),
       ('tests cover intent, covered goods, each document class and bridges',all(s in tests for s in ('⟨false, true, false, false⟩','⟨true, false, false, false⟩','⟨true, true, true, false⟩','⟨true, true, false, true⟩','agreeDocumentsComplete'))),
       ('mechanical review preserves boundary and pending legal review',UID in review and all(f'**{x}**' in review for x in 'HTDCU') and 'LEGAL_REVIEW_PENDING' in review),
+      ('review is module-specific and independently source-checked','### NickelImportDocumentSubmission.lean' in review and '独立再抽出' in review and '一次資料' in review and '照合' in review and 'H/T/D/C/U' in review),
       ('exact source is registered for transcription audit','NickelImportDocumentSubmission exact queue unit' in trans and exact in trans),
     ]
 
