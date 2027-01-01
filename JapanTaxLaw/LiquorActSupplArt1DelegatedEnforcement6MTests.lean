@@ -7,7 +7,7 @@ theorem implementation_agrees_with_spec (appointedByCabinetOrder : Bool) (elapse
     commencementPermitted appointedByCabinetOrder elapsedMonths =
       specCommencementPermitted appointedByCabinetOrder elapsedMonths := by
   cases appointedByCabinetOrder <;> simp [commencementPermitted, specCommencementPermitted,
-    windowMonths, specWindowMonths]
+    windowMonths, specWindowMonths] <;> rfl
 
 example : commencementPermitted true 0 = true := by decide
 example : commencementPermitted true 1 = true := by decide
