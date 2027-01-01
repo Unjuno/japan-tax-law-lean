@@ -71,6 +71,17 @@ class BoundaryDetectorTests(unittest.TestCase):
             "SubjectAnchor: 4 constructors all kernel-decided",
         )
 
+    def test_parameterised_constructor_is_not_treated_as_finite(self):
+        impl = """
+        inductive OpenDomain : Type
+          | fixed
+          | dynamic (value : Nat)
+        deriving DecidableEq
+        def selected (subject : OpenDomain) : Bool := true
+        """
+        tests = "example : selected .fixed = true := rfl\n"
+        self.assertIsNone(ve.finite_enum_domain_coverage(impl, tests))
+
     def test_examples_without_kernel_proof_are_ignored(self):
         text = "example : f 0 = 0 := by\n  omega\n"
         self.assertEqual(ve.boundary_evidence_categories(text), set())

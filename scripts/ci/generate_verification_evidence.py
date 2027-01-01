@@ -724,9 +724,13 @@ def finite_enum_domain_coverage(impl_text: str, tests_text: str) -> str | None:
     )
     for match in enum_pattern.finditer(impl):
         enum_name, body = match.groups()
-        constructors = re.findall(r"^\s*\|\s*(\w+)\s*$", body, re.M)
-        if not constructors:
+        constructor_lines = re.findall(r"^\s*\|\s*(.*?)\s*$", body, re.M)
+        # A parameterised constructor makes the domain infinite even when
+        # other constructors are nullary, so do not silently omit that case.
+        if not constructor_lines or not all(
+                re.fullmatch(r"\w+", line) for line in constructor_lines):
             continue
+        constructors = constructor_lines
         functions = re.findall(
             r"^\s*def\s+(\w+)\s*\(\w+\s*:\s*" + re.escape(enum_name) +
             r"\)\s*:\s*Bool\b", impl, re.M)
