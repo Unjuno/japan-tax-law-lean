@@ -58,10 +58,14 @@ theorem neverExceedsTotal (i ro ha ni : Nat) :
 /-- 普遍的境界: 控除合計が全体を覆えば 0 になる（vacuous でない碰撞）。 -/
 theorem zeroWhenCountsExactlyCoverTotal (i ro ha ni : Nat) :
     i = ro + ha + ni → taxablePassengers i ro ha ni = 0 := by
+  have hsum : Int.ofNat (ro + ha + ni) =
+      Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := by
+    rw [Int.ofNat_add, Int.ofNat_add]
   have hInt (h : i = ro + ha + ni) :
       Int.ofNat i = Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := by
-    have hi : Int.ofNat i = Int.ofNat (ro + ha + ni) := congrArg Int.ofNat h
-    simpa only [Int.ofNat_add] using hi
+    calc
+      Int.ofNat i = Int.ofNat (ro + ha + ni) := congrArg Int.ofNat h
+      _ = Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := hsum
   unfold taxablePassengers
   intro h
   rw [hInt h]
