@@ -431,4 +431,5 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - GitHub連携経由の最初のfast-forward commit `0b104c3` は大きな3ファイルを出力上限で切っていた。差分確認で発見し、parentを進める修正commit `b0cfb532370b8f4161fcfcbab262f600d74acd7a` を作成。local commit `16084e4` と修正commitのtree SHAが一致することを確認し、ブランチはforceなしで更新した。
 - 修正commitのCI run `53097128524` でLeanが失敗。独立Spec内に実装識別子を使うbridge theoremを置いたためで、Spec単体がその定義を知らないという明確な依存境界エラー。bridge theoremをimplementationとspecをimportするTestsへ移動。source audit 11/11、unittest 1/1は再PASS。CIのPythonジョブは別途実行中。
 - 次のrun `53097398641` では同じ bridge proof がcase `true` で `decide (elapsedMonths ≤ 6) = decide (elapsedMonths ≤ 6)` を残すと報告。simp後に `rfl` を明示して閉じる修正を加え、引き続きCIを実行する。
+- run `53097853204` はLean build、axiom、2回のclean rebuildを通過。Pythonゲートは97件実行・0 skipで、主に status/coverage/L7 の生成台帳がhead `40ddb71` に追いつかず3件失敗した。ローカルで `law_status_ledger.py`、`coverage_ledger.py`、`l7_ledger.py --write` を実行し、3つとも再チェックでPASS。生成された scope/progress/coverage台帳も新しい3モジュールに合わせて更新し、次runで全ゲートを再確認する。
 - 次のfast-forward commitに修正を載せ、Lean全体buildと全Pythonゲートを再実行する。`0b104c3`/`b0cfb` の失敗・中間状態を成功として数えない。ゴールは継続。
