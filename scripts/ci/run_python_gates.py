@@ -71,8 +71,8 @@ GATES = [
     # BLOCKED.md must be regenerated BEFORE source_layers.py, which parses its
     # reviewer/ordinance counts; the reverse order consumed a stale input.
     ("BLOCKED backlog ledger regeneration gate (Directive §1 non-blocking)", ["python", "scripts/ci/blocked_ledger.py"], ["scripts/ci/blocked_ledger.py", "docs/BLOCKED.md"]),
-    ("Source-layer management tests (Directive §1 in-scope backlogs)", ["python", "-m", "unittest", "scripts.tests.test_source_layers", "-v"], ["scripts/tests/test_source_layers.py", "scripts/ci/source_layers.py"]),
     ("Separate source-layer registry (Objective §2)", ["python", "scripts/ci/source_layers.py"], ["scripts/ci/source_layers.py", "docs/SOURCE_LAYERS.md"]),
+    ("Source-layer management tests (Directive §1 in-scope backlogs)", ["python", "-m", "unittest", "scripts.tests.test_source_layers", "-v"], ["scripts/tests/test_source_layers.py", "scripts/ci/source_layers.py"]),
     ("In-scope source backlog tests (Directive §1/§5)", ["python", "-m", "unittest", "scripts.tests.test_source_backlog", "-v"], ["scripts/tests/test_source_backlog.py", "scripts/ci/source_backlog.py"]),
     ("In-scope source backlog regeneration gate", ["python", "scripts/ci/source_backlog.py"], ["scripts/ci/source_backlog.py", "data/SOURCE_BACKLOG.json", "docs/SOURCE_BACKLOG.md"]),
     ("Unverified reference candidate layer (Directive §5)", ["python", "scripts/ci/reference_candidates.py"], ["scripts/ci/reference_candidates.py", "data/REFERENCE_NAME_CANDIDATES.json", "docs/REFERENCE_NAME_CANDIDATES.md"]),
