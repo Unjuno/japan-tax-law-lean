@@ -42,16 +42,16 @@ theorem nonnegativeWhenCountsFit (i ro ha ni : Nat)
     (h : ro + ha + ni ≤ i) :
     0 ≤ taxablePassengers i ro ha ni := by
   have hInt : Int.ofNat ro + Int.ofNat ha + Int.ofNat ni ≤ Int.ofNat i := by
-    exact_mod_cast h
+    simpa only [Int.ofNat_add] using (Int.ofNat_le.mpr h)
   unfold taxablePassengers
   omega
 
 /-- 普遍的境界: 控除後の数は元の旅客数を超えない。 -/
 theorem neverExceedsTotal (i ro ha ni : Nat) :
     taxablePassengers i ro ha ni <= Int.ofNat i := by
-  have hro : 0 ≤ Int.ofNat ro := Int.ofNat_nonneg ro
-  have hha : 0 ≤ Int.ofNat ha := Int.ofNat_nonneg ha
-  have hni : 0 ≤ Int.ofNat ni := Int.ofNat_nonneg ni
+  have hro : 0 ≤ Int.ofNat ro := Int.natCast_nonneg ro
+  have hha : 0 ≤ Int.ofNat ha := Int.natCast_nonneg ha
+  have hni : 0 ≤ Int.ofNat ni := Int.natCast_nonneg ni
   unfold taxablePassengers
   omega
 
@@ -60,7 +60,8 @@ theorem zeroWhenCountsExactlyCoverTotal (i ro ha ni : Nat) :
     i = ro + ha + ni → taxablePassengers i ro ha ni = 0 := by
   have hInt (h : i = ro + ha + ni) :
       Int.ofNat i = Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := by
-    exact_mod_cast h
+    have hi : Int.ofNat i = Int.ofNat (ro + ha + ni) := congrArg Int.ofNat h
+    simpa only [Int.ofNat_add] using hi
   unfold taxablePassengers
   intro h
   rw [hInt h]
@@ -70,7 +71,7 @@ theorem zeroWhenCountsExactlyCoverTotal (i ro ha ni : Nat) :
 theorem monotoneInExemptions (i ro ha ni ni' : Nat) :
     ni <= ni' → taxablePassengers i ro ha ni' <= taxablePassengers i ro ha ni := by
   have hInt (h : ni ≤ ni') : Int.ofNat ni ≤ Int.ofNat ni' := by
-    exact_mod_cast h
+    exact Int.ofNat_le.mpr h
   unfold taxablePassengers
   intro h
   have h' := hInt h
