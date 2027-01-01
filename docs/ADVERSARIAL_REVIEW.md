@@ -23912,3 +23912,35 @@ CI と同一の `text()`（JSON ノードの `children` のみ再帰連結）＋
 ## Batch HY-correction (2026-12-25) — norm id correction for `CustomsJointDocumentDemand.lean`
 
 The Batch HY review above recorded the normative unit id `NORM|e36dac59…`, which was a phantom id produced by an off-by-one decomposition replay; it does not correspond to any unit in `build/task_queue.json`. The correct id for the modelled clause (第3条第3項, EFFECT, "…生産者の作成した…生産を証する書類…") is `NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0`. Pin, disambiguation, and model header have been corrected to this id. The review body (H/T/D/C/U, needles, scope) is otherwise unchanged. `LEGAL_REVIEW_PENDING` remains unchanged.
+
+
+## Batch HZ review (2027-01-02) — 自動車重量税法施行令 第五条 NORM|ac398d08cdde2b090d37ff355bf267621d6b36aecc976472ddf09b1595e307a5 / `VehicleWeightSelection.lean`（機械的独立照合、法的レビューではない）
+
+### HZ-0. 準備経緯
+- 本モデルは着陸担当が直接準備した（prep/vws）。
+- 対象ユニットは第5条の CONDITION ユニット `NORM|ac398d08…`（「この場合において、当該自動車検査証に記録される車両総重量が二以上あるときは、そのうちの最も重いものとする。」）。
+
+### HZ-1. 一次資料の独立再抽出
+- スナップショット `data/raw/346CO0000000275_20230101_504CO0000000195.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 346CO0000000275`、`law_info.law_type = CabinetOrder`、`revision_info.law_revision_id = 346CO0000000275_20230101_504CO0000000195`、`law_info.law_title = 自動車重量税法施行令`。
+- needle 2 本（`そのうちの最も重いものとする` / `車両総重量が二以上あるとき`）は原文に各1回のみ出現（再計算で確認）。
+
+### HZ-2. モデルと独立定式
+- Impl: `selectHeaviest`（記録重量リストの最大値、空なら0）、`hasMultiple`（二以上か）、`countWeights`（件数）。
+- Spec は独自の `spec*` 定義のみ。一致定理は kernel で証明。
+- Tests: 12 本の kernel-decided example。境界カテゴリは zero / small_input / saturation / threshold (below/at/above)。
+
+### HZ-3. axioms
+- `#print axioms` → 依存は `propext` のみ（`sorryAx` / `Classical.choice` / `Quot.sound` 0）。
+
+### HZ-4. H/T/D/C/U と分類
+| 分類 | 件数 |
+|---|---:|
+| CONFIRMED | 0 |
+| BY-DESIGN | 3 |
+| UNRESOLVED | 4 |
+
+- **U (underdetermined)**: U-1 第1項の減算・加算ルールは本モデル外、U-2 第5輪荷重の定義は本モデル外、U-3 第2項の記録重量ルールは本モデル外、U-4 第4項の財務省令委任は本モデル外。
+- **BY-DESIGN 3 件**: B-1 記録重量を Nat のリストで抽象化、B-2 空リストは0を返す、B-3 件数は観察用。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
