@@ -42,7 +42,7 @@ theorem nonnegativeWhenCountsFit (i ro ha ni : Nat)
     (h : ro + ha + ni ≤ i) :
     0 ≤ taxablePassengers i ro ha ni := by
   have hInt : Int.ofNat ro + Int.ofNat ha + Int.ofNat ni ≤ Int.ofNat i := by
-    simpa only [Int.ofNat_add] using (Int.ofNat_le.mpr h)
+    simpa only [Int.natCast_add] using (Int.ofNat_le.mpr h)
   unfold taxablePassengers
   omega
 
@@ -60,7 +60,7 @@ theorem zeroWhenCountsExactlyCoverTotal (i ro ha ni : Nat) :
     i = ro + ha + ni → taxablePassengers i ro ha ni = 0 := by
   have hsum : Int.ofNat (ro + ha + ni) =
       Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := by
-    rw [Int.ofNat_add, Int.ofNat_add]
+    rw [Int.natCast_add, Int.natCast_add]
   have hInt (h : i = ro + ha + ni) :
       Int.ofNat i = Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := by
     calc
