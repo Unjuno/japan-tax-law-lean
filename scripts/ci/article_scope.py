@@ -205,7 +205,7 @@ def audit_coverage(text: str, units: list[dict[str, Any]]) -> dict[str, Any]:
 REVISION_RE = re.compile(r"(?<!\d)(\d{15})_(\d{8})_(\d{15})(?!\d)")
 LAW_ID_RE = re.compile(r"(?<![\d_])(\d{15})(?![\d_])")
 ARTICLE_RE = re.compile(
-    r"第([0-9０-9〇零一二三四五六七八九十百千]+(?:の[0-9０-9〇零一二三四五六七八九十百千]+)*)条")
+    r"第([0-9０-９〇零一二三四五六七八九十百千]+(?:の[0-9０-９〇零一二三四五六七八九十百千]+)*)条")
 
 
 def build_inventory_index(inv: dict) -> tuple[dict[str, dict], dict[str, dict]]:
