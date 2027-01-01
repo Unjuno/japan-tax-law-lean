@@ -5993,7 +5993,7 @@
       "finite_enum_domain_coverage": "PurposeAnchor: 3 constructors all kernel-decided",
       "independent_spec": true,
       "kanji_literals": [],
-      "kernel_attested": false,
+      "kernel_attested": true,
       "kernel_decided_examples": 5,
       "needles_scoped": true,
       "scoped_article_chars": 132,
@@ -17458,6 +17458,20 @@
         "spec_kanji_in_原文": [
           "十"
         ]
+      },
+      "NORM|462dc73c83a68ff54507e8997b323eb4e6a09534fa5904f992b155750f60343b": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 5,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "InheritanceTreatyPurposeAnchors",
+        "spec_kanji_in_原文": []
       },
       "NORM|46867af69849a271b34d3e75f11c977e3a6be6b25e1c468b134446ad5e6245ad": {
         "checks": {
@@ -31312,6 +31326,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:1_3/Article#1_3/Paragraph#1/Item#2/Subitem1#1/Subitem2#1/Subitem2Sentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/InheritanceTaxArt1_3TenYearResidenceTests.lean sha256=683a6807bca23aa40626e0e1cbdfecaec8351019d575365ce419dda399d7926f (12 kernel-decided examples)"
+    },
+    "NORM|462dc73c83a68ff54507e8997b323eb4e6a09534fa5904f992b155750f60343b": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module exhaustively checks finite enum domain (PurposeAnchor: 3 constructors all kernel-decided) with 5 kernel-decided examples",
+      "cross_law_proof": "unit dependencies=0; enforced revision=329AC0000000194_20010106_411AC0000000160 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/InheritanceTreatyPurposeAnchors.lean sha256=426113d3b452cf6110ac7b5024f9fc72965628f98dc7207e256611fec356c21c",
+      "independent_spec": "JapanTaxLaw/InheritanceTreatyPurposeAnchorsSpec.lean sha256=8e4c4fc2c37ce302f4b792e310628efdd1d30a89c953f9b32f868f24fae2e435 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53168048231: commit 203be835aca47cb10afb206d212aa3e254b5fd46, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['この法律は、遺産、相続及び贈与に対する租税に関す']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['この法律は、遺産、相続及び贈与に対する租税に関す']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/329AC0000000194_20010106_411AC0000000160.law.json#LawBody[1]/MainProvision/MainProvision[0]/Article:1/Article#1/Paragraph#1/ParagraphSentence/Sentence sha256=cd3c81115161fdcf265b6fcad96c06508b3c95552275c41cb38bb879b987b1db (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/InheritanceTreatyPurposeAnchorsTests.lean sha256=78b591418fdacb21c151d42a493bd0696d54a13c9bfeec165e33eeb1a10e532a (5 kernel-decided examples)"
     },
     "NORM|46867af69849a271b34d3e75f11c977e3a6be6b25e1c468b134446ad5e6245ad": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
