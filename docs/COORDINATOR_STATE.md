@@ -5,7 +5,7 @@ Do not hand-edit. Regenerate with `python scripts/ci/coordinator.py`.
 Loop: INSPECT -> SELECT -> CLAIM -> FORMALIZE -> PROVE -> CHALLENGE -> VERIFY -> INTEGRATE -> REPEAT
 
 - queue units: 396854
-- statuses: BLOCKED=2, FULLY_VERIFIED=1011, NOT_STARTED=395830, PARTIAL=1, PROVED_SCOPE=10
+- statuses: BLOCKED=2, FULLY_VERIFIED=1013, NOT_STARTED=395828, PARTIAL=1, PROVED_SCOPE=10
 - selected this iteration: 12
 - blocked by dependency/blocker: 200 (reported, not stopping the queue)
 - human legal review: LEGAL_REVIEW_PENDING, separate axis; never a filter or a formalization gate
