@@ -418,3 +418,10 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - 成功runとコミット上の3 Lean blob SHAが一致するCustomsTariffArt9Para8AdditionalDutyCap scoped attestationを作成。証拠生成後、境界例8件、module-specific adversarial review、原文位置、独立仕様、カーネル証明を一つの証拠行に接続。task queueは396,854件のまま、FULLY_VERIFIED 1,006（前回1,005から+1）、NOT_STARTED 395,834、PARTIAL 1、PROVED_SCOPE 11、BLOCKED 2。人の法律レビューは全体目標上まだ必要で、この件も `LEGAL_REVIEW_PENDING`。
 - 証拠reference auditで既存のCOVID閾値仕様SHAが現ファイルとずれている1件を検出。現物blob SHAへ参照を更新し、references **4,983/4,983 resolved, 0 unresolved**。Claims 22件0 error、merged artifact guard 3,319件保護、coordinator/axes/source-layer再生成もPASS。
 - このCI成功後のattestation・ledger再生成・参照修正は新しいデータコミットに含め、次のCIで全ゲートを再確認する。Coordinatorの次のFORMALIZEは `NORM|057c601cfdf33257bae52e2d98073671a7f6162d8e56c64fe34a1626029fc7c9`（酒税の保全及び酒類業組合等に関する法律の附則1条：施行日委任）へ移動。前段の候補名は誤記であるため訂正。全国税法ゴールは継続。
+
+### 2027-01-01 continuation — 酒税の保全法附則1条の施行日委任
+
+- Coordinatorの次のFORMALIZE単位は `NORM|057c601cfdf33257bae52e2d98073671a7f6162d8e56c64fe34a1626029fc7c9`、酒税の保全及び酒類業組合等に関する法律（law `328AC0000000007`）附則1条1項。sourceは2004年法律第154号改正附則として現行法スナップショットに残る一文。raw hash、source path、57文字の実データを直接照合した。
+- 独立Lean仕様と実装を追加。政令指定フラグと、caller-supplied経過月数が6以下かを判定する。実際の指定日と暦日間の月数計算は外部入力のままで、特定の施行日を主張しない。境界例は0/1/5/6/7か月と未指定を含む。人手法律レビューは `LEGAL_REVIEW_PENDING`。
+- 専用source audit 11/11、source-audit unittest 1/1、py_compile、全transcription audit（exit 0）、directive axis/source layer、coordinator deterministic check PASS。Evidence generatorはmodule detailを認識（independent spec/review=true、境界カテゴリ5、kernel_attested=false、まだCI前）。Umbrella importは3 moduleを追加して3,436 unique importsと確認。
+- このCloud executorには `lake` がない。さらにGitHub Actions APIがHTTP 401 Bad credentialsを返し、push後のCI確認は回復待ち。成功扱いにはしない。キューは全396,854単位で変更なし（FULLY_VERIFIED 1,006、NOT_STARTED 395,834、PROVED_SCOPE 11、PARTIAL 1、BLOCKED 2）。ゴールは継続。
