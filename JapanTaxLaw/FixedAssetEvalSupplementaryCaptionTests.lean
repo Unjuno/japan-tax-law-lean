@@ -14,6 +14,7 @@ example : ¬ isExactCaption "（施行日）" := different_word_is_not_caption
 
 theorem implementation_spec_correspondence (text : String) :
     (classify text = some Caption.enforcementDate) ↔ isExactCaption text := by
-  simp [classify, sourceText, isExactCaption]
+  by_cases h : text = "（施行期日）" <;>
+    simp [classify, sourceText, isExactCaption, h]
 
 end JapanTaxLaw.FixedAssetEvalSupplementaryCaptionTests

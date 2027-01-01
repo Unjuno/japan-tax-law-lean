@@ -10,11 +10,9 @@ def isExactCaption (text : String) : Prop := text = "（施行期日）"
 theorem exact_is_caption : isExactCaption "（施行期日）" := rfl
 
 theorem missing_parentheses_is_not_caption : ¬ isExactCaption "施行期日" := by
-  intro h
-  cases h
+  simp [isExactCaption]
 
 theorem different_word_is_not_caption : ¬ isExactCaption "（施行日）" := by
-  intro h
-  cases h
+  simp [isExactCaption]
 
 end JapanTaxLaw.FixedAssetEvalSupplementaryCaptionSpec
