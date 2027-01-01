@@ -18,10 +18,4 @@ def specWindowMonths : Nat := 6
 def specCommencementPermitted (appointedByCabinetOrder : Bool) (elapsedMonths : Nat) : Bool :=
   decide (appointedByCabinetOrder = true ∧ elapsedMonths ≤ specWindowMonths)
 
-theorem implementation_agrees_with_spec (appointedByCabinetOrder : Bool) (elapsedMonths : Nat) :
-    commencementPermitted appointedByCabinetOrder elapsedMonths =
-      specCommencementPermitted appointedByCabinetOrder elapsedMonths := by
-  cases appointedByCabinetOrder <;> simp [commencementPermitted, specCommencementPermitted,
-    windowMonths, specWindowMonths]
-
 end JapanTaxLaw.LiquorActSupplArt1DelegatedEnforcement6M

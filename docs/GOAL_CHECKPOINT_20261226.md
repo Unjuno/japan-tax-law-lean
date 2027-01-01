@@ -425,3 +425,9 @@ Verification: source audit 9/9; unittest 1/1; targeted Lean build succeeded (5 j
 - 独立Lean仕様と実装を追加。政令指定フラグと、caller-supplied経過月数が6以下かを判定する。実際の指定日と暦日間の月数計算は外部入力のままで、特定の施行日を主張しない。境界例は0/1/5/6/7か月と未指定を含む。人手法律レビューは `LEGAL_REVIEW_PENDING`。
 - 専用source audit 11/11、source-audit unittest 1/1、py_compile、全transcription audit（exit 0）、directive axis/source layer、coordinator deterministic check PASS。Evidence generatorはmodule detailを認識（independent spec/review=true、境界カテゴリ5、kernel_attested=false、まだCI前）。Umbrella importは3 moduleを追加して3,436 unique importsと確認。
 - このCloud executorには `lake` がない。さらにGitHub Actions APIがHTTP 401 Bad credentialsを返し、push後のCI確認は回復待ち。成功扱いにはしない。キューは全396,854単位で変更なし（FULLY_VERIFIED 1,006、NOT_STARTED 395,834、PROVED_SCOPE 11、PARTIAL 1、BLOCKED 2）。ゴールは継続。
+
+### 2027-01-01 continuation — Lean独立仕様のCIエラー修正
+
+- GitHub連携経由の最初のfast-forward commit `0b104c3` は大きな3ファイルを出力上限で切っていた。差分確認で発見し、parentを進める修正commit `b0cfb532370b8f4161fcfcbab262f600d74acd7a` を作成。local commit `16084e4` と修正commitのtree SHAが一致することを確認し、ブランチはforceなしで更新した。
+- 修正commitのCI run `53097128524` でLeanが失敗。独立Spec内に実装識別子を使うbridge theoremを置いたためで、Spec単体がその定義を知らないという明確な依存境界エラー。bridge theoremをimplementationとspecをimportするTestsへ移動。source audit 11/11、unittest 1/1は再PASS。CIのPythonジョブは別途実行中。
+- 次のfast-forward commitに修正を載せ、Lean全体buildと全Pythonゲートを再実行する。`0b104c3`/`b0cfb` の失敗・中間状態を成功として数えない。ゴールは継続。

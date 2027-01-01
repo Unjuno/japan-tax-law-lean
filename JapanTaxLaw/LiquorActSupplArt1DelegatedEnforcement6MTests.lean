@@ -3,6 +3,12 @@ import JapanTaxLaw.LiquorActSupplArt1DelegatedEnforcement6MSpec
 
 namespace JapanTaxLaw.LiquorActSupplArt1DelegatedEnforcement6M
 
+theorem implementation_agrees_with_spec (appointedByCabinetOrder : Bool) (elapsedMonths : Nat) :
+    commencementPermitted appointedByCabinetOrder elapsedMonths =
+      specCommencementPermitted appointedByCabinetOrder elapsedMonths := by
+  cases appointedByCabinetOrder <;> simp [commencementPermitted, specCommencementPermitted,
+    windowMonths, specWindowMonths]
+
 example : commencementPermitted true 0 = true := by decide
 example : commencementPermitted true 1 = true := by decide
 example : commencementPermitted true 5 = true := by decide
