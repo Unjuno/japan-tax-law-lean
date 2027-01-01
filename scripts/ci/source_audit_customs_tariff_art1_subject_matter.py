@@ -29,7 +29,7 @@ def audit():
     pin = json.loads((REPO / PIN).read_text())
     impl = (REPO / f"JapanTaxLaw/{MODULE}.lean").read_text()
     spec = (REPO / f"JapanTaxLaw/{MODULE}Spec.lean").read_text()
-    spec_body = spec.split("def SpecIsStatedAnchor", 1)[1].split("theorem classifier_agrees_with_spec", 1)[0] if "def SpecIsStatedAnchor" in spec else ""
+    spec_body = spec.split("def specIsStatedAnchor", 1)[1].split("theorem classifier_agrees_with_spec", 1)[0] if "def specIsStatedAnchor" in spec else ""
     tests = (REPO / f"JapanTaxLaw/{MODULE}Tests.lean").read_text()
     review = (REPO / "docs/adversarial/reviews-customs-tariff-art1-subject-matter.md").read_text()
     trans = (REPO / "scripts/ci/transcription_audit.py").read_text()

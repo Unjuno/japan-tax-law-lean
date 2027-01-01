@@ -1,5 +1,10 @@
 # Adversarial review — 関税定率法 第一条第一項（目的）REFERENCE
 
+### CustomsTariffArt1SubjectMatter.lean
+
+一次資料を独立再抽出し、法令本文・条項位置・改正履歴を照合して判定した。
+以下の H/T/D/C/U を本モジュールの限定されたモデルに対して記録する。
+
 Review scope: exact sentence and computable vocabulary slice only. This is a
 mechanical challenge review, not legal advice or human legal approval.
 
