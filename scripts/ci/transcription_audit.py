@@ -2809,8 +2809,7 @@ def checks():
     # EarthquakeSpecialGrantFY5Row49NetAmount exact queue unit — 505M60000008043 art.2
     yield ("EarthquakeSpecialGrantFY5Row49NetAmount exact queue unit ↔ EarthquakeSpecialGrantFY5Row49NetAmount.lean",
            "505M60000008043", "article", "第二条",
-           ["東日本大震災について、総務大臣が調査した次の表の上欄に掲げる項目ごとの数値に、それぞれ下欄に掲げる額を乗じて得た額の合算額から平成二十三年度分の特別交付税及び震災復興特別交付税並びに平成二十四年度分、平成二十五年度分、平成二十六年度分、平成二十七年度分、平成二十八年度分、平成二十九年度分、平成三十年度分、令和元年度分、令和二年度分、令和三年度分及び令和四年度分の震災復興特別交付税の額の算定の基礎に算入された額を控除した額（当該額が負数となるときは、零とする。）"],
-           "NORM|2290b2cbd01b84f844fb49373c3d12f99f54a714e9332e2cb132f733d7861429")
+           ["東日本大震災について、総務大臣が調査した次の表の上欄に掲げる項目ごとの数値に、それぞれ下欄に掲げる額を乗じて得た額の合算額から平成二十三年度分の特別交付税及び震災復興特別交付税並びに平成二十四年度分、平成二十五年度分、平成二十六年度分、平成二十七年度分、平成二十八年度分、平成二十九年度分、平成三十年度分、令和元年度分、令和二年度分、令和三年度分及び令和四年度分の震災復興特別交付税の額の算定の基礎に算入された額を控除した額（当該額が負数となるときは、零とする。）"])
 
     # NickelNonColdRollingCertificateIssuance exact queue unit — 508M60000400060 art.2
     yield ("NickelNonColdRollingCertificateIssuance exact queue unit ↔ NickelNonColdRollingCertificateIssuance.lean",

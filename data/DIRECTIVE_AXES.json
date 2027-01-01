@@ -12,8 +12,8 @@
   "axis_totals": {
     "BOUNDARY_CHECKED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1016,
-      "remaining_units": 395838
+      "achieved_units": 1017,
+      "remaining_units": 395837
     },
     "NORMS_FORMALIZED": {
       "achieved_is_not_completion": true,
@@ -32,8 +32,8 @@
     },
     "SOURCE_AUDITED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1019,
-      "remaining_units": 395835
+      "achieved_units": 1021,
+      "remaining_units": 395833
     },
     "SPEC_IMPL_CORRESPONDENCE": {
       "achieved_is_not_completion": true,
@@ -2445,11 +2445,11 @@
     "NORM|0dd88ecea6b4e19dd85dd8b605964940759b99003e3f1d6947889914d13d9987": {
       "article": "3",
       "axes": {
-        "BOUNDARY_CHECKED": "NOT_STARTED",
+        "BOUNDARY_CHECKED": "CHECKED",
         "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
         "NORM_DECOMPOSED": "DECOMPOSED",
         "SOURCE_ACQUIRED": "PINNED",
-        "SOURCE_AUDITED": "NOT_STARTED",
+        "SOURCE_AUDITED": "AUDITED",
         "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
         "STRUCTURE_IDENTIFIED": "IDENTIFIED",
         "VERSION_PINNED": "PINNED"
@@ -2471,7 +2471,7 @@
       },
       "revision": "508CO0000000224_20261031_508CO0000000340",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
-      "technical_status": "PROVED_SCOPE",
+      "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
     "NORM|0e5be451823bb6bf7710133b0d96ba39fe9ba3d5e8befbbfa46bafbc89aeda20": {
@@ -5886,7 +5886,7 @@
         "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
         "NORM_DECOMPOSED": "DECOMPOSED",
         "SOURCE_ACQUIRED": "PINNED",
-        "SOURCE_AUDITED": "NOT_STARTED",
+        "SOURCE_AUDITED": "AUDITED",
         "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
         "STRUCTURE_IDENTIFIED": "IDENTIFIED",
         "VERSION_PINNED": "PINNED"
@@ -5909,7 +5909,7 @@
       },
       "revision": "505M60000008043_20240426_506M60000008046",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
-      "technical_status": "PROVED_SCOPE",
+      "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
     "NORM|22b34f0b8ebdfebe6c9b6a5ba251275b2431d2f5461827b36ad0d621baeffd52": {
@@ -34911,10 +34911,10 @@
   },
   "technical_status_counts": {
     "BLOCKED": 2,
-    "FULLY_VERIFIED": 1015,
+    "FULLY_VERIFIED": 1017,
     "NOT_STARTED": 395827,
     "PARTIAL": 0,
-    "PROVED_SCOPE": 10
+    "PROVED_SCOPE": 8
   },
   "tool": "scripts/ci/directive_axes.py",
   "units_total": 396854

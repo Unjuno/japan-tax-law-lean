@@ -13,7 +13,7 @@ obligations being complete. SKIP is never counted as PASS.
 - SKIP: 0
 - required gates SKIPped: 0
 - gate results commit: cfaa14e0052d1819f8955b8659bd7fbe3ae0b0be
-- current HEAD commit: 56b4d2b4cd20405453261ed6c4c209572aaf3d2b
+- current HEAD commit: bce1e17a3b8e489d60ce5c965dc66f9d4f27e006
 - results bound to this commit: False
 - registered checks all green: False
 
@@ -22,8 +22,8 @@ obligations being complete. SKIP is never counted as PASS.
 - normative units: 396854
 - NOT_STARTED: 395827
 - PARTIAL: 0
-- PROVED_SCOPE: 10
-- FULLY_VERIFIED: 1015
+- PROVED_SCOPE: 9
+- FULLY_VERIFIED: 1016
 - BLOCKED: 2
 - units with an open blocker: 2
 - units with unhandled conditions: 150531
@@ -52,9 +52,9 @@ obligations being complete. SKIP is never counted as PASS.
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1020 |
+| adversarial_review | 1021 |
 | boundary_proof | 1025 |
-| cross_law_proof | 1020 |
+| cross_law_proof | 1021 |
 | decomposition_audit | 1025 |
 | implementation | 1025 |
 | independent_spec | 1025 |

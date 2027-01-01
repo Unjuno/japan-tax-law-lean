@@ -3387,12 +3387,12 @@
       "spec_literals": []
     },
     "EarthquakeSpecialGrantFY5Row49NetAmount": {
-      "adversarial_review": false,
-      "boundary_examples_found": 1,
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
       "independent_spec": true,
       "kanji_literals": [],
       "kernel_attested": true,
-      "kernel_decided_examples": 3,
+      "kernel_decided_examples": 5,
       "needles_scoped": true,
       "scoped_article_chars": 29511,
       "spec_literals": []
@@ -7892,7 +7892,7 @@
       ]
     },
     "NickelImportDocumentSubmission": {
-      "adversarial_review": false,
+      "adversarial_review": true,
       "boundary_examples_found": 2,
       "independent_spec": true,
       "kanji_literals": [],
@@ -13046,6 +13046,20 @@
         "module": "IncomeTaxArt2DependentAge19To23",
         "spec_kanji_in_原文": []
       },
+      "NORM|0dd88ecea6b4e19dd85dd8b605964940759b99003e3f1d6947889914d13d9987": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 6,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "NickelImportDocumentSubmission",
+        "spec_kanji_in_原文": []
+      },
       "NORM|0e5be451823bb6bf7710133b0d96ba39fe9ba3d5e8befbbfa46bafbc89aeda20": {
         "checks": {
           "cross_law": true,
@@ -14379,6 +14393,20 @@
           "三",
           "百"
         ]
+      },
+      "NORM|2290b2cbd01b84f844fb49373c3d12f99f54a714e9332e2cb132f733d7861429": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 5,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "EarthquakeSpecialGrantFY5Row49NetAmount",
+        "spec_kanji_in_原文": []
       },
       "NORM|22b34f0b8ebdfebe6c9b6a5ba251275b2431d2f5461827b36ad0d621baeffd52": {
         "checks": {
@@ -27529,6 +27557,19 @@
       "source_location": "data/raw/340AC0000000033_20261001_507AC0000000070.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:2/Article#2/Paragraph#1/Item#12/ItemSentence/Column#2/Sentence#1 sha256=94c4a7ad83726cde60787967ed4e959585ad0af9279d25db9aa02264b3fe606b (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/IncomeTaxArt2DependentAge19To23Tests.lean sha256=26bca50d581fbf794db4b378cbb7b7cad8e7bc973a1c1b041771f5ee0e04fa09 (11 kernel-decided examples)"
     },
+    "NORM|0dd88ecea6b4e19dd85dd8b605964940759b99003e3f1d6947889914d13d9987": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 6 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=508CO0000000224_20261031_508CO0000000340 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/NickelImportDocumentSubmission.lean sha256=665f29ef1335d4374818469ada12dcc3906b87b525ad9528e4c8bdaf6eb3c9f0",
+      "independent_spec": "JapanTaxLaw/NickelImportDocumentSubmissionSpec.lean sha256=903e09da593a8c1dc16d639481cd26aa88ad2521f7e71395e6fece1706fb2e8c (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/52691919353: commit b4d6478a25fd50bbfd6d2178ee6d00abc61fdd52, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['特定国等を原産地とするニッケル系ステンレス冷延鋼']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['特定国等を原産地とするニッケル系ステンレス冷延鋼']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/508CO0000000224_20261031_508CO0000000340.law.json#LawBody[2]/MainProvision/MainProvision[2]/Article:3/Article#3/Paragraph#2/ParagraphSentence/Sentence#1 sha256=c23e03d3191284dbaeedfd760ff88abacc5cffbe719a379d6ee49215558a0581 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/NickelImportDocumentSubmissionTests.lean sha256=5ca15f89c256e19c9f33a3aa361fb99cb548ae5addd290305313f0de4a686782 (6 kernel-decided examples)"
+    },
     "NORM|0e5be451823bb6bf7710133b0d96ba39fe9ba3d5e8befbbfa46bafbc89aeda20": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs",
@@ -28620,6 +28661,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"100\": [\"百\"], \"3\": [\"三\"]}; statutory rate = 3/100; needles scoped",
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:42_4/Article#42_4/Paragraph#8/Item#3/Subitem1#1/Subitem2#1/Subitem2Sentence/Column#1/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CombinedRndExcessAtMost3Tests.lean sha256=3fdc3fae47a4ddd6d01dd0928f06d6336c6638f652f7fa3cc25572d0bb9f991a (6 kernel-decided examples)"
+    },
+    "NORM|2290b2cbd01b84f844fb49373c3d12f99f54a714e9332e2cb132f733d7861429": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 5 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=505M60000008043_20240426_506M60000008046 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/EarthquakeSpecialGrantFY5Row49NetAmount.lean sha256=fbf9f00cfef08b2f9e4bf3211e38aadfb08ccdac7e93ed98781c837e9b6b0ed4",
+      "independent_spec": "JapanTaxLaw/EarthquakeSpecialGrantFY5Row49NetAmountSpec.lean sha256=a174be782da1b8884924c608c055dcc072e426414d1982839a2cab12bb6a9756 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53131075451: commit 7f493969d5159b7f8a75a15ac5a6626fdea71f27, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['東日本大震災について、総務大臣が調査した次の表の']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['東日本大震災について、総務大臣が調査した次の表の']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/505M60000008043_20240426_506M60000008046.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:2/Article#2/Paragraph#1/Item#49/Subitem1#1/Subitem1Sentence/Column#2/Sentence#1 sha256=b01ad1c12ccaeb273026d00155ea3cc14ec546c61cc57460eb169b4014b4e693 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/EarthquakeSpecialGrantFY5Row49NetAmountTests.lean sha256=f6d05a6de0f5d0270fd22302d633ea996e30b8f4444e7f9c46645f3f0bdc779c (5 kernel-decided examples)"
     },
     "NORM|22b34f0b8ebdfebe6c9b6a5ba251275b2431d2f5461827b36ad0d621baeffd52": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

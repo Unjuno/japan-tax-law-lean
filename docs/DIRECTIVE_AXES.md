@@ -16,8 +16,8 @@ Eight technical axes are tracked separately; full technical evidence does NOT es
 | NORM_DECOMPOSED | 1019 | 395835 |
 | NORMS_FORMALIZED | 1025 | 395829 |
 | SPEC_IMPL_CORRESPONDENCE | 1025 | 395829 |
-| BOUNDARY_CHECKED | 1016 | 395838 |
-| SOURCE_AUDITED | 1019 | 395835 |
+| BOUNDARY_CHECKED | 1017 | 395837 |
+| SOURCE_AUDITED | 1021 | 395833 |
 
 ## Normative detail categories recorded separately
 

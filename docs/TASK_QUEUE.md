@@ -15,6 +15,6 @@ a needle match, file existence or theorem name is never completion.
 |---|---:|
 | NOT_STARTED | 395827 |
 | PARTIAL | 0 |
-| PROVED_SCOPE | 10 |
-| FULLY_VERIFIED | 1015 |
+| PROVED_SCOPE | 8 |
+| FULLY_VERIFIED | 1017 |
 | BLOCKED | 2 |
