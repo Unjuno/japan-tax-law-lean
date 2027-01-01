@@ -70,7 +70,7 @@ and must never be merged into the 'laws in ledger' completion rate.
 
 | axis | count |
 |---|---:|
-| unpinned Lean modules (not counted as verified) | 1850 |
+| unpinned Lean modules (not counted as verified) | 1853 |
 | L7 candidates awaiting human legal review | 3438 |
 | verified anomalies (requires independent review to establish) | 0 |
 | unresolved (unenforced) laws | 2 |
@@ -87,7 +87,7 @@ evidence of absence of defects.
 
 | axis | count |
 |---|---:|
-| adversarial review sessions recorded | 233 |
+| adversarial review sessions recorded | 234 |
 
 These are machine-based independent cross-checks by a separate review
 agent, NOT human legal review and NOT a count of fully reviewed articles.
