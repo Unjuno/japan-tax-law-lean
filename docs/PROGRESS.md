@@ -372,3 +372,4 @@ lake clean && lake build                                                # 再現
 
 炭素鋼製突合せ溶接式継手に対して課する不当廉売関税に関する政令 第三条 CustomsJointDocumentDemand.lean（NORM|34bd6616…、第四項の準用・原産地の定義・手続の実体は NOT MODELLED）
 - VehicleWeightSelection: NORM|ac398d08... (346CO0000000275 art.5) prepared
+- ForeignTaxRefundDelegation: NORM|4adcea56... (337CO0000000227 art.17) prepared

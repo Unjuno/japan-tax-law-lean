@@ -23944,3 +23944,35 @@ The Batch HY review above recorded the normative unit id `NORM|e36dac59…`, whi
 - **BY-DESIGN 3 件**: B-1 記録重量を Nat のリストで抽象化、B-2 空リストは0を返す、B-3 件数は観察用。
 
 本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
+
+
+## Batch IA review (2027-01-02) — 外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行令 第十七条 NORM|4adcea56ac31bde2f5cde62a57b1ac62f74275f60b4108ac560a4920805f0827 / `ForeignTaxRefundDelegation.lean`（機械的独立照合、法的レビューではない）
+
+### IA-0. 準備経緯
+- 本モデルは着陸担当が直接準備した（prep/refund）。
+- 対象ユニットは第17条第4項の DELEGATION ユニット `NORM|4adcea56…`（「法第十八条第一項又は第二項の規定による還付は、外国居住者等又は外国法人が総務省令、財務省令で定めるところにより還付請求書を提出した場合に限り、割引債の償還（買入消却を含む。）の際、還付する。」）。
+
+### IA-1. 一次資料の独立再抽出
+- スナップショット `data/raw/337CO0000000227_20260401_508CO0000000083.law.json`（UTF-8 JSON を Python `json.load` で直接パース）。
+- `law_info.law_id = 337CO0000000227`、`revision_info.law_revision_id = 337CO0000000227_20260401_508CO0000000083`。
+- needle 2 本（`による還付は、外国居住者等又は外国法人が総務省令、財務省令` / `還付請求書を提出した場合に限り、割引債の償還（買入消却を含む。）の際、`）は原文に各1回のみ出現（再計算で確認）。
+
+### IA-2. モデルと独立定式
+- Impl: `refundCount`（申請件数と償還件数の min）、`refundAllowed`（両方が正なら true）。
+- Spec は独自の `spec*` 定義のみ。一致定理は kernel で証明。
+- Tests: 12 本の kernel-decided example。境界カテゴリは zero / small_input / saturation。
+
+### IA-3. axioms
+- `#print axioms` → 依存は `propext` のみ。
+
+### IA-4. H/T/D/C/U と分類
+| 分類 | 件数 |
+|---|---:|
+| CONFIRMED | 0 |
+| BY-DESIGN | 2 |
+| UNRESOLVED | 3 |
+
+- **U**: U-1 外国居住者等と外国法人の区別は本モデル外、U-2 還付請求書の内容は本モデル外、U-3 その他の第17条の規定は本モデル外。
+- **BY-DESIGN 2 件**: B-1 申請・償還を Nat で抽象化、B-2 件数は観察用。
+
+本節は pinned 原文・機械的照合・Lean kernel によるものであり、**人間の法律専門家による法的レビューではない**。`LEGAL_REVIEW_PENDING` は不変。
