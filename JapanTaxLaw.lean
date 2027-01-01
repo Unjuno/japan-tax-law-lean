@@ -1062,6 +1062,9 @@ import JapanTaxLaw.ExplorationReserveTests
 import JapanTaxLaw.ExtraDepreciationBelow10
 import JapanTaxLaw.ExtraDepreciationBelow10Spec
 import JapanTaxLaw.ExtraDepreciationBelow10Tests
+import JapanTaxLaw.FY1995BondRepaymentPlan
+import JapanTaxLaw.FY1995BondRepaymentPlanSpec
+import JapanTaxLaw.FY1995BondRepaymentPlanTests
 import JapanTaxLaw.FifthWheelGrossWeight
 import JapanTaxLaw.FifthWheelGrossWeightSpec
 import JapanTaxLaw.FifthWheelGrossWeightTests
@@ -3418,9 +3421,6 @@ import JapanTaxLaw.WaterSourceRegionFixedAssetTaxEnforcementDateSpec
 import JapanTaxLaw.WaterSourceRegionFixedAssetTaxEnforcementDateTests
 import JapanTaxLaw.WeightInterval5M25M
 import JapanTaxLaw.WeightInterval5M25MSpec
-import JapanTaxLaw.FY1995BondRepaymentPlan
-import JapanTaxLaw.FY1995BondRepaymentPlanSpec
-import JapanTaxLaw.FY1995BondRepaymentPlanTests
 import JapanTaxLaw.WeightInterval5M25MTests
 import JapanTaxLaw.WeightTaxTransfer
 import JapanTaxLaw.WeightTaxTransferSpec
