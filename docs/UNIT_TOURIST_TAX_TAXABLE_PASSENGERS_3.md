@@ -14,7 +14,7 @@ the separately pinned subitem is in `data/TRANSCRIPTION_PINS/TouristTaxTaxablePa
 |---|---|
 | H | 条文の差 `i - (ro + ha + ni)` を `Int` で保持。単位 人。旅客数として非負であるには、控除合計が総数以下という入力整合条件が必要。 |
 | T | article-scoped pinned needle + kernel boundary examples + universal `agreeTaxablePassengers`. |
-| D | PASS — needle 1/1; 40 / 0 / 0 (saturation) / 250 boundaries; 3 universal lemmas. |
+| D | PASS — needle 1/1; exact-fit zero, negative inconsistent-input, zero-deduction, and positive-result boundaries; universal subtraction and conditional nonnegativity lemmas. |
 | C | The determination of the four counts from source documents and the ヘ tax amount are out of scope. The model does not infer that the counts are disjoint or that their sum fits the total. |
 | U | No rounding issue arises (whole persons). Category overlap and count consistency remain caller-established; human legal review is pending. |
 
