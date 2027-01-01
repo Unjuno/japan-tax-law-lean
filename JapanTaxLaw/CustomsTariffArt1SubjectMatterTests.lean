@@ -10,10 +10,10 @@ example : isStatedAnchor .taxBase = true := rfl
 example : isStatedAnchor .reliefOrReduction = true := rfl
 example : isStatedAnchor .otherCustomsSystem = true := rfl
 example (subject : SubjectAnchor) :
-    isStatedAnchor subject = true ↔ SpecIsStatedAnchor subject :=
+    isStatedAnchor subject = true ↔ specIsStatedAnchor subject :=
   classifier_agrees_with_spec subject
 example (subject : SubjectAnchor) :
-    subject ∈ statedAnchors ↔ SpecIsStatedAnchor subject :=
+    subject ∈ statedAnchors ↔ specIsStatedAnchor subject :=
   inventory_agrees_with_spec subject
 
 end JapanTaxLaw.CustomsTariffArt1SubjectMatter
