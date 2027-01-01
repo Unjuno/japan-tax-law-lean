@@ -12,11 +12,11 @@ the separately pinned subitem is in `data/TRANSCRIPTION_PINS/TouristTaxTaxablePa
 
 | field | value |
 |---|---|
-| H | 課税旅客数 = `i - (ro + ha + ni)`, Nat saturating subtraction; unit 人. |
+| H | 条文の差 `i - (ro + ha + ni)` を `Int` で保持。単位 人。旅客数として非負であるには、控除合計が総数以下という入力整合条件が必要。 |
 | T | article-scoped pinned needle + kernel boundary examples + universal `agreeTaxablePassengers`. |
 | D | PASS — needle 1/1; 40 / 0 / 0 (saturation) / 250 boundaries; 3 universal lemmas. |
-| C | The determination of the four counts from source documents and the ヘ tax amount are out of scope. |
-| U | No rounding issue arises (whole persons); overlapping categories are caller-established. |
+| C | The determination of the four counts from source documents and the ヘ tax amount are out of scope. The model does not infer that the counts are disjoint or that their sum fits the total. |
+| U | No rounding issue arises (whole persons). Category overlap and count consistency remain caller-established; human legal review is pending. |
 
 Model: `JapanTaxLaw/TouristTaxTaxablePassengers{,Spec,Tests}.lean`. The independent spec uses iterated subtraction; `omega` proves the universal bridge. Human legal review `LEGAL_REVIEW_PENDING`.
 
@@ -32,4 +32,4 @@ Current inventory/source-text checks also found these explicit cross-law exempti
 | U.N. Forces Special Measures Act, art.3(1), law `329AC0000000149` | `329AC0000000149_20190107_430AC0000000016` | `CB970B2673E9C788E414ECA62F92A630D2ACCE975CDA1233251834B874E653A6` | Applies the U.S. Forces Special Measures Act provisions to specified U.N. forces and related persons. |
 | Special Measures Act, art.90-16(1)–(2), law `332AC0000000026` | `332AC0000000026_20261101_507AC0000000013` | `E6E6013BBC0608C6B48DEA01D50AC847C3E5D094F0420223171FFE1B5CF8D5EE` | Exempts qualifying diplomatic/consular personnel and state guests, subject to reciprocity clauses. |
 
-These are the explicit sources found in the checked current snapshots, not proof that every law relevant to `ニ` has been identified or that categories are disjoint. The exact number of qualifying persons remains caller-supplied; the current arithmetic slice does not establish eligibility, count facts, or exhaustive cross-law coverage. The `cross_law_proof` axis therefore remains open, and no full-unit completion is claimed. Human legal review remains pending.
+These are the explicit sources found in the checked current snapshots, not proof that every law relevant to `ニ` has been identified or that categories are disjoint. The exact number of qualifying persons remains caller-supplied; the current arithmetic slice does not establish eligibility, count facts, or exhaustive cross-law coverage. The signed difference exposes inconsistent counts as a negative value instead of silently clamping them to zero; it does not assert that a negative passenger count is legally possible. The `cross_law_proof` axis therefore remains open, and no full-unit completion is claimed. Human legal review remains pending.
