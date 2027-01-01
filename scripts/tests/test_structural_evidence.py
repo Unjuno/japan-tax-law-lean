@@ -67,7 +67,13 @@ class ClauseCorrespondenceTests(unittest.TestCase):
         self.assertEqual(detail["finite_enum_domain_coverage"], "Caption: 1 constructors all kernel-decided")
 
     def test_other_structural_modules_are_not_allowlisted(self):
-        self.assertNotIn("AnotherCaption", ve.FINITE_ENUM_STRUCTURE_MODULES)
+        self.assertNotIn("AnotherCaption", ve.FINITE_ENUM_STRUCTURE_UNITS)
+
+    def test_finite_enum_structure_allowlist_binds_exact_unit(self):
+        self.assertEqual(
+            ve.FINITE_ENUM_STRUCTURE_UNITS.get("FY1995BondRepaymentPlanCaption"),
+            "NORM|11b384f61140b1ae67fc7d53b04726c88d4ccd9f3c9098be84e48132472acdc4",
+        )
 
 
 if __name__ == "__main__":

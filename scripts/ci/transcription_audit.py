@@ -6311,6 +6311,12 @@ def checks():
            "408AC0000000002", "file", None,
            ["政府は、第一条の議決を経ようとするときは、同条の公債の償還の計画を国会に提出しなければならない。"])
 
+    # NORM|11b384f61140b1ae67fc7d53b04726c88d4ccd9f3c9098be84e48132472acdc4:
+    # Article 3's caption is a separate structural unit from its duty sentence.
+    yield ("FY1995BondRepaymentPlanCaption exact queue unit",
+           "408AC0000000002", "law", None,
+           ["（償還計画の国会への提出）"])
+
     # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
     yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
            "408AC0000000002", "file", None,

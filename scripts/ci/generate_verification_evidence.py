@@ -52,7 +52,10 @@ OUT = REPO / "data" / "verification_evidence.json"
 # model and exhaustive kernel-checked tests characterize the caption exactly.
 VERIFIABLE_KINDS = {"CONDITION", "EFFECT", "EXCEPTION", "DEEMING", "PRESUMPTION",
                     "DELEGATION", "READING", "REFERENCE"}
-FINITE_ENUM_STRUCTURE_MODULES = {"FixedAssetEvalSupplementaryCaption"}
+FINITE_ENUM_STRUCTURE_UNITS = {
+    "FixedAssetEvalSupplementaryCaption": "NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe",
+    "FY1995BondRepaymentPlanCaption": "NORM|11b384f61140b1ae67fc7d53b04726c88d4ccd9f3c9098be84e48132472acdc4",
+}
 
 _KANJI = "零一二三四五六七八九"
 
@@ -886,7 +889,7 @@ def build() -> dict:
             if canonical.get(t.get("normative_id", ""), base) != base:
                 continue
             structural_enum = (
-                base in FINITE_ENUM_STRUCTURE_MODULES
+                FINITE_ENUM_STRUCTURE_UNITS.get(base) == t.get("normative_id")
                 and t.get("kind") == "STRUCTURE"
                 and finite_enum is not None
                 and t.get("normative_id") == info.get("normative_id")
