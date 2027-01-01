@@ -19,3 +19,17 @@ the separately pinned subitem is in `data/TRANSCRIPTION_PINS/TouristTaxTaxablePa
 | U | No rounding issue arises (whole persons); overlapping categories are caller-established. |
 
 Model: `JapanTaxLaw/TouristTaxTaxablePassengers{,Spec,Tests}.lean`. The independent spec uses iterated subtraction; `omega` proves the universal bridge. Human legal review `LEGAL_REVIEW_PENDING`.
+
+## Cross-law source candidates (not an exhaustive legal determination)
+
+The `ハ` input refers directly to International Tourist Tax Act art.6. Its current enforced source is `430AC0000000016_20260701_508AC0000000012` (raw SHA-256 `486F27E35920BD186DD905D4A2269D01D9A4ECB28A2BB36514D7232276EAD5EC`); art.6 lists three statutory non-taxable groups. The model still treats their count as caller-supplied.
+
+Current inventory/source-text checks also found these explicit cross-law exemption bases relevant to `ニ`:
+
+| source | current enforced revision | raw SHA-256 | relationship |
+|---|---|---|---|
+| U.S. Forces Special Measures Act, art.9(1), law `327AC0000000111` | `327AC0000000111_20250601_504AC0000000068` | `04223C3926AC2A26DD0FF9120A712B6E3AA4AF0285455DB1BE9163BD7074C1B2` | Exempts qualifying U.S. forces members, civilian component, and family departures under a qualifying transport contract. |
+| U.N. Forces Special Measures Act, art.3(1), law `329AC0000000149` | `329AC0000000149_20190107_430AC0000000016` | `CB970B2673E9C788E414ECA62F92A630D2ACCE975CDA1233251834B874E653A6` | Applies the U.S. Forces Special Measures Act provisions to specified U.N. forces and related persons. |
+| Special Measures Act, art.90-16(1)–(2), law `332AC0000000026` | `332AC0000000026_20261101_507AC0000000013` | `E6E6013BBC0608C6B48DEA01D50AC847C3E5D094F0420223171FFE1B5CF8D5EE` | Exempts qualifying diplomatic/consular personnel and state guests, subject to reciprocity clauses. |
+
+These are the explicit sources found in the checked current snapshots, not proof that every law relevant to `ニ` has been identified or that categories are disjoint. The exact number of qualifying persons remains caller-supplied; the current arithmetic slice does not establish eligibility, count facts, or exhaustive cross-law coverage. The `cross_law_proof` axis therefore remains open, and no full-unit completion is claimed. Human legal review remains pending.
