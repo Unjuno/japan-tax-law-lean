@@ -6060,6 +6060,19 @@
       "source_location": "data/raw/332AC0000000026_20261101_507AC0000000013.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:42_4/Article#42_4/Paragraph#24/Item#5/ItemSentence/Sentence#1 sha256=e6e6013bbc0608c6b48dea01d50ac847c3e5d094f0420223171ffe1b5cf8d5ee (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CombinedRndExcessOver4YearTests.lean sha256=7bc714726cc6c021a35787fabf01b2747df3fc1fde08bff919c9719868e1a6cc (6 kernel-decided examples)"
     },
+    "NORM|4adcea56ac31bde2f5cde62a57b1ac62f74275f60b4108ac560a4920805f0827": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 12 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=1; enforced revision=337CO0000000227_20260401_508CO0000000083 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/ForeignTaxRefundDelegation.lean sha256=65e9a4e8ebb121683fecd59c64ab131907ae2ea2c9210b3d9c568d34d075168a",
+      "independent_spec": "JapanTaxLaw/ForeignTaxRefundDelegationSpec.lean sha256=0a6841a1330abe59eccd927aa29cac01880d252f3179f05e95e2c71a4be7b421 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53200419039: commit 5607bda3b705fff3baa854ecd4292244d774df6f, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['による還付は、外国居住者等又は外国法人が総務省令', '還付請求書を提出した場合に限り、割引債の償還（買']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['による還付は、外国居住者等又は外国法人が総務省令', '還付請求書を提出した場合に限り、割引債の償還（買']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/337CO0000000227_20260401_508CO0000000083.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:17/Article#17/Paragraph#5/ParagraphSentence/Sentence#1 sha256=3c3d7bf35b36affbdf14afd8060063dd4499fb2dceb6507e6a20d99beb1c6c7f (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/ForeignTaxRefundDelegationTests.lean sha256=e0daa6cc227a9489b72c5c12d1f691414e6599f913c1ad195ee3bbb739ebf26c (12 kernel-decided examples)"
+    },
     "NORM|4afc99808e71d289d21b20048d5094842bfc11fa1fd131c72ae37a96096fc3e3": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 16 kernel-decided examples covering boundary inputs",
