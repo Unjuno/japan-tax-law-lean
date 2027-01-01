@@ -9575,15 +9575,17 @@
       "tests": "JapanTaxLaw/RndSurchargeRateTests.lean sha256=f146e7080a214afdf6f6db55f9f86346cc81fde3706144dad3a4264e61b046d9 (6 kernel-decided examples)"
     },
     "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0": {
-      "boundary_proof": "JapanTaxLaw/CovidRenovationNetCostThreshold1MTests.lean: threshold equality, one yen above, subsidy reduction, and subsidy greater than cost; target local Lean build passed (5 jobs)",
-      "cross_law_proof": "normative queue unit has 0 declared dependencies; current enforced revision matches INVENTORY. No broader cross-law legal conclusion is made.",
-      "decomposition_audit": "scripts/ci/source_audit_covid_renovation_net_cost_threshold1m.py: queue id, paragraph coordinates, source path, exact sentence and DELEGATION kind match current task projection (9/9 checks)",
-      "implementation": "JapanTaxLaw/CovidRenovationNetCostThreshold1M.lean sha256=d5e07a1d7a28ba4a91db3e71af658fad5b52f58d77cc46fb904732711718ef86; threshold Boolean only",
-      "independent_spec": "JapanTaxLaw/CovidRenovationNetCostThreshold1MSpec.lean sha256=99609a1b8eae81b4fab82c26134b056e7cc18867fdc510bc7190f54b8d85428f; signed Int inequality, does not define spec by Nat subtraction",
-      "proof_scope": "Article 6-2(9) threshold slice only: cost and subsidy are caller-supplied; qualifies iff the post-subsidy amount strictly exceeds ¥1,000,000. Work type, owner, grant classification, other delegated requirements and eligibility remain outside scope; no negative net-cost amount is reported.",
-      "source_correspondence_audit": "scripts/ci/source_audit_covid_renovation_net_cost_threshold1m.py passed 9/9; exact pinned sentence and threshold numeral match; this is a bounded source correspondence audit",
-      "source_location": "data/raw/502AC0000000025_20260401_508AC0000000012.law.json#LawBody[1]/MainProvision/MainProvision[6]/Article:6_2/Article#6_2/Paragraph#9/ParagraphSentence/Sentence#1 sha256=410e0d9715f6ea70fe2a9ca6c986a70abec48a3cbabe625fb54aabaa18efaa23; current enforced revision=502AC0000000025_20260401_508AC0000000012",
-      "tests": "JapanTaxLaw/CovidRenovationNetCostThreshold1MTests.lean sha256=0f747796003c0ba9c08a58722a121f3f39261c52d0db97d8c9258e0e6eeaae13; kernel examples cover threshold and subsidy-over-cost cases"
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 5 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=502AC0000000025_20260401_508AC0000000012 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/CovidRenovationNetCostThreshold1M.lean sha256=d5e07a1d7a28ba4a91db3e71af658fad5b52f58d77cc46fb904732711718ef86",
+      "independent_spec": "JapanTaxLaw/CovidRenovationNetCostThreshold1MSpec.lean sha256=99609a1b8eae81b4fab82c26134b056e7cc18867fdc510bc7190f54b8d85428f (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53120797838: commit e265ab5e82ffa90e9fc6c557ab9a8ca4e977ad0a, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=spec numerals / rate ratio in clause; constants [1000000] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"1000000\": [\"百万\"]}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/502AC0000000025_20260401_508AC0000000012.law.json#LawBody[1]/MainProvision/MainProvision[6]/Article:6_2/Article#6_2/Paragraph#9/ParagraphSentence/Sentence#1 sha256=410e0d9715f6ea70fe2a9ca6c986a70abec48a3cbabe625fb54aabaa18efaa23 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/CovidRenovationNetCostThreshold1MTests.lean sha256=0f747796003c0ba9c08a58722a121f3f39261c52d0db97d8c9258e0e6eeaae13 (5 kernel-decided examples)"
     },
     "NORM|b250fac4ec88429d9c3b9fbf34a6ec7616f1a128c69a31348ff81910af651efd": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

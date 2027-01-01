@@ -32,13 +32,13 @@
     },
     "SOURCE_AUDITED": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1017,
-      "remaining_units": 395837
+      "achieved_units": 1018,
+      "remaining_units": 395836
     },
     "SPEC_IMPL_CORRESPONDENCE": {
       "achieved_is_not_completion": true,
-      "achieved_units": 1023,
-      "remaining_units": 395831
+      "achieved_units": 1024,
+      "remaining_units": 395830
     },
     "STRUCTURE_IDENTIFIED": {
       "achieved_is_not_completion": true,
@@ -25111,8 +25111,8 @@
         "NORMS_FORMALIZED": "SCOPE_FORMALIZED",
         "NORM_DECOMPOSED": "DECOMPOSED",
         "SOURCE_ACQUIRED": "PINNED",
-        "SOURCE_AUDITED": "NOT_STARTED",
-        "SPEC_IMPL_CORRESPONDENCE": "NOT_STARTED",
+        "SOURCE_AUDITED": "AUDITED",
+        "SPEC_IMPL_CORRESPONDENCE": "KERNEL_BRIDGED",
         "STRUCTURE_IDENTIFIED": "IDENTIFIED",
         "VERSION_PINNED": "PINNED"
       },
@@ -25139,7 +25139,7 @@
       },
       "revision": "502AC0000000025_20260401_508AC0000000012",
       "scope_kind": "COMPUTABLE_SLICE_ONLY",
-      "technical_status": "PARTIAL",
+      "technical_status": "FULLY_VERIFIED",
       "unhandled_conditions": []
     },
     "NORM|b250fac4ec88429d9c3b9fbf34a6ec7616f1a128c69a31348ff81910af651efd": {
@@ -34880,9 +34880,9 @@
   },
   "technical_status_counts": {
     "BLOCKED": 2,
-    "FULLY_VERIFIED": 1013,
+    "FULLY_VERIFIED": 1014,
     "NOT_STARTED": 395828,
-    "PARTIAL": 1,
+    "PARTIAL": 0,
     "PROVED_SCOPE": 10
   },
   "tool": "scripts/ci/directive_axes.py",

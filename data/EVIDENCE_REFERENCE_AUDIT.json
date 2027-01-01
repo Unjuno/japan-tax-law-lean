@@ -1,6 +1,6 @@
 {
   "all_complete_claimable": true,
-  "checks": 5013,
+  "checks": 5015,
   "findings": [
     {
       "C": "a generic/template string may describe a different unit",
@@ -39663,6 +39663,17 @@
       "H": "the cited reference does not actually support this axis",
       "T": "resolve the reference against the named artifact",
       "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "unit_id": "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
       "axis": "implementation",
       "detail": "sha256 match",
       "reference": "JapanTaxLaw/CovidRenovationNetCostThreshold1M.lean",
@@ -39688,6 +39699,17 @@
       "axis": "tests",
       "detail": "sha256 match",
       "reference": "JapanTaxLaw/CovidRenovationNetCostThreshold1MTests.lean",
+      "unit_id": "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "kernel_proof",
+      "detail": "run=53120797838 attested_run=53120797838 conclusion=success job=True",
+      "reference": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53120797838: commit e265ab5e82ffa90e9fc6c557ab9a8ca4e977ad0a, ",
       "unit_id": "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0"
     },
     {
@@ -55146,7 +55168,7 @@
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
     }
   ],
-  "resolved": 5013,
+  "resolved": 5015,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
   "units_checked": 1024,

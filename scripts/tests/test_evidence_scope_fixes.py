@@ -65,6 +65,14 @@ class EvidenceReviewTests(unittest.TestCase):
                          "NORM|c3f5d22aad5ef36addde222444b779649034e7378ed223b90f1f1ce23e523e8a")
         self.assertEqual(info["article"], "9")
 
+    def test_covid_renovation_pin_maps_to_its_module(self):
+        info = VE.checks_by_module().get("CovidRenovationNetCostThreshold1M")
+        self.assertIsNotNone(info)
+        self.assertEqual(info["normative_id"],
+                         "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0")
+        self.assertEqual(info["article"], "6_2")
+
+
     def test_canonical_module_owns_the_clause(self):
         canonical = VE.canonical_modules()
         uid = ("NORM|7e5f5d2a586ff79c2ee3e9c86d120d3180ba67a3d00fd8a4dba9ab"

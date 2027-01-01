@@ -6,7 +6,7 @@ A document name in an evidence string is not proof that the document
 supports the unit. This audit resolves each reference against the artifact.
 
 - units checked: 1024
-- references resolved: 5013/5013
+- references resolved: 5015/5015
 - references UNRESOLVED: 0
 - all-complete claimable from references: True
 
