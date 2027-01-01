@@ -1974,6 +1974,13 @@ def checks():
            "article", "第二十一条",
            ["\u3053\u306e\u6cd5\u5f8b\u306e\u9069\u7528\u306b\u3064\u3044\u3066\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u672c\u90a6\u306e\u5730\u57df\u306f\u3001\u5f53\u5206\u306e\u9593\u3001\u5916\u56fd\u3068\u307f\u306a\u3059\u3002"])
 
+    # CustomsTariffArt1SubjectMatter exact queue unit NORM|434331d3b8b6d97e7b0c124830e8e4933e64ef118e5b641db55eee3c0b9d68d1
+    # Article 第一条(1), Sentence#1; subject-anchor vocabulary only.
+    yield ("customs tariff act art.1(1) subject matter anchors - CustomsTariffArt1SubjectMatter.lean",
+           "143AC0000000054",
+           "article", "第一条",
+           ["この法律は、関税の税率、関税を課する場合における課税標準及び関税の減免その他関税制度について定めるものとする。"])
+
     # CustomsTariffArt3TaxBase.lean - NORM|88116e54... (tax-base price-or-quantity EFFECT, law 143AC0000000054)
     # Needle is in MainProvision Article 第三条 (Paragraph 1, ParagraphSentence);
     # find_article_text(...,"第三条") returns that article (len 56) with needle -
