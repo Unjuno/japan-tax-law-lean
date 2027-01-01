@@ -9,13 +9,15 @@ Raw SHA-256: 3ff89a7a62e99caa577bf83a447ae1836cdbbcfc778caf6686316921fef52a5f.
 namespace JapanTaxLaw.FY1995BondRepaymentPlanSpec
 
 /-- The source duty applies exactly in the stated resolution-seeking circumstance. -/
-def specRequiresSubmission (seekingArticleOneResolution : Bool) : Prop :=
-  seekingArticleOneResolution = true
+def specRequiresSubmission (seekingArticleOneResolution : Bool) : Bool :=
+  match seekingArticleOneResolution with
+  | true => true
+  | false => false
 
 theorem false_condition_has_no_duty :
-    ¬ specRequiresSubmission false := by decide
+    specRequiresSubmission false = false := rfl
 
 theorem true_condition_has_duty :
-    specRequiresSubmission true := by decide
+    specRequiresSubmission true = true := rfl
 
 end JapanTaxLaw.FY1995BondRepaymentPlanSpec

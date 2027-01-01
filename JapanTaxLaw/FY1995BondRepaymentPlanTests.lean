@@ -8,8 +8,8 @@ namespace JapanTaxLaw.FY1995BondRepaymentPlan
 example : mustSubmitRepaymentPlan false = false := rfl
 example : mustSubmitRepaymentPlan true = true := rfl
 example : mustSubmitRepaymentPlan false =
-    decide (JapanTaxLaw.FY1995BondRepaymentPlanSpec.specRequiresSubmission false) := by decide
+    JapanTaxLaw.FY1995BondRepaymentPlanSpec.specRequiresSubmission false := rfl
 example : mustSubmitRepaymentPlan true =
-    decide (JapanTaxLaw.FY1995BondRepaymentPlanSpec.specRequiresSubmission true) := by decide
+    JapanTaxLaw.FY1995BondRepaymentPlanSpec.specRequiresSubmission true := rfl
 
 end JapanTaxLaw.FY1995BondRepaymentPlan
