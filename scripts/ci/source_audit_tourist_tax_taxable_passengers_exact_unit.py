@@ -35,7 +35,7 @@ def audit():
         ("current enforced revision matches", len(laws) == 1 and current.get("law_revision_id") == REVISION and current.get("current_revision_status") == "CurrentEnforced"),
         ("raw snapshot SHA-256 matches", hashlib.sha256(raw_bytes).hexdigest() == SHA),
         ("exact normative id, path and sentence match", len(units) == 1 and units[0].get("source_path") == SOURCE_PATH and units[0].get("text") == EXACT),
-        ("implementation preserves signed statutory difference without an unstated floor", "def taxablePassengers (i ro ha ni : Nat) : Int" in impl and "Int.ofNat i - Int.ofNat ro - Int.ofNat ha - Int.ofNat ni" in impl),
+        ("implementation preserves signed statutory difference without an unstated floor", "def taxablePassengers (i ro ha ni : Nat) : Int" in impl and "(i : Int) - (ro : Int) - (ha : Int) - (ni : Int)" in impl),
         ("independent spec and bridge exist", "specTaxablePassengers" in spec and "agreeTaxablePassengers" in spec),
         ("kernel tests cover exact, zero, and inconsistent-count boundaries", all(s in tests for s in ("taxablePassengers 100 10 20 30 = 40", "taxablePassengers 100 40 30 30 = 0", "taxablePassengers 100 50 30 30 = -10"))),
         ("unit doc records exact unit and legal-review boundary", UID in doc and "LEGAL_REVIEW_PENDING" in doc),

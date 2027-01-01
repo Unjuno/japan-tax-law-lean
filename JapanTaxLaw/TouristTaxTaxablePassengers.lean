@@ -35,37 +35,32 @@ namespace JapanTaxLaw.TouristTaxTaxablePassengers
 /-- ホの明示された差を符号付きで保持する。適法な旅客数とするには
     控除数の合計が旅客総数以下であることを別途示す必要がある。 -/
 def taxablePassengers (i ro ha ni : Nat) : Int :=
-  Int.ofNat i - Int.ofNat ro - Int.ofNat ha - Int.ofNat ni
+  (i : Int) - (ro : Int) - (ha : Int) - (ni : Int)
 
 /-- 入力数が整合する場合、差は非負で自然数の差と一致する。 -/
 theorem nonnegativeWhenCountsFit (i ro ha ni : Nat)
     (h : ro + ha + ni ≤ i) :
     0 ≤ taxablePassengers i ro ha ni := by
-  have hInt : Int.ofNat ro + Int.ofNat ha + Int.ofNat ni ≤ Int.ofNat i := by
-    simpa only [Int.natCast_add] using (Int.ofNat_le.mpr h)
+  have hInt : (ro : Int) + (ha : Int) + (ni : Int) ≤ (i : Int) := by
+    exact_mod_cast h
   unfold taxablePassengers
   omega
 
 /-- 普遍的境界: 控除後の数は元の旅客数を超えない。 -/
 theorem neverExceedsTotal (i ro ha ni : Nat) :
-    taxablePassengers i ro ha ni <= Int.ofNat i := by
-  have hro : 0 ≤ Int.ofNat ro := Int.natCast_nonneg ro
-  have hha : 0 ≤ Int.ofNat ha := Int.natCast_nonneg ha
-  have hni : 0 ≤ Int.ofNat ni := Int.natCast_nonneg ni
+    taxablePassengers i ro ha ni <= (i : Int) := by
+  have hro : 0 ≤ (ro : Int) := Int.natCast_nonneg ro
+  have hha : 0 ≤ (ha : Int) := Int.natCast_nonneg ha
+  have hni : 0 ≤ (ni : Int) := Int.natCast_nonneg ni
   unfold taxablePassengers
   omega
 
 /-- 普遍的境界: 控除合計が全体を覆えば 0 になる（vacuous でない碰撞）。 -/
 theorem zeroWhenCountsExactlyCoverTotal (i ro ha ni : Nat) :
     i = ro + ha + ni → taxablePassengers i ro ha ni = 0 := by
-  have hsum : Int.ofNat (ro + ha + ni) =
-      Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := by
-    rw [Int.natCast_add, Int.natCast_add]
   have hInt (h : i = ro + ha + ni) :
-      Int.ofNat i = Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := by
-    calc
-      Int.ofNat i = Int.ofNat (ro + ha + ni) := congrArg Int.ofNat h
-      _ = Int.ofNat ro + Int.ofNat ha + Int.ofNat ni := hsum
+      (i : Int) = (ro : Int) + (ha : Int) + (ni : Int) := by
+    exact_mod_cast h
   unfold taxablePassengers
   intro h
   rw [hInt h]
@@ -74,8 +69,8 @@ theorem zeroWhenCountsExactlyCoverTotal (i ro ha ni : Nat) :
 /-- 普遍的単調性: 免税者が増えても課税旅客数は増えない。 -/
 theorem monotoneInExemptions (i ro ha ni ni' : Nat) :
     ni <= ni' → taxablePassengers i ro ha ni' <= taxablePassengers i ro ha ni := by
-  have hInt (h : ni ≤ ni') : Int.ofNat ni ≤ Int.ofNat ni' := by
-    exact Int.ofNat_le.mpr h
+  have hInt (h : ni ≤ ni') : (ni : Int) ≤ (ni' : Int) := by
+    exact_mod_cast h
   unfold taxablePassengers
   intro h
   have h' := hInt h
