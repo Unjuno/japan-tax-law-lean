@@ -6317,6 +6317,12 @@ def checks():
            "408AC0000000002", "law", None,
            ["（償還計画の国会への提出）"])
 
+    # NORM|209041f44c26ba298c4465c5469e187c8b9ea97e74db72fa147f6f8c76eb4a82:
+    # Article 139(2) year-end residual and following-year account booking.
+    yield ("NationalTaxFundsYearEndResidual exact queue unit",
+           "329M50000040039", "law", None,
+           ["前項に規定する国税資金勘定及び還付資金勘定の毎年度における受入金額の総額から支払金額の総額を控除した残余の額は、これを払い出し、翌年度の各勘定の受入れとして整理するものとする。"])
+
     # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
     yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
            "408AC0000000002", "file", None,
