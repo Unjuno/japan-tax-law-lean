@@ -6287,6 +6287,11 @@ def checks():
            "article", "第七条",
            ["消費税率が段階的に引き上げられることも踏まえ、消費税（地方消費税を含む。以下ホからトまで及びヌにおいて同じ。）の円滑かつ適正な転嫁に支障が生ずることのないよう、事業者の実態を十分に把握し、次に定める取組を含め、より徹底した対策を講ずる。"])
 
+    # FY1995BondRepaymentPlan.lean — exact conditional submission duty in art.3.
+    yield ("FY1995BondRepaymentPlan exact queue unit ↔ FY1995BondRepaymentPlan.lean",
+           "408AC0000000002", "file", None,
+           ["政府は、第一条の議決を経ようとするときは、同条の公債の償還の計画を国会に提出しなければならない。"])
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     NOT_YET_COVERED = [

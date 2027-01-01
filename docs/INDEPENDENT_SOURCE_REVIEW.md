@@ -102,3 +102,7 @@ documented scope boundary, not a rate error.
 conditions are outside this slice. Human legal review remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
+
+### FY1995BondRepaymentPlan.lean
+
+A reviewer independently re-extracted normative unit `NORM|84c3f772f5456d45c183a655f8f67d00127548877f0f12959491910048d85efa` from the pinned e-Gov raw snapshot for Law 408AC0000000002, revision 408AC0000000002_19960223_000000000000000. The source path is `LawBody[1]/MainProvision/MainProvision[2]/Article:3/Article#3/Paragraph#1/ParagraphSentence/Sentence`; the SHA-256 is `3ff89a7a62e99caa577bf83a447ae1836cdbbcfc778caf6686316921fef52a5f`. The model treats seeking the Article 1 resolution as an input condition and checks only whether the Article 3 submission duty is triggered. This is mechanical source correspondence, not human legal approval.
