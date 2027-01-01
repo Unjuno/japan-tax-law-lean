@@ -16,7 +16,7 @@ namespace JapanTaxLaw.TouristTaxTaxablePassengers
 
 /-- 独立定式: 控除数を一つの符号付き合計として適用する。 -/
 def specTaxablePassengers (i ro ha ni : Nat) : Int :=
-  Int.ofNat i - (Int.ofNat ro + Int.ofNat ha + Int.ofNat ni)
+  (i : Int) - ((ro : Int) + (ha : Int) + (ni : Int))
 
 theorem agreeTaxablePassengers (i ro ha ni : Nat) :
     specTaxablePassengers i ro ha ni = taxablePassengers i ro ha ni := by
@@ -25,7 +25,10 @@ theorem agreeTaxablePassengers (i ro ha ni : Nat) :
 
 /-- 独立仕様側の普遍的境界: 控除後の差は元の数を超えない。 -/
 theorem specNeverExceedsTotal (i ro ha ni : Nat) :
-    specTaxablePassengers i ro ha ni <= Int.ofNat i := by
+    specTaxablePassengers i ro ha ni <= (i : Int) := by
+  have hro : 0 ≤ (ro : Int) := Int.natCast_nonneg ro
+  have hha : 0 ≤ (ha : Int) := Int.natCast_nonneg ha
+  have hni : 0 ≤ (ni : Int) := Int.natCast_nonneg ni
   unfold specTaxablePassengers
   omega
 
