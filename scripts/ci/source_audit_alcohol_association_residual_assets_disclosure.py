@@ -50,7 +50,8 @@ def audit():
          "def specDisclose" in spec and f"import JapanTaxLaw.{MODULE}" not in spec),
         ("tests cover none, positive payment, subtraction, and impl/spec agreement",
          all(token in tests for token in ("disclose 120 none", "disclose 120 (some 25)",
-             "disclose 20 (some 25)", "implementation_agrees_with_spec"))),
+             "disclose 20 (some 25)", "disclose 0 none", "disclose 1 (some 1)",
+             "implementation_agrees_with_spec"))),
         ("H/T/D/C/U review exists and legal review is pending",
          all(f"**{axis}**" in review for axis in "HTDCU") and "LEGAL_REVIEW_PENDING" in review),
         ("exact source registered in transcription audit", UID in trans

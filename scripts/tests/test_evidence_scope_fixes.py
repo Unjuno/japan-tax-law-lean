@@ -72,6 +72,15 @@ class EvidenceReviewTests(unittest.TestCase):
                          "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0")
         self.assertEqual(info["article"], "6_2")
 
+    def test_alcohol_residual_assets_pin_and_review_map_to_module(self):
+        info = VE.checks_by_module().get("AlcoholAssociationResidualAssetsDisclosure")
+        self.assertIsNotNone(info)
+        self.assertEqual(info["normative_id"],
+                         "NORM|ab14b30d5118739e78715eaf67f3e0efc869fbae7ef42ecbfccb14370e013833")
+        self.assertEqual(info["article"], "10_3")
+        review = (REPO / "docs/ADVERSARIAL_REVIEW.md").read_text(encoding="utf-8")
+        self.assertTrue(VE.review_ok("AlcoholAssociationResidualAssetsDisclosure", review))
+
 
     def test_canonical_module_owns_the_clause(self):
         canonical = VE.canonical_modules()
