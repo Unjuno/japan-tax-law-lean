@@ -2689,6 +2689,12 @@ def checks():
            "328M50000002091", "file", None,
            ["この省令は、昭和五十七年四月一日から施行する。"])
 
+    # FixedAssetEvalSupplementaryCaption — NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe
+    # ArticleCaption is a distinct STRUCTURE unit; its nested location is bound by the source audit.
+    yield ("FixedAssetEvalSupplementaryCaption exact queue unit",
+           "328M50000002091", "law", None,
+           ["（施行期日）"])
+
     # PaymentCeiling — cycle-86
     yield ("PaymentCeiling.lean",
            "329AC0000000036",
