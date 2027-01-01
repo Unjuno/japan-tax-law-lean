@@ -248,39 +248,6 @@
       ],
       "claim_owner": "",
       "dependencies": [],
-      "enforcement_date": "2018-03-31",
-      "law_id": "429CO0000000324",
-      "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0",
-      "remaining_axes": [
-        "source_location",
-        "decomposition_audit",
-        "source_correspondence_audit",
-        "independent_spec",
-        "implementation",
-        "kernel_proof",
-        "proof_scope",
-        "boundary_proof",
-        "cross_law_proof",
-        "tests",
-        "adversarial_review"
-      ],
-      "revision": "429CO0000000324_20180331_430CO0000000121",
-      "role": "FORMALIZE",
-      "scope": "FULL_ARTICLE",
-      "status": "NOT_STARTED",
-      "unhandled_conditions": []
-    },
-    {
-      "article": "3",
-      "checklist": [
-        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
-        "implement the pinned clause as a separate Lean module",
-        "record pinned law id / revision / scoped article and exact needle in both headers",
-        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
-      ],
-      "claim_owner": "",
-      "dependencies": [],
       "enforcement_date": "2025-04-01",
       "law_id": "430M60000040039",
       "legal_review": "LEGAL_REVIEW_PENDING",
@@ -400,6 +367,39 @@
         "adversarial_review"
       ],
       "revision": "505M60000008043_20240426_506M60000008046",
+      "role": "FORMALIZE",
+      "scope": "FULL_ARTICLE",
+      "status": "NOT_STARTED",
+      "unhandled_conditions": []
+    },
+    {
+      "article": "3",
+      "checklist": [
+        "write an independent spec FIRST (own spec* definitions, no implementation ids)",
+        "implement the pinned clause as a separate Lean module",
+        "record pinned law id / revision / scoped article and exact needle in both headers",
+        "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
+      ],
+      "claim_owner": "",
+      "dependencies": [],
+      "enforcement_date": "2026-10-31",
+      "law_id": "508CO0000000224",
+      "legal_review": "LEGAL_REVIEW_PENDING",
+      "normative_id": "NORM|0dd88ecea6b4e19dd85dd8b605964940759b99003e3f1d6947889914d13d9987",
+      "remaining_axes": [
+        "source_location",
+        "decomposition_audit",
+        "source_correspondence_audit",
+        "independent_spec",
+        "implementation",
+        "kernel_proof",
+        "proof_scope",
+        "boundary_proof",
+        "cross_law_proof",
+        "tests",
+        "adversarial_review"
+      ],
+      "revision": "508CO0000000224_20261031_508CO0000000340",
       "role": "FORMALIZE",
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
@@ -608,7 +608,7 @@
       "reason": "BLOCKED_BY_DEPENDENCY"
     }
   ],
-  "blocked_total": 194,
+  "blocked_total": 198,
   "legal_review_is_not_a_completion_gate": true,
   "legal_review_is_not_a_filter": true,
   "loop": [
@@ -635,14 +635,14 @@
       "stage": "INSPECT",
       "status_counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1431,
-        "NOT_STARTED": 395421
+        "FULLY_VERIFIED": 1432,
+        "NOT_STARTED": 395420
       }
     },
     {
-      "selectable": 395421,
+      "selectable": 395420,
       "selected": 12,
-      "skipped_dependency_or_blocker": 194,
+      "skipped_dependency_or_blocker": 198,
       "stage": "SELECT"
     },
     {
@@ -661,11 +661,11 @@
           "NORM|0c5bbb344cb4d605c413e96fc5521b0532958d99ae7cc3a70be1e4c45844fb23",
           "NORM|aede3e35dc7ff67cbf5e8a9d57e84f68f7023b360f7edf6265c0f2c08b36cd78",
           "NORM|2c362fdc76cfac6ece5677bdc7ac897e0c1ac58cf8785cd0a3ab21c7cce183bf",
-          "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0",
           "NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d",
           "NORM|b1fcb66c364f1c254becd34724574c57df6639895e68f044335021589552d4b0",
           "NORM|c5eaa95521d1c30970948f12d64e2d1fa30a46cc28bcab61dde374fc8d885b98",
-          "NORM|2290b2cbd01b84f844fb49373c3d12f99f54a714e9332e2cb132f733d7861429"
+          "NORM|2290b2cbd01b84f844fb49373c3d12f99f54a714e9332e2cb132f733d7861429",
+          "NORM|0dd88ecea6b4e19dd85dd8b605964940759b99003e3f1d6947889914d13d9987"
         ],
         "PROVE": [],
         "VERIFY": []
