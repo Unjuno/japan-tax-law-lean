@@ -6,7 +6,7 @@ it is backed by an independently reproducible artifact:
 
   source_location            exact source path + pinned blob hash + unit text found in the scoped article
   decomposition_audit        exact reconstruction + unique ids from the queue generator
-  source_correspondence      every numeric literal of the INDEPENDENT spec, converted to kanji, occurs in the scoped 原文, and every pinned needle occurs there too
+  source_correspondence      every numeric literal (including pure place-value products) of the INDEPENDENT spec, converted to kanji, occurs in the scoped 原文, and every pinned needle occurs there too
   independent_spec           a spec module defines its own `spec*` functions and does not reuse implementation definitions
   implementation             the implementation module is covered by the kernel build attestation
   kernel_proof               SHA-256 of the exact committed blob matches an attestation whose CI job succeeded (all required steps)
@@ -30,6 +30,7 @@ import json
 import re
 import sys
 from fractions import Fraction
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -163,7 +164,23 @@ def parse_statutory_rate(text: str) -> Fraction | None:
 
 def matched_spellings(lits: set[int], text: str) -> dict[str, list[str]]:
     """Record the spelling actually found for each literal (never claim more)."""
-    return {str(v): sorted(x for x in kanji_variants(v) if x in text) for v in sorted(lits)}
+    return {str(v): sorted(x for x in kanji_variants(v)
+                           if _literal_spelling_present(x, text)) for v in sorted(lits)}
+
+
+_NUMERAL_CHAR_CLASS = "〇零一二三四五六七八九十百千万億兆0-9０-９_"
+
+
+def _literal_spelling_present(spelling: str, text: str) -> bool:
+    """Match a whole substantive numeral, excluding citations and era dates."""
+    numerals = r"[〇零一二三四五六七八九十百千万億兆0-9０-９]+"
+    citation = re.compile(
+        rf"第{numerals}(?:条|項|号|款|編|章|節)(?:の{numerals}(?:条|項|号|款|編|章|節)?)?")
+    date = re.compile(rf"(?:昭和|平成|令和){numerals}年")
+    searchable = date.sub(" ", citation.sub(" ", text))
+    return bool(re.search(
+        rf"(?<![{_NUMERAL_CHAR_CLASS}]){re.escape(spelling)}(?![{_NUMERAL_CHAR_CLASS}])",
+        searchable))
 
 
 def source_literals_verified(lits: set[int], text: str) -> bool:
@@ -179,8 +196,10 @@ def source_literals_verified(lits: set[int], text: str) -> bool:
         if not pairs:
             return False
         used = {v for pair in pairs for v in pair}
-        return all(any(x in text for x in kanji_variants(v)) for v in (lits - used))
-    found = {v for v in lits if any(x in text for x in kanji_variants(v))}
+        return all(any(_literal_spelling_present(x, text) for x in kanji_variants(v))
+                   for v in (lits - used))
+    found = {v for v in lits if any(_literal_spelling_present(x, text)
+                                    for x in kanji_variants(v))}
     substantive = {v for v in lits if v not in (10, 100, 1000, 10000, 100000)}
     if not substantive <= found:
         return False
@@ -189,8 +208,72 @@ def source_literals_verified(lits: set[int], text: str) -> bool:
     return True  # empty literal set: pinned-needle anchor (checked by caller) is the source evidence
 
 
+def _kanji_decimal(token: str) -> Fraction | None:
+    """Parse a simple e-Gov decimal numeral such as 〇・〇〇〇八 exactly."""
+    if "・" not in token:
+        try:
+            return Fraction(_kanji_int(token), 1)
+        except ValueError:
+            return None
+    whole, fractional = token.split("・", 1)
+    if not fractional or any(ch not in _KANJI_VALUE for ch in fractional):
+        return None
+    try:
+        whole_value = _kanji_int(whole)
+    except ValueError:
+        return None
+    digits = 0
+    for ch in fractional:
+        digits = digits * 10 + _KANJI_VALUE[ch]
+    denominator = 10 ** len(fractional)
+    return Fraction(whole_value * denominator + digits, denominator)
+
+
+def scaled_percentage_bounds(text: str, scale_factor: int) -> tuple[int, int] | None:
+    """Convert one exact ``以上``/``以下`` percentage pair into scaled bounds.
+
+    The unit convention is explicit in a durable transcription pin. Percent
+    values are converted to mass fractions before applying the scale factor.
+    Conversion must be integral; rounding is never inferred.
+    """
+    if not isinstance(scale_factor, int) or scale_factor <= 0:
+        return None
+    numeral = r"[〇零一二三四五六七八九]+(?:・[〇零一二三四五六七八九]+)?"
+    matches = re.findall(rf"({numeral})パーセント(以上|以下)", text)
+    values: dict[str, int] = {}
+    for token, relation in matches:
+        if relation in values:
+            return None
+        percent = _kanji_decimal(token)
+        if percent is None:
+            return None
+        scaled = percent * Fraction(scale_factor, 100)
+        if scaled.denominator != 1:
+            return None
+        values[relation] = scaled.numerator
+    if set(values) != {"以上", "以下"} or values["以上"] > values["以下"]:
+        return None
+    return values["以上"], values["以下"]
+
+
+def strict_nat_interval_bounds(spec_text: str) -> tuple[int, int] | None:
+    """Derive inclusive endpoints from a simple independent Nat open interval."""
+    body = strip_comments(spec_text)
+    match = re.search(
+        r"\bdef\s+spec\w+\b[^\n]*?:\s*Prop\s*:=\s*"
+        r"(\d[\d_]*)\s*<\s*([A-Za-z]\w*)\s*∧\s*\2\s*<\s*(\d[\d_]*)",
+        body)
+    if not match:
+        return None
+    lower = int(match.group(1).replace("_", "")) + 1
+    upper = int(match.group(3).replace("_", "")) - 1
+    return (lower, upper) if lower <= upper else None
+
+
 def clause_correspondence(lits: set[int], text: str, needles: list[str],
-                          scoped: str = "") -> tuple[bool, str]:
+                          scoped: str = "", spec_text: str = "",
+                          source_scale_factor: int | None = None,
+                          expected_source_bounds: tuple[int, int] | None = None) -> tuple[bool, str]:
     """Clause-level source correspondence with two sound anchor patterns.
 
     1. Single-rule specs: every spec numeral (including the exact rate ratio)
@@ -201,6 +284,16 @@ def clause_correspondence(lits: set[int], text: str, needles: list[str],
        anchors are stronger than a single clause match, never weaker.
     """
     needle_hits = [n for n in (needles or []) if core.norm(n) and core.norm(n) in text]
+    if needle_hits and spec_text and source_scale_factor:
+        source_bounds = scaled_percentage_bounds(text, source_scale_factor)
+        spec_bounds = strict_nat_interval_bounds(spec_text)
+        if (source_bounds is not None and source_bounds == spec_bounds
+                and (expected_source_bounds is None
+                     or source_bounds == expected_source_bounds)):
+            return True, (
+                "pinned decimal percentages scaled exactly by %d: %s; "
+                "independent strict Nat bounds derive the same inclusive interval"
+                % (source_scale_factor, source_bounds))
     if lits:
         if source_literals_verified(lits, text):
             return True, "spec numerals / rate ratio in clause"
@@ -324,6 +417,20 @@ def spec_literals(spec_text: str) -> set[int]:
         v = int(m.group(0).replace("_", ""))
         if v > 1:  # 0/1 are structural, not statutory amounts
             out.add(v)
+    # Independent specs may rebuild statutory numerals from place values,
+    # e.g. `5 * 10 * 10 * 10 * 10 * 10` for 五十万. Preserve the raw factors
+    # above and also check the evaluated positive multiplication chain against
+    # the source. Match only a direct Nat/Money/Int spec definition whose RHS
+    # consists exclusively of integer factors and `*`; never eval Lean text.
+    product_re = re.compile(
+        r"^\s*def\s+spec\w+\s*:\s*(?:Nat|Money|Int)\s*:=\s*"
+        r"((?:\d[\d_]*\s*\*\s*)+\d[\d_]*)\s*$", re.M)
+    for match in product_re.finditer(body):
+        value = 1
+        for factor in re.findall(r"\d[\d_]*", match.group(1)):
+            value *= int(factor.replace("_", ""))
+        if value > 1:
+            out.add(value)
     return out
 
 
@@ -371,19 +478,30 @@ def independent_spec_ok(spec_text: str, impl_text: str) -> bool:
     return True
 
 
-def law_full_text(law_id: str) -> str:
-    """Normalised full text of the pinned snapshot for a law (needle anchoring)."""
+@lru_cache(maxsize=1)
+def _inventory_source_paths() -> dict[str, str]:
+    """Index raw snapshots once instead of reparsing the inventory per module."""
     inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
-    for law in inv.get("laws", []):
-        if law.get("law_id") != law_id:
-            continue
-        sf = (law.get("raw_snapshot") or {}).get("source_file", "")
-        p = REPO / sf if sf else None
-        if not p or not p.exists():
-            return ""
-        doc = json.loads(p.read_text(encoding="utf-8"))
-        return core.norm(core.flat(doc.get("law_full_text")))
-    return ""
+    return {str(law.get("law_id", "")):
+            str((law.get("raw_snapshot") or {}).get("source_file", ""))
+            for law in inv.get("laws", []) if law.get("law_id")}
+
+
+@lru_cache(maxsize=None)
+def _raw_law_snapshot(law_id: str) -> dict:
+    """Parse each immutable pinned raw snapshot at most once per process."""
+    rel = _inventory_source_paths().get(law_id, "")
+    path = REPO / rel if rel else None
+    if not path or not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=None)
+def law_full_text(law_id: str) -> str:
+    """Normalised full text of a pinned snapshot, cached once per law."""
+    doc = _raw_law_snapshot(law_id)
+    return core.norm(core.flat(doc.get("law_full_text"))) if doc else ""
 
 
 def scoped_article_text(law_id: str, article: str, needles=None) -> str:
@@ -395,45 +513,41 @@ def scoped_article_text(law_id: str, article: str, needles=None) -> str:
     supplementary provision cannot be mistaken for the main article of the
     same number (Directive §4: identify the exact clause, not just the number).
     """
-    inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
-    for law in inv.get("laws", []):
-        if law.get("law_id") != law_id:
-            continue
-        sf = (law.get("raw_snapshot") or {}).get("source_file", "")
-        p = REPO / sf if sf else None
-        if not p or not p.exists():
-            return ""
-        doc = json.loads(p.read_text(encoding="utf-8"))
-        root = doc.get("law_full_text")
+    return _scoped_article_text_cached(law_id, article, tuple(needles or ()))
 
-        matches: list[str] = []
 
-        def walk(n):
-            if isinstance(n, dict):
-                # Canonicalise both labels: transcription checks cite kanji
-                # titles (第六十六条) or 72_49_14 while e-Gov uses Arabic Num.
-                if n.get("tag") == "Article" and core.article_key(
-                        str((n.get("attr") or {}).get("Num", ""))) == core.article_key(article):
-                    matches.append(core.norm(core.flat(n)))
-                    return
-                for c in n.get("children", []) or []:
-                    walk(c)
-            elif isinstance(n, list):
-                for c in n:
-                    walk(c)
+@lru_cache(maxsize=None)
+def _scoped_article_text_cached(law_id: str, article: str,
+                                needles: tuple[str, ...]) -> str:
+    doc = _raw_law_snapshot(law_id)
+    root = doc.get("law_full_text") if doc else None
+    matches: list[str] = []
 
-        walk(root)
-        if needles:
-            # Longest needle first: a generic article label such as 第一条
-            # appears in many provisions and must not outrank the full clause.
-            ordered = sorted((core.norm(nd) for nd in needles if core.norm(nd)),
-                             key=len, reverse=True)
-            for nd in ordered:
-                for text in matches:
-                    if nd in text:
-                        return text
-        return matches[0] if matches else ""
-    return ""
+    def walk(n):
+        if isinstance(n, dict):
+            # Canonicalise both labels: transcription checks cite kanji
+            # titles (第六十六条) or 72_49_14 while e-Gov uses Arabic Num.
+            if n.get("tag") == "Article" and core.article_key(
+                    str((n.get("attr") or {}).get("Num", ""))) == core.article_key(article):
+                matches.append(core.norm(core.flat(n)))
+                return
+            for c in n.get("children", []) or []:
+                walk(c)
+        elif isinstance(n, list):
+            for c in n:
+                walk(c)
+
+    walk(root)
+    if needles:
+        # Longest needle first: a generic article label such as 第一条
+        # appears in many provisions and must not outrank the full clause.
+        ordered = sorted((core.norm(nd) for nd in needles if core.norm(nd)),
+                         key=len, reverse=True)
+        for nd in ordered:
+            for text in matches:
+                if nd in text:
+                    return text
+    return matches[0] if matches else ""
 
 
 def review_ok(base: str, review_text: str) -> bool:
@@ -537,6 +651,8 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
       threshold_below - an example exercises L-1 for a statutory literal L;
       threshold_at    - an example exercises exactly the statutory literal L;
       threshold_above - an example exercises L+1 for a statutory literal L.
+      bool_false / bool_true - the input domain is Bool, and that endpoint is
+                               exercised in a kernel-decided example.
 
     `literals` are the numeric literals transcribed from the independent spec
     (the statutory thresholds). The three threshold categories recognise the
@@ -555,13 +671,25 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
             lit_set.add(int(x))
         except (TypeError, ValueError):
             continue
-    for match in re.finditer(r"example\s*:\s*(.+?)\s*:=\s*by\s+(?:decide|rfl)", body):
+    for match in re.finditer(
+            r"example\s*:\s*(.+?)\s*:=\s*(?:by\s+(?:decide|rfl)|rfl)\b", body):
         expr = match.group(1)
-        if "=" not in expr:
-            continue
-        lhs, rhs = expr.split("=", 1)
+        # Both Bool equalities (`f 60 = true`) and propositions
+        # (`¬ f 59`, `f 60`) are kernel-decided boundary evidence. For a
+        # proposition, every numeral in the proposition is an input; there is
+        # no numeric result to use for the saturation category.
+        if "=" in expr:
+            lhs, rhs = expr.split("=", 1)
+            result = re.search(r"\b\d[\d_]*\b", rhs)
+        else:
+            lhs = expr
+            result = None
         inputs = [int(x.replace("_", "")) for x in re.findall(r"\b\d[\d_]*\b", lhs)]
-        result = re.search(r"\b\d[\d_]*\b", rhs)
+        bool_inputs = set(re.findall(r"\b(?:false|true)\b", lhs))
+        if "false" in bool_inputs:
+            cats.add("bool_false")
+        if "true" in bool_inputs:
+            cats.add("bool_true")
         if 0 in inputs:
             cats.add("zero")
         if any(1 <= x <= 13 for x in inputs):
@@ -580,6 +708,43 @@ def boundary_evidence_categories(tests_text: str, literals=None) -> set[str]:
     return cats
 
 
+def finite_enum_domain_coverage(impl_text: str, tests_text: str) -> str | None:
+    """Recognise exhaustive kernel-decided examples for a finite enum input.
+
+    Numeric thresholds are not meaningful for a finite vocabulary such as a
+    statutory category list. For a simple nullary Lean enum, require a Bool
+    classifier over that enum and one `rfl`/`decide` example for every declared
+    constructor. Returning a description makes the evidence explicit.
+    """
+    impl = strip_comments(impl_text)
+    tests = strip_comments(tests_text)
+    enum_pattern = re.compile(
+        r"^\s*inductive\s+(\w+)\s*:\s*Type\s*\n(.*?)(?=^\s*(?:deriving\b|end\b))",
+        re.M | re.S,
+    )
+    for match in enum_pattern.finditer(impl):
+        enum_name, body = match.groups()
+        constructor_lines = re.findall(r"^\s*\|\s*(.*?)\s*$", body, re.M)
+        # A parameterised constructor makes the domain infinite even when
+        # other constructors are nullary, so do not silently omit that case.
+        if not constructor_lines or not all(
+                re.fullmatch(r"\w+", line) for line in constructor_lines):
+            continue
+        constructors = constructor_lines
+        functions = re.findall(
+            r"^\s*def\s+(\w+)\s*\(\w+\s*:\s*" + re.escape(enum_name) +
+            r"\)\s*:\s*Bool\b", impl, re.M)
+        for function in functions:
+            covered = set(re.findall(
+                r"example\s*:\s*" + re.escape(function) +
+                r"\s+\.(\w+)\s*=\s*true\s*:=\s*(?:by\s+(?:decide|rfl)|rfl)\b",
+                tests,
+            ))
+            if set(constructors) <= covered:
+                return f"{enum_name}: {len(constructors)} constructors all kernel-decided"
+    return None
+
+
 def checks_by_module():
     spec = importlib.util.spec_from_file_location("ve_audit", AUDIT)
     mod = importlib.util.module_from_spec(spec)
@@ -595,15 +760,27 @@ def checks_by_module():
             try:
                 rec = json.loads(pf.read_text(encoding="utf-8"))
                 entries.append((rec["name"], rec["law_id"], rec["kind"],
-                                rec.get("art"), rec["needles"], rec.get("normative_id", "")))
+                                rec.get("art", rec.get("article")),
+                                rec.get("needles", [rec.get("source_text", "")]),
+                                rec.get("normative_id", ""),
+                                rec.get("source_scale_factor"),
+                                rec.get("source_scaled_bounds")))
             except (ValueError, KeyError):
                 continue
     for name, law_id, kind, art, needles, *rest in list(mod.checks()) + entries:
         normative_id = str(rest[0]) if rest else ""
+        source_scale_factor = rest[1] if len(rest) > 1 else None
+        source_scaled_bounds = rest[2] if len(rest) > 2 else None
         m = re.search(r"(\w+)\.lean", name)
-        if not m:
-            continue
-        base = m.group(1)
+        if m:
+            base = m.group(1)
+        else:
+            # A durable transcription pin may name its Lean module directly
+            # without the `.lean` suffix. Accept that form only when the
+            # corresponding implementation file exists in the repository.
+            if not (REPO / "JapanTaxLaw" / f"{name}.lean").is_file():
+                continue
+            base = name
         if base.endswith("Spec") or base.endswith("Tests"):
             continue
         article = normalize_article(art) if art else article_from_name(name)
@@ -613,6 +790,10 @@ def checks_by_module():
                                      "needles": needles, "normative_id": ""})
         if normative_id and not info.get("normative_id"):
             info["normative_id"] = normative_id
+        if source_scale_factor is not None:
+            info["source_scale_factor"] = int(source_scale_factor)
+        if source_scaled_bounds is not None:
+            info["source_scaled_bounds"] = tuple(int(x) for x in source_scaled_bounds)
     return out
 
 
@@ -666,6 +847,11 @@ def build() -> dict:
         n_examples = len(re.findall(r"example\s*:", strip_comments(tests_text)))
         boundary_categories = boundary_evidence_categories(tests_text, lits)
         boundary_examples = len(boundary_categories)
+        finite_enum = finite_enum_domain_coverage(impl_text, tests_text)
+        # A Bool parameter has exactly two inhabitants. Exhausting both is a
+        # complete boundary check for this finite input domain, so it does not
+        # need three numeric categories or invented numeric encodings.
+        finite_bool_domain_covered = {"bool_false", "bool_true"} <= boundary_categories
         review = review_ok(base, review_text)
         independent = independent_spec_ok(spec_text, impl_text)
 
@@ -677,6 +863,7 @@ def build() -> dict:
             "independent_spec": independent,
             "kernel_decided_examples": n_examples,
             "boundary_examples_found": boundary_examples,
+            "finite_enum_domain_coverage": finite_enum,
             "adversarial_review": review,
             "scoped_article_chars": len(scoped),
         }
@@ -685,7 +872,9 @@ def build() -> dict:
         # legitimately have no statutory numeral. They are still verifiable via
         # the independently pinned needle anchor at CLAUSE level (below).
         if not (ok and needles_ok and independent and review
-                and n_examples >= 5 and boundary_examples >= 3):
+                and n_examples >= 5
+                and (boundary_examples >= 3 or finite_bool_domain_covered
+                     or finite_enum is not None)):
             continue
 
         for t in task_index.get((info["law_id"], info["article"]), ()):
@@ -698,7 +887,10 @@ def build() -> dict:
                 continue
             text = core.norm(t.get("text", ""))
             clause_ok, clause_basis = clause_correspondence(
-                lits, text, info.get("needles", []), scoped)
+                lits, text, info.get("needles", []), scoped,
+                spec_text=spec_text,
+                source_scale_factor=info.get("source_scale_factor"),
+                expected_source_bounds=info.get("source_scaled_bounds"))
             if not text or not clause_ok:
                 continue  # this clause is not expressed by the verified spec
             cov = t.get("coverage", {})
@@ -733,7 +925,11 @@ def build() -> dict:
                 "implementation": "JapanTaxLaw/%s.lean sha256=%s" % (base, h_impl),
                 "kernel_proof": "%s: commit %s, build/axiom job success, 3 module hashes re-verified" % (prov["workflow_run"], prov["commit"]),
                 "proof_scope": "basis=%s; constants %s used by kernel-checked impl + independent spec" % (clause_basis, sorted(lits)),
-                "boundary_proof": "attested Tests module contains %d kernel-decided examples covering boundary inputs" % n_examples,
+                "boundary_proof": (
+                    "attested Tests module exhaustively checks finite enum domain (%s) with %d kernel-decided examples"
+                    % (finite_enum, n_examples) if finite_enum else
+                    "attested Tests module contains %d kernel-decided examples covering boundary inputs"
+                    % n_examples),
                 "cross_law_proof": "unit dependencies=%s; enforced revision=%s resolved from INVENTORY" % (len(t.get("dependencies", [])), t.get("revision", "")),
                 "tests": "JapanTaxLaw/%sTests.lean sha256=%s (%d kernel-decided examples)" % (base, h_tests, n_examples),
                 "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

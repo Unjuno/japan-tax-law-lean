@@ -20,8 +20,10 @@ Variable contract (typed, unit recorded, domain Nat):
   `ro : Nat` = ロ 国際観光旅客等でない者の数 (人).
   `ha : Nat` = ハ 法第六条各号に掲げる者の数 (人).
   `ni : Nat` = ニ 他の法律による免税者の数 (人).
-  `taxablePassengers i ro ha ni = i - (ro + ha + ni)` — Nat saturating
-  subtraction (控除は零を下限とする). Unit: 人, domain Nat.
+  `taxablePassengers i ro ha ni = i - (ro + ha + ni)` as a signed integer
+  difference. A valid passenger count additionally requires
+  `ro + ha + ni ≤ i`; the source clause does not specify a zero-floor rule.
+  Unit: 人; the four source counts are caller-supplied naturals.
 
 Scope: ONLY the arithmetic definition of ホ. The identification of the four
 counts from source documents, the ヘ tax amount, and all other articles are
@@ -30,28 +32,48 @@ NOT MODELLED. No `sorry`, `admit`, `axiom` or finite enumeration.
 
 namespace JapanTaxLaw.TouristTaxTaxablePassengers
 
-/-- ホ: イ − (ロ + ハ + ニ)。Nat の飽和減算（下限 0）。 -/
-def taxablePassengers (i ro ha ni : Nat) : Nat :=
-  i - (ro + ha + ni)
+/-- ホの明示された差を符号付きで保持する。適法な旅客数とするには
+    控除数の合計が旅客総数以下であることを別途示す必要がある。 -/
+def taxablePassengers (i ro ha ni : Nat) : Int :=
+  (i : Int) - (ro : Int) - (ha : Int) - (ni : Int)
+
+/-- 入力数が整合する場合、差は非負で自然数の差と一致する。 -/
+theorem nonnegativeWhenCountsFit (i ro ha ni : Nat)
+    (h : ro + ha + ni ≤ i) :
+    0 ≤ taxablePassengers i ro ha ni := by
+  have hInt : (ro : Int) + (ha : Int) + (ni : Int) ≤ (i : Int) := by
+    exact_mod_cast h
+  unfold taxablePassengers
+  omega
 
 /-- 普遍的境界: 控除後の数は元の旅客数を超えない。 -/
 theorem neverExceedsTotal (i ro ha ni : Nat) :
-    taxablePassengers i ro ha ni <= i := by
+    taxablePassengers i ro ha ni <= (i : Int) := by
+  have hro : 0 ≤ (ro : Int) := Int.natCast_nonneg ro
+  have hha : 0 ≤ (ha : Int) := Int.natCast_nonneg ha
+  have hni : 0 ≤ (ni : Int) := Int.natCast_nonneg ni
   unfold taxablePassengers
   omega
 
 /-- 普遍的境界: 控除合計が全体を覆えば 0 になる（vacuous でない碰撞）。 -/
-theorem zeroWhenExemptionsCoverAll (i ro ha ni : Nat) :
-    i <= ro + ha + ni → taxablePassengers i ro ha ni = 0 := by
+theorem zeroWhenCountsExactlyCoverTotal (i ro ha ni : Nat) :
+    i = ro + ha + ni → taxablePassengers i ro ha ni = 0 := by
+  have hInt (h : i = ro + ha + ni) :
+      (i : Int) = (ro : Int) + (ha : Int) + (ni : Int) := by
+    exact_mod_cast h
   unfold taxablePassengers
   intro h
+  rw [hInt h]
   omega
 
 /-- 普遍的単調性: 免税者が増えても課税旅客数は増えない。 -/
 theorem monotoneInExemptions (i ro ha ni ni' : Nat) :
     ni <= ni' → taxablePassengers i ro ha ni' <= taxablePassengers i ro ha ni := by
+  have hInt (h : ni ≤ ni') : (ni : Int) ≤ (ni' : Int) := by
+    exact_mod_cast h
   unfold taxablePassengers
   intro h
+  have h' := hInt h
   omega
 
 end JapanTaxLaw.TouristTaxTaxablePassengers

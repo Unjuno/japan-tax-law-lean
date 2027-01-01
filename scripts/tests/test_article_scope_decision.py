@@ -7,12 +7,18 @@ These tests lock the corrected, independently testable decision function.
 from __future__ import annotations
 
 import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts" / "law_audit" / "phase_e"))
 import article_scope as scope  # noqa: E402
+
+CI_SCOPE_PATH = REPO / "scripts" / "ci" / "article_scope.py"
+CI_SCOPE_SPEC = importlib.util.spec_from_file_location("ci_article_scope", CI_SCOPE_PATH)
+ci_scope = importlib.util.module_from_spec(CI_SCOPE_SPEC)
+CI_SCOPE_SPEC.loader.exec_module(ci_scope)
 
 
 class ScopeDecisionTests(unittest.TestCase):
@@ -56,6 +62,9 @@ class ArticleTitleMapTests(unittest.TestCase):
                 {"tag": "Article", "attr": {"Num": "21_5"}, "children": [
                     {"tag": "ArticleTitle", "children": ["第二十一条の五"]}]}]}]}}
         self.assertEqual(scope.article_title_to_num(doc), {"第二十一条の五": "21_5"})
+
+    def test_ci_article_reference_regex_accepts_fullwidth_digits(self):
+        self.assertEqual(ci_scope.ARTICLE_RE.findall("第１２条及び第12条"), ["１２", "12"])
 
 
 if __name__ == "__main__":

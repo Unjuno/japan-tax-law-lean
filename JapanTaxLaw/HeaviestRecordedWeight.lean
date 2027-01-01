@@ -1,7 +1,7 @@
 import JapanTaxLaw.TaxFinance
 
 /-
-# HeaviestRecordedWeight — 登録免許税法施行規則 art.5(2)（記録重量が二以上ある場合）
+# HeaviestRecordedWeight — 自動車重量税法施行令 art.5(2)（記録重量が二以上ある場合）
 
 Pinned: law 346CO0000000275, revision 346CO0000000275_20230101_504CO0000000195,
 raw `data/raw/346CO0000000275_20230101_504CO0000000195.law.json`, Article 5 §2.

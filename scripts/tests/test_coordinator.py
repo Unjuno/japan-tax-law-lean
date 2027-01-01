@@ -43,13 +43,30 @@ class CoordinatorTests(unittest.TestCase):
         ev = {"source_location": "raw#LawBody/Article:12",
               "independent_spec": "FooSpec.lean", "implementation": "Foo.lean"}
         self.assertEqual(self.mod.role_for({}, ev), "PROVE")
-        ev.update({"kernel_proof": "CI success", "proof_scope": "constants",
+        ev.update({"kernel_proof": "https://github.com/org/repo/actions/runs/123", "proof_scope": "constants",
                    "tests": "kernel-decided"})
         self.assertEqual(self.mod.role_for({}, ev), "CHALLENGE")
         ev.update({"source_correspondence_audit": "scoped", "adversarial_review": "H/T/D/C/U",
                    "boundary_proof": "boundary", "cross_law_proof": "deps=0",
                    "decomposition_audit": "exact"})
         self.assertEqual(self.mod.role_for({}, ev), "VERIFY")
+
+    def test_local_kernel_build_does_not_skip_prove_stage(self):
+        ev = {"source_location": "raw#Article:5", "independent_spec": "Spec.lean",
+              "implementation": "Model.lean", "kernel_proof": "LOCAL VERIFICATION passed",
+              "proof_scope": "exact slice", "tests": "Lean tests passed"}
+        self.assertEqual(self.mod.role_for({}, ev), "PROVE")
+
+    def test_proved_scope_assignment_advances_from_recorded_axes(self):
+        ev = {k: "recorded" for k in (
+            "source_location", "decomposition_audit", "source_correspondence_audit",
+            "independent_spec", "implementation", "kernel_proof", "proof_scope",
+            "boundary_proof", "cross_law_proof", "tests", "adversarial_review")}
+        ev["kernel_proof"] = "https://github.com/org/repo/actions/runs/123"
+        unit = task("NORM|advanced", status="PROVED_SCOPE", evidence=ev)
+        result = self.mod.run_once([unit], 1)
+        self.assertEqual(result["assignments"][0]["role"], "VERIFY")
+        self.assertEqual(result["assignments"][0]["remaining_axes"], [])
 
     def test_claims_are_not_assigned_and_blocked_units_do_not_stop_others(self):
         tasks = [task("NORM|b"), task("NORM|c"), task("NORM|d")]

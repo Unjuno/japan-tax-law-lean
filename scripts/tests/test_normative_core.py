@@ -77,6 +77,27 @@ class DecompositionTests(unittest.TestCase):
         self.assertEqual(d["coverage"]["unresolved"], 1)
         self.assertTrue(any(u["kind"] == nc.UNRESOLVED for u in d["units"]))
 
+    def test_explicit_commencement_date_is_effect(self):
+        node = {"tag": "Article", "attr": {"Num": "第一条"}, "children": [
+            {"tag": "Paragraph", "attr": {"Num": "1"}, "children": [
+                {"tag": "ParagraphSentence", "attr": {}, "children": [
+                    {"tag": "Sentence", "attr": {"Num": "1"},
+                     "children": ["この省令は、昭和五十七年四月一日から施行する。"]}
+                ]}
+            ]}
+        ]}
+        d = nc.decompose_article(node, LAW, REV, "第一条", "", {})
+        unit = next(u for u in d["units"] if "施行する" in u["text"])
+        self.assertEqual(unit["kind"], "EFFECT")
+        self.assertEqual(unit["unhandled_conditions"], [])
+
+    def test_article_caption_is_structural(self):
+        node = {"tag": "Article", "attr": {"Num": "第一条"}, "children": [
+            {"tag": "ArticleCaption", "attr": {}, "children": ["（施行期日）"]}
+        ]}
+        d = nc.decompose_article(node, LAW, REV, "第一条", "", {})
+        self.assertEqual(d["units"][0]["kind"], "STRUCTURE")
+
     def test_gap_is_detected(self):
         d = nc.decompose_article(self.ARTICLE, LAW, REV, "第一条", "", {})
         units = d["units"][:-1]

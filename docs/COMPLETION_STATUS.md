@@ -7,26 +7,26 @@ obligations being complete. SKIP is never counted as PASS.
 
 ## Axis A — registered checks (last recorded gate run)
 
-- results file available: False
-- PASS: 0
-- FAIL: 0
+- results file available: True
+- PASS: 97
+- FAIL: 4
 - SKIP: 0
 - required gates SKIPped: 0
-- gate results commit: (none)
-- current HEAD commit: 12fa897e67350ade3216f1a4dac70c9abb0e3f98
+- gate results commit: cfaa14e0052d1819f8955b8659bd7fbe3ae0b0be
+- current HEAD commit: bce1e17a3b8e489d60ce5c965dc66f9d4f27e006
 - results bound to this commit: False
 - registered checks all green: False
 
 ## Axis B — all TECHNICAL obligations complete (human review excluded)
 
 - normative units: 396854
-- NOT_STARTED: 395427
+- NOT_STARTED: 395827
 - PARTIAL: 0
-- PROVED_SCOPE: 0
-- FULLY_VERIFIED: 1425
+- PROVED_SCOPE: 9
+- FULLY_VERIFIED: 1016
 - BLOCKED: 2
 - units with an open blocker: 2
-- units with unhandled conditions: 180150
+- units with unhandled conditions: 150531
 
 ## Axis C — independent human legal determination (separate, not a gate)
 
@@ -43,26 +43,26 @@ obligations being complete. SKIP is never counted as PASS.
 | all targets (generated normative units) | 396854 | 396854 |
 | acquired (pinned source file + SHA-256) | 396852 | 396854 |
 | decomposed (exact reconstruction + unique ids) | 396852 | 396854 |
-| partially formalized (spec / impl / tests evidence) | 1425 | 396854 |
-| kernel proved (CI-attested proof evidence) | 1425 | 396854 |
-| source-audited (原文 correspondence evidence) | 1425 | 396854 |
+| partially formalized (spec / impl / tests evidence) | 1025 | 396854 |
+| kernel proved (CI-attested proof evidence) | 1025 | 396854 |
+| source-audited (原文 correspondence evidence) | 1024 | 396854 |
 | human reviewed (legal-review axis recorded) | 0 | 396854 |
 
 ## Evidence axes recorded (separate denominators; units with a non-empty evidence reference)
 
 | axis | units |
 |---|---:|
-| adversarial_review | 1425 |
-| boundary_proof | 1425 |
-| cross_law_proof | 1425 |
-| decomposition_audit | 1425 |
-| implementation | 1425 |
-| independent_spec | 1425 |
-| kernel_proof | 1425 |
-| proof_scope | 1425 |
-| source_correspondence_audit | 1425 |
-| source_location | 1425 |
-| tests | 1425 |
+| adversarial_review | 1021 |
+| boundary_proof | 1025 |
+| cross_law_proof | 1021 |
+| decomposition_audit | 1025 |
+| implementation | 1025 |
+| independent_spec | 1025 |
+| kernel_proof | 1025 |
+| proof_scope | 1025 |
+| source_correspondence_audit | 1024 |
+| source_location | 1025 |
+| tests | 1025 |
 
 ## Verdict
 

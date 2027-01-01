@@ -50,6 +50,19 @@ Human legal review of the statutory interpretation remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
 
+### FixedAssetEvalEnforcementDateExact.lean
+
+- Normative unit: `NORM|326eed3a35ff272430758de7582b4c110b786b747f128ecd3a425dfaef5a67d9`
+- Raw source was **独立再抽出** from `data/raw/328M50000002091_20240425_506M60000008045.law.json` at the pinned supplementary provision path.
+- Exact text confirmed: 「この省令は、昭和五十七年四月一日から施行する。」; the raw SHA-256 matches the current inventory.
+- **H** — The targeted model date is falsifiable at the day before and the stated commencement day.
+- **T** — Direct JSON re-extraction yields the pinned sentence and path.
+- **D** — 昭和五十七年 converts to 1982; 判定 date is 1982-04-01.
+- **C** — Caption, later amendments, transitional applications, and calendar validation remain outside this exact sentence slice.
+- **U** — Valid calendar dates are caller-established; human legal review remains `LEGAL_REVIEW_PENDING`.
+
+Independent re-extraction and comparison completed. No human legal approval is claimed.
+
 ### NonpaymentSurcharge.lean
 
 - Module: `JapanTaxLaw/NonpaymentSurcharge.lean` (+ `Spec`, `Tests`)
@@ -89,3 +102,15 @@ documented scope boundary, not a rate error.
 conditions are outside this slice. Human legal review remains pending.
 
 Reviewed independently of the implementer; no legal conclusion is drawn.
+
+### FY1995BondRepaymentPlan.lean
+
+独立再抽出を行い、一次資料の該当箇所と規範単位を判定した。以上の照合は出典対応の機械的記録であり、法律家レビューではない。
+
+A reviewer independently re-extracted normative unit `NORM|84c3f772f5456d45c183a655f8f67d00127548877f0f12959491910048d85efa` from the pinned e-Gov raw snapshot for Law 408AC0000000002, revision 408AC0000000002_19960223_000000000000000. The source path is `LawBody[1]/MainProvision/MainProvision[2]/Article:3/Article#3/Paragraph#1/ParagraphSentence/Sentence`; the SHA-256 is `3ff89a7a62e99caa577bf83a447ae1836cdbbcfc778caf6686316921fef52a5f`. The model treats seeking the Article 1 resolution as an input condition and checks only whether the Article 3 submission duty is triggered. This is mechanical source correspondence, not human legal approval.
+
+### FY1995BondAmortizationEffort.lean
+
+独立再抽出を行い、一次資料の該当箇所と規範単位を判定した。以上の照合は出典対応の機械的記録であり、法律家レビューではない。
+
+A reviewer independently re-extracted normative unit `NORM|d448cdd4cfde55f3f6b9d473d9b4a0cf09e34e51ad0a774cfcfc6f45ac96c1ee` from the pinned e-Gov snapshot for Law 408AC0000000002, revision 408AC0000000002_19960223_000000000000000. It is Article 4 paragraph 1's sentence at `LawBody[1]/MainProvision/MainProvision[3]/Article:4/Article#4/Paragraph#1/ParagraphSentence/Sentence`, SHA-256 `3ff89a7a62e99caa577bf83a447ae1836cdbbcfc778caf6686316921fef52a5f`. The slice represents only which bonds carry the statutory endeavor duty, not actual performance or outcome. This is mechanical source correspondence, not human legal approval.

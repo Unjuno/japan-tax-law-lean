@@ -6,9 +6,9 @@ PRESENCE facts (needle / impl / spec / tests / clean / agree*) are NOT
 completion. Authoritative status comes from recorded evidence and scoped
 source positions. Human legal review is a separate axis and is pending.
 
-- articles with explicit pin: 333
-- presence-facts-only complete: 333
-- NOT_STARTED: 333
+- articles with explicit pin: 350
+- presence-facts-only complete: 347
+- NOT_STARTED: 350
 - PARTIAL: 0
 - PROVED_SCOPE: 0
 - FULLY_VERIFIED: 0
@@ -29,7 +29,10 @@ source positions. Human legal review is a separate axis and is pending.
 | `422CO0000000221` | 第二条 | SpecialWardReading | YES | YES | NO | NOT_STARTED |
 | `330CO0000000237` | 第三条 | BenefitTariffLowerRate | YES | YES | NO | NOT_STARTED |
 | `341CO0000000005` | 第十二条 | PetroleumGasRefundAmount | YES | YES | YES | NOT_STARTED |
+| `341CO0000000005` | 第十二条 | PetroleumGasPartialRefund | YES | YES | YES | NOT_STARTED |
+| `508M60000008066` | 第二条 | EarthquakeSpecialGrantFY8NetAmount | YES | YES | YES | NOT_STARTED |
 | `326M50000040055` | 第二十二条の三 | DoubtfulReceivableDeduction | YES | YES | YES | NOT_STARTED |
+| `346CO0000000275` | 第五条 | FifthWheelGrossWeight | YES | YES | YES | NOT_STARTED |
 | `346CO0000000275` | 第五条 | FifthWheelGrossWeight | YES | YES | YES | NOT_STARTED |
 | `342AC0000000035` | 第十七条 | ShipProvisionalRateReduction | YES | YES | NO | NOT_STARTED |
 | `414CO0000000116` | 第二条 | CustomsTerritoryCountryInclusion | YES | YES | NO | NOT_STARTED |
@@ -138,6 +141,8 @@ source positions. Human legal review is a separate axis and is pending.
 | `143AC0000000054` | 第十四条 | CustomsTariffArt14Item10ProvisoReading | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第十四条 | CustomsTariffArt14UnconditionalExemption | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第九条 | CustomsTariffArt9ShortTermCondition | YES | YES | NO | NOT_STARTED |
+| `143AC0000000054` | 第九条 | - | NO | YES | YES | NOT_STARTED |
+| `328M50000040011` | 第十条の三 | - | NO | YES | YES | NOT_STARTED |
 | `143AC0000000054` | 第八条の二 | CustomsTariffArt8_2NonApplicability | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第九条 | CustomsTariffArt9Delegation | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第八条の二 | CustomsTariffArt8_2Delegation | YES | YES | NO | NOT_STARTED |
@@ -149,6 +154,8 @@ source positions. Human legal review is a separate axis and is pending.
 | `143AC0000000054` | 第八条 | CustomsTariffArt8ReadingSubstitution | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第八条 | CustomsTariffArt8PresumedDumpingCap | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第二十一条 | CustomsTariffArt21Deeming | YES | YES | NO | NOT_STARTED |
+| `143AC0000000054` | 第一条 | CustomsTariffArt1SubjectMatter | YES | YES | NO | NOT_STARTED |
+| `329AC0000000194` | 第一条 | InheritanceTreatyPurposeAnchors | YES | YES | NO | NOT_STARTED |
 | `143AC0000000054` | 第三条 | CustomsTariffArt3TaxBase | YES | YES | NO | NOT_STARTED |
 | `325AC0000000226` | 第百五十四条 | LocalTaxArt154FreightTonSurcharge | YES | YES | NO | NOT_STARTED |
 | `325AC0000000073` | 第二十一条の七 | InheritanceGiftTaxRateBracket10M15M | YES | YES | NO | NOT_STARTED |
@@ -187,6 +194,14 @@ source positions. Human legal review is a separate axis and is pending.
 | `329CO0000000155` | 第一条の二 | CustomsDutiableValueThreshold | YES | YES | NO | NOT_STARTED |
 | `327AC0000000111` | 第十一条 | UsForcesDutyFreePenalty | YES | YES | NO | NOT_STARTED |
 | `340AC0000000157` | 第四条 | OilGasGrantArt4Rounding | YES | YES | NO | NOT_STARTED |
+| `337CO0000000227` | 第十七条 | DiscountBondRefundResidual | YES | YES | YES | NOT_STARTED |
+| `430M60000040039` | 第三条 | TouristTaxTaxablePassengers | YES | YES | YES | NOT_STARTED |
+| `429CO0000000324` | 第三条 | WeldedJointDocumentSubmission | YES | YES | YES | NOT_STARTED |
+| `508CO0000000224` | 第三条 | NickelImportDocumentSubmission | YES | YES | NO | NOT_STARTED |
+| `502AC0000000025` | 第六条の二 | CovidRenovationNetCostThreshold1M | YES | YES | NO | NOT_STARTED |
+| `505M60000008043` | 第二条 | EarthquakeSpecialGrantFY5Row49NetAmount | YES | YES | NO | NOT_STARTED |
+| `508M60000400060` | 第二条 | NickelNonColdRollingCertificateIssuance | YES | YES | NO | NOT_STARTED |
+| `428M60000048005` | 第三条 | ForeignResidentReciprocityTreatyExemptionCondition | YES | YES | NO | NOT_STARTED |
 | `325AC0000000226` | 第五百九十四条 | SpecialLandHoldingTaxRate | YES | YES | YES | NOT_STARTED |
 | `340AC0000000033` | 第八十四条の二 | SpecifiedRelativeSpecialDeduction | YES | YES | YES | NOT_STARTED |
 | `332CO0000000043` | 第四十二条の三 | RedevelopmentShareRatio | YES | YES | YES | NOT_STARTED |
@@ -226,6 +241,7 @@ source positions. Human legal review is a separate axis and is pending.
 | `326AC1000000237` | 第六十二条 | TaxAccountantFineCap300k | YES | YES | NO | NOT_STARTED |
 | `346AC0000000065` | 第十八条 | PenaltyCap50k | YES | YES | NO | NOT_STARTED |
 | `508CO0000000254` | 第一条 | NickelContentThreshold | YES | YES | NO | NOT_STARTED |
+| `508CO0000000254` | 第一条 | - | NO | YES | YES | NOT_STARTED |
 | `412CO0000000277` | 第七条 | QuorumOneThird | YES | YES | NO | NOT_STARTED |
 | `418M60000008099` | 第三条 | ReadingSubstitutionMunicipal | YES | YES | NO | NOT_STARTED |
 | `326CO0000000099` | 第三条 | SixMonthPeriodDeeming | YES | YES | NO | NOT_STARTED |
@@ -327,6 +343,7 @@ source positions. Human legal review is a separate axis and is pending.
 | `332CO0000000049` | 第三条 | SpecialTonSecurityEightTen | YES | YES | NO | NOT_STARTED |
 | `346CO0000000275` | 第五条 | HeaviestRecordedWeight | YES | YES | NO | NOT_STARTED |
 | `347M50000008026` | 第四条 | HouseholdCorrectionFloor07 | YES | YES | YES | NOT_STARTED |
+| `347M50000008026` | 第四条 | HouseholdCorrectionFloor07 | YES | YES | YES | NOT_STARTED |
 | `407M50000008016` | 第一条 | PeninsulaSpecialDepreciationCostFloor5M | YES | YES | NO | NOT_STARTED |
 | `349AC0000000079` | 第十二条 | PowerDevelopmentTaxPenalty | YES | YES | NO | NOT_STARTED |
 | `424CO0000000017` | 第三条 | ReconstructionCorpTaxMonthFloor | YES | YES | NO | NOT_STARTED |
@@ -348,5 +365,5 @@ source positions. Human legal review is a separate axis and is pending.
 | `143AC0000000054` | 第七条 | CustomsTariffArt7InvestigationStartDeadline | YES | YES | NO | NOT_STARTED |
 | `429CO0000000234` | 第四条 | HighPolyethyleneTerephthalateAntidumpingSeparateTariff | YES | YES | NO | NOT_STARTED |
 | `345CO0000000050` | 第二条 | NationalTaxAppealsBranchDeputyAppointmentDelegation | YES | YES | NO | NOT_STARTED |
-| `345M50000040017` | 第一条 | NationalTaxAppealsBranchDirectory | YES | YES | NO | NOT_STARTED |
+| `345M50000040017` | 第一条 | NationalTaxAppealsBranchDirectory | YES | YES | YES | NOT_STARTED |
 | `424AC0000000068` | 第七条 | ConsumptionTaxReformFairTransfer | YES | YES | NO | NOT_STARTED |

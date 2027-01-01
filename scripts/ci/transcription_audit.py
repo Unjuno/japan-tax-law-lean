@@ -145,11 +145,20 @@ def checks():
     yield ("石油ガス税法施行規則 art.12(3)一（領収不能金額＝重量×税率−他法控除額）↔ PetroleumGasRefundAmount.lean",
            "341CO0000000005", "article", "第十二条", ["販売代金の領収をすることができなくなつた課税石油ガスの重量（石油ガス税を免除されるものの重量を除く。次号において同じ。）につき"])
 
+    yield ("石油ガス税法施行令 art.12(3)二（未収販売代金割合×重量×税率）↔ PetroleumGasPartialRefund.lean",
+           "341CO0000000005", "article", "第十二条", ["販売代金のうちに占める当該領収をすることができなくなつた販売代金の割合を販売代金の領収をすることができなくなつた課税石油ガスの重量に乗じて得た重量につき、当該課税石油ガスを石油ガスの充てん場から移出した日において適用された石油ガス税の税率により計算した金額"])
+
+    # EarthquakeSpecialGrantFY8NetAmount — 令和8年度震災復興特別交付税省令 art.2
+    yield ("令和8年度震災復興特別交付税省令 art.2（過年度算入額控除・負数は零）↔ EarthquakeSpecialGrantFY8NetAmount.lean",
+           "508M60000008066", "article", "第二条", ["東日本大震災について、総務大臣が調査した次の表の上欄に掲げる項目ごとの数値に、それぞれ下欄に掲げる額を乗じて得た額の合算額から平成二十三年度分の特別交付税及び震災復興特別交付税並びに平成二十四年度分、平成二十五年度分、平成二十六年度分、平成二十七年度分、平成二十八年度分、平成二十九年度分、平成三十年度分、令和元年度分、令和二年度分、令和三年度分、令和四年度分、令和五年度分、令和六年度分及び令和七年度分の震災復興特別交付税の額の算定の基礎に算入された額を控除した額（当該額が負数となるときは、零とする。）"])
+
     # DoubtfulReceivableDeduction (restored registered check)
     yield ("DoubtfulReceivableDeduction ↔ DoubtfulReceivableDeduction.lean", "326M50000040055", "article", "第二十二条の三", ["取立不能のおそれのある債権については、事業年度の末日においてその時に取り立てることができないと見込まれる額を控除しなければならない。"])
 
     # FifthWheelGrossWeight (restored registered check)
     yield ("FifthWheelGrossWeight ↔ FifthWheelGrossWeight.lean", "346CO0000000275", "article", "第五条", ["その自動車検査証に記録される車両総重量から第五輪荷重を控除し牽けん引重量を加えた重量"])
+    # Exact queue subunit for the deduction term in the same arithmetic clause.
+    yield ("FifthWheelGrossWeight exact deduction unit ↔ FifthWheelGrossWeight.lean", "346CO0000000275", "article", "第五条", ["引自動車にあつてはその自動車検査証に記録される車両総重量から第五輪荷重を控除し"])
 
     # ShipProvisionalRateReduction (restored registered check)
     yield ("ShipProvisionalRateReduction ↔ ShipProvisionalRateReduction.lean", "342AC0000000035", "article", "第十七条", ["同号（二）の税率欄に掲げる割合から千分の四を控除した割合とする"])
@@ -1210,6 +1219,12 @@ def checks():
            "file", None,
            ["（欠減控除）第二条法第八条第一項の規定により揮発油の製造場から移出し、又は保税地域から引き取る揮発油の数量から控除する数量は、当該移出又は引取に係る揮発油の数量の百分の一・三五に相当する数量とする"])
 
+    # GasolineReturnNetQuantity — exact art.11(4)(3) document quantity slice
+    yield ("GasolineReturnNetQuantity.lean",
+           "332CO0000000057",
+           "file", None,
+           ["第一号の数量から前号の数量を控除した数量"])
+
     # AuctionDepositValuation — cycle-12
     yield ("AuctionDepositValuation.lean",
            "334CO0000000329",
@@ -1829,6 +1844,20 @@ def checks():
            "article", "第九条",
            ["\u904e\u53bb\u4e94\u5e74\u4ee5\u5185\u306b\u5f53\u8a72\u77ed\u671f\u306e\u63aa\u7f6e\u306b\u4fc2\u308b\u8ca8\u7269\u306b\u3064\u3044\u3066\u7dca\u6025\u63aa\u7f6e\u304c\u4e09\u56de\u4ee5\u4e0a\u3068\u3089\u308c\u3066\u3044\u306a\u3044\u5834\u5408"])
 
+    # Normative id NORM|c3f5d22aad5ef36addde222444b779649034e7378ed223b90f1f1ce23e523e8a.
+    # Article 9(8)(一); distinct from Article 9(4)(一)'s taxable-value-only cap.
+    yield ("CustomsTariffArt9Para8AdditionalDutyCap exact queue unit",
+           "143AC0000000054",
+           "article", "第九条",
+           ["当該貨物の課税価格とこれと同種又は類似の貨物の本邦における適正と推定される卸売価格",
+            "差額から別表の税率による関税の額を控除した額以下の関税を課すること"])
+
+    # Normative id NORM|ab14b30d5118739e78715eaf67f3e0efc869fbae7ef42ecbfccb14370e013833.
+    yield ("AlcoholAssociationResidualAssetsDisclosure exact queue unit",
+           "328M50000040011",
+           "article", "第十条の三",
+           ["残余財産の額（支払税額がある場合には、その税額及び当該税額を控除した後の財産の額）"])
+
     # CustomsTariffArt8_2NonApplicability.lean - NORM|3f6a79aa... (para2 non-applicability CONDITION, law 143AC0000000054)
     # Needle is in MainProvision Article 第八条の二 (Paragraph 2, ParagraphSentence);
     # find_article_text(...,"第八条の二") returns that article (len 4324) with needle -
@@ -1944,6 +1973,19 @@ def checks():
            "143AC0000000054",
            "article", "第二十一条",
            ["\u3053\u306e\u6cd5\u5f8b\u306e\u9069\u7528\u306b\u3064\u3044\u3066\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u672c\u90a6\u306e\u5730\u57df\u306f\u3001\u5f53\u5206\u306e\u9593\u3001\u5916\u56fd\u3068\u307f\u306a\u3059\u3002"])
+
+    # CustomsTariffArt1SubjectMatter exact queue unit NORM|434331d3b8b6d97e7b0c124830e8e4933e64ef118e5b641db55eee3c0b9d68d1
+    # Article 第一条(1), Sentence#1; subject-anchor vocabulary only.
+    yield ("customs tariff act art.1(1) subject matter anchors - CustomsTariffArt1SubjectMatter.lean",
+           "143AC0000000054",
+           "article", "第一条",
+           ["この法律は、関税の税率、関税を課する場合における課税標準及び関税の減免その他関税制度について定めるものとする。"])
+
+    # InheritanceTreatyPurposeAnchors exact queue unit NORM|462dc73c83a68ff54507e8997b323eb4e6a09534fa5904f992b155750f60343b (law 329AC0000000194 art.1(1))
+    yield ("inheritance treaty implementation purpose anchors - InheritanceTreatyPurposeAnchors.lean",
+           "329AC0000000194",
+           "article", "第一条",
+           ["この法律は、遺産、相続及び贈与に対する租税に関する二重課税の回避及び脱税の防止のための日本国とアメリカ合衆国との間の条約（以下「日米相続税条約」という。）を実施するため、相続税法（昭和二十五年法律第七十三号）の特例その他必要な事項を定めるものとする。"])
 
     # CustomsTariffArt3TaxBase.lean - NORM|88116e54... (tax-base price-or-quantity EFFECT, law 143AC0000000054)
     # Needle is in MainProvision Article 第三条 (Paragraph 1, ParagraphSentence);
@@ -2552,6 +2594,18 @@ def checks():
            "file", None,
            ["政令で指定する外国は、台湾とする", "外国の指定）第二条"])
 
+    # DiscountBondRefundResidual — foreign resident refund exact residual
+    yield ("外国居住者等所得相互免除法施行令 art.17(1)(1)（割引債還付額の期間対応残額）↔ DiscountBondRefundResidual.lean",
+           "337CO0000000227", "article", "第十七条", ["当該償還差益に対する源泉徴収による所得税の額に当該外国居住者等の当該割引債に係る所有期間割合を乗じて計算した金額から期間対応差益（当該割引債の償還差益に当該外国居住者等の当該割引債に係る所有期間割合を乗じて計算した金額をいう。）に百分の十の税率を乗じて計算した金額を控除した残額に相当する金額"])
+
+    # TouristTaxTaxablePassengers exact UNRESOLVED queue span (existing module)
+    yield ("国際観光旅客税法施行規則 art.3(2)ホ exact queue unit ↔ TouristTaxTaxablePassengers.lean",
+           "430M60000040039", "article", "第三条", ["イに掲げる数からロからニまでに掲げる数の合計数を控除した数"])
+
+    # WeldedJointDocumentSubmission — antidumping duty document requirement
+    yield ("炭素鋼製突合せ溶接式継手不当廉売関税政令 art.3(3)（輸入時書類提出義務）↔ WeldedJointDocumentSubmission.lean",
+           "429CO0000000324", "article", "第三条", ["大韓民国を原産地とする炭素鋼製突合せ溶接式継手又は保税工場若しくは総合保税地域において行われた大韓民国を原産地とする炭素鋼製突合せ溶接式継手を原料の一部とする製造による製品である外国貨物を輸入しようとする者は、当該炭素鋼製突合せ溶接式継手の生産者の作成した当該炭素鋼製突合せ溶接式継手の生産を証する書類その他税率の適用のために必要な書類を税関長に提出しなければならない。"])
+
     # ExcludedDutyFreeGoods — cycle-63
     yield ("ExcludedDutyFreeGoods.lean",
            "363M50000040053",
@@ -2629,6 +2683,17 @@ def checks():
            "328M50000002091",
            "file", None,
            ["この省令は、昭和五十七年四月一日から施行する", "昭和五十七年四月一日"])
+
+    # FixedAssetEvalEnforcementDate — NORM|326eed3a35ff272430758de7582b4c110b786b747f128ecd3a425dfaef5a67d9 exact supplementary sentence unit
+    yield ("FixedAssetEvalEnforcementDateExact exact queue unit",
+           "328M50000002091", "file", None,
+           ["この省令は、昭和五十七年四月一日から施行する。"])
+
+    # FixedAssetEvalSupplementaryCaption — NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe
+    # ArticleCaption is a distinct STRUCTURE unit; its nested location is bound by the source audit.
+    yield ("FixedAssetEvalSupplementaryCaption exact queue unit",
+           "328M50000002091", "law", None,
+           ["（施行期日）"])
 
     # PaymentCeiling — cycle-86
     yield ("PaymentCeiling.lean",
@@ -2749,6 +2814,31 @@ def checks():
            "428M60000048005",
            "file", None,
            ["第一条この省令は、平成三十年一月一日から施行する", "この省令は、平成三十年一月一日から施行する"])
+
+    # NickelImportDocumentSubmission exact queue unit — 508CO0000000224 art.3(2)
+    yield ("NickelImportDocumentSubmission exact queue unit ↔ NickelImportDocumentSubmission.lean",
+           "508CO0000000224", "article", "第三条",
+           ["特定国等を原産地とするニッケル系ステンレス冷延鋼帯及び冷延鋼板若しくは特定国等から本邦に輸出されたニッケル系ステンレス冷延鋼帯及び冷延鋼板又は保税工場若しくは総合保税地域において行われた特定国等を原産地とするニッケル系ステンレス冷延鋼帯及び冷延鋼板若しくは特定国等から本邦に輸出されたニッケル系ステンレス冷延鋼帯及び冷延鋼板を原料の一部とする製造による製品である外国貨物を輸入しようとする者は、当該ニッケル系ステンレス冷延鋼帯及び冷延鋼板の生産者の作成した当該ニッケル系ステンレス冷延鋼帯及び冷延鋼板の生産を証する書類その他税率の適用のために必要な書類を税関長に提出しなければならない。"])
+
+    # CovidRenovationNetCostThreshold1M exact queue unit — 502AC0000000025 art.6-2(9)
+    yield ("CovidRenovationNetCostThreshold1M exact queue unit ↔ CovidRenovationNetCostThreshold1M.lean",
+           "502AC0000000025", "article", "第六条の二",
+           ["第四項及び第七項に規定する特例増改築等とは、当該個人が所有している家屋につき行う増築、改築その他の政令で定める工事（当該工事と併せて行う当該家屋と一体となって効用を果たす設備の取替え又は取付けに係る工事を含む。）で当該工事に要した費用の額（当該工事の費用に関し補助金等（国又は地方公共団体から交付される補助金又は給付金その他これらに準ずるものをいう。以下この項において同じ。）の交付を受ける場合には、当該工事に要した費用の額から当該補助金等の額を控除した金額）が百万円を超えるものであることその他の政令で定める要件を満たすものをいう。"])
+
+    # EarthquakeSpecialGrantFY5Row49NetAmount exact queue unit — 505M60000008043 art.2
+    yield ("EarthquakeSpecialGrantFY5Row49NetAmount exact queue unit ↔ EarthquakeSpecialGrantFY5Row49NetAmount.lean",
+           "505M60000008043", "article", "第二条",
+           ["東日本大震災について、総務大臣が調査した次の表の上欄に掲げる項目ごとの数値に、それぞれ下欄に掲げる額を乗じて得た額の合算額から平成二十三年度分の特別交付税及び震災復興特別交付税並びに平成二十四年度分、平成二十五年度分、平成二十六年度分、平成二十七年度分、平成二十八年度分、平成二十九年度分、平成三十年度分、令和元年度分、令和二年度分、令和三年度分及び令和四年度分の震災復興特別交付税の額の算定の基礎に算入された額を控除した額（当該額が負数となるときは、零とする。）"])
+
+    # NickelNonColdRollingCertificateIssuance exact queue unit — 508M60000400060 art.2
+    yield ("NickelNonColdRollingCertificateIssuance exact queue unit ↔ NickelNonColdRollingCertificateIssuance.lean",
+           "508M60000400060", "article", "第二条",
+           ["経済産業大臣は、前条第一項の規定による証明書の交付の申請（以下この条において「交付申請」という。）があった場合において、当該交付申請に係るニッケル系ステンレス冷延鋼帯及び冷延鋼板が、その生産に際して特定国等において熱延鋼帯について冷間圧延をする工程を経て製造されていないと認めるときは、当該交付申請に係る申請書に、当該交付申請に係るニッケル系ステンレス冷延鋼帯及び冷延鋼板が、その生産に際して特定国等において熱延鋼帯について冷間圧延をする工程を経て製造されていないことを証明する旨を記入し、これを証明書として当該交付申請をした者に交付するものとする。"])
+
+    # Exact queue unit: foreign-resident treaty exemption condition alternatives.
+    yield ("ForeignResidentReciprocityTreatyExemptionCondition exact queue unit ↔ ForeignResidentReciprocityTreatyExemptionCondition.lean",
+           "428M60000048005", "article", "第三条",
+           ["その者が恒久的施設（租税条約に規定する恒久的施設のうち国内にあるものをいう。以下この項において同じ。）若しくは固定的施設（租税条約に規定する固定的施設のうち国内にあるものをいう。以下この条において同じ。）を有しないこと若しくはその者が有する恒久的施設若しくは固定的施設に帰せられないこと又は一定の金額を超えないことを要件とする租税の免除を定める租税条約"])
 
     # ManganeseDioxideAntiDumpingDutyEnforcementDate — cycle-147
     yield ("ManganeseDioxideAntiDumpingDutyEnforcementDate.lean",
@@ -3690,6 +3780,15 @@ def checks():
            "508CO0000000254",
            "article", "第一条",
            ["ニッケルの含有量が全重量の十パーセントを超えるもの"])
+
+    # Normative id NORM|1be7d7e200882d1e5b33e396e9177c98d086cf3a5552f4abcb2515d32670cda5.
+    # Parent item ロ product branch; NickelContentThreshold covers sibling ロ(2) only.
+    yield ("HotDipGalvanizedSteelScopeException exact queue unit",
+           "508CO0000000254",
+           "article", "第一条",
+           ["法の別表第七二二五・九二号又は第七二二六・九九号に掲げる物品のうち溶融亜鉛めっきをしたもの",
+            "ほう素、マンガン又はチタンのいずれかの含有量が当該母材の全重量に対して",
+            "ほう素、マンガン及びチタン以外の元素の含有量が当該母材の全重量に対して"])
 
     # 関税等不服審査会令 art. 7 — QuorumOneThird.lean
     yield ("関税等不服審査会令 art. 7（委員の三分の一以上の出席で会議・議決）↔ QuorumOneThird.lean (1/3)",
@@ -4771,7 +4870,7 @@ def checks():
            "file", None,
            ["その修業期間を通ずる単位数をその修業期間の年数で除して計算した単位数が三十一単位以上であること。"])
 
-    # 特定取引契約資産額 一億円超 — TreatyAsset100M.lean
+    # 租税条約認定省令 art. 2(4) — TreatyMemberNoticeApplication.lean\n    yield (\"TreatyMemberNoticeApplication exact queue unit ↔ TreatyMemberNoticeApplication.lean\",\n           \"416M60000040025\", \"article\", \"第二条\",\n           ["相手国団体所得、第三国団体所得又は特定所得（以下この項において「相手国団体所得等」という。）の支払を受ける第二項第三号ハに規定する相手国団体、同項第四号ハに規定する第三国団体又は同項第五号ハに規定する相手国団体（以下この項において「相手国団体等」という。）の構成員（以下この項において「相手国団体等構成員」という。）がその支払を受ける当該相手国団体所得等に係る相手国団体等の他の全ての構成員から、当該他の全ての構成員が支払を受ける当該相手国団体等に係る相手国団体所得等につき当該他の全ての構成員が提出する第一項に規定する申請書（以下この項において「構成員認定申請書」という。）に記載すべき第二項第三号から第五号までに規定する事項の通知を受けた場合には、当該相手国団体等構成員は、その支払を受ける当該相手国団体所得等につき当該相手国団体等構成員に係る同項第三号から第五号までに掲げる事項のほか、当該通知を受けた事項を併せて記載した構成員認定申請書を第一項の規定に基づき提出することができる。"])\n\n    # 特定取引契約資産額 一億円超 — TreatyAsset100M.lean
     yield ("租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律施行令 art. 6_6（特定取引契約資産額 一億円超）↔ TreatyAsset100M.lean (treatyAssetFloor100M 100000000)",
            "362CO0000000335",
            "file", None,
@@ -5013,6 +5112,11 @@ def checks():
     yield ("公布後六月以内の政令施行日（委任＋期間上限） ↔ DelegatedEnforcement6M.lean (delegated enforcement date, cap 6 months)",
            "410AC0000000025",
            "file", None,
+           ["この法律は、公布の日から起算して六月を超えない範囲内において政令で定める日（以下「施行日」という。）から施行する。"])
+
+    # 酒税の保全及び酒類業組合等に関する法律 supplementary art. 1(1)
+    yield ("酒税の保全及び酒類業組合等に関する法律 附則1条1項 exact queue unit",
+           "328AC0000000007", "file", None,
            ["この法律は、公布の日から起算して六月を超えない範囲内において政令で定める日（以下「施行日」という。）から施行する。"])
 
     # Restored dropped registry checks (concurrent reconcile).
@@ -5587,11 +5691,13 @@ def checks():
            "431M60000008040", "file", None,
            ["林野率が百分の八十五以上であるもの"])
 
-    yield ("登録免許税法施行規則 art.5(2)（記録重量二以上は最重のもの）↔ HeaviestRecordedWeight.lean",
+    yield ("自動車重量税法施行令 art.5(2)（記録重量二以上は最重のもの）↔ HeaviestRecordedWeight.lean",
            "346CO0000000275", "article", "第五条", ["当該自動車検査証に記録される車両総重量が二以上あるときは、そのうちの最も重いものとする"])
 
     yield ("航空機燃料譲与税法施行規則 art.4(8)（世帯数〇・七下限）↔ HouseholdCorrectionFloor07.lean",
            "347M50000008026", "article", "第四条", ["前年度の世帯数に〇・七を乗じて得た数に満たず、かつ、当該前年度の世帯数から当該補正世帯数を控除して得た数が千を超える場合には"])
+    yield ("HouseholdCorrectionFloor07 exact queue unit ↔ HouseholdCorrectionFloor07.lean",
+           "347M50000008026", "article", "第四条", ["前二項の規定により補正された世帯数（以下この項において「補正世帯数」という。）が、第六項からこの項までの規定により補正された前年度の世帯数に〇・七を乗じて得た数に満たず、かつ、当該前年度の世帯数から当該補正世帯数を控除して得た数が千を超える場合には、当該補正世帯数は、当該前年度の世帯数に〇・七を乗じて得た数とするものとする。"])
 
     # 所得税法施行令 art. 185 — InheritedAnnuityRatioAtMost50.lean (50%以下)
     yield ("所得税法施行令 art. 185（確定年金50%以下）↔ InheritedAnnuityRatioAtMost50.lean",
@@ -6194,11 +6300,21 @@ def checks():
     # CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation (関税暫定措置法 DELEGATION, law 335AC0000000036)
     yield ("customs temporary measures law art.7-7(11) application matters delegation - CustomsTemporaryMeasureArt7_7ApplicationMattersDelegation.lean", "335AC0000000036", "file", None, ["\u524d\u5404\u9805\u306b\u5b9a\u3081\u308b\u3082\u306e\u306e\u307b\u304b\u3001\u3053\u308c\u3089\u306e\u898f\u5b9a\u306e\u9069\u7528\u306b\u95a2\u3057\u5fc5\u8981\u306a\u4e8b\u9805\u306f\u3001\u653f\u4ee4\u3067\u5b9a\u3081\u308b\u3002"])
 
-    # ConsumptionTaxReformFairTransfer.lean — NORM|aede3e... art.7(1)(i)(v)
-    yield ("消費税法改正 art.7(1)(i)(v) - ConsumptionTaxReformFairTransfer.lean",
+    # ConsumptionTaxReformFairTransfer — exact art.7(1)(一)ホ queue unit
+    yield ("ConsumptionTaxReformFairTransfer exact queue unit ↔ ConsumptionTaxReformFairTransfer.lean",
            "424AC0000000068",
            "article", "第七条",
            ["消費税率が段階的に引き上げられることも踏まえ、消費税（地方消費税を含む。以下ホからトまで及びヌにおいて同じ。）の円滑かつ適正な転嫁に支障が生ずることのないよう、事業者の実態を十分に把握し、次に定める取組を含め、より徹底した対策を講ずる。"])
+
+    # FY1995BondRepaymentPlan.lean — exact conditional submission duty in art.3.
+    yield ("FY1995BondRepaymentPlan exact queue unit ↔ FY1995BondRepaymentPlan.lean",
+           "408AC0000000002", "file", None,
+           ["政府は、第一条の議決を経ようとするときは、同条の公債の償還の計画を国会に提出しなければならない。"])
+
+    # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
+    yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
+           "408AC0000000002", "file", None,
+           ["政府は、第一条の規定により発行した公債については、その速やかな減債に努めるものとする。"])
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
