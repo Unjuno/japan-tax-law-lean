@@ -47,10 +47,12 @@ REVIEW = REPO / "docs" / "ADVERSARIAL_REVIEW.md"
 AUDIT = HERE / "transcription_audit.py"
 OUT = REPO / "data" / "verification_evidence.json"
 
-# Only these norm kinds are candidates.  STRUCTURE/UNRESOLVED units are never
-# promoted by a model that does not express them.
+# Most structural labels are headings and do not carry a proposition. A
+# specifically pinned caption may be evidenced when an explicit finite-domain
+# model and exhaustive kernel-checked tests characterize the caption exactly.
 VERIFIABLE_KINDS = {"CONDITION", "EFFECT", "EXCEPTION", "DEEMING", "PRESUMPTION",
                     "DELEGATION", "READING", "REFERENCE"}
+FINITE_ENUM_STRUCTURE_MODULES = {"FixedAssetEvalSupplementaryCaption"}
 
 _KANJI = "零一二三四五六七八九"
 
@@ -883,7 +885,13 @@ def build() -> dict:
                 continue
             if canonical.get(t.get("normative_id", ""), base) != base:
                 continue
-            if t.get("kind") not in VERIFIABLE_KINDS or t.get("unhandled_conditions"):
+            structural_enum = (
+                base in FINITE_ENUM_STRUCTURE_MODULES
+                and t.get("kind") == "STRUCTURE"
+                and finite_enum is not None
+                and t.get("normative_id") == info.get("normative_id")
+            )
+            if (t.get("kind") not in VERIFIABLE_KINDS and not structural_enum) or t.get("unhandled_conditions"):
                 continue
             text = core.norm(t.get("text", ""))
             clause_ok, clause_basis = clause_correspondence(

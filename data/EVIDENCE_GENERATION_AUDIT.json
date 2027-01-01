@@ -4101,7 +4101,7 @@
       "finite_enum_domain_coverage": "Caption: 1 constructors all kernel-decided",
       "independent_spec": true,
       "kanji_literals": [],
-      "kernel_attested": false,
+      "kernel_attested": true,
       "kernel_decided_examples": 7,
       "needles_scoped": true,
       "scoped_article_chars": 32,
@@ -14179,6 +14179,20 @@
           "五十",
           "百"
         ]
+      },
+      "NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 7,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "FixedAssetEvalSupplementaryCaption",
+        "spec_kanji_in_原文": []
       },
       "NORM|14531442b1b2b23b0ae82c1632d032a0b65a8798e25bc27bd80c721aab95bb9b": {
         "checks": {
@@ -28660,6 +28674,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"100\": [\"百\"], \"50\": [\"五十\"]}; statutory rate = 1/2; needles scoped",
       "source_location": "data/raw/332CO0000000043_20261101_507CO0000000127.law.json#LawBody[3]/MainProvision/MainProvision[2]/Article:39_17/Article#39_17/Paragraph#9/Item#1/ItemSentence/Sentence#1 sha256=d0ad21a838fd3d2a3b107a001b91a31ee00c267dc776bcd608b0ef018cf5494d (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/ForeignBankShareOver50Tests.lean sha256=8db75349c7843b6873c76c3448366da811d73a462162316902f184b7628e7905 (5 kernel-decided examples)"
+    },
+    "NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module exhaustively checks finite enum domain (Caption: 1 constructors all kernel-decided) with 7 kernel-decided examples",
+      "cross_law_proof": "unit dependencies=0; enforced revision=328M50000002091_20240425_506M60000008045 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/FixedAssetEvalSupplementaryCaption.lean sha256=c59f9a076375e0dfa0e910c2929554cce5f65a39cdd32b27af6231a442ece3a6",
+      "independent_spec": "JapanTaxLaw/FixedAssetEvalSupplementaryCaptionSpec.lean sha256=56cc326415b02a8a096858aa6682372e618cfd2a24be68ae9ef0ce308d5c0944 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53187885324: commit 0a6898c1ddd0c34efad45fe9ed787bbe9e038843, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['（施行期日）']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['（施行期日）']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/328M50000002091_20240425_506M60000008045.law.json#LawBody[18]/SupplProvision/SupplProvision[1]/Article:1/Article#1/ArticleCaption sha256=01477ef593202dc3de1eca0b9470bfb914fc9091da6e95bb0b41a3da9fe3cde5 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/FixedAssetEvalSupplementaryCaptionTests.lean sha256=df4473d9ab68bbb3b91394d31274d5b91442644927539d4b625b4e7fb0d177b4 (7 kernel-decided examples)"
     },
     "NORM|14531442b1b2b23b0ae82c1632d032a0b65a8798e25bc27bd80c721aab95bb9b": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

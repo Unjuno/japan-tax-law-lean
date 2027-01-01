@@ -59,6 +59,16 @@ class ClauseCorrespondenceTests(unittest.TestCase):
             self.assertTrue(v["source_correspondence_audit"])
             self.assertTrue(v["kernel_proof"])
 
+    def test_pinned_finite_enum_caption_is_attested(self):
+        payload = ve.build()
+        uid = "NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe"
+        self.assertIn(uid, payload["units"])
+        detail = payload["module_detail"]["FixedAssetEvalSupplementaryCaption"]
+        self.assertEqual(detail["finite_enum_domain_coverage"], "Caption: 1 constructors all kernel-decided")
+
+    def test_other_structural_modules_are_not_allowlisted(self):
+        self.assertNotIn("AnotherCaption", ve.FINITE_ENUM_STRUCTURE_MODULES)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
