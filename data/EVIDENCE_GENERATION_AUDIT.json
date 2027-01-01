@@ -69,12 +69,12 @@
       "spec_literals": []
     },
     "AlcoholAssociationResidualAssetsDisclosure": {
-      "adversarial_review": false,
-      "boundary_examples_found": 1,
+      "adversarial_review": true,
+      "boundary_examples_found": 3,
       "independent_spec": true,
       "kanji_literals": [],
-      "kernel_attested": false,
-      "kernel_decided_examples": 3,
+      "kernel_attested": true,
+      "kernel_decided_examples": 5,
       "needles_scoped": true,
       "scoped_article_chars": 231,
       "spec_literals": []
@@ -22101,6 +22101,20 @@
           "百"
         ]
       },
+      "NORM|ab14b30d5118739e78715eaf67f3e0efc869fbae7ef42ecbfccb14370e013833": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 5,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "AlcoholAssociationResidualAssetsDisclosure",
+        "spec_kanji_in_原文": []
+      },
       "NORM|ab3209436d27ae69066623879f84fae83ad4821cc9c02b3ca7ef719442d5783d": {
         "checks": {
           "cross_law": true,
@@ -34846,6 +34860,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle in clause + all spec numerals in scoped article: ['百分の十九の税率']; verbatim spellings found in scoped 原文 = {\"100\": [\"百\"], \"1000\": [], \"19\": [\"十九\"], \"232\": [], \"8000000\": []}; statutory rate = 19/100; needles scoped",
       "source_location": "data/raw/340AC0000000034_20261001_508AC0000000012.law.json#LawBody[3]/MainProvision/MainProvision[1]/Article:66/Article#66/Paragraph#3/ParagraphSentence/Sentence#1 sha256=3b743c0fb772a2482ed143cbe2611e3b82e929868767514a3e1db16f5c2ef342 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/CorporateTaxRateTests.lean sha256=224f0d3d1c75b98ac6582b458ffb61ad27f1bd0a8d0b2fcc706215733f98c054 (19 kernel-decided examples)"
+    },
+    "NORM|ab14b30d5118739e78715eaf67f3e0efc869fbae7ef42ecbfccb14370e013833": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 5 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=328M50000040011_20260901_506M60000040032 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/AlcoholAssociationResidualAssetsDisclosure.lean sha256=90b8ef25d9a0ef339a4f6f1b7d48a0cf096375412de255cc7df007b6c15db4f0",
+      "independent_spec": "JapanTaxLaw/AlcoholAssociationResidualAssetsDisclosureSpec.lean sha256=5450f42a93ec707825aeab01d92440686af855c9b92ab0de38166ff33fc5e1bc (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53126659662: commit 56b4d2b4cd20405453261ed6c4c209572aaf3d2b, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['残余財産の額（支払税額がある場合には、その税額及']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['残余財産の額（支払税額がある場合には、その税額及']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/328M50000040011_20260901_506M60000040032.law.json#LawBody[2]/MainProvision/MainProvision[23]/Article:10_3/Article#10_3/Paragraph#1/Item#3/ItemSentence/Sentence#1 sha256=d93f1c0211998c35e8acbc78620fe736df6b53d3b289ac1ee903a9b8b4543e3b (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/AlcoholAssociationResidualAssetsDisclosureTests.lean sha256=0a8594b596da58ae4becfacf7ce530ddfcb6ecf81101641f43fc16a7032ad892 (5 kernel-decided examples)"
     },
     "NORM|ab3209436d27ae69066623879f84fae83ad4821cc9c02b3ca7ef719442d5783d": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",

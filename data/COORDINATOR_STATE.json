@@ -278,7 +278,7 @@
       "unhandled_conditions": []
     },
     {
-      "article": "10_3",
+      "article": "24",
       "checklist": [
         "write an independent spec FIRST (own spec* definitions, no implementation ids)",
         "implement the pinned clause as a separate Lean module",
@@ -286,11 +286,30 @@
         "do NOT mark legal review: it stays LEGAL_REVIEW_PENDING"
       ],
       "claim_owner": "",
-      "dependencies": [],
-      "enforcement_date": "2026-09-01",
-      "law_id": "328M50000040011",
+      "dependencies": [
+        {
+          "article": "第百十三条",
+          "enforcement_version": "2024-01-01",
+          "law_id": "329AC0000000036",
+          "law_name": "国税収納金整理資金に関する法律",
+          "resolution": "resolved_by_name",
+          "sufficient": true,
+          "type": "law_article"
+        },
+        {
+          "article": "第十七条",
+          "enforcement_version": "2024-01-01",
+          "law_id": "329AC0000000036",
+          "law_name": "国税収納金整理資金に関する法律",
+          "resolution": "resolved_by_name",
+          "sufficient": true,
+          "type": "law_article"
+        }
+      ],
+      "enforcement_date": "2024-01-01",
+      "law_id": "329AC0000000036",
       "legal_review": "LEGAL_REVIEW_PENDING",
-      "normative_id": "NORM|ab14b30d5118739e78715eaf67f3e0efc869fbae7ef42ecbfccb14370e013833",
+      "normative_id": "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845",
       "remaining_axes": [
         "source_location",
         "decomposition_audit",
@@ -304,7 +323,7 @@
         "tests",
         "adversarial_review"
       ],
-      "revision": "328M50000040011_20260901_506M60000040032",
+      "revision": "329AC0000000036_20240101_431AC0000000003",
       "role": "FORMALIZE",
       "scope": "FULL_ARTICLE",
       "status": "NOT_STARTED",
@@ -540,13 +559,13 @@
       "stage": "INSPECT",
       "status_counts": {
         "BLOCKED": 2,
-        "FULLY_VERIFIED": 1014,
-        "NOT_STARTED": 395828,
+        "FULLY_VERIFIED": 1015,
+        "NOT_STARTED": 395827,
         "PROVED_SCOPE": 10
       }
     },
     {
-      "selectable": 395838,
+      "selectable": 395837,
       "selected": 12,
       "skipped_dependency_or_blocker": 223,
       "stage": "SELECT"
@@ -569,7 +588,7 @@
         "FORMALIZE": [
           "NORM|14210336e28b1434c0c5addbaca9f0a4d9735342fe10be09011167f8b00cdcfe",
           "NORM|11b384f61140b1ae67fc7d53b04726c88d4ccd9f3c9098be84e48132472acdc4",
-          "NORM|ab14b30d5118739e78715eaf67f3e0efc869fbae7ef42ecbfccb14370e013833"
+          "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845"
         ],
         "PROVE": [],
         "VERIFY": [
