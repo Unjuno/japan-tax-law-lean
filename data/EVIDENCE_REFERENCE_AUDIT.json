@@ -1,6 +1,6 @@
 {
   "all_complete_claimable": true,
-  "checks": 5052,
+  "checks": 5057,
   "findings": [
     {
       "C": "a generic/template string may describe a different unit",
@@ -386,6 +386,61 @@
       "detail": "run=45463588568 attested_run=45463588568 conclusion=success job=True",
       "reference": "https://api.github.com/repos/Unjuno/japan-tax-law-lean/actions/runs/45463588568: commit 8816a8d163a7f4011c5889f76bc062a1",
       "unit_id": "NORM|01c49327a44667275d6cf3373471777c91050b40b15f09d07c8f19fb81a866a8"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "adversarial_review",
+      "detail": "non-batch reference",
+      "reference": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "unit_id": "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "implementation",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/NationalTaxFundsLawSupplementaryArt24PreservedActs.lean",
+      "unit_id": "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "independent_spec",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/NationalTaxFundsLawSupplementaryArt24PreservedActsSpec.lean",
+      "unit_id": "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "tests",
+      "detail": "sha256 match",
+      "reference": "JapanTaxLaw/NationalTaxFundsLawSupplementaryArt24PreservedActsTests.lean",
+      "unit_id": "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845"
+    },
+    {
+      "C": "a generic/template string may describe a different unit",
+      "D": "PASS",
+      "H": "the cited reference does not actually support this axis",
+      "T": "resolve the reference against the named artifact",
+      "U": "resolution checks artifact identity only, not legal correctness",
+      "axis": "kernel_proof",
+      "detail": "run=53231813307 attested_run=53231813307 conclusion=success job=True",
+      "reference": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53231813307: commit 268b5349776de99a8ba72567410e29532497d8d5, ",
+      "unit_id": "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845"
     },
     {
       "C": "a generic/template string may describe a different unit",
@@ -55575,9 +55630,9 @@
       "unit_id": "NORM|fff89ad304c83b401e45afc8fa865f356060ed7292f4a5afd6848aa8d0a0431e"
     }
   ],
-  "resolved": 5052,
+  "resolved": 5057,
   "schema": "evidence-reference-audit/v1",
   "tool": "scripts/ci/audit_evidence_references.py",
-  "units_checked": 1031,
+  "units_checked": 1032,
   "unresolved": 0
 }

@@ -8385,6 +8385,18 @@
         99999999
       ]
     },
+    "NationalTaxFundsLawSupplementaryArt24PreservedActs": {
+      "adversarial_review": true,
+      "boundary_examples_found": 2,
+      "finite_enum_domain_coverage": null,
+      "independent_spec": true,
+      "kanji_literals": [],
+      "kernel_attested": true,
+      "kernel_decided_examples": 7,
+      "needles_scoped": true,
+      "scoped_article_chars": 138,
+      "spec_literals": []
+    },
     "NationalTaxFundsYearEndResidual": {
       "adversarial_review": true,
       "boundary_examples_found": 3,
@@ -12927,6 +12939,20 @@
         "spec_kanji_in_原文": [
           "七"
         ]
+      },
+      "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 7,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "NationalTaxFundsLawSupplementaryArt24PreservedActs",
+        "spec_kanji_in_原文": []
       },
       "NORM|02ab521337cec67919553bb73761a7271f0394ebc358968d111d7ce2f4df55e7": {
         "checks": {
@@ -27699,6 +27725,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"7\": [\"七\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/337CO0000000135_20260401_507CO0000000126.law.json#LawBody[3]/MainProvision/MainProvision[10]/Article:50/Article#50/Paragraph#1/Item#6/ItemSentence/Sentence#1 sha256=d43732150ecbf2b0e12426c5a3b0289921be919480ddda742a9650cbd13986af (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/PermitValidity7DaysTests.lean sha256=dbee354e79ac42816d169c22617953524e2908cd37db2b8f319be2f1cce3f6ae (13 kernel-decided examples)"
+    },
+    "NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 7 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=2; enforced revision=329AC0000000036_20240101_431AC0000000003 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/NationalTaxFundsLawSupplementaryArt24PreservedActs.lean sha256=632d584f1cc815c57c0c8eaaf5f7e7d377c9fc9e9e26030a9898894955108311",
+      "independent_spec": "JapanTaxLaw/NationalTaxFundsLawSupplementaryArt24PreservedActsSpec.lean sha256=c61db4c92231d64981474a2c629d97c7161e586f0ff6eb4116b6759c876a1f7b (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53231813307: commit 268b5349776de99a8ba72567410e29532497d8d5, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['第百十三条の規定による改正前の国税収納金整理資金']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['第百十三条の規定による改正前の国税収納金整理資金']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/329AC0000000036_20240101_431AC0000000003.law.json#LawBody[18]/SupplProvision/SupplProvision[2]/Article:24/Article#24/Paragraph#1/ParagraphSentence/Sentence#1 sha256=6e67e7d7ade6549857ea962bbef7348ac54c891cc17e20b37cb01c4a31d9dd7a (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/NationalTaxFundsLawSupplementaryArt24PreservedActsTests.lean sha256=0e885b54feefac79e341fc3a054b0783872f72ffc13c7995df0de29eda72ab2b (7 kernel-decided examples)"
     },
     "NORM|02ab521337cec67919553bb73761a7271f0394ebc358968d111d7ce2f4df55e7": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
