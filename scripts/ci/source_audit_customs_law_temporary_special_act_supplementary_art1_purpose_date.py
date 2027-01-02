@@ -102,6 +102,7 @@ def audit():
         ("spec uses an independent pattern match and leaves caller facts external",
          "def specAssignedCommencementDate" in spec
          and "match isEnumerated with" in spec
+         and LAW in spec and REV in spec and TEXT in spec
          and "clauseAssignedCommencementDate" not in spec),
         ("tests cover both membership branches and correspondence",
          all(x in tests for x in ("implementation_agrees_with_spec",

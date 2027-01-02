@@ -6,7 +6,7 @@ verdict: **PASS** (0 MUST failures)
 
 - tools present: 4/4
 - evidence file: /workspace/japan-tax-law-lean/data/verification_evidence.json
-- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1022, "NOT_STARTED": 437, "PROVED_SCOPE": 8}
+- durable state counts: {"BLOCKED": 2, "FULLY_VERIFIED": 1024, "NOT_STARTED": 437, "PROVED_SCOPE": 8}
 
 | rule | must | H | T | D | C | U |
 |---|---|---|---|---|---|---|
