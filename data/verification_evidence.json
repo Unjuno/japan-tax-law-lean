@@ -6783,6 +6783,19 @@
       "source_location": "data/raw/431AC0000000003_20260401_508AC0000000002.law.json#LawBody[2]/MainProvision/MainProvision[1]/Article:23/Article#23/Paragraph#3/ParagraphSentence/Sentence#1 sha256=b854d3c0e79d4141f03d053f2bedce95934c26f32a8508324a742dc384edfcf4 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/AviationFuelTaxFineRangeTests.lean sha256=f7a73dddbaa7d1ea04ed9d67475dc76747afae747e8aab3a030c98fa84fd7fc2 (8 kernel-decided examples)"
     },
+    "NORM|7942c08d62c556f192f744b38307495b496fd52e26576d0012482fbf358c16f3": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains a universally quantified kernel agreement (implementation_agrees_with_spec: universally proves orderCommencementDate x = specOrderCommencementDate x for every input) and 5 kernel-decided examples",
+      "cross_law_proof": "unit dependencies=0; enforced revision=330CO0000000151_20241001_506CO0000000148 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/LocalVolatileOilTaxOrderSupplementaryArt1EffectiveDate.lean sha256=a25e8f6b442be7d45e59c495bfd284a42168843152b28192c0dc3d82288a16e6",
+      "independent_spec": "JapanTaxLaw/LocalVolatileOilTaxOrderSupplementaryArt1EffectiveDateSpec.lean sha256=6de42c8d0fbb43d8c413f9fb928063f3e29d348cc8fc498cd346baf8da5ffe64 (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53258063023: commit b77b65466c1730ce577f1b65c586bfd4b59e62de, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['この政令は、国税通則法の施行等に伴う関係法令の整']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['この政令は、国税通則法の施行等に伴う関係法令の整']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/330CO0000000151_20241001_506CO0000000148.law.json#LawBody[7]/SupplProvision/SupplProvision[1]/Article:1/Article#1/Paragraph#1/ParagraphSentence/Sentence#1 sha256=049901e88a84c4cc8340ebaa5a3f4b2e834e22df8fd5ca69fbb53a26d2acaca0 (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/LocalVolatileOilTaxOrderSupplementaryArt1EffectiveDateTests.lean sha256=a8d2cf000c0779a161d8b747904bc9cc3a148196e27f47f0996b434d77be37cb (5 kernel-decided examples)"
+    },
     "NORM|7999c9a8d2f14fc8dc03e48fe1a43ef6c2d3641261bb2a6ac1a7d5a6e1995b84": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
       "boundary_proof": "attested Tests module contains 11 kernel-decided examples covering boundary inputs",
