@@ -6,6 +6,7 @@
     "NORM|0b71447dd03ccf59012ce514e36d8e478db1f00a08cec142129933a898bc041c": "CustomsLawTemporarySpecialActSupplementaryArt1PurposeDate",
     "NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d": "TouristTaxTaxablePassengers",
     "NORM|35a13101d938c5a9c05255d24d04e44109960098179da222845b9be835da34e7": "NationalTaxAppealsBranchDeputyJudge",
+    "NORM|7942c08d62c556f192f744b38307495b496fd52e26576d0012482fbf358c16f3": "LocalVolatileOilTaxOrderSupplementaryArt1EffectiveDate",
     "NORM|7e5f5d2a586ff79c2ee3e9c86d120d3180ba67a3d00fd8a4dba9ab376ba02b5a": "InterestSplitRate5Pct",
     "NORM|8fe27993461f995a934830d4e49a6b502b64fad51f60c92499888031170e7d8d": "DelegatedEnforcementWithinThreeMonths",
     "NORM|91349ec2d835e0fe4fdd63ea17f15c1ce9a98c22d91c36f03bea07410596f64e": "TaxSavingsPenaltyCap",
@@ -16,6 +17,7 @@
     "InterestSplitRate5Pct": "local tax art.71_6(1) prescribes an exact 5/100 rate with no rounding rule; this model keeps numerator and denominator separate and imports no floor/ceiling. LocalInterestTaxRate5 applies Nat division (floor), which imports an unstated rounding rule, so it must not produce evidence for this unit.",
     "NORM|11e022c2618e1d4b13096ce2868694db3056fd99b0dfdfda59ba45f9a561d9d0": "WeldedJointDocumentSubmission is the canonical logical model for the art.3(3) covered-import document duty; rate-selection modules do not model this submission obligation.",
     "NORM|34bd66166b34b6d6ba97e710713076e6b7243403e825e0b225aea557350ea37d": "TouristTaxTaxablePassengers is the single canonical arithmetic model for 国際観光旅客税法施行規則 art.3(2)ホ. The exact queue subitem pin and source audit bind this ID to the model's passenger-count subtraction; do not count another module for the same calculation.",
+    "NORM|7942c08d62c556f192f744b38307495b496fd52e26576d0012482fbf358c16f3": "LocalVolatileOilTaxOrderSupplementaryArt1EffectiveDate is the sole model for this exact historical Supplementary Article 1(1) commencement condition; it preserves the referenced Act date as an external input and claims no date calculation.",
     "NORM|91349ec2d835e0fe4fdd63ea17f15c1ce9a98c22d91c36f03bea07410596f64e": "TaxSavingsPenaltyCap is canonical for 納税貯蓄組合法 art.14(1): its independent spec owns a separate 100,000 yen literal, the model has kernel-checked agreement, and its exact clause is covered by the registered source check and module-specific adversarial review. TaxSavingsPenaltyCeiling is a duplicate representation and may not emit evidence for the same normative unit."
   },
   "schema": "model_disambiguation/v1",

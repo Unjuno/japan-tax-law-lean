@@ -6335,6 +6335,12 @@ def checks():
            "329AC0000000112", "law", None,
            ["ただし、次に掲げる改正規定は、関税法等の一部を改正する法律（昭和四十一年法律第三十六号）附則第一項に規定する政令で定める日（以下「指定日」という。）から施行する。"])
 
+    # NORM|7942c08d62c556f192f744b38307495b496fd52e26576d0012482fbf358c16f3:
+    # Historical supplementary Article 1(1), commencement follows the named Adjustment Act.
+    yield ("LocalVolatileOilTaxOrderSupplementaryArt1EffectiveDate exact queue unit",
+           "330CO0000000151", "law", None,
+           ["この政令は、国税通則法の施行等に伴う関係法令の整備等に関する法律（以下「整備法」という。）の施行の日から施行する。"])
+
     # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
     yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
            "408AC0000000002", "file", None,

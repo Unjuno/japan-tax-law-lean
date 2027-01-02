@@ -750,6 +750,30 @@ def finite_enum_domain_coverage(impl_text: str, tests_text: str) -> str | None:
     return None
 
 
+def universal_agreement_coverage(impl_text: str, spec_text: str,
+                                 tests_text: str) -> str | None:
+    """Recognise a kernel-proved pointwise agreement over an opaque input.
+
+    Infinite domains such as abstract effective-date tokens have no honest
+    numeric boundary categories. A theorem of the form ``impl x = spec x := by
+    rfl`` covers every value of its explicitly quantified argument. Require
+    both names to be actual top-level definitions on their respective sides;
+    the general independent-spec check separately rejects circular specs.
+    """
+    body = strip_comments(tests_text)
+    pat = re.compile(
+        r"^\s*theorem\s+(\w+)\s*\(\s*(\w+)\s*:\s*([\w.]+)\s*\)\s*:"
+        r"\s*(\w+)\s+\2\s*=\s*(\w+)\s+\2\s*:=\s*by\s+rfl\b",
+        re.M | re.S,
+    )
+    impl_names = impl_defs(impl_text)
+    spec_names = set(re.findall(r"^\s*def\s+(\w+)\b", strip_comments(spec_text), re.M))
+    for theorem, _arg, _ty, impl_name, spec_name in pat.findall(body):
+        if impl_name in impl_names and spec_name in spec_names:
+            return f"{theorem}: universally proves {impl_name} x = {spec_name} x for every input"
+    return None
+
+
 def checks_by_module():
     spec = importlib.util.spec_from_file_location("ve_audit", AUDIT)
     mod = importlib.util.module_from_spec(spec)
@@ -853,6 +877,7 @@ def build() -> dict:
         boundary_categories = boundary_evidence_categories(tests_text, lits)
         boundary_examples = len(boundary_categories)
         finite_enum = finite_enum_domain_coverage(impl_text, tests_text)
+        universal_agreement = universal_agreement_coverage(impl_text, spec_text, tests_text)
         # A Bool parameter has exactly two inhabitants. Exhausting both is a
         # complete boundary check for this finite input domain, so it does not
         # need three numeric categories or invented numeric encodings.
@@ -869,6 +894,7 @@ def build() -> dict:
             "kernel_decided_examples": n_examples,
             "boundary_examples_found": boundary_examples,
             "finite_enum_domain_coverage": finite_enum,
+            "universal_agreement_coverage": universal_agreement,
             "adversarial_review": review,
             "scoped_article_chars": len(scoped),
         }
@@ -879,7 +905,7 @@ def build() -> dict:
         if not (ok and needles_ok and independent and review
                 and n_examples >= 5
                 and (boundary_examples >= 3 or finite_bool_domain_covered
-                     or finite_enum is not None)):
+                     or finite_enum is not None or universal_agreement is not None)):
             continue
 
         for t in task_index.get((info["law_id"], info["article"]), ()):
@@ -939,6 +965,8 @@ def build() -> dict:
                 "boundary_proof": (
                     "attested Tests module exhaustively checks finite enum domain (%s) with %d kernel-decided examples"
                     % (finite_enum, n_examples) if finite_enum else
+                    "attested Tests module contains a universally quantified kernel agreement (%s) and %d kernel-decided examples"
+                    % (universal_agreement, n_examples) if universal_agreement else
                     "attested Tests module contains %d kernel-decided examples covering boundary inputs"
                     % n_examples),
                 "cross_law_proof": "unit dependencies=%s; enforced revision=%s resolved from INVENTORY" % (len(t.get("dependencies", [])), t.get("revision", "")),

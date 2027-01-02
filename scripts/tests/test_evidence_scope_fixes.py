@@ -33,6 +33,22 @@ class MultiBranchArticleTests(unittest.TestCase):
 
 
 class EvidenceReviewTests(unittest.TestCase):
+    def test_universal_agreement_covers_opaque_input_domain(self):
+        impl = "def orderCommencementDate (day : DateToken) : DateToken := day"
+        spec = "def specOrderCommencementDate (day : DateToken) : DateToken := match day with | x => x"
+        tests = ("theorem implementation_agrees_with_spec (day : DateToken) : "
+                 "orderCommencementDate day = specOrderCommencementDate day := by\n  rfl")
+        result = VE.universal_agreement_coverage(impl, spec, tests)
+        self.assertIsNotNone(result)
+        self.assertIn("every input", result)
+
+    def test_universal_agreement_requires_both_defined_functions(self):
+        impl = "def orderCommencementDate (day : DateToken) : DateToken := day"
+        spec = "def specOrderCommencementDate (day : DateToken) : DateToken := day"
+        tests = ("theorem bad (day : DateToken) : "
+                 "orderCommencementDate day = unpinnedFunction day := by\n  rfl")
+        self.assertIsNone(VE.universal_agreement_coverage(impl, spec, tests))
+
     def test_review_in_independent_doc_is_accepted(self):
         adv = (REPO / "docs/ADVERSARIAL_REVIEW.md").read_text(encoding="utf-8")
         self.assertTrue(
