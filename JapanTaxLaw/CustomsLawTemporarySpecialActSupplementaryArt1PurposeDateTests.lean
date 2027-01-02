@@ -14,6 +14,9 @@ example : clauseAssignedCommencementDate true "delegated-date-A" = some "delegat
 example : clauseAssignedCommencementDate false "delegated-date-A" = none := rfl
 example : clauseAssignedCommencementDate true "delegated-date-B" = some "delegated-date-B" := rfl
 example : clauseAssignedCommencementDate false "delegated-date-B" = none := rfl
+example : clauseAssignedCommencementDate true "" = some "" := rfl
+example (dateToken : DesignatedDateToken) :
+    clauseAssignedCommencementDate true dateToken = some dateToken := rfl
 example (listedAmendment : Bool) (dateToken : DesignatedDateToken) :
     clauseAssignedCommencementDate listedAmendment dateToken =
       specAssignedCommencementDate listedAmendment dateToken :=
