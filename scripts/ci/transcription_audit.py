@@ -6341,6 +6341,12 @@ def checks():
            "330CO0000000151", "law", None,
            ["この政令は、国税通則法の施行等に伴う関係法令の整備等に関する法律（以下「整備法」という。）の施行の日から施行する。"])
 
+    # NORM|b804138c07d771c36e12c04849408d5fc0d3d436d02b215a07fe0427eecfbc41:
+    # Historical supplementary Article 1(1), commencement follows the named 1994 amendment Act.
+    yield ("CustomsBenefitOrderSupplementaryArt1EffectiveDate exact queue unit",
+           "330CO0000000237", "law", None,
+           ["この政令は、関税定率法等の一部を改正する法律（平成六年法律第百十八号。以下「改正法」という。）の施行の日（次条において「施行日」という。）から施行する。"])
+
     # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
     yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
            "408AC0000000002", "file", None,
