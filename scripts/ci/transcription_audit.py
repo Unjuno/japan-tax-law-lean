@@ -6329,6 +6329,12 @@ def checks():
            "329AC0000000036", "law", None,
            ["第百十三条の規定による改正前の国税収納金整理資金に関する法律（以下この条において「旧法」という。）第十七条第二号に規定する国税資金支払委託官の施行日前にした行為については、旧法の規定は、なおその効力を有する。"])
 
+    # NORM|0b71447dd03ccf59012ce514e36d8e478db1f00a08cec142129933a898bc041c:
+    # Supplementary Article 1(1), designated commencement date for enumerated amendments.
+    yield ("CustomsLawTemporarySpecialActSupplementaryArt1PurposeDate exact queue unit",
+           "329AC0000000112", "law", None,
+           ["ただし、次に掲げる改正規定は、関税法等の一部を改正する法律（昭和四十一年法律第三十六号）附則第一項に規定する政令で定める日（以下「指定日」という。）から施行する。"])
+
     # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
     yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
            "408AC0000000002", "file", None,
