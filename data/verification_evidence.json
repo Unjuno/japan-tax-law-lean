@@ -2195,6 +2195,19 @@
       "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:1_4/Article#1_4/Paragraph#1/Item#2/Subitem1#1/Subitem2#2/Subitem2Sentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/GiftTaxTenYearResidenceLookbackTests.lean sha256=56667d563b497915a40af9d01156b3ffa9ccc8b97ebd91096adae7a7f052f7b8 (8 kernel-decided examples)"
     },
+    "NORM|209041f44c26ba298c4465c5469e187c8b9ea97e74db72fa147f6f8c76eb4a82": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 8 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=329M50000040039_20260924_508M60000040059 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/NationalTaxFundsYearEndResidual.lean sha256=6d0240c06556b7dba0dbbd419454bd27a3020e07b56845b33bdf8e6f8780f1cb",
+      "independent_spec": "JapanTaxLaw/NationalTaxFundsYearEndResidualSpec.lean sha256=87d711c6e1a3ab9b1f360f66bda178c3fb772f9f524e3a64ac6a59a45d50583c (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53219543294: commit 02e98ddb4557b8e14eafab19ff911150481156b2, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['前項に規定する国税資金勘定及び還付資金勘定の毎年']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['前項に規定する国税資金勘定及び還付資金勘定の毎年']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/329M50000040039_20260924_508M60000040059.law.json#LawBody[3]/MainProvision/MainProvision[5]/Article:139/Article#139/Paragraph#2/ParagraphSentence/Sentence#1 sha256=b781497137bc1b026f06a18fc973d3cc6e48e315dc432d99dd84f1f1b08058df (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/NationalTaxFundsYearEndResidualTests.lean sha256=05076cbd715a4c6388d6515c6039e916e8dae0f8960552df66f8f9efdcc0bc0f (8 kernel-decided examples)"
+    },
     "NORM|21111ed8a33c42e815231a5c0a00eff4d3929eb2c478b1b8de466f6f41097bcc": {
       "adversarial_review": "docs/ADVERSARIAL_CUSTOMS_TARIFF_ART1_ENFORCEMENT_DATE.md — independent agent: NO FINDINGS; all critical checks independently reproduced and passed. sha256 924a01d3…e9c (hashlib, 9,407,678 B) matches claim/INVENTORY; needle count 1 in a 附則 article (IS_IN_SUPPLPROVISION=True/IS_IN_MAINPROVISION=False), Article Num=1 Title 第一条 Caption （施行期日） ¶1 Sentence#1, Lean quote & audit needle byte-equal to queue; law identity 関税定率法 NOT 関税法 with correct law_num/Act/revision; era 昭和/year 42/month 6/day 1 structural extraction byte-correct; 「から施行する」 = in force ON and AFTER date verified at +1day/+1month/+1year true and before-year/month/date false; SpecInForce flat disjunction genuinely distinct & equivalent, agree_in_force proof sound (both directions destructure A∨(B∨C) with .symm on equalities); cross-era/Gregorian scope honestly disclosed; FILE-KIND locator correct (find_article_text returns len 62 has_needle=False — article-kind would fail); no forbidden constructs in code, all theorems universal & axiom-free; ASCII check identifier with CJK only in descriptive name; no duplicate. No legal correctness claim.",
       "boundary_proof": "JapanTaxLaw/CustomsTariffArt1EnforcementDateTests.lean: in force ON/AFTER ⟨42,6,1⟩ (at date, +1 day, +1 month, +1 year), NOT before (⟨41,12,31⟩, ⟨42,5,31⟩, ⟨42,6,0⟩), agree_in_force universal",

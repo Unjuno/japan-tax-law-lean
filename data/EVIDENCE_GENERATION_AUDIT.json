@@ -8386,12 +8386,12 @@
       ]
     },
     "NationalTaxFundsYearEndResidual": {
-      "adversarial_review": false,
+      "adversarial_review": true,
       "boundary_examples_found": 3,
       "finite_enum_domain_coverage": null,
       "independent_spec": true,
       "kanji_literals": [],
-      "kernel_attested": false,
+      "kernel_attested": true,
       "kernel_decided_examples": 8,
       "needles_scoped": true,
       "scoped_article_chars": 635,
@@ -15200,6 +15200,20 @@
         "spec_kanji_in_原文": [
           "十"
         ]
+      },
+      "NORM|209041f44c26ba298c4465c5469e187c8b9ea97e74db72fa147f6f8c76eb4a82": {
+        "checks": {
+          "cross_law": true,
+          "independent_spec": true,
+          "kernel_attested": true,
+          "kernel_decided_examples": 8,
+          "needles_scoped": true,
+          "source_location": true
+        },
+        "derived_status": "FULLY_VERIFIED",
+        "errors": [],
+        "module": "NationalTaxFundsYearEndResidual",
+        "spec_kanji_in_原文": []
       },
       "NORM|225adef89ac5c88160069ec49d3e1fc928b7043f616efc1007bf787380381728": {
         "checks": {
@@ -29531,6 +29545,19 @@
       "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=spec numerals / rate ratio in clause; verbatim spellings found in scoped 原文 = {\"10\": [\"十\"]}; statutory rate = none; needles scoped",
       "source_location": "data/raw/325AC0000000073_20260401_506AC0000000008.law.json#LawBody[3]/MainProvision/MainProvision[0]/Article:1_4/Article#1_4/Paragraph#1/Item#2/Subitem1#1/Subitem2#2/Subitem2Sentence/Sentence#1 sha256=c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7 (verbatim unit text located in scoped article)",
       "tests": "JapanTaxLaw/GiftTaxTenYearResidenceLookbackTests.lean sha256=56667d563b497915a40af9d01156b3ffa9ccc8b97ebd91096adae7a7f052f7b8 (8 kernel-decided examples)"
+    },
+    "NORM|209041f44c26ba298c4465c5469e187c8b9ea97e74db72fa147f6f8c76eb4a82": {
+      "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
+      "boundary_proof": "attested Tests module contains 8 kernel-decided examples covering boundary inputs",
+      "cross_law_proof": "unit dependencies=0; enforced revision=329M50000040039_20260924_508M60000040059 resolved from INVENTORY",
+      "decomposition_audit": "normative_core.decompose_article: exact reconstruction, unique ids, coverage=COVERED",
+      "implementation": "JapanTaxLaw/NationalTaxFundsYearEndResidual.lean sha256=6d0240c06556b7dba0dbbd419454bd27a3020e07b56845b33bdf8e6f8780f1cb",
+      "independent_spec": "JapanTaxLaw/NationalTaxFundsYearEndResidualSpec.lean sha256=87d711c6e1a3ab9b1f360f66bda178c3fb772f9f524e3a64ac6a59a45d50583c (defines spec* without implementation constants)",
+      "kernel_proof": "https://github.com/Unjuno/japan-tax-law-lean/actions/runs/53219543294: commit 02e98ddb4557b8e14eafab19ff911150481156b2, build/axiom job success, 3 module hashes re-verified",
+      "proof_scope": "basis=pinned needle(s) in clause: ['前項に規定する国税資金勘定及び還付資金勘定の毎年']; constants [] used by kernel-checked impl + independent spec",
+      "source_correspondence_audit": "scripts/ci/generate_verification_evidence.py: basis=pinned needle(s) in clause: ['前項に規定する国税資金勘定及び還付資金勘定の毎年']; verbatim spellings found in scoped 原文 = {}; statutory rate = none; needles scoped",
+      "source_location": "data/raw/329M50000040039_20260924_508M60000040059.law.json#LawBody[3]/MainProvision/MainProvision[5]/Article:139/Article#139/Paragraph#2/ParagraphSentence/Sentence#1 sha256=b781497137bc1b026f06a18fc973d3cc6e48e315dc432d99dd84f1f1b08058df (verbatim unit text located in scoped article)",
+      "tests": "JapanTaxLaw/NationalTaxFundsYearEndResidualTests.lean sha256=05076cbd715a4c6388d6515c6039e916e8dae0f8960552df66f8f9efdcc0bc0f (8 kernel-decided examples)"
     },
     "NORM|225adef89ac5c88160069ec49d3e1fc928b7043f616efc1007bf787380381728": {
       "adversarial_review": "docs/ADVERSARIAL_REVIEW.md: module-specific independent pinned re-extraction with H/T/D/C/U",
