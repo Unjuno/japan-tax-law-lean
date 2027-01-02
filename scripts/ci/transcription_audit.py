@@ -6323,6 +6323,12 @@ def checks():
            "329M50000040039", "law", None,
            ["前項に規定する国税資金勘定及び還付資金勘定の毎年度における受入金額の総額から支払金額の総額を控除した残余の額は、これを払い出し、翌年度の各勘定の受入れとして整理するものとする。"])
 
+    # NORM|0247806d0427fe7583aa9fb54e9a8f4e79bee3284b6127b9056a0856fbc3a845:
+    # Supplementary Article 24(1), preservation of old-law effect for prior acts.
+    yield ("NationalTaxFundsLawSupplementaryArt24PreservedActs exact queue unit",
+           "329AC0000000036", "law", None,
+           ["第百十三条の規定による改正前の国税収納金整理資金に関する法律（以下この条において「旧法」という。）第十七条第二号に規定する国税資金支払委託官の施行日前にした行為については、旧法の規定は、なおその効力を有する。"])
+
     # FY1995BondAmortizationEffort.lean — exact Article 4 endeavor-duty sentence.
     yield ("FY1995BondAmortizationEffort exact queue unit ↔ FY1995BondAmortizationEffort.lean",
            "408AC0000000002", "file", None,
